@@ -74,7 +74,7 @@ jobs:
           path: |
             open-sharc-toolchain/target/faust-sir/bin
             open-sharc-toolchain/target/faust-sir/share
-          key: faust-host-${{ hashFiles('open-sharc-toolchain/tools/faust-sir/**') }}
+          key: faust-host-ubuntu-24.04-${{ hashFiles('open-sharc-toolchain/tools/faust-sir/**') }}
       - name: the Faust compiler, which soundc's tests run
         if: steps.faust.outputs.cache-hit != 'true'
         run: open-sharc-toolchain/tools/faust-sir/build.sh
@@ -128,7 +128,7 @@ jobs:
             ${{ env.FAUST_WASM }}
             open-sharc-toolchain/target/faust-sir/bin
             open-sharc-toolchain/target/faust-sir/share
-          key: faust-${{ hashFiles('open-sharc-toolchain/tools/faust-sir/**') }}
+          key: faust-ubuntu-24.04-${{ hashFiles('open-sharc-toolchain/tools/faust-sir/**') }}
       - name: the Faust compiler, for this computer and as WebAssembly
         if: steps.faust.outputs.cache-hit != 'true'
         run: |
