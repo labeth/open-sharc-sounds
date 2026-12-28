@@ -131,8 +131,9 @@ jobs:
       - name: the Faust compiler, for this computer and as WebAssembly
         if: steps.faust.outputs.cache-hit != 'true'
         run: |
-          open-sharc-toolchain/tools/faust-sir/build-wasm.sh
-          open-sharc-toolchain/tools/faust-sir/build.sh
+          # the native one first, by GCC: the other is compared with it, through its start script that knows the libraries
+          CC=gcc CXX=g++ open-sharc-toolchain/tools/faust-sir/build.sh
+          env -u FAUST_SIR open-sharc-toolchain/tools/faust-sir/build-wasm.sh
       - name: the unit's builder
         working-directory: open-helixlt-sounds
         run: cargo build --release -p soundc
