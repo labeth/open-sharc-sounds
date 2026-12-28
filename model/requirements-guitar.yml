@@ -589,8 +589,8 @@ requirements:
   title: Rigs are complete and explained
   text: >-
     The sound library shall hold rigs for guitar and bass, each a preset of sounds of the library with snapshots, footswitches and an expression pedal, whose purpose one sentence each tells the player.
-  notes: 'Written on 2026-12-23, not yet reviewed.'
-  status: draft
+  notes: 'Approved by the project owner on 2026-12-28, in conversation; an AI agent wrote it down. Written on 2026-12-23.'
+  status: approved
   realizes:
   - CAP-SND-LIBRARY
   category: functional
@@ -604,8 +604,8 @@ requirements:
   title: Rigs are equally loud
   text: >-
     The sound library shall play every snapshot of a rig, for chords of a guitar and lines of a bass at -24 dBFS RMS and single notes of a guitar at -30, within 2 dB of -23 LUFS, or of as many dB above it, at most 4, as the rig states for a lead, and at least 1 dB below full scale.
-  notes: 'Written on 2026-12-23, not yet reviewed. The peak holds for these levels at the input only: a hotter pickup drives a clean rig closer to full scale, or over it.'
-  status: draft
+  notes: 'Approved by the project owner on 2026-12-28, in conversation; an AI agent wrote it down. Written on 2026-12-23. The peak holds for these levels at the input only: a hotter pickup drives a clean rig closer to full scale, or over it.'
+  status: approved
   realizes:
   - CAP-SND-LIBRARY
   category: functional
@@ -619,8 +619,8 @@ requirements:
   title: Rigs do what they promise
   text: >-
     The sound library shall make every switch and the pedal of a rig change its sound, and give each rig the measurable property that its purpose names.
-  notes: 'Written on 2026-12-23, changed on 2026-12-23 after a review by a second agent. The limits were set after first measurements, except the rates and the time of the echo, which follow from the settings. With them two rigs failed at even strokes and got another compressor, funk and country. Two methods were changed because they measured something else: the pulse is taken from one side at 1.5 kHz, since the microphones of the rotary speaker cancel each other in the mean and 330 Hz comes from its slower drum; the long notes of slide are compared with its own compressor off, since its clean snapshot has the same compressor. After the first measurement of the promises that the review asked for: distortion under 1 % counts as clean, noise is compared with the noise that goes in, and the lowest string of a bass by its share of the sound, because the level knobs differ between the snapshots; jazz, bassslap, garage and acoustic were changed, no limit was. On 2026-12-25 every sentence got its check; their limits were set from what can be heard, before the first measurement. After it about 25 checks were replaced: some measure another quantity (rooms without the hum of the pickup, a dry sound by its tail and not by the time to its end), some belong to a sentence that was rewritten together with the rig (garage, seventies, slowblues, slide, country, jazz, modern, bassround). They were chosen with the figures known, so a reader who did not write them has to judge them. One did on 2026-12-25: the limit of 3 dB on a loud tone at 3 kHz (acoustic), the harmonics of the lowest string (seventies) and the weight of a bass note through the synthesiser (synthbass) were added for that, their limits set before a figure was known. The hum of the pickup is left out where a sentence speaks of a room, because the room is what is judged and the hum lies over it; it is kept in where a sentence promises silence between the strokes (modern, thrash), because there the hum is what the gate has to take away. The sentence on warmth and weight in synthbass belongs to a switch, so it is tested both under the synthesiser and under the bass alone.'
-  status: draft
+  notes: 'Approved by the project owner on 2026-12-28, in conversation; an AI agent wrote it down. Written on 2026-12-23, changed on 2026-12-23 after a review by a second agent. The limits were set after first measurements, except the rates and the time of the echo, which follow from the settings. With them two rigs failed at even strokes and got another compressor, funk and country. Two methods were changed because they measured something else: the pulse is taken from one side at 1.5 kHz, since the microphones of the rotary speaker cancel each other in the mean and 330 Hz comes from its slower drum; the long notes of slide are compared with its own compressor off, since its clean snapshot has the same compressor. After the first measurement of the promises that the review asked for: distortion under 1 % counts as clean, noise is compared with the noise that goes in, and the lowest string of a bass by its share of the sound, because the level knobs differ between the snapshots; jazz, bassslap, garage and acoustic were changed, no limit was. On 2026-12-25 every sentence got its check; their limits were set from what can be heard, before the first measurement. After it about 25 checks were replaced: some measure another quantity (rooms without the hum of the pickup, a dry sound by its tail and not by the time to its end), some belong to a sentence that was rewritten together with the rig (garage, seventies, slowblues, slide, country, jazz, modern, bassround). They were chosen with the figures known, so a reader who did not write them has to judge them. One did on 2026-12-25: the limit of 3 dB on a loud tone at 3 kHz (acoustic), the harmonics of the lowest string (seventies) and the weight of a bass note through the synthesiser (synthbass) were added for that, their limits set before a figure was known. The hum of the pickup is left out where a sentence speaks of a room, because the room is what is judged and the hum lies over it; it is kept in where a sentence promises silence between the strokes (modern, thrash), because there the hum is what the gate has to take away. The sentence on warmth and weight in synthbass belongs to a switch, so it is tested both under the synthesiser and under the bass alone.'
+  status: approved
   realizes:
   - CAP-SND-LIBRARY
   category: functional
@@ -634,8 +634,8 @@ requirements:
   title: Rigs fit the unit
   text: >-
     The sound library shall hold only rigs that the host application of the unit loads and places on its two DSPs with room for the tuner and one more small effect, except for the instruments that the project has named as full, for which the limit is what a DSP may use at most.
-  notes: 'Written on 2026-12-23, split from REQ-SND-093 after a review by a second agent. Draft until the final set of tools gives the cost of every sound. The exception for a few full instruments, the organ among them, is the owner''s decision of 2026-12-27, made in conversation and written down by an AI agent; the wording and the list''s reasons are the agent''s and not approved by the owner.'
-  status: draft
+  notes: 'Approved by the project owner on 2026-12-28, in conversation; an AI agent wrote it down. Written on 2026-12-23, split from REQ-SND-093 after a review by a second agent. The exception for a few full instruments, the organ among them, is the owner''s decision of 2026-12-27, made in conversation and written down by an AI agent; the wording and the list''s reasons are the agent''s, and the owner approved the rule without going through the list.'
+  status: approved
   realizes:
   - CAP-SND-LIBRARY
   category: functional
@@ -649,8 +649,8 @@ requirements:
   title: Rigs sound the same on the unit
   text: >-
     The sound library shall hold only rigs of which the unit plays every snapshot within 2 dB of the loudness it has on the computer, with every octave from 62.5 Hz to 8 kHz that is heard within 3 dB of what it has there, and all of them together within 1 dB at full volume, without a refused or late message or block, and with at most the load that the host application reckons with.
-  notes: 'Written on 2026-12-25, not yet reviewed. The limits were set before the first run, which waits for the tools of the unit. What all rigs have in common is taken out of the comparison of one rig and has a limit of its own, so a fault that makes everything softer does not pass. Loudness does not show a wrong tone, so the octaves are compared as well.'
-  status: draft
+  notes: 'Approved by the project owner on 2026-12-28, in conversation; an AI agent wrote it down, as the goal: it is not met, and the owner was told so; docs/ci.md has the figures. Written on 2026-12-25. The limits were set before the first run, which was made on 2026-12-28. What all rigs have in common is taken out of the comparison of one rig and has a limit of its own, so a fault that makes everything softer does not pass. Loudness does not show a wrong tone, so the octaves are compared as well.'
+  status: approved
   realizes:
   - CAP-SND-LIBRARY
   category: functional
@@ -664,8 +664,8 @@ requirements:
   title: The unit plays what the PC measures
   text: >-
     The sound library shall give, for every sound that is not an instrument, an output in the simulated DSP that differs from that of the same C, built by gcc for the PC, by at least 80 dB less than the sound itself, and by at least 60 dB less for a delay, a reverb or a pitch effect, whose place in a long line is itself a rounded number.
-  notes: 'The tests of the library measure a sound as gcc builds it. A fault of the compiler of the unit would pass them: a value from the block before that is wrong, for example. The bars come from the two ways of computing and were set before the first comparison was run; alike.py gives the reasons. A delay reads its line between two samples: 48000 samples back, the place has steps of 2^-8 of a sample, which makes an error of -72 dB for 1 kHz, and more in a feedback path. That is where the 20 dB come from. The instruments are compared in library/test/inst/test_on_unit.py, within -30 dB and the pianos by their level, since their noise and slow movements run on from the moment of loading. A sound that misses its bar is a finding for the owner of the compiler and gets no wider bar from the author of the test.'
-  status: draft
+  notes: 'Approved by the project owner on 2026-12-28, in conversation; an AI agent wrote it down. The tests of the library measure a sound as gcc builds it. A fault of the compiler of the unit would pass them: a value from the block before that is wrong, for example. The bars come from the two ways of computing and were set before the first comparison was run; alike.py gives the reasons. A delay reads its line between two samples: 48000 samples back, the place has steps of 2^-8 of a sample, which makes an error of -72 dB for 1 kHz, and more in a feedback path. That is where the 20 dB come from. The instruments are compared in library/test/inst/test_on_unit.py, within -30 dB and the pianos by their level, since their noise and slow movements run on from the moment of loading. A sound that misses its bar is a finding for the owner of the compiler and gets no wider bar from the author of the test.'
+  status: approved
   realizes:
   - CAP-SND-LIBRARY
   category: functional
@@ -679,8 +679,8 @@ requirements:
   title: Broken guitar sounds are noticed
   text: >-
     The sound library shall bring tests that notice at least 90 % of a list of over 250 breakages, each of which makes something false that the texts of a drive, an amplifier or a cabinet promise.
-  notes: 'The list is made from the descriptions, tooltips and presets of the sounds and from the requirements, and not from what the tests measure. The record does not count, because it shows a change and not a fault. A breakage that gets through stays in the list and is a finding. The list is a sample: it says how much the tests notice, not that they notice everything. Checks have been written for breakages that had got through, so the share among those says less than that of a list by somebody who has not seen the tests.'
-  status: draft
+  notes: 'Approved by the project owner on 2026-12-28, in conversation; an AI agent wrote it down. The list is made from the descriptions, tooltips and presets of the sounds and from the requirements, and not from what the tests measure. The record does not count, because it shows a change and not a fault. A breakage that gets through stays in the list and is a finding. The list is a sample: it says how much the tests notice, not that they notice everything. Checks have been written for breakages that had got through, so the share among those says less than that of a list by somebody who has not seen the tests.'
+  status: approved
   realizes:
   - CAP-SND-LIBRARY
   category: functional
@@ -694,8 +694,8 @@ requirements:
   title: Descriptions of guitar sounds hold
   text: >-
     The sound library shall give every drive, amplifier and cabinet the touch, the place of its controls and the difference from another sound that its description or its tooltips state.
-  notes: 'The limits come from the words and were set before the first measurement. A statement that proves false is reported; the author of the test does not change the limit. On 2026-12-25 twelve sounds failed their statements, and the sounds were changed and not the texts or the limits.'
-  status: draft
+  notes: 'Approved by the project owner on 2026-12-28, in conversation; an AI agent wrote it down. The limits come from the words and were set before the first measurement. A statement that proves false is reported; the author of the test does not change the limit. On 2026-12-25 twelve sounds failed their statements, and the sounds were changed and not the texts or the limits.'
+  status: approved
   realizes:
   - CAP-SND-LIBRARY
   category: functional

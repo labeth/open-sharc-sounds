@@ -626,8 +626,8 @@ requirements:
 - id: REQ-SND-115
   title: Code that reads behind a ring buffer
   text: "If the code of a sound module can access memory with an offset from an index register while that is circular, then the module compiler shall refuse the module."
-  notes: 'Such an address does not go back to the start of the buffer. The compiler of the releases v0.1.0 to v0.3.2, and the one that builds the sounds until its next release, can make it from a correct source (its known problem 24): the word behind the buffer is read in place of the first one. A register is circular only from where it gets its length to where that is 0 again: reverb/irverb.c uses the same one with an offset elsewhere, and was refused for it on 2026-12-25. Drafted by an AI agent on 2026-12-25.'
-  status: proposed
+  notes: 'Approved by the project owner on 2026-12-28, in conversation; an AI agent wrote it down. Such an address does not go back to the start of the buffer. The compiler of the releases v0.1.0 to v0.3.2, and the one that builds the sounds until its next release, can make it from a correct source (its known problem 24): the word behind the buffer is read in place of the first one. A register is circular only from where it gets its length to where that is 0 again: reverb/irverb.c uses the same one with an offset elsewhere, and was refused for it on 2026-12-25. Drafted by an AI agent on 2026-12-25.'
+  status: approved
   realizes:
   - CAP-SND-SAFE-MODULES
   category: constraint
