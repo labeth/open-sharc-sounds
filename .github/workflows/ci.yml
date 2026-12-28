@@ -28,9 +28,10 @@ defaults:
   run:
     shell: bash
 
+# The runners' system has its version named: gcc, clang-tidy and cppcheck come with it, and each version reports other things.
 jobs:
   rust:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
@@ -85,7 +86,7 @@ jobs:
     # Sound Studio (studio/): format, lint, types, tests and the page. The tests compile sounds with
     # the Faust compiler that the page ships and compare them with what soundc builds. Both builds of
     # Faust are made here from the pinned source and kept in a cache.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       FAUST_WASM: ${{ github.workspace }}/open-sharc-toolchain/target/faust-wasm/dist
       SOUNDC: ${{ github.workspace }}/open-helixlt-sounds/target/release/soundc
@@ -258,7 +259,7 @@ jobs:
   lint:
     # The scripts/lint.sh steps not run above: the lint ratchet (lint-ratchet.toml), unused
     # dependencies, spelling, shell, Python and workflow checks (docs/static-analysis.md).
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
@@ -298,7 +299,7 @@ jobs:
     # the change can affect, on this computer and on the simulated unit. No test is skipped for want of
     # a tool (library/test/needs.py).
     if: github.event_name == 'push' || github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
@@ -321,7 +322,7 @@ jobs:
   library-parts:
     # Every sound, in eight parts of about 50 minutes of processor each (library/test/parts.py).
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
       fail-fast: false
@@ -353,7 +354,7 @@ jobs:
   library-complete:
     # The tests that need sounds of several parts, and the check that no test and no sound is missing in the parts.
     needs: library-parts
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
@@ -379,7 +380,7 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     # Smoke run of every cargo-fuzz target in fuzz/ (60 s each); longer runs are local
     # (scripts/fuzz.sh 3600). A crash uploads its input as an artifact.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
@@ -412,7 +413,7 @@ jobs:
     # weekly and by hand (ADR-SND-CI-MINUTES)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     # Kani proofs of the content parsers (scripts/kani.sh), recorded for the engineering model.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
@@ -447,7 +448,7 @@ jobs:
     # weekly and by hand (ADR-SND-CI-MINUTES)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     # Line coverage per crate (cargo-llvm-cov): a report in the job summary, not a gate.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
@@ -478,7 +479,7 @@ jobs:
           path: coverage.txt
 
   deny:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
@@ -505,7 +506,7 @@ jobs:
           done
 
   model:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
