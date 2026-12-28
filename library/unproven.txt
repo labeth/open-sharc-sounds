@@ -1,0 +1,24 @@
+# The sounds whose memory accesses soundc cannot prove yet (REQ-SND-073). They are built as experimental,
+# with a warning that names the place. library/test/proven.py compares this list with what soundc finds, so
+# that a new sound cannot join them unseen and one that is mended has to leave.
+# Above each sound: what the check cannot follow, and what a reading of the source found. A reading is
+# no proof.
+#
+# The number of taps and the length of their memory are two stored values, and the check does not know
+# that they belong together. Read: no fault found. A form it can follow has to be in lib/accfir.h, where it
+# costs the convolution reverb more instructions than its limit leaves.
+library/cab/ircab.c
+#
+# The end of the history, the longest lag and each lag's window are stored values that hold only together:
+# lag, window and block need at most 456 of the 480 samples that are kept. Read: no fault found.
+library/midi/guitar-to-midi.c
+#
+# Bins and peaks come from tables and from numbers with a fraction, whose limits the check loses. Read: no
+# fault found, after a round of gather() that read two words past the spectrum was taken out;
+# library/test/chord_shifter_test.c has a test for those two words.
+library/pitch/chord_shifter.c
+#
+# What the reader and the far partitions may touch depends on the phase, on how much of it is done and on
+# how many partitions are ready, which are stored together. Read for the shortest and the longest response
+# and every setting, and again after Length became a gain for each partition: no fault found.
+library/reverb/irverb.c

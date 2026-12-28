@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.g112alnico","presets":[
+  {"name": "Chime Up Front", "params": {"Mic": 2, "Position": 0, "Distance": 3, "Level": -1}},
+  {"name": "Vintage Ribbon", "params": {"Mic": 1, "Position": 2, "Distance": 15, "Level": 3.5}},
+  {"name": "Airy Arpeggio", "params": {"Mic": 2, "Position": 4, "Distance": 30, "Low Cut": 90, "Level": 5.5}}
+]}

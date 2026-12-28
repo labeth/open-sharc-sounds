@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.drift_chorus","presets":[
+{"name": "Worn Reel", "params": {"Mix": 100, "Link": 100, "Rate": 0.9, "Tone": 4.5, "Flutter": 45, "Level": -1.0}},
+{"name": "Two Players", "params": {"Rate": 2.5, "Depth": 30, "Mix": 50}},
+{"name": "Old Record", "params": {"Mix": 100, "Link": 100, "Rate": 0.55, "Depth": 60, "Tone": 3, "Flutter": 5, "Level": -0.9}},
+{"name": "Uneasy", "params": {"Rate": 5, "Depth": 80, "Flutter": 60}}
+]}

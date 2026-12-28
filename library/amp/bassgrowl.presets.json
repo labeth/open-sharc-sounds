@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.bassgrowl","presets":[
+  {"name": "Punk Pick", "params": {"Gain": 6, "Boost": 7, "Treble": 6.5, "Level": -3.5}},
+  {"name": "Funk Finger", "params": {"Gain": 4, "Boost": 3, "Contour": 5, "Level": 5}},
+  {"name": "Middle Growl", "params": {"Gain": 6, "Boost": 6, "Middle": 8, "Level": -2}},
+  {"name": "Contoured Slap", "params": {"Gain": 3, "Boost": 1, "Contour": 9, "Level": 11}}
+]}

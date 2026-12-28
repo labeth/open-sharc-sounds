@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.eight_voice_chorus","presets":[
+{"name": "Choir Bed", "params": {"Speed": 0.3, "Depth": 70, "Size": 90, "Mix": 70, "Level": -1.6}},
+{"name": "Studio Thick", "params": {"Depth": 30, "Size": 30, "Mix": 40}},
+{"name": "Wide Lead", "params": {"Speed": 0.8, "Depth": 45, "Tone": 6}},
+{"name": "All Voices", "params": {"Mix": 100, "Size": 100, "Depth": 60, "Level": -3.8}}
+]}

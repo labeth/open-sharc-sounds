@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.utility.stereo_tool","presets":[
+{"name": "Wider", "params": {"Width": 150}},
+{"name": "Tight Bass", "params": {"Width": 100, "Bass Mono": 250}},
+{"name": "Narrow", "params": {"Width": 50, "Bass Mono": 20}},
+{"name": "Mono", "params": {"Width": 0}}
+]}

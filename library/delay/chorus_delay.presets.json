@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.delay.chorus_delay","presets":[
+{"name": "Lush Repeat", "params": {"Depth": 60, "Feedback": 50}},
+{"name": "Vibrato Trail", "params": {"Rate": 4.5, "Depth": 45, "High Cut": 4}},
+{"name": "Slow Ocean", "params": {"Rate": 0.12, "Depth": 100, "Time": 700, "Feedback": 65}},
+{"name": "Dotted Shine", "params": {"Sync": 8, "High Cut": 9, "Depth": 30}}
+]}

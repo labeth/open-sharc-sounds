@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.eq.passive","presets":[
+  {"name": "Boost and Cut", "params": {"Low Boost": 9, "Low Cut": 7, "Low Freq": 1}},
+  {"name": "Silk", "params": {"High Boost": 5, "High Freq": 4, "Bandwidth": 8}},
+  {"name": "Bass Weight", "params": {"Low Boost": 6, "Low Freq": 1, "High Boost": 2, "High Freq": 0}},
+  {"name": "Darker Tape", "params": {"High Boost": 0, "High Cut": 6, "Drive": 6}}
+]}

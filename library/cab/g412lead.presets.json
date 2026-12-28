@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.g412lead","presets":[
+  {"name": "Open Up the Lead", "params": {"Mic": 2, "Position": 0, "Distance": 8, "Low Cut": 140, "Level": 3}},
+  {"name": "Vocal Solo", "params": {"Mic": 1, "Position": 1, "Distance": 10, "Low Cut": 110, "Level": 2}},
+  {"name": "Doom Stack", "params": {"Mic": 3, "Position": 5, "Distance": 3, "Cone Push": 7, "Level": -1}}
+]}

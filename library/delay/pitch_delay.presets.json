@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.delay.pitch_delay","presets":[
+{"name": "Fifth Stairs", "params": {"Interval": 7, "Feedback": 55}},
+{"name": "Falling Octaves", "params": {"Interval": -12, "Feedback": 50, "Time": 520}},
+{"name": "Slow Sour", "params": {"Interval": 0, "Fine": -18, "Feedback": 70, "High Cut": 4}},
+{"name": "Rising Fourths", "params": {"Interval": 5, "Plain First": 1, "Sync": 6}},
+{"name": "Octave Sparkle", "params": {"Interval": 12, "Feedback": 35, "High Cut": 9, "Mix": 25}}
+]}

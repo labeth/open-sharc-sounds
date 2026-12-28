@@ -1,0 +1,97 @@
+{
+ "name": "Seventies Riff",
+ "about": "Heavy riffs with air around them.",
+ "tempo": 96,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "drive/cleanboost",
+   "set": {
+    "Boost": 10
+   }
+  },
+  {
+   "sound": "amp/rawlarge",
+   "set": {
+    "Gain": 6.5,
+    "Sag": 7,
+    "Bass": 5
+   }
+  },
+  {
+   "sound": "cab/g412woody",
+   "set": {
+    "Distance": 12,
+    "Level": 3.5
+   }
+  },
+  {
+   "sound": "reverb/plate",
+   "set": {
+    "Decay": 1.6,
+    "Mix": 15
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Riff",
+   "about": "Heavy low strings.",
+   "off": [
+    "drive/cleanboost"
+   ]
+  },
+  {
+   "name": "Verse",
+   "about": "Softer, under the voice.",
+   "off": [
+    "drive/cleanboost"
+   ],
+   "set": {
+    "amp/rawlarge": {
+     "Gain": 3
+    },
+    "cab/g412woody": {
+     "Level": 2.5
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "Pushed and louder, further away.",
+   "plays": "line",
+   "louder": 3,
+   "set": {
+    "reverb/plate": {
+     "Mix": 26
+    },
+    "cab/g412woody": {
+     "Level": 8.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/cleanboost",
+   "about": "Pushes the amplifier."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/plate",
+   "about": "The space behind it."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "reverb/plate",
+  "control": "Mix",
+  "heel": 0,
+  "toe": 45,
+  "about": "From dry to far away."
+ }
+}

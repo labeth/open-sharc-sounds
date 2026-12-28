@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.delay.digital_delay","presets":[
+{"name": "Quarter Repeat", "params": {"Sync": 9, "Feedback": 30}},
+{"name": "Dotted Eighth", "params": {"Sync": 8, "Feedback": 40, "Mix": 35}},
+{"name": "Long Clean", "params": {"Time": 850, "Feedback": 45, "High Cut": 7}},
+{"name": "Doubling", "params": {"Time": 35, "Feedback": 0, "Mix": 40}},
+{"name": "Dark Trail", "params": {"Time": 520, "Feedback": 60, "High Cut": 2.5, "Low Cut": 150}}
+]}

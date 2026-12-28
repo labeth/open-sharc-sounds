@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.clear","presets":[
+  {"name": "Barely There", "params": {"Drive": 1.5, "Bass": 8, "Treble": 8}},
+  {"name": "Stacked Gain", "params": {"Drive": 5.5, "Bass": 5, "Treble": 6}},
+  {"name": "Open Dynamics", "params": {"Drive": 6, "Clipping": 2}},
+  {"name": "Uneven Edge", "params": {"Drive": 6, "Clipping": 1, "Bass": 6}}
+]}

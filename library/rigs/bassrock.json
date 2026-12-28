@@ -1,0 +1,79 @@
+{
+ "name": "Driven Bass",
+ "about": "A pick, a large stack and a rough edge that keeps the low end.",
+ "tempo": 128,
+ "plays": "bass",
+ "chain": [
+  {
+   "sound": "drive/bassdrive",
+   "set": {
+    "Drive": 5
+   }
+  },
+  {
+   "sound": "amp/basslarge",
+   "set": {
+    "Gain": 5
+   }
+  },
+  {
+   "sound": "cab/b810",
+   "set": {
+    "Level": -3.0
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Pick",
+   "about": "Rough on top, firm below."
+  },
+  {
+   "name": "Clean",
+   "about": "The stack alone.",
+   "off": [
+    "drive/bassdrive"
+   ],
+   "set": {
+    "amp/basslarge": {
+     "Gain": 3
+    },
+    "cab/b810": {
+     "Level": 1.0
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "Louder, with more middle.",
+   "louder": 2,
+   "set": {
+    "amp/basslarge": {
+     "Mid Freq": "720 Hz",
+     "Middle": 8
+    },
+    "cab/b810": {
+     "Level": -1.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/bassdrive",
+   "about": "The rough edge."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "drive/bassdrive",
+  "control": "Drive",
+  "heel": 0,
+  "toe": 9,
+  "about": "How rough it gets."
+ }
+}

@@ -1,0 +1,331 @@
+schemaVersion: 3
+assurance:
+  controls:
+  - id: CTRL-SND-MODULE-CHECKS
+    name: Module file checks
+    category: security
+    description: 'The reader refuses a module whose header, sizes, checksum, imports, relocations or signature are wrong; tested
+      with each field damaged and with a fuzz target.'
+  - id: CTRL-SND-BUILD-LIMITS
+    name: Build limits
+    category: safety
+    description: 'soundc measures cycles in the simulated DSP, bounds them where it can and refuses a module over a limit
+      unless it is built and marked as experimental. It does not check memory accesses; that check is planned.'
+  - id: CTRL-SND-KEY-DISPLAY
+    name: Signing key shown
+    category: security
+    description: 'Sound Studio and the unit show an unknown signing key before a module is installed.'
+  - id: CTRL-SND-MODULE-LICENCE
+    name: Licence in every module
+    category: provenance
+    description: 'A module carries the SPDX licence and the author of the sound.'
+  - id: CTRL-SND-FAUST-COMPARE
+    name: Preview compared with the module
+    category: verification
+    description: 'A test (studio/test/compare.test.ts) asks the page''s compiler and the one of soundc for their versions,
+      compares their libraries, and compares the preview of three sounds with the output of soundc (limit -80 dB).'
+  - id: CTRL-SND-BIT-COMPARE
+    name: Bit comparison
+    category: verification
+    description: Every SHARC block is compared with sound-ref in the simulator.
+  - id: CTRL-SND-CONTENT-SCAN
+    name: Content and provenance scan
+    category: provenance
+    description: The repository is scanned for third-party captures, IRs, vendor names and non-allowed licences
+      before visibility changes.
+  - id: CTRL-SND-LICENCE-CHECK
+    name: Licence check
+    category: provenance
+    description: cargo-deny allow-list in CI and docs/third-party.md for every import.
+  - id: CTRL-SND-PUBLICATION-GATE
+    name: Publication gate
+    category: provenance
+    description: 'The repository becomes public only when docs/publication-blockers.md lists no open item: every finding
+      on provenance or licences is recorded there and resolved first, that is fixed, or ruled acceptable by the owner.'
+  risks:
+  - id: RISK-SND-UNTRUSTED-MODULE
+    title: 'A shared sound harms the unit'
+    statement: 'A module is native code, possibly from a stranger. The DSP has no memory protection, so a module that passes
+      the checks of its file can still write over the engine or other sounds, make loud noise or stop the DSP. The
+      limits of soundc hold only for modules built by an unchanged soundc, and soundc does not check memory accesses, so
+      a programming error in an honest sound can do the same harm.'
+    status: open
+    likelihood: medium
+    impact: high
+    response: mitigate
+    owner: ACT-MAINTAINER
+    appliesTo:
+    - FU-SND-PACK
+    - FU-SND-SOUNDC
+    - FU-SND-STUDIO
+    relatedControls:
+    - CTRL-SND-MODULE-CHECKS
+    - CTRL-SND-BUILD-LIMITS
+    - CTRL-SND-KEY-DISPLAY
+    attackVectors:
+    - AV-SND-SHARED-MODULE
+    threatScenarios:
+    - TS-SND-HOSTILE-MODULE
+    residualRisk: medium
+    rationale: 'Proposed by an AI agent on 2026-12-22 for the owner''s decision; not accepted yet. Residual risk:
+      medium: checks of the file cannot prove what native code does; building shared sounds from their source on the
+      user''s own computer would remove most of the risk.'
+  - id: RISK-SND-KEY-TRUST
+    title: 'A signature is trusted more than it deserves'
+    statement: 'Without a server nobody vouches for a key: the first key that claims a name is accepted on sight, a stolen key
+      cannot be revoked, and a user may read "signed" as "safe".'
+    status: open
+    likelihood: medium
+    impact: medium
+    response: mitigate
+    owner: ACT-MAINTAINER
+    appliesTo:
+    - FU-SND-PACK
+    - FU-SND-STUDIO
+    relatedControls:
+    - CTRL-SND-KEY-DISPLAY
+    attackVectors:
+    - AV-SND-SHARED-MODULE
+    threatScenarios:
+    - TS-SND-FORGED-ORIGIN
+    residualRisk: medium
+    rationale: 'Proposed by an AI agent on 2026-12-22 for the owner''s decision; not accepted yet. Residual risk:
+      medium: inherent to trust on first use.'
+  - id: RISK-SND-MODULE-LICENCE
+    title: 'A shared sound breaks a licence'
+    statement: 'Users can share modules whose source, impulse response or model they may not pass on, or state a licence that
+      does not fit the GPL code inside. The project hosts no user content, but its tools make sharing easy.'
+    status: open
+    likelihood: medium
+    impact: medium
+    response: mitigate
+    owner: ACT-MAINTAINER
+    appliesTo:
+    - FU-SND-SOUNDC
+    - FU-SND-STUDIO
+    - FU-SND-LIBRARY
+    relatedControls:
+    - CTRL-SND-MODULE-LICENCE
+    residualRisk: low
+    rationale: 'Proposed by an AI agent on 2026-12-22 for the owner''s decision; not accepted yet. Residual risk: low
+      for the project, medium for the user who shares: the tools record a licence, they cannot check that it is true.'
+  - id: RISK-SND-FAUST-VERSIONS
+    title: 'Preview and module come from two Faust versions'
+    statement: 'Sound Studio previews with the published faustwasm package (0.25.1 when this was written); the module is built
+      with the toolchain''s patched Faust 2.79.3. A source can compile in one and not in the other, or sound
+      different.'
+    status: closed
+    likelihood: medium
+    impact: medium
+    response: mitigate
+    owner: ACT-SOUND-DEVELOPER
+    appliesTo:
+    - FU-SND-STUDIO
+    - FU-SND-SOUNDC
+    relatedControls:
+    - CTRL-SND-FAUST-COMPARE
+    residualRisk: low
+    rationale: 'Removed, not accepted: the preview now uses the toolchain''s own Faust 2.79.3 and the
+      faustwasm package is gone. An AI agent ran the comparison on 2026-12-23: same version, same libraries, three
+      sounds within the limit. CI does not run this test yet, because it needs soundc (variable SOUNDC); until then a
+      later difference is found only by a local run.'
+  - id: RISK-SND-CONTENT-LEAK
+    title: Third-party or vendor content enters the repository
+    statement: Captures, IRs or parameters copied in as test data or defaults.
+    status: open
+    likelihood: medium
+    impact: high
+    response: mitigate
+    owner: ACT-MAINTAINER
+    appliesTo:
+    - FU-SND-REF
+    - FU-SND-DSP
+    - FU-SND-BENCH
+    - FU-SND-PACK
+    - FU-SND-CONV
+    - FU-SND-SOUNDC
+    - FU-SND-LIBRARY
+    - FU-SND-GUITAR-MIDI
+    - FU-SND-STUDIO
+    relatedControls:
+    - CTRL-SND-CONTENT-SCAN
+  - id: RISK-SND-BUDGET
+    title: Models do not fit one DSP
+    statement: A useful NAM model plus a cabinet IR may exceed one SHARC at 48 kHz.
+    status: open
+    likelihood: medium
+    impact: high
+    response: mitigate
+    owner: ACT-SOUND-DEVELOPER
+    appliesTo:
+    - FU-SND-DSP
+    - FU-SND-BENCH
+    relatedControls:
+    - CTRL-SND-BIT-COMPARE
+  - id: RISK-SND-HELPER-MARKERS
+    title: Helper functions without requirement links
+    statement: The trace scanner requires TRLC-LINKS on every Rust function; seven developer aids serve no
+      requirement and stay unlinked until the owner decides (POAM-SND-HELPER-MARKERS lists them).
+    status: open
+    likelihood: low
+    impact: medium
+    response: mitigate
+    owner: ACT-MAINTAINER
+  - id: RISK-SND-AI-DECIDES
+    title: Decisions and requirement approvals made by AI agents are wrong
+    statement: 'Under the AI decides option (ADR-SND-MODEL-TIER), AI agents accept decisions and approve requirements
+      of this model without a person''s review first; a wrong design choice, or a requirement approved with a
+      wrong or weakened meaning, then stands in the model and the code until the owner audits it.'
+    status: accepted
+    likelihood: medium
+    impact: medium
+    response: accept
+    rationale: 'Every record an AI agent makes is listed as an acceptance.ai_decided warning for the owner''s
+      audit; risks, threat scenarios, tier and information-class decisions and the tier decision itself stay
+      accepted by a person only; the owner turns the option off with AI decides: no in ADR-SND-MODEL-TIER.'
+    acceptedBy:
+      actor: '@labeth'
+      role: owner
+      date: '2026-12-13'
+      statement: 'RISK-SND-AI-DECIDES is accepted by the owner on 2026-12-13, in conversation; an AI agent wrote it down. The owner allowed AI agents to take decisions, by a risk-based decision.'
+      independence: other-person
+  controlVerifications:
+  - id: CV-SND-MODULE-CHECKS
+    controlRef: CTRL-SND-MODULE-CHECKS
+    method: test
+    status: not-run
+    owner: ACT-MAINTAINER
+  - id: CV-SND-BUILD-LIMITS
+    controlRef: CTRL-SND-BUILD-LIMITS
+    method: test
+    status: not-run
+    owner: ACT-MAINTAINER
+  - id: CV-SND-KEY-DISPLAY
+    controlRef: CTRL-SND-KEY-DISPLAY
+    method: test
+    status: not-run
+    owner: ACT-MAINTAINER
+  - id: CV-SND-MODULE-LICENCE
+    controlRef: CTRL-SND-MODULE-LICENCE
+    method: test
+    status: not-run
+    owner: ACT-MAINTAINER
+  - id: CV-SND-FAUST-COMPARE
+    controlRef: CTRL-SND-FAUST-COMPARE
+    method: test
+    status: not-run
+    owner: ACT-MAINTAINER
+    findings:
+    - No run in CI yet. A local run on 2026-12-23 passed. Set to partial with REQ-SND-701 as reference when the studio is merged.
+  - id: CV-SND-BIT-COMPARE
+    controlRef: CTRL-SND-BIT-COMPARE
+    method: test
+    status: not-run
+    owner: ACT-MAINTAINER
+  - id: CV-SND-CONTENT-SCAN
+    controlRef: CTRL-SND-CONTENT-SCAN
+    method: audit
+    status: not-run
+    owner: ACT-MAINTAINER
+  - id: CV-SND-LICENCE-CHECK
+    controlRef: CTRL-SND-LICENCE-CHECK
+    method: audit
+    status: not-run
+    owner: ACT-MAINTAINER
+  - id: CV-SND-PUBLICATION-GATE
+    controlRef: CTRL-SND-PUBLICATION-GATE
+    method: audit
+    status: partial
+    owner: ACT-MAINTAINER
+    findings:
+    - Open items are listed in docs/publication-blockers.md and reviewed on every model pass.
+  poamItems:
+  - id: POAM-SND-HELPER-MARKERS
+    riskRef: RISK-SND-HELPER-MARKERS
+    milestone: tier:product
+    status: in-progress
+    dueDate: '2027-03-31'
+    responsibleRole: ACT-MAINTAINER
+    artifacts:
+    - path: crates/sound-bench/src/bin/sound-bench.rs
+      description: 'Owner question: lightamp_cmd (`sound-bench lightamp c`, prints the light amp data table la_data.c)
+        serves no requirement; add a requirement for the generated table or keep it unlinked.'
+    - path: crates/sound-bench/src/budget.rs
+      description: 'Owner question: fx_skipped (FX_ONLY developer filter of the budget run) serves no requirement.'
+    - path: crates/sound-bench/src/sim.rs
+      description: 'Owner question: install_trace, print_regs, print_stats (SOUND_BENCH_TRACE, _TRACE_REGS, _STATS
+        debugging output of the simulator) serve no requirement.'
+    - path: crates/sound-ref/src/patch.rs
+      description: 'Owner question: the manual Debug impls of CleanAmp and HighGainAmp serve no requirement.'
+    reason: Every other function carries TRLC-LINKS to the requirement it implements or verifies; these seven
+      developer aids (debug output, a developer filter, a data-table printer, Debug impls) serve no requirement, and
+      no link is invented for them. The owner decides per function whether a requirement is missing or the function
+      stays unlinked.
+    defers:
+    - code: code.missing_trlc_link
+      path: crates/sound-bench/src/bin/sound-bench.rs
+    - code: code.missing_trlc_link
+      path: crates/sound-bench/src/budget.rs
+    - code: code.missing_trlc_link
+      path: crates/sound-bench/src/sim.rs
+    - code: code.missing_trlc_link
+      path: crates/sound-ref/src/patch.rs
+  attackVectors:
+  - id: AV-SND-SHARED-MODULE
+    name: Shared module file
+    description: 'A sound module or pack from another person, opened in Sound Studio.'
+  trustBoundaries:
+  - id: TB-SND-SHARED-FILES
+    name: Files from other people
+    description: 'Between files a user receives (modules, packs, impulse responses, models) and the tools that read them.'
+    boundaryType: file-import
+    members:
+    - FU-SND-PACK
+    - FU-SND-STUDIO
+  threatScenarios:
+  - id: TS-SND-HOSTILE-MODULE
+    title: 'A hostile sound module'
+    summary: 'Somebody shares an attractive sound whose native code does more than make sound.'
+    category: untrusted-code
+    stride: tampering
+    attackVectorRef: AV-SND-SHARED-MODULE
+    appliesTo:
+    - FU-SND-PACK
+    - FU-SND-STUDIO
+    flowRefs:
+    - FLOW-SND-MODULE
+    exploitPath:
+    - 'The attacker writes the DSP image by hand, with correct checksums and low stated cycles.'
+    - 'The user installs the module and plays a preset with it.'
+    - 'The code runs on the DSP without memory protection.'
+    likelihood: low
+    impact: high
+    severity: medium
+    status: identified
+    owner: ACT-MAINTAINER
+    riskRef: RISK-SND-UNTRUSTED-MODULE
+    relatedControls:
+    - CTRL-SND-MODULE-CHECKS
+    - CTRL-SND-KEY-DISPLAY
+  - id: TS-SND-FORGED-ORIGIN
+    title: 'A module under the name of another maker'
+    summary: 'Somebody signs a changed copy of a known sound with a key of their own.'
+    category: untrusted-code
+    stride: spoofing
+    attackVectorRef: AV-SND-SHARED-MODULE
+    appliesTo:
+    - FU-SND-PACK
+    - FU-SND-STUDIO
+    flowRefs:
+    - FLOW-SND-MODULE
+    exploitPath:
+    - 'The attacker keeps the module name and the author and signs with a new key.'
+    - 'The user has not seen the key of the real maker, or does not read the notice.'
+    likelihood: medium
+    impact: medium
+    severity: medium
+    status: identified
+    owner: ACT-MAINTAINER
+    riskRef: RISK-SND-KEY-TRUST
+    relatedControls:
+    - CTRL-SND-KEY-DISPLAY

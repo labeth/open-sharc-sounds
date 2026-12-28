@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.reverb.cloud","presets":[
+{"name": "Soft Weather", "params": {"Decay": 6}},
+{"name": "Endless Sky", "params": {"Decay": 35, "Bloom": 100, "Mix": 44}},
+{"name": "Dark Nebula", "params": {"Damp": 90, "High Cut": 3, "Decay": 14}},
+{"name": "Sea Sick Fog", "params": {"Drift": 100, "Decay": 8}},
+{"name": "Thin Haze", "params": {"Mix": 22, "Decay": 4, "Bloom": 30, "Low Cut": 350}}
+]}

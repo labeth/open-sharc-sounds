@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.modulation.stage_phaser","presets":[
+{"name": "Twelve Deep", "params": {"Speed": 0.08, "Depth": 90}},
+{"name": "Two Stage Air", "params": {"Stages": 0, "Speed": 0.4, "Feedback": 0, "Level": -2.5}},
+{"name": "Notch Comb", "params": {"Feedback": -70, "Stages": 4, "Level": -1.2}},
+{"name": "Stepper", "params": {"Wave": 2, "Sync": 9, "Stages": 3}},
+{"name": "Vibrato Swirl", "params": {"Mix": 100, "Speed": 4, "Stages": 2, "Depth": 40}}
+]}

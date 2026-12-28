@@ -1,0 +1,31 @@
+# clang-tidy for the sound kernels' C (docs/static-analysis.md). The code targets the SHARC (sharc-cc), where
+# char, short, int, long and pointers are all 32-bit words (CHAR_BIT == 32, sizeof(int) == 1) and
+# size_t is 32-bit; the analysis runs on the 64-bit host build. Checks whose findings only hold for
+# 8-bit bytes or a 64-bit size_t are therefore off:
+#   bugprone-implicit-widening-of-multiplication-result (no widening on the target),
+#   bugprone-signed-char-misuse, cert-str34-c (char is a 32-bit word),
+#   bugprone-sizeof-expression is kept: sizeof counts words there, the patterns it flags are
+#   wrong on both.
+# Also off: misc-include-cleaner (no IWYU discipline), bugprone-easily-swappable-parameters
+# (DSP kernels take many floats by design), misc-confusable-identifiers (p1/pl style names),
+# cert-int09-c (enum style), readability-else-after-return (style).
+Checks: >
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  misc-*,
+  readability-misleading-indentation,
+  readability-redundant-declaration,
+  readability-duplicate-include,
+  readability-non-const-parameter,
+  readability-inconsistent-declaration-parameter-name,
+  readability-misplaced-array-index,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-signed-char-misuse,
+  -cert-str34-c,
+  -misc-include-cleaner,
+  -bugprone-easily-swappable-parameters,
+  -misc-confusable-identifiers,
+  -cert-int09-c,
+  -readability-else-after-return
+HeaderFilterRegex: '.*'

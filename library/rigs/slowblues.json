@@ -1,0 +1,110 @@
+{
+ "name": "Slow Blues",
+ "about": "A warm lead that answers your touch.",
+ "tempo": 66,
+ "plays": "line",
+ "chain": [
+  {
+   "sound": "drive/middle",
+   "set": {
+    "Drive": 2.5,
+    "Tone": 5
+   }
+  },
+  {
+   "sound": "amp/rawsmall",
+   "set": {
+    "Volume": 5
+   }
+  },
+  {
+   "sound": "cab/g112open"
+  },
+  {
+   "sound": "delay/tape_echo",
+   "set": {
+    "Feedback": 22,
+    "Mix": 18,
+    "Sync": "1/8T"
+   }
+  },
+  {
+   "sound": "reverb/spring",
+   "set": {
+    "Mix": 16
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Lead",
+   "about": "Singing single notes.",
+   "louder": 3
+  },
+  {
+   "name": "Rhythm",
+   "about": "Soft chords behind a singer.",
+   "plays": "chords",
+   "off": [
+    "drive/middle",
+    "delay/tape_echo"
+   ],
+   "set": {
+    "amp/rawsmall": {
+     "Volume": 3.5
+    },
+    "cab/g112open": {
+     "Level": -2.5
+    }
+   }
+  },
+  {
+   "name": "Climax",
+   "about": "More of everything for the last verse.",
+   "louder": 4,
+   "set": {
+    "drive/middle": {
+     "Drive": 10
+    },
+    "delay/tape_echo": {
+     "Mix": 26
+    },
+    "amp/rawsmall": {
+     "Volume": 6.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/middle",
+   "about": "Thicker notes that hold longer."
+  },
+  {
+   "do": "block",
+   "sound": "delay/tape_echo",
+   "about": "The echo."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/spring",
+   "about": "The springs."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "amp/rawsmall",
+  "control": "Volume",
+  "heel": 1.5,
+  "toe": 7,
+  "about": "From clean to singing, as with the knob on the guitar."
+ }
+}

@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.synth.ladder","presets":[
+  {"name": "Round Bass", "params": {"Cutoff": 250, "Filter Env": 24, "Resonance": 2, "Glide": 1, "F Decay": 350, "F Sustain": 1, "Level": 3}},
+  {"name": "Growl Bass", "params": {"Cutoff": 180, "Drive": 9, "Resonance": 5, "Filter Env": 36, "Glide": 1, "F Decay": 250, "Level": 5}},
+  {"name": "Singing Lead", "params": {"Cutoff": 900, "Glide": 80, "Range 2": 0, "Range 3": 0, "Sustain": 10, "Resonance": 3.5, "Release": 250, "Level": -2}},
+  {"name": "Fifth Lead", "params": {"Range 2": 7, "Detune": 2, "Cutoff": 1200, "Glide": 60, "Osc 3": 3}},
+  {"name": "Whistle", "params": {"Osc 2": 0, "Osc 3": 10, "Range 3": 0, "Cutoff": 400, "Resonance": 9.4, "Filter Env": 6, "Glide": 120, "Key Track": 100, "Level": -6}}
+]}

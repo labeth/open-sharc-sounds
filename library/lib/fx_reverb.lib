@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ENGMODEL-OWNER-UNIT: FU-SND-LIBRARY
+// TRLC-LINKS: REQ-SND-830, REQ-SND-833
+// Feedback delay networks, early reflections and what reverbs share.
+
+declare name "fx_reverb.lib";
+declare author "open-helixlt contributors";
+declare license "GPL-3.0-or-later";
+declare version "1.0.0";
+
+import("fx_line.lib");
+
+take(0, (x, xs)) = x;
+take(i, (x, xs)) = take(i - 1, xs);
+take(i, x) = x;
+// Fast Walsh-Hadamard mix of n = 2^k channels, not scaled.
+had(1) = _;
+had(n) = (bus(h), bus(h)) <: ((bus(n) :> bus(h)), ((bus(h), par(i, h, *(-1.0))) :> bus(h)))
+  : had(h), had(h) with { h = n / 2; };
+// Two-band loss of one pass: g below the corner c, gh above.
+loss(c, g, gh, x) = gh * x + (g - gh) * lp1c(c, x);
+
+// Feedback delay network of 8 lines: J.-M. Jot, A. Chaigne, "Digital delay networks for designing
+// artificial reverberators", AES 90, 1991, with a Hadamard mix. n = line limit, ls = 8 lengths in
+// samples at size 1, sz = size, t = decay in s, hr = decay of the highs as a part of t, xf =
+// border of the highs in Hz, md = movement in samples on four of the lines, rate in Hz.
+// 8 inputs, 8 outputs. The mix is orthogonal and every pass loses energy, so it always decays.
+fdn8(n, ls, sz, t, hr, xf, md, rate) = fdnf(n, ls, sz, t, hr, xf, md, rate, par(i, 8, _));
+// The same with a function per line in the feedback path (its gain must not exceed 1).
+fdnf(n, ls, sz, t, hr, xf, md, rate, fs) = (bus(16) :> par(i, 8, line(i))) ~ (mix8 : fs)
+with {
+  c = lpc(xf); s = smoms(150, sz); turned = dips(sz);
+  ph = phasor(rate); ls0 = sinp(ph); lc0 = sinp(shift(0.25, ph));
+  len(i) = take(i, ls);
+  // lines 0, 2, 5 and 7 sway and are interpolated; the others are read at whole samples, for interpolation
+  // costs treble at every pass. Where none sways, all dip to a new size: their steps would tick
+  rd(0) = moved(md, 0, ls0);
+  rd(2) = moved(md, 2, lc0);
+  rd(5) = moved(md, 5, 0.0 - ls0);
+  rd(7) = moved(md, 7, 0.0 - lc0);
+  rd(i) = resting(md, i);
+  moved(0, i, u) = resting(0, i);
+  resting(0, i) = turned, _ : \(z, g, x).(g * dli(n, sized(len(i), z) - 1, x));
+  resting(m, i) = dli(n, sized(len(i), s) - 1);
+  moved(m, i, u) = dls(n, len(i) * s - 1.0 + m * (1.0 + u));
+  line(i) = rd(i) : loss(c, lag(g60(len(i) * sz, t)), lag(g60(len(i) * sz, t * hr)));
+};
+// Lossless mix of the 8 lines.
+mix8 = had(8) : par(i, 8, *(0.35355339));
+
+// Feedback network of 4 lines, each a delay with an allpass inside an allpass (after W. G. Gardner,
+// "Reverberation algorithms", in "Applications of Digital Signal Processing to Audio and Acoustics",
+// 1998), joined by an orthogonal mix; the first two sway: every pass multiplies the echoes, so it is dense where a network
+// of plain delays still counts its first reflections. ds, as, bs = lengths of the delays and of the outer
+// and inner allpasses, g = their coefficient; the rest as in fdn8. Stereo in and out.
+nest4(n, ds, as, bs, t, hr, xf, md, rate, g) = split : ((bus(8) :> par(i, 4, line(i))) ~ (had(4)
+  : par(i, 4, *(0.5)))) : join
+with {
+  split(l, r) = l, r, 0.7 * l, 0.0 - 0.7 * r; join(a, b, e, f) = a - e, b - f;
+  c = lpc(xf); ph = phasor(rate);
+  // an allpass holds a sound for as long as its line, on average
+  keep(i, r) = lag(g60(take(i, ds) + take(i, as) + take(i, bs), t * r));
+  rd(0) = dls(n, take(0, ds) - 1.0 + md * (1.0 + sinp(ph)));
+  rd(1) = dls(n, take(1, ds) - 1.0 + md * (1.0 + sinp(shift(0.25, ph))));
+  rd(i) = _ @ (take(i, ds) - 1);
+  line(i) = rd(i) : apn(2048, take(i, as), g, apd(512, take(i, bs), g)) : loss(c, keep(i, 1.0), keep(i, hr));
+};
+// Stereo into 8 lines and back. Even lines are left, odd ones right.
+split8(l, r) = l, r, l, r, l, r, l, r;
+join8(a, b, c, d, e, f, g, h) = 0.5 * (a - c + e - g), 0.5 * (b - d + f - h);
+// Input diffuser of 4 allpasses with prime lengths, one variant per side.
+diff4(0, g) = apd(256, 113, g) : apd(256, 229, g) : apd(512, 349, 0.9 * g) : apd(512, 467, 0.8 * g);
+diff4(1, g) = apd(256, 127, g) : apd(256, 211, g) : apd(512, 367, 0.9 * g) : apd(512, 487, 0.8 * g);
+// Pre-delay up to 200 ms on one and on two channels; it glides to a new time, so the room is never silent.
+predelay1(ms) = dls(9700, motor(60, ms2s(ms)));
+predelay(ms) = dls(9700, d), dls(9700, d) with { d = motor(60, ms2s(ms)); };
+predelayK(n, d) = hslider("[%n]Pre Delay[style:knob][unit:ms][tooltip:Gap before the reverb starts]", d, 0, 200, 1);
+decayK(n, d, lo, hi) = hslider("[%n]Decay[style:knob][unit:s][scale:log][tooltip:Time to fade by 60 dB]", d, lo, hi, 0.01);
+sizeK(n, d) = hslider("[%n]Size[style:knob][unit:%][tooltip:Dimensions of the space]", d, 30, 150, 1) * 0.01;
+revlowK(n, d) = hslider("[%n]Low Cut[style:knob][unit:Hz][scale:log][tooltip:Takes bass out of the reverb]", d, 20, 800, 1);
+revhighK(n, d) = hslider("[%n]High Cut[style:knob][unit:kHz][scale:log][tooltip:Takes treble out of the reverb]", d, 1, 16, 0.1) * 1000.0;
+damp2hr(d) = 1.0 - 0.88 * d;                // Damp knob to the ratio of high to low decay
+// The usual tank: diffused stereo input into the network, level trimmed for the decay.
+tank8(n, ls, sz, t, hr, xf, md, rate, g, lv) = diff4(0, smo(g)), diff4(1, smo(g)) : split8
+  : fdn8(n, ls, sz, t, hr, xf, md, rate) : join8 : *(k), *(k)
+with { k = smo(lv * tailnorm(t / sz)); };
+// Early reflections: k whole-sample taps of a line of n words, with delays ds (at size 1) and gains gs
+// of alternating sign.
+early(n, k, ds, gs, sz, x) = sum(i, k,
+  dli(n, sized(take(i, ds), sz), x) * take(i, gs) * (1 - 2 * (i % 2)));
+// Keeps the level of the tail in hand when the decay gets long.
+tailnorm(t) = pow(t, -0.4);
+// Band limits and a ceiling: a tone that sits on a resonance of the tail cannot blast.
+cut2(lo, hi) = par(i, 2, hp1(lo) : lp2(hi) : bound2);

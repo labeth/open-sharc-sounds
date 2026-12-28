@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.pitch.twelve_string","presets":[
+{"name": "Folk Dozen", "params": {"Octave": 45, "Unison": 45}},
+{"name": "Jangle", "params": {"Octave": 60, "Unison": 70, "Bright": 90, "Split": 400, "Level": -1.6}},
+{"name": "Out of Tune", "params": {"Tuning": 18, "Octave": 55}},
+{"name": "Octave Halo", "params": {"Octave": 100, "Unison": 0, "Strum": 18, "Level": -2.2}}
+]}

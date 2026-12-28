@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.bassdrive","presets":[
+  {"name": "Pick Grind", "params": {"Drive": 6, "Crossover": 300, "Tone": 6.5}},
+  {"name": "Under the Radar", "params": {"Drive": 3, "Blend": 4}},
+  {"name": "Distorted Wall", "params": {"Drive": 9, "Blend": 8, "Crossover": 200}},
+  {"name": "Fingers Growl", "params": {"Drive": 4, "Crossover": 450, "Tone": 2}}
+]}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.precise","presets":[
+  {"name": "Surgical Rhythm", "params": {"Gain": 5, "Bass": 3, "Middle": 7, "Treble": 6.5, "Depth": 3}},
+  {"name": "Industrial", "params": {"Gain": 7, "Middle": 3, "Treble": 6.5, "Depth": 7}},
+  {"name": "Singing Lead", "params": {"Gain": 7.5, "Middle": 7, "Treble": 4.5}},
+  {"name": "Dry Crunch", "params": {"Gain": 5, "Mode": 0, "Middle": 6, "Level": 3.5}}
+]}

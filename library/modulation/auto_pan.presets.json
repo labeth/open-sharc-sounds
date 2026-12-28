@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.auto_pan","presets":[
+{"name": "Slow Orbit", "params": {"Speed": 0.15, "Doppler": 60}},
+{"name": "Hard Switch", "params": {"Wave": 2, "Sync": 9, "Depth": 100, "Level": -0.1}},
+{"name": "Wanderer", "params": {"Wave": 3, "Speed": 0.5}},
+{"name": "Fast Spin", "params": {"Speed": 7, "Depth": 60, "Doppler": 50}}
+]}

@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.keys.drawbar","presets":[
+  {"name": "Jazz Trio", "params": {"Bar 5 1/3": 4, "Percussion": 2, "Perc Decay": 200, "Key Click": 6, "Rotor": 0, "Drive": 1}},
+  {"name": "Full Gospel", "params": {"Bar 16": 8, "Bar 5 1/3": 8, "Bar 8": 8, "Bar 4": 8, "Bar 2 2/3": 8, "Bar 2": 8, "Bar 1 3/5": 8, "Bar 1 1/3": 8, "Bar 1": 8, "Rotor": 2, "Percussion": 0, "Drive": 5, "Out": 0.5}},
+  {"name": "Rock Grit", "params": {"Bar 4": 6, "Drive": 9, "Rotor": 2, "Percussion": 1, "Out": 3}},
+  {"name": "Mellow Verse", "params": {"Bar 16": 6, "Bar 5 1/3": 0, "Bar 8": 8, "Bar 4": 3, "Percussion": 0, "Key Click": 1, "Out": 2}},
+  {"name": "Whistle Top", "params": {"Bar 16": 8, "Bar 5 1/3": 0, "Bar 8": 8, "Bar 1": 7, "Percussion": 0, "Rotor": 2, "Out": 1}}
+]}

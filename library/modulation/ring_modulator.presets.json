@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.modulation.ring_modulator","presets":[
+{"name": "Bell Tower", "params": {"Freq": 740, "Mix": 55}},
+{"name": "Robot", "params": {"Freq": 52, "Shape": 100, "Mix": 100, "Level": 1.0}},
+{"name": "Slow Beat", "params": {"Freq": 5, "Mix": 70}},
+{"name": "Falling Sky", "params": {"Freq": 600, "Touch": 18, "Mix": 80, "Level": -0.9}},
+{"name": "Sci-Fi Sweep", "params": {"Freq": 400, "Sweep": 14, "Rate": 1.2}}
+]}

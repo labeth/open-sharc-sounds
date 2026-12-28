@@ -1,0 +1,139 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ENGMODEL-OWNER-UNIT: FU-SND-LIBRARY
+// TRLC-LINKS: REQ-SND-831, REQ-SND-840
+// Curves, envelopes, filters and frequency shifting.
+
+declare name "fx_tone.lib";
+declare author "open-helixlt contributors";
+declare license "GPL-3.0-or-later";
+declare version "1.0.0";
+
+import("fx_osc.lib");
+
+// Soft clipper x - 4/27 x^3, limited to -1..1: unity slope at 0, no division. In a feedback
+// path it bounds the loop.
+soft(x) = c * (1.0 - 0.14814815 * c * c) with { c = clamp(-1.5, 1.5, x); };
+// tanh-like curve (Pade), wider knee than `soft`.
+sat(x) = c * (27.0 + c * c) / (27.0 + 9.0 * c * c) with { c = clamp(-3.0, 3.0, x); };
+// Limiter for loops that carry normal levels: linear to 1, never above 2.
+bound2(x) = 2.0 * soft(0.5 * x);
+// Rounding to `bits` bits.
+quant(bits, x) = floor(x * q + 0.5) / q with { q = pow(2.0, bits - 1.0); };
+// The same in steps that are finer at low level, as in early digital memories (square-root law).
+compand(bits, x) = quant(bits, c) : \(v).(v * abs(v))
+  with { c = clamp(-1.0, 1.0, x) : \(v).(v / sqrt(abs(v) + 0.000001)); };
+// Asymmetric version: even harmonics, 0 stays 0 (follow it with a high-pass).
+satb(b, x) = sat(x + b) - sat(b);
+// Peak envelope: attack and release in ms.
+env(atk, rel, x) = loop ~ _
+with { a = 1.0 - pole(atk); r = 1.0 - pole(rel); v = abs(x);
+       loop(y) = y + (v - y) * select2(v > y, r, a); };
+// One-pole glide with separate up and down times.
+glide(up, down, x) = loop ~ _
+with { a = 1.0 - pole(up); r = 1.0 - pole(down); loop(y) = y + (x - y) * select2(x > y, r, a); };
+
+// Detector for swells: a note starts when the fast envelope leaves the slow one behind.
+attack(sens, x) = (fast > 1.9 * env(30, 150, x)) & (fast > 0.004 * db(0.0 - sens))
+  with { fast = env(1, 40, x); };
+// Gain of a swell: drops within 2 ms at each new note, then rises to 1 within `rise` ms, squared.
+swell(rise, sens, x) = loop ~ _ : \(v).(v * v) : lp1(80)
+with { hit = attack(sens, x);
+  loop(v) = clamp(0.0, 1.0, v + select2(hit, 1000.0 / (rise * FS), -0.01)); };
+// Two channels through `wet`, held back while the input is loud, with the controls and the meter for it.
+// The meter takes place `n`, behind the controls of its group.
+duckK(n) = hslider("[%n]Duck[style:knob][unit:dB][tooltip:How far the effect drops while you play]", 0, 0, 40, 0.5);
+ducksensK(n) = hslider("[%n]Sens[style:knob][unit:dB][tooltip:Raise it if soft playing does not hold the effect back]", 24, 0, 48, 0.5);
+duckrelK(n) = hslider("[%n]Release[style:knob][unit:ms][scale:log][tooltip:Time until the effect returns]", 300, 50, 2000, 1);
+ducked(n, depth, sens, rel, wet) = _, _ <: wet, gain : \(l, r, g).(l * g, r * g)
+with { gain = + : ducker(depth, sens, rel) <: attach(_, 1.0 - _ : meter);
+  meter = hbargraph("[%n]Ducking[style:led][tooltip:How far the effect is held back]", 0, 1); };
+// Gain that falls by `depth` dB while the input is loud, for repeats and tails that make room.
+ducker(depth, sens, rel, x) = mix(1.0, smo(db(0.0 - depth)), e)
+with { e = x * db(sens) : env(4, rel) : min(1.0) : lp1(25); };
+
+// How much sooner the highs die away than the lows, and the corner of a low-pass in a loop for it.
+dampK(n, d) = hslider("[%n]Damp[style:knob][unit:%][tooltip:How much sooner the highs die away]", d, 0, 100, 1) * 0.01;
+damp2hz(d) = 16000.0 * pow(0.06, d);
+
+lpc(f) = 1.0 - exp(-2.0 * PI * min(f, 20000.0) / FS);
+lp1c(c, x) = loop ~ _ with { loop(y) = y + c * (x - y); };
+
+// State-variable filter, trapezoidal (A. Simper, "Solving the continuous SVF equations using
+// trapezoidal integration", 2013). Outputs low, band (peak gain 1/k), high. g = tan(pi f/FS).
+svfg(g, k, x) = tick ~ (_, _) : ro
+with {
+  h = g + k; c = g / (1.0 + g * h);
+  tick(s1, s2) = v1 + d1, v2 + d2, v1, v2
+  with { d1 = c * (x - h * s1 - s2); v1 = s1 + d1; d2 = g * v1; v2 = s2 + d2; };
+  ro(n1, n2, v1, v2) = v2, v1, x - k * v1 - v2;
+};
+gtan(f) = tan(PI * min(f, 21000.0) / FS);                      // block rate
+// Audio-rate version: series, within 1 % to 8 kHz, clamped there above 12 kHz.
+gtanf(f) = w * (1.0 + v * (0.3333333 + v * (0.1333333 + 0.054 * v)))
+with { w = PI / FS * min(f, 12000.0); v = w * w; };
+lp2(f) = lpq(f, 0.7071);
+hp2(f) = hpq(f, 0.7071);
+
+// Three formant bands of width k (1/Q); v = 0..1 glides from "oo" over "ah" to "ee". Centres:
+// averages of G. E. Peterson, H. L. Barney, JASA 24, 1952, rounded.
+// Their levels too: the third band is weak in "oo" and strong in "ee".
+vowels(v, k, x) = 2.6 * band(310, 730, 280, 1.1 * k) + 2.1 * band(870, 1150, 2250, 0.8 * k)
+  + at(0.3, 0.9, 1.6) * band(2250, 2450, 2900, 0.65 * k)
+with { at(a, b, c) = select2(v > 0.5, mix(a, b, 2.0 * v), mix(b, c, 2.0 * v - 1.0));
+       band(a, b, c, q) = svfg(gtanf(at(a, b, c)), q, x) : !, *(q), !; };
+
+// First-order allpass y = c x + x' - c y' with c = (g - 1)/(g + 1): a phaser stage.
+ap1(c, x) = loop ~ _ : !, _ with { loop(s) = x - c * y, y with { y = c * x + s; }; };
+apc(g) = (g - 1.0) / (g + 1.0);
+
+// Four-pole ladder low-pass without the delay-free loop's error: the feedback is solved for the
+// linear part, the bend sits at the input (V. Zavalishin, "The Art of VA Filter Design", 2018,
+// chapter 5). g = tan(pi f/FS), k = 0..4 resonance (4 = the edge of oscillation).
+ladder(g, k, x) = loop ~ (_, _, _, _) : (!, !, !, !, _)
+with {
+  a = 1.0 / (1.0 + g); b = g * a; b4 = b * b * b * b;
+  loop(s1, s2, s3, s4) = n1, n2, n3, n4, y4
+  with {
+    held = a * (s4 + b * (s3 + b * (s2 + b * s1)));
+    u = bound2((x - k * held) / (1.0 + k * b4));
+    y1 = s1 + v1; v1 = b * (u - s1); n1 = y1 + v1;
+    y2 = s2 + v2; v2 = b * (y1 - s2); n2 = y2 + v2;
+    y3 = s3 + v3; v3 = b * (y2 - s3); n3 = y3 + v3;
+    y4 = s4 + v4; v4 = b * (y3 - s4); n4 = y4 + v4;
+  };
+};
+// Low-pass, band-pass or high-pass of one filter, cross-faded when `type` (0..2) changes. Band-pass
+// has 0 dB at its peak.
+// Gain that makes the three about as loud on a guitar: a band lets less through than all below or above it.
+svfeven(type) = select3(type, db(-10.5), 1.0, db(-10.0));
+svftype(type, g, k, x) = x : svfg(g, k) : *(w(0)), *(k * w(1)), *(w(2)) :> _
+  with { w(i) = smo(float(type == i)); };
+// Resonance knob 0..1 to the damping k = 1/Q, from Q 0.7 to 14.
+res2k(r) = 1.42 * pow(0.05, r) : smo;
+// Gain that keeps y, over some notes, as loud as x, by up to `most` times either way: for a filter that meets
+// little of a sound here and much of it there. Quicker than the ear follows a phrase, slower than a wah.
+even(most, x, y) = (size(x) + 3.0e-6) / (size(y) + 3.0e-6) : max(1.0 / most) : min(most) : lp1(5)
+with { size(v) = abs(v) : *(1.0 - pole(180.0)) : + ~ *(pole(180.0)); };
+// The same around a whole effect of two channels, or of one that becomes two.
+evened(most, wet) = _, _ <: +, wet : \(d, a, b).(a, b : par(i, 2, *(even(most, d, a + b))));
+evened1(most, wet) = _ <: *(2.0), wet : \(d, a, b).(a, b : par(i, 2, *(even(most, d, a + b))));
+// Peak follower of the playing for touch effects, 0..1; sens in dB.
+touch(sens, atk, rel, x) = x * db(sens) : env(atk, rel) : min(1.0) : lp1(60);
+
+// Allpass coefficient for a corner frequency that moves at audio rate.
+apf(f) = apc(gtanf(f));
+// n equal stages with one coefficient.
+stages(0, c) = _;
+stages(n, c) = ap1(c) : stages(n - 1, c);
+
+// Analytic signal: two chains of second-order allpasses whose outputs are 90 degrees apart, within
+// 0.6 degrees from 50 Hz to 23.9 kHz. The coefficients are those of an elliptic half-band filter of
+// order 17 with a transition band of 0.0015 fs, computed for this file with the formulas of
+// R. Valenzuela, A. Constantinides, "Digital signal processing schemes for efficient interpolation
+// and decimation", IEE Proc. G 130, 1983, and turned by 90 degrees in z.
+hilbert(x) = ch(0.14222115, 0.68995018, 0.92733689, 0.98604031, x),
+  ch(0.43604494, 0.84587865, 0.96695598, 0.99616971, x)'
+with { ch(a, b, c, d) = s(a) : s(b) : s(c) : s(d);
+       s(q, u) = loop ~ _ with { loop(y) = q * (u + y') - u''; }; };
+// Single-sideband shift of an analytic pair by the phase ph: (up, down).
+ssb(ph, re, im) = a - b, a + b with { a = re * sinq(shift(0.25, ph)); b = im * sinq(ph); };

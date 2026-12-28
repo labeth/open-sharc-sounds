@@ -1,0 +1,47 @@
+{
+  "schema": "engmod-kani-results/1",
+  "kaniVersion": "0.68.0",
+  "cbmcVersion": "6.11.0",
+  "harnesses": [
+    {
+      "crate": "soundpack",
+      "crateDir": "../crates/soundpack",
+      "harness": "bytes::verification::reader_string_stays_in_bounds",
+      "file": "../crates/soundpack/src/bytes.rs",
+      "line": 219,
+      "verdict": "successful",
+      "checks": 397,
+      "failedChecks": 0,
+      "unreachableChecks": 12,
+      "covers": {
+        "total": 1,
+        "satisfied": 1,
+        "unsatisfiable": 0,
+        "unreachable": 0
+      },
+      "unwind": 9,
+      "unwindSource": "attribute",
+      "sourceSha256": "71a877cfd7373c87b131da5606ea966cbe89c64b83da4c193294442323e1a3ea"
+    },
+    {
+      "crate": "soundpack",
+      "crateDir": "../crates/soundpack",
+      "harness": "crc32::verification::crc_any_split_matches_one_shot",
+      "file": "../crates/soundpack/src/crc32.rs",
+      "line": 99,
+      "verdict": "successful",
+      "checks": 147,
+      "failedChecks": 0,
+      "unreachableChecks": 1,
+      "covers": {
+        "total": 1,
+        "satisfied": 1,
+        "unsatisfiable": 0,
+        "unreachable": 0
+      },
+      "unwind": 10,
+      "unwindSource": "attribute",
+      "sourceSha256": "71a877cfd7373c87b131da5606ea966cbe89c64b83da4c193294442323e1a3ea"
+    }
+  ]
+}

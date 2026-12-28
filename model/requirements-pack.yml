@@ -1,0 +1,443 @@
+schemaVersion: 3
+requirements:
+- id: REQ-SND-300
+  title: Container layout
+  text: The sound layer shall write every content container with the layout of docs/formats.md sections 1 and 2, including
+    little-endian 4-byte aligned fields, length-prefixed strings, chunks at 16-byte aligned offsets, a CRC-32 per chunk,
+    a CRC-32 over the header and directory and the conventional file extension of its kind.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack tests container::round_trip, bytes::round_trip and crc32::check_value (the CRC-32 check
+    value 0xCBF43926).
+- id: REQ-SND-301
+  title: Container checks before use
+  text: When a reader loads a content container, the sound layer shall verify every check of docs/formats.md section 2 before
+    using any field, including the magic, every count and length bound, the chunk placement, the header CRC-32 and every
+    chunk CRC-32.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - SM-SND-PACK-LOAD
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack tests container::every_single_byte_corruption_is_detected (every covered byte flipped
+    is caught), container::truncation_and_version and bytes::hostile_lengths.
+- id: REQ-SND-302
+  title: Container versioning
+  text: When a reader loads a content container, the sound layer shall apply the versioning rule of docs/formats.md section
+    1, with every major version other than 1 rejected, any minor version accepted and unknown chunk tags ignored.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - SM-SND-PACK-LOAD
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack test container::truncation_and_version (an unknown major version is rejected).
+- id: REQ-SND-303
+  title: Licence acceptance rule
+  text: When the licence record of an item is checked, the sound layer shall apply the acceptance rule of docs/formats.md
+    section 3.1, under which personal use excludes redistribution, a non-empty SPDX expression must be syntactically valid,
+    an item without an SPDX expression and licence text is accepted only as personal use and the container's not-for-redistribution
+    flag is set exactly when the item is not redistributable.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-CONV
+  - SM-SND-CONV-ITEM
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack tests licence::spdx_syntax, licence::acceptance_rule, licence::round_trip, model::rejects_mismatch_and_bad_licence,
+    model::personal_use_sets_container_flag and pack::personal_use_marks_pack.
+- id: REQ-SND-304
+  title: Metadata chunk
+  text: The sound layer shall store descriptive metadata as a META chunk of at most 1024 key-value pairs with non-empty
+    lowercase ASCII keys, unknown keys included.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack test meta::round_trip.
+- id: REQ-SND-305
+  title: Neural model container
+  text: The sound layer shall store a neural model as the OHSM container of docs/formats.md section 4, with its WaveNet,
+    LSTM, GRU or Linear descriptor, its tensor table in canonical NAM weight order, f32, Q15 or Q7 per-row weights and the
+    checks of that section on the descriptor, tensor shapes, sizes, values, receptive field, control inputs and parameter
+    count.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack tests model::round_trip_all_architectures, receptive_field_and_counts, connectivity_rules,
+    quantisation_error_is_bounded and rejects_mismatch_and_bad_licence.
+- id: REQ-SND-306
+  title: Impulse response container
+  text: The sound layer shall store an impulse response as the OHSI container of docs/formats.md section 5 with 1 or 2 channels
+    of 1 to 2^20 finite f32 or Q15 samples, its phase, normalisation and conversion provenance, accepting only 48 kHz responses
+    for the unit.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack tests ir::round_trip_f32_and_q15 and ir::rejects_bad_irs.
+- id: REQ-SND-307
+  title: Pack verification
+  text: When a reader loads a pack, the sound layer shall verify the pack with the checks of docs/formats.md section 6,
+    including the container, the item count against the manifest, the size, SHA-256, kind, container, licence rule and redistributable
+    flag of every item and the pack's not-for-redistribution flag against its items.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - SM-SND-PACK-LOAD
+  - FLOW-SND-PACK-LOAD
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack test pack::build_parse_verify (a swapped item with valid CRCs is caught by its SHA-256)
+    and the SHA-256 vectors of sha256::vectors.
+- id: REQ-SND-308
+  title: Pack building
+  text: When the user builds a pack, the sound layer shall write the pack of docs/formats.md section 6 with the pack header,
+    one manifest entry per item, the items in manifest order and the refusal of an empty pack, a duplicate item, a nested
+    pack, more than 1024 items and a not-for-redistribution item outside a personal pack.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-CONV
+  - SM-SND-PACK-BUILD
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack tests pack::build_parse_verify and pack::personal_use_marks_pack; soundconv test cli::end_to_end
+    (a personal item is refused in a normal pack and accepted in a personal pack marked NOT FOR REDISTRIBUTION).
+- id: REQ-SND-309
+  title: Library item identity
+  text: The sound layer shall identify a library item by the first 16 bytes of its SHA-256 as 32 lowercase hexadecimal digits,
+    with a block preset identified by its bank's identity plus the preset index in bytes 14 and 15.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack tests pack::build_parse_verify and ohpr::block_preset_id.
+- id: REQ-SND-310
+  title: Drum kit container
+  text: The sound layer shall store a drum kit as the OHSK container of docs/formats.md section 8 with 1 to 128 finite mono
+    one-shot samples, their MIDI notes, voices and modes and the preset of the engine block that plays the kit.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack tests kit::round_trip and kit::rejects_bad_kits.
+- id: REQ-SND-311
+  title: Wavetable set container
+  text: The sound layer shall store a wavetable set as the OHSW container of docs/formats.md section 9 in the engine synth's
+    layout of frames, mip levels, stride and wrap points.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack test wavetable::round_trip_and_checks.
+- id: REQ-SND-312
+  title: Block preset bank container
+  text: The sound layer shall store a block preset bank as the OHSB container of docs/formats.md section 10 with 1 to 1024
+    named parameter sets for one engine block type.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack test presetbank::round_trip_and_checks.
+- id: REQ-SND-313
+  title: Patch file
+  text: The sound layer shall exchange a patch as the host firmware's OHPR preset file of docs/formats.md section 11, with
+    checks of its CRC-32, record lengths, name, chain and pattern limits on reading.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack tests ohpr::round_trip_and_checks and ohpr::block_preset_id.
+- id: REQ-SND-315
+  title: Rejected container named
+  text: If a container check fails, then the sound layer shall reject the container with an error that names the failed
+    check.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - SM-SND-PACK-LOAD
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack tests container::every_single_byte_corruption_is_detected, container::truncation_and_version
+    and bytes::hostile_lengths.
+- id: REQ-SND-320
+  title: NAM model conversion
+  text: When the user converts a NAM model, the sound layer shall convert it by the rules of docs/formats.md section 7,
+    including WaveNet, LSTM and Linear models of NAM version 0.5 only, newer WaveNet keys only at their neutral values,
+    the weights sliced in NAM order, a missing sample rate read as 48 kHz and the refused key or architecture named.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - SM-SND-CONV-ITEM
+  verificationMethods:
+  - test
+  verificationCriteria: soundconv tests nam::wavenet_slices_in_nam_order (ramp weights check the slicing order exactly),
+    nam::wavenet_errors and nam::lstm_and_linear.
+- id: REQ-SND-321
+  title: RTNeural model conversion
+  text: When the user converts an RTNeural model, the sound layer shall convert it by the rules of docs/formats.md section
+    7, including one LSTM or GRU layer followed by one dense layer, Keras kernels transposed to output-major order and the
+    AIDA-X keys in_skip, in_gain and out_gain mapped to the model header.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - SM-SND-CONV-ITEM
+  verificationMethods:
+  - test
+  verificationCriteria: soundconv tests rtneural::lstm_join_and_transpose (index-coded kernels check every transpose) and
+    rtneural::gru_and_errors.
+- id: REQ-SND-322
+  title: Unsupported activation refused
+  text: If a model needs an unsupported activation, then the sound layer shall refuse the conversion unless the user allows
+    unsupported activations.
+  status: approved
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - SM-SND-CONV-ITEM
+  verificationMethods:
+  - test
+  verificationCriteria: A soundconv test converts a WaveNet with an activation code above 6 and checks the refusal and the
+    conversion with --allow-unsupported (to be written).
+- id: REQ-SND-323
+  title: WAV impulse response input
+  text: When the user converts an impulse response, the sound layer shall read RIFF/WAVE files with 8, 16, 24 or 32-bit
+    PCM, 32 or 64-bit float or WAVE_FORMAT_EXTENSIBLE samples, rejecting any other file with the reason.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - SM-SND-CONV-ITEM
+  verificationMethods:
+  - test
+  verificationCriteria: soundconv tests wav::all_formats_round_trip and wav::rejects_garbage.
+- id: REQ-SND-324
+  title: Impulse response processing
+  text: When the user converts an impulse response, the sound layer shall process it by the rules of docs/formats.md section
+    7, including channel selection or mix-down, Kaiser-windowed sinc resampling to 48 kHz, the selected lead trim, minimum
+    phase, tail trim, fade and normalisation and the kept energy reported and stored.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - SM-SND-CONV-ITEM
+  verificationMethods:
+  - test
+  verificationCriteria: soundconv tests dsp::resample_preserves_passband_sines and resample_rejects_aliases (below -100
+    dB), dsp::minimum_phase_keeps_magnitude_and_front_loads_energy, dsp::trimming_helpers, dsp::fft_matches_dft, irconv::full_pipeline_44k1_stereo_24bit,
+    irconv::minimum_phase_reduces_trim_loss and irconv::channel_rules.
+- id: REQ-SND-325
+  title: Quantised weights
+  text: When the user asks for quantised weights, the sound layer shall store the weight matrices of 64 elements or more
+    as Q15 or Q7 per row, keeping biases and initial states in f32.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-CONV
+  - SM-SND-CONV-ITEM
+  verificationMethods:
+  - test
+  verificationCriteria: soundpack test model::quantisation_error_is_bounded.
+- id: REQ-SND-326
+  title: Source metadata recorded
+  text: When the user converts content, the sound layer shall record the provenance of the item in its metadata, including
+    the item name, the source file name, its SHA-256, the converter version, the NAM metadata of a NAM model and the sound-bench
+    measurement when one is available.
+  status: approved
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - SM-SND-CONV-ITEM
+  verificationMethods:
+  - test
+  verificationCriteria: A soundconv test converts a .nam file and checks name, source_file, source_sha256, converter and
+    the copied NAM metadata in META (to be written).
+- id: REQ-SND-327
+  title: Kernel availability warning
+  text: When the user converts a model that has no DSP kernel yet, the sound layer shall warn that the model runs only in
+    the reference implementation.
+  status: approved
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - SM-SND-CONV-ITEM
+  verificationMethods:
+  - test
+  verificationCriteria: A soundconv test converts a GRU and a gated WaveNet model and checks the warning (to be written).
+- id: REQ-SND-330
+  title: Model budget estimate
+  text: When the user asks for a model budget, the sound layer shall report the budget of the model, including the analytic
+    multiply-accumulates and nonlinearities per sample, the weight and state memory, the share of one DSP and the sound-bench
+    measurement when sound-bench is installed.
+  status: verified
+  realizes:
+  - CAP-SND-BUDGET
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - FLOW-SND-USER-CONTENT
+  verificationMethods:
+  - test
+  verificationCriteria: soundconv tests budget::counts (MAC count by hand) and cli::end_to_end (budget of a .nam file and
+    of a model container).
+- id: REQ-SND-331
+  title: Content inspection
+  text: When the user inspects a content file, the sound layer shall print the verified file as JSON, including its kind,
+    header fields, licence, metadata and pack items.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - FLOW-SND-PACK-LOAD
+  verificationMethods:
+  - test
+  verificationCriteria: soundconv test cli::end_to_end (info of a model and of a pack).
+- id: REQ-SND-332
+  title: Failed command reported
+  text: If a soundconv command fails, then the sound layer shall end the command with a non-zero exit status, a message
+    naming the reason and the usage for an unknown command or option.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - SM-SND-CONV-ITEM
+  verificationMethods:
+  - test
+  verificationCriteria: soundconv test cli::end_to_end (an unknown option is refused); main exits with status 1 on every
+    error.
+- id: REQ-SND-340
+  title: Factory content
+  text: When the maintainer builds the factory content, the sound layer shall write factory.ohp with every factory item
+    generated from the sound-ref generators and the self-trained models, converted through the path of user content under
+    GPL-3.0-or-later, and with the factory patches.
+  status: verified
+  realizes:
+  - CAP-SND-PROVENANCE
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - FLOW-SND-CONV-FACTORY
+  verificationMethods:
+  - test
+  verificationCriteria: soundconv test cli::factory_content (pack built, provenance GPL-3.0-or-later, no staged files left,
+    generic names, every patch reference resolves).
+- id: REQ-SND-343
+  title: Effect preset banks
+  text: When the maintainer builds the factory content, the sound layer shall write one block preset bank per new effect
+    block with the effect's listed presets inside the block's parameter ranges.
+  notes: 'The photocell vibe (block type 60), the rotary speaker (61), the shimmer reverb (62) and the harmonizer
+    (63) of open-helixlt-firmware: sound_ref::fxpresets, presets-photovibe.ohb, presets-rotary.ohb,
+    presets-shimmer.ohb and presets-harmonizer.ohb (docs/budgets.md). REQ-SND-342 is kept for the effect showcase
+    patches the owner decides on.'
+  status: implemented
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - FU-SND-REF
+  - FLOW-SND-CONV-FACTORY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fxpresets.rs tests: presets_in_range_with_known_parameters, tables_are_consistent; soundconv test
+    cli::factory_content (the pack holds the banks).'
+- id: REQ-SND-341
+  title: Factory patches
+  text: When the maintainer builds the factory content, the sound layer shall write each factory patch with host block types
+    and parameters set by name from the pinned firmware block table, NAM block levels calibrated from each model and content
+    referenced by library item identity.
+  status: implemented
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - FLOW-SND-CONV-FACTORY
+  verificationMethods:
+  - test
+  verificationCriteria: soundconv tests patches::preset_tables_match_the_host_table and cli::factory_content. The table they
+    compare with is that of the firmware before its sounds became modules; no test plays the patches on the present
+    firmware, so the requirement counts as implemented and not as verified.

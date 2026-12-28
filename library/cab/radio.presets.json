@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.cab.radio","presets":[
+  {"name": "Megaphone", "params": {"Mic": 0, "Cone Push": 8, "Low Cut": 400, "High Cut": 4500}},
+  {"name": "Phone Call", "params": {"Mic": 5, "Low Cut": 350, "High Cut": 3400, "Level": 2.5}},
+  {"name": "Rattle", "params": {"Mic": 0, "Cone Push": 10, "Level": -2}},
+  {"name": "Radio in Next Room", "params": {"Mic": 1, "Position": 8, "Distance": 60, "High Cut": 2500, "Level": 2.5}}
+]}

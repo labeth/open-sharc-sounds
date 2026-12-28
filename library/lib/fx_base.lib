@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ENGMODEL-OWNER-UNIT: FU-SND-LIBRARY
+// TRLC-LINKS: REQ-SND-831, REQ-SND-838, REQ-SND-839
+// Numbers, smoothing, dry and wet, and the controls that all effects share.
+//
+// The libraries build on each other: fx_base, fx_osc, fx_tone, fx_line, then fx_reverb and
+// fx_pitch side by side. A sound imports the highest one it needs. Everything is original code after
+// the publications named at each block. Conventions: 48 kHz fixed; `*ms` = milliseconds, `*s` =
+// samples; a "ph" is a phase in [0, 1). Values from the user interface change at block rate (the
+// host ramps them): coefficient functions run on them at block rate, and `smo` removes the steps
+// where a gain or a delay time meets the audio.
+
+declare name "fx_base.lib";
+declare author "open-helixlt contributors";
+declare license "GPL-3.0-or-later";
+declare version "1.0.0";
+
+import("base.lib");
+
+ms2s(t) = t * (FS * 0.001);
+pole(ms) = exp(-1000.0 / (ms * FS));        // one-pole coefficient of a time constant
+first = 1 - 1';                             // 1 on the first sample, for state that starts "there"
+mono = + : *(0.5);                          // stereo to mono
+// One of n inputs: (a, b, c) : sel(3, i).
+sel(1, i) = _;
+sel(n, i) = sel(n - 1, i), _ : \(a, b).(select2(i == n - 1, a, b));
+hold(t, x) = loop ~ _ with { loop(y) = select2(t, y, x); };   // sample and hold
+
+// Smoothing of a control that meets audio: 8 ms; starts at the value, not at 0.
+smo = smoms(8.0);
+smoms(ms, x) = loop ~ _ with { loop(y) = select2(first, y + (x - y) * (1.0 - pole(ms)), x); };
+
+// The same, rising from 0 when the sound starts: cheaper, for the many gains of a network.
+lag(x) = x * (1.0 - pole(8.0)) : + ~ *(pole(8.0));
+
+// Dry/wet laws. `xmix`: linear cross-fade (modulation, filter). `wmix`: both full in the middle
+// (delay, reverb), so that the dry level does not drop while the effect is mixed in.
+xmix2(m, dl, dr, wl, wr) = dl + s * (wl - dl), dr + s * (wr - dr) with { s = smo(m); };
+wmix2(m, dl, dr, wl, wr) = dl * gd + wl * gw, dr * gd + wr * gw
+with { gd = smo(min(1.0, 2.0 - 2.0 * m)); gw = smo(min(1.0, 2.0 * m)); };
+trim2(level) = *(db(level)), *(db(level));                      // fixed gain, two channels
+out2(level) = *(g), *(g) with { g = smo(db(level)); };           // output level, two channels
+// Two voices to the sides by s = 0..1, and stereo dry plus stereo wet for effects with a knob for
+// the direct sound.
+spread2(s, a, b) = a * (1.0 + s) + b * (1.0 - s), a * (1.0 - s) + b * (1.0 + s);
+direct(d, wet) = _, _ <: *(g), *(g), (mono : wet) :> _, _ with { g = smo(d); };
+
+// Stereo width: w = 0 mono, 1 unchanged, above 1 wider.
+stereowidth(w, l, r) = m + d, m - d with { m = 0.5 * (l + r); d = 0.5 * w * (l - r); };
+
+// Order prefixes are always two digits (page and place: 11..16, 21..26, ...): Faust sorts them
+// as text.
+
+// Host tempo: hidden, written by the engine (contract §4).
+tempo = nentry("tempo[hidden:1][unit:bpm]", 120, 20, 300, 0.1);
+// The note-division menu every synced sound has: 0 = Off, then sorted by length.
+syncMenu(n) = nentry("[%n]Sync[style:menu{'Off':0;'1/16T':1;'1/32.':2;'1/16':3;'1/8T':4;'1/16.':5;'1/8':6;'1/4T':7;'1/8.':8;'1/4':9;'1/2T':10;'1/4.':11;'1/2':12;'1/1T':13;'1/2.':14;'1/1':15}][tooltip:Note length at the song tempo; Off uses the knob]", 0, 0, 15, 1) : int;
+// Length of a division in quarter notes: (2/3, 3/4, 1) times 1/4, 1/2, 1, 2, 4.
+divBeats(k) = 0.25 * float(1 << (j / 3 : int)) * select3(j % 3, 0.6666667, 0.75, 1.0)
+with { j = int(clamp(0, 14, k - 1)); };
+// Milliseconds: the knob, or the division, halved until it fits the line (keeps the rhythm).
+syncMs(k, ms, maxms) = select2(k > 0, ms, fit(fit(fit(fit(fit(divBeats(k) * 60000.0 / max(20.0, tempo)))))))
+  : min(maxms)
+with { fit(t) = select2(t > 1.0001 * maxms, t, t * 0.5); };    // rounding is no reason to halve
+// Hertz: the knob, or one cycle per division.
+syncHz(k, hz) = select2(k > 0, hz, max(20.0, tempo) * (1.0 / 60.0) * perBeat(k));
+// Divisions in a quarter note: 1 / divBeats, without a division (fx_osc.lib, `counted`).
+perBeat(k) = select3(j % 3, 1.5, 1.3333334, 1.0) * select3(j / 3 : int, 4.0, 2.0, select2(j > 11, select2(j > 8, 1.0, 0.5), 0.25))
+with { j = int(clamp(0, 14, k - 1)); };
+mixK(n, d) = hslider("[%n]Mix[style:knob][unit:%][tooltip:Dry signal to effect]", d, 0, 100, 1) * 0.01;
+levelK(n) = hslider("[%n]Level[style:knob][unit:dB][tooltip:Output level]", 0, -24, 6, 0.1);
+
+speedK(n, d, lo, hi) = hslider("[%n]Speed[style:knob][unit:Hz][scale:log][tooltip:Sweep rate]", d, lo, hi, 0.01);
+toneK(n, d) = hslider("[%n]Tone[style:knob][unit:kHz][scale:log][tooltip:High cut of the effect]", d, 1, 16, 0.1) * 1000.0;
+
+// Frames of a whole sound: Mix at place 15 (default m), Level at place 16. `wet` has stereo output;
+// `trim` dB bring it to the loudness of the input, so that Mix 0 and Level 0 leave a sound as it was.
+// `insert` keeps the dry level (delay, reverb), `blend` cross-fades (modulation, pitch, filter);
+// the versions ending in 1 feed the mono sum to a one-channel effect.
+insert(m, trim, wet) = _, _ <: _, _, (wet : trim2(trim)) : wmix2(mixK(15, m)) : out2(levelK(16));
+insert1(m, trim, wet) = drymono : _, _, (wet : trim2(trim)) : wmix2(mixK(15, m)) : out2(levelK(16));
+blend(m, trim, wet) = _, _ <: _, _, (wet : trim2(trim)) : xmix2(mixK(15, m)) : out2(levelK(16));
+blend1(m, trim, wet) = drymono : _, _, (wet : trim2(trim)) : xmix2(mixK(15, m)) : out2(levelK(16));
+// The same for an effect that moves against the dry sound: where both meet, the notches take loudness that
+// `lift` dB give back to the finished mix, all of it at Mix 50 and nothing at 0 and 100.
+lifted(m, trim, lift, wet) = _, _ <: _, _, (wet : trim2(trim)) : raised(mixK(15, m), lift, levelK(16));
+lifted1(m, trim, lift, wet) = drymono : _, _, (wet : trim2(trim)) : raised(mixK(15, m), lift, levelK(16));
+raised(m, lift, level) = xmix2(m) : out2(level + 4.0 * lift * m * (1.0 - m));
+drymono = _, _ <: _, _, mono;

@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.pitch.feedback_sustainer","presets":[
+{"name": "Edge of the Stage", "params": {}},
+{"name": "Endless Lead", "params": {"Hold": 1, "Harmonic": 1, "Rise": 300}},
+{"name": "High Whistle", "params": {"Harmonic": 4, "Rise": 1800, "Vibrato": 15, "Level": 1.0}},
+{"name": "Bowed String", "params": {"Direct": 0, "Rise": 250, "Harmonic": 1, "Grit": 60, "Level": 5.0}},
+{"name": "Stadium Third", "params": {"Harmonic": 5, "Rise": 2500, "Feedback": 100, "Level": 1.0}}
+]}

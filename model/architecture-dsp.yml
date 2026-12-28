@@ -1,0 +1,44 @@
+schemaVersion: 3
+architecture:
+  referencedElements:
+  - id: REF-SND-DSP-ENGINE
+    kind: system
+    name: open-helixlt-firmware DSP engine (links the kernels, owns the block state, calls them per block)
+    publisher: open-helixlt
+  interfaces:
+  - id: IF-SND-DSP-PROCESS-CALL
+    name: Block process call
+    protocol: 'sharc-cc C ABI entries called once per block: <name>_process(state, in, out, n) for blocks, <name>_bank(state,
+      events, out_l, out_r, n) for voice banks, _<kernel>_process(x, y, n) and _<kernel>_run(ctx, x, y) for generated
+      kernels (shared code takes the instance context)'
+    owner: FU-SND-DSP
+  - id: IF-SND-DSP-RUNTIME-LOAD
+    name: Run-time model and IR load
+    protocol: 'Generated C file per architecture (relocatable instance image and load map); DSP entries _wl_reloc,
+      _wl_load(map, regions, weights, head_scale_index) and _cv_load(ctx, taps, n)'
+    owner: FU-SND-DSP
+  - id: IF-SND-DSP-DRUM-KERNELS
+    name: Firmware drum kernel entries
+    protocol: 'The firmware''s drm_kern.h entries dk_bq, dk_envmix, dk_pan, dk_squares, dk_noise, dk_osc with their
+      argument blocks (drop-in names with prefix dk, else _dkf_<kernel>)'
+    owner: FU-SND-DSP
+  - id: IF-SND-DSP-STREAM-DRIVER
+    name: EP DMA stream drivers
+    protocol: 'Calls before each block: epdma_lines(ctx), epdma_lines2(ctx), sampler_fetch(ctx), sampler_fetch2(ctx),
+      wt_cache(ctx), wt_cache2(ctx); chained EP DMA TCBs between DDR2 and internal buffers (HWR ch. 3)'
+    owner: FU-SND-DSP
+  dataObjects:
+  - id: DO-SND-DSP-STATE
+    name: Kernel state and instance context (words laid out by the builders in memory banks 1 to 4)
+  - id: DO-SND-DSP-WEIGHTS
+    name: Model weights in the trainer's flat order (.nam weights list, Keras or AIDA-X GRU tensors)
+  - id: DO-SND-DSP-LOAD-MAP
+    name: Load map of a model architecture (runs of gathered weights with constant scales)
+  - id: DO-SND-DSP-INSTANCE-IMAGE
+    name: Relocatable instance image (per-bank arenas, relocations, context and region-table offsets)
+  - id: DO-SND-DSP-IR-TAPS
+    name: Cab IR taps (plain float32)
+  - id: DO-SND-DSP-DRUM-ARGS
+    name: Drum kernel argument block (firmware drm_kern.h layout)
+  - id: DO-SND-DSP-DDR2-BLOCK
+    name: Block of streamed DDR2 data (delay line block, sampler window or wavetable frame)

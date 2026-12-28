@@ -1,0 +1,332 @@
+schemaVersion: 3
+# Requirements of the reference blocks (FU-SND-REF, crates/sound-ref): the precise behaviour behind
+# REQ-SND-001..003 that docs/budgets.md, docs/nam-models.md, docs/formats.md and the crate's
+# README.md document. IDs REQ-SND-100..199.
+requirements:
+- id: REQ-SND-101
+  title: Reference blocks evaluated as the DSP evaluates them
+  text: The sound layer shall provide the DSP evaluation of every activation, division, exponential, logarithm or sine
+    of a reference block beside its exact evaluation.
+  status: verified
+  realizes:
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: 'sound-ref tests: tanh_dsp_error, fast_tanh_close, dynamics_and_math (log2/exp2 within
+    2e-4), sine_and_fm (sin2pi), dsp_activations_close, ports_behave (DSP tone stack design); the polynomial fits
+    are reproducible with crates/sound-ref/tools/*.py.'
+  notes: The fx.rs header states the rule (exactly the operation order of the SHARC kernels in sound-dsp/asm/);
+    the fits are in docs/nam-models.md (WaveNet tanh) and fx.rs (log2/exp2).
+- id: REQ-SND-102
+  title: WaveNet tanh bounded for any RECIPS seed
+  text: The sound layer shall keep the error of the WaveNet tanh at most 6.4e-5 for any RECIPS seed within the 2^-8
+    accuracy that the SHARC manual documents.
+  status: verified
+  realizes:
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: 'tanh_wn_error and recips_seed_accuracy (act.rs); crates/sound-ref/tests/tanh_seed.rs: the
+    trained models with seeds at both ends of the bound move by an ESR below 1e-6; tests/recips_seed.rs: two Newton
+    steps are seed independent.'
+  notes: docs/nam-models.md section RECIPS seed (open question #recips).
+- id: REQ-SND-103
+  title: Firmware engine blocks mirrored bit for bit
+  text: The sound layer shall match the output of every mirrored firmware engine block bit for bit with the firmware's
+    own build at the pinned firmware commit.
+  status: implemented
+  realizes:
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: crates/sound-ref/tests/fw_drums.rs compiles the pinned engine sources
+    and compares every voice bit for bit; recips_seed_table_cannot_matter_for_envfilter_and_va bounds the envelope
+    filter mirror's seed dependence.
+  notes: 'Each mirror keeps the C evaluation order of its block. The mirrored blocks are the octaver, the envelope filter (fw.rs) and the drums block (fwdrums.rs); docs/budgets.md sections Firmware engine blocks on SHARC kernels and Drum kits; the fixture is TERM-FW-FIXTURE. The blocks that this copies are no longer in the engine of the unit: the code and this requirement go with the old kernels.'
+- id: REQ-SND-104
+  title: Factory cabinet IRs generated, never captured
+  text: The sound layer shall generate every factory cabinet IR by filtering decaying noise with early reflections
+    through the cabinet's modelled filters.
+  status: verified
+  realizes:
+  - CAP-SND-PROVENANCE
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: 'cabs.rs tests: the shapes differ and are band limited, and the bass cab is the bass amp''s
+    cab.'
+  notes: 'The filters are the box''s low cut, the speaker''s resonances and its roll-off; the names are generic
+    (REQ-SND-052). docs/budgets.md section Cab IRs (factory content, generated); soundconv content writes them as
+    IR containers.'
+- id: REQ-SND-105
+  title: Factory drum kits rendered by the engine's drums block
+  text: The sound layer shall render every one-shot of a factory drum kit as the engine's drums block plays a full-velocity
+    hit of a kit preset within the block's parameter ranges.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: 'fwdrums.rs tests: kit_presets_in_block_ranges, every_voice_sounds_and_ends.'
+  notes: docs/budgets.md section Drum kits (factory content, synthesised); docs/formats.md section 8.
+- id: REQ-SND-106
+  title: Band-limited factory wavetable sets
+  text: The sound layer shall keep every mip level L of a factory wavetable set free of harmonics above min(127,
+    128 >> L) in the engine synth's table layout.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: 'wavetables.rs tests: tables_are_band_limited_per_level (DFT per level), sets_are_distinct_morphs.'
+  notes: The layout is 8 frames x 6 mip levels x 256 samples at stride 258. docs/budgets.md section Wavetable
+    sets and synth presets; docs/formats.md section 9.
+- id: REQ-SND-107
+  title: Factory synth presets inside the block parameter ranges
+  text: The sound layer shall keep every value of a factory synth preset within its parameter's range in the pinned
+    parameter table of the preset's engine block.
+  status: implemented
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: 'synthpresets.rs tests: presets_in_range_with_known_parameters, fm_carriers_sound.'
+  notes: 'docs/budgets.md section Wavetable sets and synth presets; docs/formats.md section 10. The blocks that this copies are no longer in the engine of the unit: the code and this requirement go with the old kernels.'
+- id: REQ-SND-108
+  title: Reference amps as training targets
+  text: The sound layer shall build every reference amp that a factory NAM model imitates from its own reference
+    blocks.
+  status: verified
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: 'patch.rs tests: clean_has_headroom_high_gain_compresses, high_gain_low_end_is_tight,
+    output_levels_are_sane; cabs.rs bass_cab_is_the_bass_amp_cab.'
+  notes: The reference amps are the light, clean, high-gain and bass amps of sound_ref::patch; docs/budgets.md
+    sections Light amp reference patch and Training material.
+- id: REQ-SND-109
+  title: Generated DI training material
+  text: The sound layer shall generate every DI performance that a factory NAM model is trained on.
+  status: verified
+  realizes:
+  - CAP-SND-PROVENANCE
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: di.rs test performances_are_long_varied_and_in_range.
+  notes: Six sections over the instrument's range and pickups (single notes, chords, palm mutes, slides, picked
+    and finger dynamics); docs/budgets.md section Training material.
+- id: REQ-SND-110
+  title: NAM training with exact gradients
+  text: When the developer trains a NAM model, the sound layer shall fit the WaveNet weights by Adam steps along exact
+    gradients of the loss on generated material.
+  status: verified
+  realizes:
+  - CAP-SND-PROVENANCE
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - FLOW-SND-REF-NAM-TRAINING
+  verificationMethods:
+  - test
+  verificationCriteria: 'train.rs tests: forward_matches_inference, gradient_matches_finite_differences, segment_gradient_equals_whole_signal_gradient,
+    learns_a_saturator.'
+  notes: docs/budgets.md sections Self-trained NAM model and Training material; the trained models are recorded
+    in crates/sound-bench/models/README.md.
+- id: REQ-SND-111
+  title: Trained model written as a NAM file
+  text: When the developer trains a NAM model, the sound layer shall write the trained model as a NAM model file.
+  status: verified
+  realizes:
+  - CAP-SND-PROVENANCE
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - FLOW-SND-REF-NAM-TRAINING
+  verificationMethods:
+  - test
+  verificationCriteria: tests/nam.rs json_round_trip (a model written as NAM JSON reads back identically).
+  notes: NAM JSON in the version 0.5 layout; the trained models are in crates/sound-bench/models.
+- id: REQ-SND-112
+  title: GRU inference in the reference
+  text: The sound layer shall run single-layer GRU models in the Keras reset-after form in the reference implementation.
+  status: verified
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: nam.rs test keras_order_round_trip; the GRU kernel tests of sound-dsp compare against it.
+  notes: docs/formats.md section 4 (GRU, architecture 3); GRU runs in the reference only until its DSP kernel exists.
+- id: REQ-SND-113
+  title: Cost figures of models and convolution
+  text: The sound layer shall state the cost figures of each neural model, that is its weight count, its multiply-accumulates
+    per sample and its receptive field.
+  status: verified
+  realizes:
+  - CAP-SND-BUDGET
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: crates/sound-ref/tests/nam.rs preset_sizes (weights 13802 and receptive field 2047 of the
+    standard preset); the budget tables of docs/budgets.md use these figures.
+  notes: docs/nam-models.md sections Cycles.
+- id: REQ-SND-114
+  title: Cost of a non-uniform partitioned convolution
+  text: The sound layer shall estimate the cycles per sample of a non-uniform partitioned convolution from the measured
+    costs of its partition sizes.
+  status: approved
+  realizes:
+  - CAP-SND-BUDGET
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods:
+  - test
+  verificationCriteria: sound-bench compares the estimate with the simulated NUPOLS (budget::nupols_sim).
+  notes: docs/budgets.md section Non-uniform partitioned convolution, simulated.
+- id: REQ-SND-120
+  title: Voice envelope restarts its attack
+  text: When the gate of a released voice goes on, the sound layer shall restart the voice envelope's attack from
+    its current value towards an overshoot target of 1.2.
+  status: verified
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - SM-SND-REF-ENVELOPE
+  verificationMethods:
+  - test
+  verificationCriteria: fx.rs oscillators_and_drums (the ADSR peaks at 1.0); synth.rs bank_runs_and_releases.
+- id: REQ-SND-121
+  title: Envelope decays to sustain after the attack
+  text: When an attacking envelope reaches full level, the sound layer shall decay the envelope from 1.0 towards the
+    sustain level.
+  status: verified
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - SM-SND-REF-ENVELOPE
+  verificationMethods:
+  - test
+  verificationCriteria: fx.rs oscillators_and_drums (peak exactly 1.0, then the sustain level 0.5 within 0.02).
+- id: REQ-SND-122
+  title: Envelope releases from any segment
+  text: When the gate of a voice goes off, the sound layer shall release the voice envelope towards zero from the
+    segment it is in.
+  status: verified
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - SM-SND-REF-ENVELOPE
+  verificationMethods:
+  - test
+  verificationCriteria: fx.rs oscillators_and_drums (below 0.01 at the end); synth.rs bank_runs_and_releases (energy
+    falls below 5 percent after the gates go off).
+- id: REQ-SND-123
+  title: Noise gate opens above its open threshold
+  text: When the input envelope rises above the gate's open threshold, the sound layer shall move the gain of the
+    noise gate towards 1.
+  status: verified
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - SM-SND-REF-NOISE-GATE
+  verificationMethods:
+  - test
+  verificationCriteria: fx.rs dynamics_and_math (a 200 Hz tone passes the gate at RMS above 0.5).
+- id: REQ-SND-124
+  title: Noise gate closes below its lower close threshold
+  text: When the input envelope falls below the gate's close threshold, the sound layer shall move the gain of the
+    noise gate towards 0.
+  status: verified
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - SM-SND-REF-NOISE-GATE
+  verificationMethods:
+  - test
+  verificationCriteria: fx.rs dynamics_and_math (the output is exactly zero 200 ms into silence).
+  notes: The close threshold is lower than the open threshold (hysteresis), so the gate does not chatter.
+- id: REQ-SND-125
+  title: Drum hit restarts the voice
+  text: When a drum voice is hit, the sound layer shall restart the voice from its first sample at the hit's velocity.
+  status: implemented
+  realizes:
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - SM-SND-REF-DRUM-VOICE
+  verificationMethods:
+  - test
+  verificationCriteria: tests/fw_drums.rs (bit for bit against trigger of drums.c); fwdrums.rs every_voice_sounds_and_ends.
+  notes: 'The blocks that this copies are no longer in the engine of the unit: the code and this requirement go with the old kernels.'
+- id: REQ-SND-126
+  title: Drum voice ends after its decay
+  text: When a drum voice decays below the end level, the sound layer shall end the voice.
+  status: verified
+  realizes:
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - SM-SND-REF-DRUM-VOICE
+  verificationMethods:
+  - test
+  verificationCriteria: fwdrums.rs every_voice_sounds_and_ends (every voice ends within 4 s); tests/fw_drums.rs
+    (bit for bit against render of drums.c).
+- id: REQ-SND-127
+  title: Clap bursts never cut
+  text: While the clap voice plays its three bursts, the sound layer shall keep the clap voice sounding.
+  status: implemented
+  realizes:
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - SM-SND-REF-DRUM-VOICE
+  verificationMethods:
+  - test
+  verificationCriteria: tests/fw_drums.rs (bit for bit against render of drums.c, which ends the clap only from
+    sample 1296); fwdrums.rs every_voice_sounds_and_ends.
+  notes: 'The three bursts are 9 ms (432 samples) apart and end at sample 1296 of the hit. The blocks that this copies are no longer in the engine of the unit: the code and this requirement go with the old kernels.'

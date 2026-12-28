@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drive.cleanboost","presets":[
+  {"name": "Solo Lift", "params": {"Boost": 8, "Bass": -6, "Treble": -4}},
+  {"name": "Bright Push", "params": {"Boost": 8, "Bass": -3, "Treble": 3}},
+  {"name": "Fat Push", "params": {"Boost": 8, "Bass": 6, "Headroom": 0}}
+]}

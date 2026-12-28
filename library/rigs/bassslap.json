@@ -1,0 +1,82 @@
+{
+ "name": "Slap Bass",
+ "about": "Bright, tight and quick.",
+ "tempo": 108,
+ "plays": "bass",
+ "chain": [
+  {
+   "sound": "dynamics/bass2band",
+   "set": {
+    "Low Amount": 6,
+    "High Amount": 5
+   }
+  },
+  {
+   "sound": "amp/bassmodern",
+   "set": {
+    "Bass": 5,
+    "Low Mid": -6,
+    "Treble": 3
+   }
+  },
+  {
+   "sound": "cab/b410",
+   "set": {
+    "Horn": 5,
+    "Level": -1.0
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Slap",
+   "about": "Deep thumb and bright pull."
+  },
+  {
+   "name": "Fingers",
+   "about": "The middle comes back.",
+   "set": {
+    "amp/bassmodern": {
+     "Bass": 0,
+     "Low Mid": 1,
+     "Treble": 0
+    },
+    "cab/b410": {
+     "Level": 0.0
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "Louder, with more middle.",
+   "louder": 2,
+   "set": {
+    "amp/bassmodern": {
+     "Low Mid": 2,
+     "High Mid": 3
+    },
+    "cab/b410": {
+     "Level": 0.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "dynamics/bass2band",
+   "about": "Keeps thumb and pull at the same level."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "cab/b410",
+  "control": "Horn",
+  "heel": 0,
+  "toe": 9,
+  "about": "How much of the bright horn is heard."
+ }
+}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.eq.graphic10","presets":[
+  {"name": "Smile", "params": {"63 Hz": 4, "125 Hz": 3, "500 Hz": -3, "1 kHz": -3, "4 kHz": 2, "8 kHz": 3}},
+  {"name": "Mid Hump", "params": {"250 Hz": 1, "500 Hz": 3, "1 kHz": 4, "2 kHz": 2}},
+  {"name": "Phone", "params": {"31 Hz": -12, "63 Hz": -12, "125 Hz": -12, "250 Hz": -6, "4 kHz": -6, "8 kHz": -12, "15 kHz": -12}},
+  {"name": "Clear Low Mids", "params": {"250 Hz": -4, "125 Hz": -1, "4 kHz": 1.5}}
+]}

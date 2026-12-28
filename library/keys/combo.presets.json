@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.keys.combo","presets":[
+  {"name": "Beat Club", "params": {"Flute 8": 3, "Reed 8": 8, "Reed 4": 8, "Vibrato": 18, "Level": -1.5}},
+  {"name": "Garage", "params": {"Reed 4": 10, "Flute 8": 0, "Vibrato": 25, "Vib Rate": 7}},
+  {"name": "Soft Tabs", "params": {"Reed 8": 0, "Reed 4": 1, "Flute 8": 10}},
+  {"name": "Ringing Wires", "params": {"Release": 1500, "Flute 8": 2, "Reed 8": 9, "Reed 4": 0, "Bass 16": 0, "Vibrato": 6, "Level": 2.5}}
+]}

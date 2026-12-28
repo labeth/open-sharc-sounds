@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.reverb.bloom","presets":[
+{"name": "Slow Garden", "params": {"Rise": 1200, "Decay": 8}},
+{"name": "Quick Bloom", "params": {"Rise": 200, "Decay": 3, "Mix": 32}},
+{"name": "Pad Only", "params": {"Mix": 100, "Rise": 900, "Decay": 9, "Level": 6.0}},
+{"name": "Dim Light", "params": {"Rise": 700, "High Cut": 3, "Damp": 75}}
+]}

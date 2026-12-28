@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.eq.tilt","presets":[
+  {"name": "Darker Room", "params": {"Tilt": -3}},
+  {"name": "Wake Up", "params": {"Tilt": 3}},
+  {"name": "Warm Vinyl", "params": {"Tilt": -5, "Pivot": 1200}},
+  {"name": "Thin It Out", "params": {"Tilt": 5, "Pivot": 400}}
+]}

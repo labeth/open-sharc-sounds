@@ -1,0 +1,69 @@
+{
+ "name": "Round Bass",
+ "about": "Clean, warm and even.",
+ "tempo": 96,
+ "plays": "bass",
+ "chain": [
+  {
+   "sound": "dynamics/softknee"
+  },
+  {
+   "sound": "amp/basslarge",
+   "set": {
+    "Gain": 2,
+    "Master": 5
+   }
+  },
+  {
+   "sound": "cab/b115",
+   "set": {
+    "Level": -1.5
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Fingers",
+   "about": "Round notes, all equally loud."
+  },
+  {
+   "name": "Soft",
+   "about": "Darker, for ballads.",
+   "set": {
+    "amp/basslarge": {
+     "Treble": 2
+    }
+   }
+  },
+  {
+   "name": "Push",
+   "about": "A little rough at the edges.",
+   "set": {
+    "amp/basslarge": {
+     "Gain": 5.5
+    },
+    "cab/b115": {
+     "Level": -2.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "dynamics/softknee",
+   "about": "Makes the notes even."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "amp/basslarge",
+  "control": "Gain",
+  "heel": 2,
+  "toe": 9,
+  "about": "From clean to rough."
+ }
+}

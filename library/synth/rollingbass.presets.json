@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.rollingbass","presets":[
+  {"name": "Slow Roll", "params": {"Beat": 9, "Cutoff": 450}},
+  {"name": "Angry", "params": {"Beat": 40, "Drive": 9, "Cutoff": 1800, "Notch": 9, "Level": -2}},
+  {"name": "Clean Low", "params": {"Drive": 1, "Cutoff": 300, "Sub": 9, "Level": 1}},
+  {"name": "Wide Growl", "params": {"Beat": 60, "Cutoff": 1000, "Notch": 10, "Glide": 150}}
+]}

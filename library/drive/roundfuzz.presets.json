@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drive.roundfuzz","presets":[
+  {"name": "Silicon Sting", "params": {"Fuzz": 10, "Transistor": 1, "Bias": 7}},
+  {"name": "Rolled Back", "params": {"Fuzz": 9, "Input Trim": 3, "Level": 4}},
+  {"name": "Choked", "params": {"Fuzz": 5, "Bias": 0}}
+]}

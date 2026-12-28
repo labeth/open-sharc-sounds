@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drive.bassdi","presets":[
+  {"name": "Slap Clean", "params": {"Drive": 1, "Presence": 7, "Bass": 4, "Treble": 3}},
+  {"name": "Grind", "params": {"Drive": 8, "Blend": 9, "Presence": 7, "Level": -3}},
+  {"name": "Round Soul", "params": {"Drive": 3, "Presence": 1, "Treble": -6}}
+]}

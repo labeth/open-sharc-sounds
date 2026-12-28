@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drums.bigroom","presets":[
+  {"name": "Arena", "params": {"Kick Decay": 7, "Snare Decay": 7, "Tom Decay": 7, "Kick Click": 8, "Kick Level": -1.5, "Snare Level": -2, "Tom Level": -2}},
+  {"name": "Slow Heavy", "params": {"Kick Tune": -3, "Snare Tune": -3, "Tom Tune": -3, "Crash Decay": 7, "Kick Level": 1, "Snare Level": 1, "Tom Level": 0}},
+  {"name": "Garage Wall", "params": {"Snare Snap": 9, "Hat Decay": 7, "Kick Decay": 4}}
+]}

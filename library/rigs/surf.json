@@ -1,0 +1,102 @@
+{
+ "name": "Surf",
+ "about": "Wet spring reverb and a tremolo like waves.",
+ "tempo": 150,
+ "plays": "line",
+ "chain": [
+  {
+   "sound": "amp/loudclean",
+   "set": {
+    "Gain": 4,
+    "Treble": 7,
+    "Presence": 6
+   }
+  },
+  {
+   "sound": "cab/g212stiff",
+   "set": {
+    "Level": 0.5
+   }
+  },
+  {
+   "sound": "reverb/spring",
+   "set": {
+    "Decay": 2.8,
+    "Dwell": 55,
+    "Drip": 80,
+    "Mix": 42,
+    "Splash": 40
+   }
+  },
+  {
+   "sound": "modulation/optical_tremolo",
+   "set": {
+    "Sync": "1/8",
+    "Depth": 85
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Lead",
+   "about": "Dripping single notes near the bridge.",
+   "off": [
+    "modulation/optical_tremolo"
+   ]
+  },
+  {
+   "name": "Tremolo",
+   "about": "Held chords that pulse in time.",
+   "plays": "chords",
+   "set": {
+    "cab/g212stiff": {
+     "Level": -2.0
+    }
+   }
+  },
+  {
+   "name": "Rhythm",
+   "about": "Drier chords that leave room for the lead.",
+   "plays": "chords",
+   "off": [
+    "modulation/optical_tremolo"
+   ],
+   "set": {
+    "reverb/spring": {
+     "Mix": 20,
+     "Dwell": 25
+    },
+    "cab/g212stiff": {
+     "Level": 0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "modulation/optical_tremolo",
+   "about": "The pulse."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/spring",
+   "about": "The springs."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the pulse."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "modulation/optical_tremolo",
+  "control": "Depth",
+  "heel": 0,
+  "toe": 100,
+  "about": "How deep the pulse goes."
+ }
+}

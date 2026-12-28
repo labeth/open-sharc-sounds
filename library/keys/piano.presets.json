@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.keys.piano","presets":[
+  {"name": "Concert", "params": {"Room": 5, "Resonance": 6}},
+  {"name": "Studio Close", "params": {"Room": 1, "Width": 8, "Knock": 6}},
+  {"name": "Bright Pop", "params": {"Hammer": 8, "Room": 2, "Knock": 4}},
+  {"name": "Felt", "params": {"Hammer": 0, "Knock": 9, "Room": 2, "Level": 4, "Touch": 3}},
+  {"name": "Old Upright", "params": {"Unison": 10, "Decay": 2.5, "Stretch": 8, "Width": 2, "Room": 1.5, "Hammer": 6.5}}
+]}

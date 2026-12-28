@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.utility.tone_generator","presets":[
+{"name": "Concert A", "params": {"Wave": 0, "Frequency": 440}},
+{"name": "Pink Room Check", "params": {"Wave": 4, "Level": -4}},
+{"name": "Slow Sweep", "params": {"Wave": 5, "Level": -14}},
+{"name": "Hum Finder", "params": {"Frequency": 50, "Level": -14}}
+]}

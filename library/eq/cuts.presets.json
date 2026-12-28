@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.eq.cuts","presets":[
+  {"name": "Cab Clean-Up", "params": {"Low Cut": 90, "High Cut": 8000}},
+  {"name": "Telephone", "params": {"Low Cut": 400, "High Cut": 3200}},
+  {"name": "Under the Vocal", "params": {"Low Cut": 150, "High Cut": 5500, "Slope": 0}},
+  {"name": "Resonant Edges", "params": {"Low Cut": 120, "High Cut": 4000, "Resonance": 5}}
+]}

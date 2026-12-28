@@ -1,0 +1,468 @@
+schemaVersion: 3
+behavior:
+  relationships:
+  - type: contains
+    from: FG-SND-MODULES
+    to: FU-SND-SOUNDC
+  - type: contains
+    from: FG-SND-MODULES
+    to: FU-SND-LIBRARY
+  - type: contains
+    from: FG-SND-MODULES
+    to: FU-SND-GUITAR-MIDI
+  - type: contains
+    from: FG-SND-MODULES
+    to: FU-SND-STUDIO
+  - type: deployed_to
+    from: FU-SND-SOUNDC
+    to: DEP-DEV-PC
+  - type: deployed_to
+    from: FU-SND-SOUNDC
+    to: DEP-BROWSER
+  - type: deployed_to
+    from: FU-SND-LIBRARY
+    to: DEP-UNIT
+  - type: deployed_to
+    from: FU-SND-GUITAR-MIDI
+    to: DEP-UNIT
+  - type: deployed_to
+    from: FU-SND-STUDIO
+    to: DEP-BROWSER
+  - type: implements
+    from: FU-SND-PACK
+    to: IF-SND-MODULE-FILE
+  - type: implements
+    from: FU-SND-PACK
+    to: IF-SND-MODULE-ABI
+  - type: implements
+    from: FU-SND-SOUNDC
+    to: IF-SND-BUILD-API
+  - type: implements
+    from: FU-SND-SOUNDC
+    to: IF-SND-MODULE-UI
+  - type: implements
+    from: FU-SND-LIBRARY
+    to: IF-SND-MODULE-PRESETS
+  - type: implements
+    from: FU-SND-STUDIO
+    to: IF-SND-STUDIO-UI
+  - type: implements
+    from: FU-SND-STUDIO
+    to: IF-SND-EDITOR-PROTOCOL
+  - type: depends_on
+    from: FU-SND-SOUNDC
+    to: IF-SND-MODULE-FILE
+  - type: depends_on
+    from: FU-SND-SOUNDC
+    to: IF-SND-MODULE-ABI
+  - type: depends_on
+    from: FU-SND-SOUNDC
+    to: IF-SND-MODULE-PRESETS
+  - type: depends_on
+    from: FU-SND-SOUNDC
+    to: tc::IF-TC-CLI
+    description: compiles, links and bounds the generated C with the open toolchain
+  - type: depends_on
+    from: FU-SND-LIBRARY
+    to: IF-SND-BUILD-API
+  - type: depends_on
+    from: FU-SND-GUITAR-MIDI
+    to: IF-SND-BUILD-API
+  - type: depends_on
+    from: FU-SND-STUDIO
+    to: IF-SND-BUILD-API
+  - type: depends_on
+    from: FU-SND-STUDIO
+    to: IF-SND-MODULE-FILE
+  - type: depends_on
+    from: FU-SND-STUDIO
+    to: IF-SND-MODULE-UI
+  - type: depends_on
+    from: FU-SND-STUDIO
+    to: IF-REF-WEBUSB
+  - type: writes
+    from: FU-SND-SOUNDC
+    to: DO-SND-MODULE
+  - type: reads
+    from: FU-SND-SOUNDC
+    to: DO-SND-MODULE-SOURCE
+  - type: interacts_with
+    from: ACT-MUSICIAN
+    to: IF-SND-STUDIO-UI
+  - type: interacts_with
+    from: ACT-SOUND-DEVELOPER
+    to: IF-SND-STUDIO-UI
+  - type: interacts_with
+    from: ACT-SOUND-DEVELOPER
+    to: IF-SND-BUILD-API
+  - type: contains
+    from: FG-SND-RUNTIME
+    to: FU-SND-REF
+  - type: contains
+    from: FG-SND-RUNTIME
+    to: FU-SND-DSP
+  - type: contains
+    from: FG-SND-RUNTIME
+    to: FU-SND-BENCH
+  - type: contains
+    from: FG-SND-CONTENT
+    to: FU-SND-PACK
+  - type: contains
+    from: FG-SND-CONTENT
+    to: FU-SND-CONV
+  - type: deployed_to
+    from: FU-SND-REF
+    to: DEP-DEV-PC
+  - type: deployed_to
+    from: FU-SND-BENCH
+    to: DEP-DEV-PC
+  - type: deployed_to
+    from: FU-SND-CONV
+    to: DEP-DEV-PC
+  - type: deployed_to
+    from: FU-SND-DSP
+    to: DEP-UNIT
+  - type: depends_on
+    from: FU-SND-DSP
+    to: IF-SND-BLOCK-API
+  - type: depends_on
+    from: FU-SND-BENCH
+    to: IF-SND-DSP-BLOCKS
+  - type: depends_on
+    from: FU-SND-CONV
+    to: IF-SND-PACK
+  - type: depends_on
+    from: FU-SND-CONV
+    to: IF-SND-BENCH-REPORT
+  - type: depends_on
+    from: FU-SND-REF
+    to: IF-REF-NAM-FORMAT
+  - type: depends_on
+    from: FU-SND-REF
+    to: IF-REF-DSP-LITERATURE
+  - type: depends_on
+    from: FU-SND-PACK
+    to: IF-REF-OPEN-HELIXLT-SPECS
+  - type: implements
+    from: FU-SND-REF
+    to: IF-SND-BLOCK-API
+  - type: implements
+    from: FU-SND-PACK
+    to: IF-SND-PACK
+  - type: implements
+    from: FU-SND-BENCH
+    to: IF-SND-BENCH-REPORT
+  - type: writes
+    from: FU-SND-CONV
+    to: DO-SND-PACK
+  - type: writes
+    from: FU-SND-CONV
+    to: DO-SND-LICENCE
+  - type: interacts_with
+    from: ACT-MUSICIAN
+    to: IF-SND-CONV-CLI
+  - type: interacts_with
+    from: ACT-SOUND-DEVELOPER
+    to: IF-SND-BENCH-REPORT
+  - type: depends_on
+    from: FU-SND-BENCH
+    to: sim::IF-FIRMWARE-LOAD
+    description: runs blocks in the simulated DSP
+  - type: depends_on
+    from: FU-SND-DSP
+    to: tc::IF-TC-CLI
+    description: built with the open toolchain
+  - type: depends_on
+    from: FU-SND-PACK
+    to: sdk::IF-SDK-TEMPLATES
+    description: drive mode lives in the SDK host template
+  - type: satisfies
+    from: FU-SND-DSP
+    to: CTRL-SND-BIT-COMPARE
+  - type: satisfies
+    from: FU-SND-BENCH
+    to: CTRL-SND-BIT-COMPARE
+  - type: satisfies
+    from: FU-SND-PACK
+    to: CTRL-SND-CONTENT-SCAN
+  - type: satisfies
+    from: FU-SND-CONV
+    to: CTRL-SND-LICENCE-CHECK
+  - type: contains
+    from: FG-SND-CONTENT
+    to: FU-SND-POLICY
+  - type: deployed_to
+    from: FU-SND-POLICY
+    to: DEP-DEV-PC
+  - type: reads
+    from: FU-SND-REF
+    to: DO-SND-FW-FIXTURE
+    description: bit-exact tests against the firmware's own code and tables; drift from firmware main is checked with each change of the model
+  flows:
+  - id: FLOW-SND-MODULE
+    title: A sound from source to unit
+    kind: data
+    direction: outbound
+    frequency: on-demand
+    sourceRef: ACT-SOUND-DEVELOPER
+    destinationRef: FU-SND-STUDIO
+    description: A user writes a sound in Faust or C, or opens one of the library, hears and builds it in Sound Studio and
+      adds the module to a unit over USB. Everything runs on the user's computer.
+    entry:
+    - write-sound
+    exits:
+    - add-to-unit
+    - report-refused-sound
+    steps:
+    - id: write-sound
+      kind: user_action
+      ref: FU-SND-STUDIO
+      sourceRef: ACT-SOUND-DEVELOPER
+      destinationRef: FU-SND-STUDIO
+      interfaceRef: IF-SND-STUDIO-UI
+      action: Write the source, or open a sound of the library, and choose its presets.
+      dataIn:
+      - DO-SND-MODULE-SOURCE
+      next:
+      - read-presets
+    - id: read-presets
+      kind: system_action
+      ref: FU-SND-SOUNDC
+      interfaceRef: IF-SND-MODULE-PRESETS
+      action: Read the presets beside the source and check their labels against the controls.
+      dataIn:
+      - DO-SND-MODULE-PRESET
+      next:
+      - build-module
+      onError:
+      - report-refused-sound
+    - id: build-module
+      kind: system_action
+      ref: FU-SND-SOUNDC
+      interfaceRef: IF-SND-BUILD-API
+      action: Compile the source, measure its cycles and memory and check them against the limits.
+      dataIn:
+      - DO-SND-MODULE-SOURCE
+      dataOut:
+      - DO-SND-MODULE-REPORT
+      next:
+      - describe-ui
+      onError:
+      - report-refused-sound
+    - id: describe-ui
+      kind: system_action
+      ref: FU-SND-SOUNDC
+      interfaceRef: IF-SND-MODULE-UI
+      action: Turn the Faust user interface into the pages of controls both screens draw.
+      dataOut:
+      - DO-SND-MODULE-UI
+      next:
+      - write-image
+    - id: write-image
+      kind: system_action
+      ref: FU-SND-PACK
+      interfaceRef: IF-SND-MODULE-ABI
+      action: Write the relocatable DSP image with its imports from the import table.
+      dataOut:
+      - DO-SND-MODULE-IMAGE
+      next:
+      - write-module
+    - id: write-module
+      kind: system_action
+      ref: FU-SND-PACK
+      interfaceRef: IF-SND-MODULE-FILE
+      action: Write the module file with its licence, presets and, when asked, source and signature.
+      dataOut:
+      - DO-SND-MODULE
+      next:
+      - add-to-unit
+    - id: add-to-unit
+      kind: integration_call
+      ref: FU-SND-STUDIO
+      interfaceRef: IF-SND-EDITOR-PROTOCOL
+      action: Upload the module to the unit's library.
+      dataOut:
+      - DO-SND-MODULE
+      - DO-SND-EDITOR-MESSAGE
+    - id: report-refused-sound
+      kind: system_action
+      ref: FU-SND-STUDIO
+      action: Show the message at its place in the source, or the limit the sound exceeds.
+  - id: FLOW-SND-USER-CONTENT
+    title: User content from file to unit
+    kind: data
+    direction: outbound
+    frequency: on-demand
+    sourceRef: ACT-MUSICIAN
+    destinationRef: sdk::FU-SDK-TEMPLATES
+    description: The musician converts their own NAM models, IRs and presets into a sound pack with licence metadata and
+      measured DSP budgets, then loads it from Sound Studio or through the unit's USB drive mode.
+    entry:
+    - convert-content
+    exits:
+    - copy-in-drive-mode
+    - report-rejected-content
+    steps:
+    - id: convert-content
+      kind: integration_call
+      ref: FU-SND-CONV
+      sourceRef: ACT-MUSICIAN
+      destinationRef: FU-SND-CONV
+      interfaceRef: IF-SND-CONV-CLI
+      action: Name the models, IRs and presets and the licence of each.
+      dataIn:
+      - DO-SND-NAM-MODEL
+      - DO-SND-LICENCE
+      next:
+      - read-model
+    - id: read-model
+      kind: system_action
+      ref: FU-SND-CONV
+      interfaceRef: IF-REF-NAM-FORMAT
+      action: Read each NAM model file as its public format documentation describes it.
+      dataIn:
+      - DO-SND-NAM-MODEL
+      next:
+      - measure-budget
+      onError:
+      - report-rejected-content
+    - id: measure-budget
+      kind: system_action
+      ref: FU-SND-CONV
+      interfaceRef: IF-SND-BENCH-REPORT
+      action: Estimate the model's DSP load (analytic multiply-accumulates and memory) and add the sound-bench measurement
+        when sound-bench is installed; the unit refuses a preset that exceeds the DSP budget.
+      dataIn:
+      - DO-SND-BUDGET
+      next:
+      - write-pack
+      onError:
+      - report-rejected-content
+    - id: write-pack
+      kind: system_action
+      ref: FU-SND-PACK
+      interfaceRef: IF-SND-PACK
+      action: Write the sound pack with its manifest and licence metadata.
+      dataOut:
+      - DO-SND-PACK
+      - DO-SND-LICENCE
+      next:
+      - lay-out-pack
+    - id: lay-out-pack
+      kind: system_action
+      ref: FU-SND-PACK
+      interfaceRef: IF-REF-OPEN-HELIXLT-SPECS
+      action: Place the pack in the region of docs/usb-drive.md section 1, outside the storage map of spec 09.
+      dataIn:
+      - DO-SND-SOURCE-SECTION
+      next:
+      - open-editor
+    - id: open-editor
+      kind: user_action
+      ref: FU-SND-STUDIO
+      sourceRef: ACT-MUSICIAN
+      destinationRef: FU-SND-STUDIO
+      interfaceRef: IF-SND-STUDIO-UI
+      action: Open Sound Studio and choose the pack.
+      dataIn:
+      - DO-SND-PACK
+      next:
+      - send-editor-messages
+    - id: send-editor-messages
+      kind: system_action
+      ref: FU-SND-STUDIO
+      interfaceRef: IF-SND-EDITOR-PROTOCOL
+      action: Send the pack and the edits as editor messages.
+      dataOut:
+      - DO-SND-EDITOR-MESSAGE
+      next:
+      - reach-unit
+    - id: reach-unit
+      kind: integration_call
+      ref: FU-SND-STUDIO
+      interfaceRef: IF-REF-WEBUSB
+      action: Carry the editor messages over WebUSB or Web MIDI to the unit.
+      dataOut:
+      - DO-SND-EDITOR-MESSAGE
+      next:
+      - copy-in-drive-mode
+    - id: copy-in-drive-mode
+      kind: integration_call
+      ref: FU-SND-PACK
+      destinationRef: sdk::FU-SDK-TEMPLATES
+      interfaceRef: sdk::IF-SDK-TEMPLATES
+      action: Or copy the pack to the unit in USB drive mode, which the SDK host template provides.
+      dataOut:
+      - DO-SND-PACK
+    - id: report-rejected-content
+      kind: system_action
+      ref: FU-SND-CONV
+      action: Name the file and the reason it was refused (unreadable, unlicensed or over budget).
+  - id: FLOW-SND-BLOCK-DEVELOPMENT
+    title: A DSP block from paper to measured budget
+    kind: data
+    direction: internal
+    frequency: on-demand
+    sourceRef: ACT-SOUND-DEVELOPER
+    destinationRef: FU-SND-BENCH
+    description: The developer writes the reference block from the cited algorithm, the SHARC block that matches it bit
+      for bit, and measures its cycles and memory on the simulated DSP.
+    entry:
+    - write-reference-block
+    exits:
+    - publish-budget
+    steps:
+    - id: write-reference-block
+      kind: system_action
+      ref: FU-SND-REF
+      interfaceRef: IF-REF-DSP-LITERATURE
+      action: Write the reference block from the paper or public description it cites.
+      dataIn:
+      - DO-SND-SOURCE-SECTION
+      next:
+      - run-reference-block
+    - id: run-reference-block
+      kind: system_action
+      ref: FU-SND-DSP
+      interfaceRef: IF-SND-BLOCK-API
+      action: The SHARC block's tests run the reference block on the same samples and parameters.
+      dataIn:
+      - DO-SND-BLOCK-IO
+      next:
+      - build-dsp-block
+    - id: build-dsp-block
+      kind: integration_call
+      ref: FU-SND-DSP
+      destinationRef: tc::FU-TC-CC
+      interfaceRef: tc::IF-TC-CLI
+      action: Build the SHARC block with the open toolchain.
+      dataOut:
+      - DO-SND-DSP-OBJECT
+      next:
+      - link-dsp-block
+    - id: link-dsp-block
+      kind: system_action
+      ref: FU-SND-BENCH
+      interfaceRef: IF-SND-DSP-BLOCKS
+      action: Link the block objects into the bench image.
+      dataIn:
+      - DO-SND-DSP-OBJECT
+      next:
+      - run-on-simulated-dsp
+    - id: run-on-simulated-dsp
+      kind: integration_call
+      ref: FU-SND-BENCH
+      destinationRef: sim::FU-SHARC
+      interfaceRef: sim::IF-FIRMWARE-LOAD
+      action: Load the image into the simulated SHARC and count cycles per block.
+      dataIn:
+      - DO-SND-DSP-OBJECT
+      next:
+      - publish-budget
+    - id: publish-budget
+      kind: system_action
+      ref: FU-SND-BENCH
+      interfaceRef: IF-SND-BENCH-REPORT
+      action: Write the cycles and memory per block, checked bit for bit against the reference.
+      dataOut:
+      - DO-SND-BUDGET

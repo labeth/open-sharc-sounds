@@ -1,0 +1,258 @@
+{
+ "ui": [
+  {
+   "type": "vgroup",
+   "label": "Grand Piano 2",
+   "items": [
+    {
+     "type": "hgroup",
+     "label": "Tone",
+     "meta": [
+      {
+       "01": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Hammer",
+       "address": "/Grand_Piano/Tone/Hammer",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Soft felt to hard, bright felt"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Resonance",
+       "address": "/Grand_Piano/Tone/Resonance",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "How much the open strings ring with the others"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Room",
+       "address": "/Grand_Piano/Tone/Room",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Size and level of the room"
+        }
+       ],
+       "init": 3,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Width",
+       "address": "/Grand_Piano/Tone/Width",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "From one point to the player's seat: bass left, treble right"
+        }
+       ],
+       "init": 6,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Knock",
+       "address": "/Grand_Piano/Tone/Knock",
+       "meta": [
+        {
+         "05": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Blow of hammer and key on the frame"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Level",
+       "address": "/Grand_Piano/Tone/Level",
+       "meta": [
+        {
+         "06": ""
+        },
+        {
+         "unit": "dB"
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Output level"
+        }
+       ],
+       "init": 0,
+       "min": -24,
+       "max": 12,
+       "step": 0.5
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Action",
+     "meta": [
+      {
+       "02": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Touch",
+       "address": "/Grand_Piano/Action/Touch",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Heavy to light keys: light ones play loud with little force"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Decay",
+       "address": "/Grand_Piano/Action/Decay",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Shorter or longer notes"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Unison",
+       "address": "/Grand_Piano/Action/Unison",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Beating of the strings of one note"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Stretch",
+       "address": "/Grand_Piano/Action/Stretch",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Octaves wider than exact at both ends, as tuners set them; 0 is exact"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Damper",
+       "address": "/Grand_Piano/Action/Damper",
+       "meta": [
+        {
+         "05": ""
+        },
+        {
+         "unit": "ms"
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Time until a released note is damped"
+        }
+       ],
+       "init": 120,
+       "min": 20,
+       "max": 1000,
+       "step": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.keys.harpsichord","presets":[
+  {"name": "Two Choirs", "params": {"Eight Foot": 6, "Four Foot": 9, "Pluck": 6, "Level": -1.5}},
+  {"name": "Single Eight", "params": {"Four Foot": 0, "Pluck": 5, "Level": 3}},
+  {"name": "Lute", "params": {"Lute Stop": 7, "Four Foot": 0, "Pluck": 7, "Level": 11}},
+  {"name": "Bright Court", "params": {"Pluck": 1.5, "Four Foot": 9, "Ring": 8, "Level": -3.5}}
+]}

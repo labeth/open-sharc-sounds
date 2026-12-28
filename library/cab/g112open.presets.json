@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.cab.g112open","presets":[
+  {"name": "Clean Condenser", "params": {"Mic": 2, "Position": 4, "Distance": 12, "Level": 4}},
+  {"name": "Jazz Ribbon", "params": {"Mic": 1, "Position": 7, "Distance": 8}},
+  {"name": "Funk Strum", "params": {"Mic": 0, "Position": 1, "Distance": 6, "Low Cut": 160, "Level": 3}},
+  {"name": "Room Behind the Band", "params": {"Mic": 2, "Position": 3, "Distance": 80, "Level": 5.5}}
+]}

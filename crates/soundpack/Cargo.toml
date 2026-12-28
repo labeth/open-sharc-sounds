@@ -1,0 +1,15 @@
+[package]
+name = "soundpack"
+description = "On-unit content formats: neural model and IR containers, licence/provenance metadata, pack manifest"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+
+[features]
+default = ["std"]
+std = []
+
+[lints]
+workspace = true

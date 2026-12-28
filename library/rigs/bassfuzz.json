@@ -1,0 +1,89 @@
+{
+ "name": "Fuzz Bass",
+ "about": "A fuzz with the clean bass still under it.",
+ "tempo": 120,
+ "plays": "bass",
+ "chain": [
+  {
+   "sound": "drive/bassfuzz",
+   "set": {
+    "Fuzz": 6,
+    "Clean": 8
+   }
+  },
+  {
+   "sound": "amp/bassgrowl",
+   "set": {
+    "Gain": 4
+   }
+  },
+  {
+   "sound": "cab/b810",
+   "set": {
+    "Level": -5.5
+   }
+  },
+  {
+   "sound": "eq/cuts",
+   "set": {
+    "Low Cut": 35,
+    "High Cut": 1800
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Fuzz",
+   "about": "Thick, with a firm bottom."
+  },
+  {
+   "name": "Growl",
+   "about": "The amplifier alone.",
+   "off": [
+    "drive/bassfuzz"
+   ],
+   "set": {
+    "cab/b810": {
+     "Level": 1.0
+    }
+   }
+  },
+  {
+   "name": "Wall",
+   "about": "All fuzz, for the last chorus.",
+   "louder": 2,
+   "set": {
+    "drive/bassfuzz": {
+     "Fuzz": 9,
+     "Clean": 1
+    },
+    "cab/b810": {
+     "Level": -1.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/bassfuzz",
+   "about": "The fuzz."
+  },
+  {
+   "do": "block",
+   "sound": "eq/cuts",
+   "about": "Darker: takes the fizz off."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "drive/bassfuzz",
+  "control": "Clean",
+  "heel": 10,
+  "toe": 1,
+  "about": "From clean bass to all fuzz."
+ }
+}

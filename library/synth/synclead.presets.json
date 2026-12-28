@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.synclead","presets":[
+  {"name": "Tearing", "params": {"Height": 12, "Sync Env": 30, "Sweep": 1200, "Cutoff": 9000}},
+  {"name": "Vocal", "params": {"Height": 24, "Sync Env": -12, "Sweep": 300, "Cutoff": 3000}},
+  {"name": "Fixed Edge", "params": {"Sync Env": 0, "Height": 28, "Cutoff": 7000}},
+  {"name": "Soft Tear", "params": {"Height": 7, "Sync Env": 12, "Cutoff": 1800, "Attack": 40, "Level": 1.5}}
+]}

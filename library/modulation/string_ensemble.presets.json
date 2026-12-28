@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.string_ensemble","presets":[
+{"name": "Tape Strings", "params": {"Slow Depth": 80, "Fast Depth": 60, "Mix": 100}},
+{"name": "Gentle Pad", "params": {"Fast Depth": 15, "Slow Rate": 0.35, "Mix": 60}},
+{"name": "Nervous", "params": {"Slow Rate": 1.2, "Fast Rate": 7.5, "Fast Depth": 90}},
+{"name": "Organ Shade", "params": {"Tone": 4, "Fast Depth": 70, "Slow Depth": 30}}
+]}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.eq.console","presets":[
+  {"name": "Guitar Bus", "params": {"Middle": 3, "Mid Freq": 3, "High-Pass": 2}},
+  {"name": "Bass Presence", "params": {"Low": 4, "Low Freq": 0, "Middle": 5, "Mid Freq": 2, "High-Pass": 1}},
+  {"name": "Air and Body", "params": {"Low": 2, "Low Freq": 2, "High": 4}},
+  {"name": "Overdriven Desk", "params": {"Drive": 10, "Middle": 4, "Mid Freq": 2}}
+]}

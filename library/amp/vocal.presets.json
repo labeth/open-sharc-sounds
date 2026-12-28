@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.vocal","presets":[
+  {"name": "Singing Lead", "params": {"Gain": 7.5, "Middle": 7, "Level": -1}},
+  {"name": "Tight Rhythm", "params": {"Gain": 5, "Tight": 8}},
+  {"name": "Liquid Solo", "params": {"Gain": 9, "Treble": 5, "Presence": 4, "Sag": 6}},
+  {"name": "Light Crunch", "params": {"Gain": 2, "Tight": 3}}
+]}

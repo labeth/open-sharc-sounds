@@ -1,0 +1,94 @@
+{
+ "name": "Slow Doom",
+ "about": "Very slow, very low, very heavy.",
+ "tempo": 60,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "drive/hollow",
+   "set": {
+    "Fuzz": 10,
+    "Octave": 3,
+    "Tone": "Full"
+   }
+  },
+  {
+   "sound": "amp/barking",
+   "set": {
+    "Gain": 1.5,
+    "Bass": 6
+   }
+  },
+  {
+   "sound": "cab/g412over",
+   "set": {
+    "Level": -4.0
+   }
+  },
+  {
+   "sound": "reverb/room",
+   "set": {
+    "Decay": 1.6,
+    "Size": 130,
+    "Mix": 16
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Riff",
+   "about": "Low notes that last for bars."
+  },
+  {
+   "name": "Quiet",
+   "about": "The amplifier alone, for the start.",
+   "off": [
+    "drive/hollow"
+   ],
+   "set": {
+    "amp/barking": {
+     "Gain": 2
+    },
+    "cab/g412over": {
+     "Level": 0.5
+    }
+   }
+  },
+  {
+   "name": "Drone",
+   "about": "More room for one chord that never ends.",
+   "set": {
+    "reverb/room": {
+     "Decay": 2.5,
+     "Mix": 34
+    },
+    "cab/g412over": {
+     "Level": -8.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/hollow",
+   "about": "The fuzz."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/room",
+   "about": "The room."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "drive/hollow",
+  "control": "Octave",
+  "heel": 0,
+  "toe": 9,
+  "about": "Adds a grinding octave above."
+ }
+}

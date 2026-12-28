@@ -1,0 +1,87 @@
+{
+ "name": "Small Combo",
+ "about": "A little amplifier that breaks up when you dig in.",
+ "tempo": 116,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "drive/cleanboost",
+   "set": {
+    "Boost": 9
+   }
+  },
+  {
+   "sound": "amp/chimesmall",
+   "set": {
+    "Volume": 4
+   }
+  },
+  {
+   "sound": "cab/g110small",
+   "set": {
+    "Level": -2.0
+   }
+  },
+  {
+   "sound": "reverb/spring",
+   "set": {
+    "Mix": 18
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Edge",
+   "about": "Clean when you play softly, rough when you dig in.",
+   "off": [
+    "drive/cleanboost"
+   ]
+  },
+  {
+   "name": "Clean",
+   "about": "Turned down, for quiet chords.",
+   "off": [
+    "drive/cleanboost"
+   ],
+   "set": {
+    "amp/chimesmall": {
+     "Volume": 1.5
+    }
+   }
+  },
+  {
+   "name": "Lead",
+   "about": "Pushed and louder.",
+   "plays": "line",
+   "louder": 3,
+   "set": {
+    "cab/g110small": {
+     "Level": 0.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/cleanboost",
+   "about": "Pushes the amplifier into its rough range."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/spring",
+   "about": "The springs."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "amp/chimesmall",
+  "control": "Volume",
+  "heel": 2,
+  "toe": 8,
+  "about": "From clean to rough, as with the knob on the guitar."
+ }
+}

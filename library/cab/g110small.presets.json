@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.cab.g110small","presets":[
+  {"name": "Bedroom Ribbon", "params": {"Mic": 1, "Position": 4, "Distance": 6, "Level": -1}},
+  {"name": "Across the Room", "params": {"Mic": 2, "Position": 5, "Distance": 70, "Level": 5.5}},
+  {"name": "Radio Hook", "params": {"Mic": 0, "Position": 1, "Low Cut": 300, "High Cut": 4500, "Level": 5}},
+  {"name": "Pushed Little Cone", "params": {"Mic": 3, "Position": 2, "Cone Push": 8}}
+]}

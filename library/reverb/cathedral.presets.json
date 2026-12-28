@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.reverb.cathedral","presets":[
+{"name": "Nave", "params": {"Decay": 7}},
+{"name": "Side Chapel", "params": {"Size": 55, "Decay": 3.2, "Onset": 30, "Pre Delay": 20}},
+{"name": "Endless Stone", "params": {"Decay": 18, "Mix": 34, "Damp": 75}},
+{"name": "Organ Loft", "params": {"Size": 140, "Decay": 9, "High Cut": 8, "Damp": 50}}
+]}

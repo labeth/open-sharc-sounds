@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.opencrunch","presets":[
+  {"name": "Two-Guitar Rhythm", "params": {"Gain": 5, "Bass": 2.5, "Middle": 7, "Treble": 7.5, "Normal Ch": 0, "Level": 1.5}},
+  {"name": "Rolled-Off Clean", "params": {"Gain": 2.5, "Master": 6, "Level": 3.5}},
+  {"name": "Everything on Ten", "params": {"Gain": 10, "Master": 10, "Presence": 6, "Bass": 2, "Normal Ch": 6}},
+  {"name": "Power Trio", "params": {"Gain": 8, "Normal Ch": 6, "Middle": 8, "Sag": 6}}
+]}

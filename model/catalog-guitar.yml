@@ -1,0 +1,79 @@
+schemaVersion: 3
+# Events and conditions of the sound library (FU-SND-LIBRARY), used by requirements-guitar.yml.
+catalog:
+  events:
+  - id: EVT-LIB-EFFECT-SILENCE
+    name: an effect receives silence
+    definition: The input of an effect is zero for as long as its tails last.
+  - id: EVT-LIB-GAIN-TURNED
+    name: the user turns the gain of a sound
+    definition: The control that a loudness compensation (gl.levelled) names changes, over its whole range.
+  - id: EVT-LIB-FIRST-UP
+    name: the user turns up the first control of a saturating sound
+    definition: The first control of a drive or an amplifier moves from its minimum to its maximum.
+  - id: EVT-LIB-RECORD-MOVED
+    name: a measured property of a guitar sound moves from its record
+    definition: A value that character.py measures differs from library/test/records by more than its tolerance.
+  - id: EVT-LIB-GUITAR-CONTROL
+    name: the user turns a control of a guitar sound
+    definition: A control of a drive, amplifier, cabinet, dynamics or equaliser sound moves over its whole range.
+  - id: EVT-LIB-GAIN-REDUCED
+    name: a dynamics sound reduces the gain
+    definition: The gain for a tone is lower than for the level at which the sound does nothing.
+  - id: EVT-LIB-UNIT-SET
+    name: the user sets a control with a unit
+    definition: A control that shows Hz, dB, ms, a ratio or a quality factor gets a value.
+  - id: EVT-LIB-CHANNELS-DIFFER
+    name: a stereo guitar sound receives different channels
+    definition: The left and the right input of a sound with two inputs carry different signals.
+  - id: EVT-LIB-MIX-TURNED
+    name: the user turns the Mix control of a guitar sound
+    definition: The control Mix of a guitar sound moves between 0 and 100 %.
+  - id: EVT-LIB-IR-CHOSEN
+    name: the user chooses an impulse response
+    definition: The data item control of the impulse-response cabinet gets the id of an item of the library.
+  - id: EVT-LIB-MODEL-CHOSEN
+    name: the user chooses a neural model
+    definition: The data item control of the neural amplifier gets the id of an item of the library.
+  - id: EVT-LIB-NOTE
+    name: an instrument receives a note
+    definition: A note on reaches a synthesiser or a keyboard, or a trigger a drum.
+  - id: EVT-LIB-HISS
+    name: a gate receives hiss of -75 dBFS
+    definition: The input of the gate or the noise reducer is white noise with peaks of -75 dBFS.
+  - id: EVT-LIB-LOUDER
+    name: the input of a compressor rises by 20 dB
+    definition: The peak of a steady tone at the input rises from -30 to -10 dBFS.
+  - id: EVT-LIB-BAND-SET
+    name: the user sets a band of an equaliser
+    definition: A gain control of an equaliser moves away from 0 dB.
+  - id: EVT-LIB-RENDERS
+    name: the developer asks for renders
+    definition: The developer runs check.py with --render.
+  - id: EVT-LIB-LEVELLING-RISES
+    name: the input of a levelling sound rises
+    definition: The peak at the input of a compressor or of the limiter goes up.
+  - id: EVT-LIB-NOTE-OVERLAPS
+    name: a new note starts while the last one still rings
+    definition: A string is plucked before the note before it has decayed.
+  - id: EVT-LIB-MIC-CLOSE
+    name: the user brings the microphone of a cabinet close
+    definition: Distance goes down while Mic is a directional type.
+  - id: EVT-LIB-CHAIN-PLAYS
+    name: a whole guitar chain plays
+    definition: A chord goes through a drive or none, an amplifier and a cabinet, each with its default values, or without a drive at a preset of one of them. The usual chain is amp/smoothlead into cab/g112open, for a bass amp/bassmodern into cab/b410.
+  - id: EVT-LIB-TONE-TURNED
+    name: the user turns a tone control of an amplifier while a guitar plays
+    definition: Bass, Middle, Treble or Presence moves from its minimum to its maximum during a phrase of chords and notes.
+  - id: EVT-LIB-MENU-CHOSEN
+    name: the user chooses an entry of a menu of a guitar sound
+    definition: A control with the style menu gets the value of one of its names.
+  states:
+  - id: STT-LIB-HIGHEST-NOTES
+    name: the brightest setting of a distorting sound meets the highest notes of a guitar
+    definition: Every control of a drive or an amplifier that adds gain or treble is at its maximum, and the notes
+      are at the last frets of the first string, alone or as a double stop.
+  conditions:
+  - id: CND-LIB-ITEM-MISSING
+    name: the library item of a sound is missing
+    definition: The control names no item, or an item that was removed or that the engine refuses.

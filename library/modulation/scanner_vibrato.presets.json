@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.modulation.scanner_vibrato","presets":[
+{"name": "Full Chorus", "params": {"Mode": 5}},
+{"name": "Gentle Vibrato", "params": {"Mode": 0, "Speed": 6.4, "Level": 1.2}},
+{"name": "Deep Vibrato", "params": {"Mode": 4, "Level": 1.3}},
+{"name": "Wide Organ", "params": {"Mode": 3, "Spread": 100}},
+{"name": "Worn Motor", "params": {"Mode": 5, "Speed": 5, "Drive": 60, "Tone": 4}}
+]}

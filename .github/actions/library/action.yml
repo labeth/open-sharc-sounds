@@ -1,0 +1,44 @@
+# What the tests of the library need: Rust, Faust and the unit's tools from the cache; scripts/library-tests.sh builds
+# those that are not in it, in the two directories that the environment names for the steps after this one.
+name: library
+description: Rust and the cached tools of scripts/library-tests.sh
+inputs:
+  rust:
+    description: The version of Rust
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
+      with:
+        toolchain: ${{ inputs.rust }}
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
+      with:
+        workspaces: open-helixlt-sounds -> target
+        key: library
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
+      with:
+        path: |
+          faust-sir/bin
+          faust-sir/share
+          faust-sir/sources
+        key: faust-sir-${{ hashFiles('open-sharc-toolchain/tools/faust-sir/**') }}
+    - name: sources of the engine image and dsp-render
+      id: unit
+      shell: bash
+      working-directory: open-helixlt-sounds
+      run: |
+        key=$(scripts/unit-tools.sh --sources | sha256sum | cut -c1-40)
+        echo "key=$key" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
+      with:
+        path: |
+          unit-tools/dsp-render
+          unit-tools/engine.ldr
+          unit-tools/sources
+        key: unit-tools-${{ inputs.rust }}-${{ steps.unit.outputs.key }}
+    - name: where the tools are
+      shell: bash
+      run: |
+        { echo "LIBRARY_FAUST=$GITHUB_WORKSPACE/faust-sir"
+          echo "LIBRARY_UNIT=$GITHUB_WORKSPACE/unit-tools"; } >> "$GITHUB_ENV"

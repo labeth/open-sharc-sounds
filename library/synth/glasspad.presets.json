@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.glasspad","presets":[
+  {"name": "Ice Bed", "params": {"Attack": 800, "Release": 3500, "Glass": 8, "Shimmer": 8}},
+  {"name": "Soft Mallet", "params": {"Attack": 2, "Decay": 2500, "Sustain": 2, "Breath": 6, "Level": 4}},
+  {"name": "Morning Air", "params": {"Breath": 9, "Glass": 2, "Attack": 300}},
+  {"name": "Fast Sparkle", "params": {"Speed": 5, "Shimmer": 10, "Glass": 9}}
+]}

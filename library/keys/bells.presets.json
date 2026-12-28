@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.keys.bells","presets":[
+  {"name": "Celesta", "params": {"Bell": 0, "Hammer": 3, "Ring": 3, "Damper": 300, "Level": 2.5}},
+  {"name": "Glockenspiel", "params": {"Bell": 1, "Hammer": 8, "Ring": 6}},
+  {"name": "Tubular Bells", "params": {"Bell": 2, "Hammer": 6, "Ring": 10, "Damper": 800, "Level": -2}},
+  {"name": "Tower Bell", "params": {"Bell": 3, "Hammer": 4, "Ring": 18, "Damper": 12000, "Level": -5}}
+]}

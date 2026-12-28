@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.thick","presets":[
+  {"name": "Doom Stack", "params": {"Gain": 9, "Bass": 7, "Treble": 4.5, "Low Voice": 10}},
+  {"name": "Indie Crunch", "params": {"Gain": 5, "Low Voice": 4, "Treble": 5.8}},
+  {"name": "Fuzzy Lead", "params": {"Gain": 10, "Low Voice": 5, "HF Drive": 6}},
+  {"name": "Warm Clean", "params": {"Gain": 2, "Master": 5, "Level": 2.5}}
+]}

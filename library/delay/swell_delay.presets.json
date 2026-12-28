@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.delay.swell_delay","presets":[
+{"name": "Bowed", "params": {"Swell Dry": 1, "Swell": 450, "Mix": 50}},
+{"name": "Pad Behind", "params": {"Swell": 900, "Feedback": 75, "Mix": 65, "Level": 2}},
+{"name": "Quick Bloom", "params": {"Swell": 120, "Time": 320, "Feedback": 40, "Mix": 38}},
+{"name": "Half-Note Clouds", "params": {"Sync": 12, "Swell": 700, "Feedback": 70, "Swell Dry": 1, "Level": 2.6}}
+]}

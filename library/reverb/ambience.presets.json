@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.reverb.ambience","presets":[
+{"name": "Close Air", "params": {"Size": 45}},
+{"name": "Wide Room Tone", "params": {"Size": 130, "Mix": 38}},
+{"name": "Dark Corner", "params": {"Bright": 10, "Size": 80}},
+{"name": "Single Bounces", "params": {"Density": 0, "Size": 120, "Mix": 28}}
+]}

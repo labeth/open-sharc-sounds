@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.g212closed","presets":[
+  {"name": "Tight Riff", "params": {"Mic": 0, "Position": 1, "Distance": 2, "Low Cut": 90, "Level": -1}},
+  {"name": "Thick Rhythm", "params": {"Mic": 3, "Position": 2, "Distance": 4, "Level": 1}},
+  {"name": "Modern Lead", "params": {"Mic": 1, "Position": 2, "Distance": 8, "Low Cut": 70}}
+]}

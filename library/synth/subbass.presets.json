@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.subbass","presets":[
+  {"name": "Pure", "params": {"Warmth": 0, "Punch": 0, "Click": 0}},
+  {"name": "Boom", "params": {"Punch": 24, "Decay": 900, "Sustain": 0, "Release": 600, "Warmth": 4, "Level": 4.5}},
+  {"name": "Warm Slide", "params": {"Glide": 150, "Warmth": 6, "Punch": 0, "Level": -1}},
+  {"name": "Small Speaker", "params": {"Warmth": 9, "Octave Up": 7, "Click": 5, "Level": -2.5}}
+]}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.filter.auto_wah","presets":[
+{"name": "Slow Quack", "params": {"Speed": 0.8, "Resonance": 70}},
+{"name": "Eighth Wah", "params": {"Sync": 6, "Depth": 80}},
+{"name": "Two Step", "params": {"Wave": 2, "Sync": 9, "Depth": 60}},
+{"name": "Wide Water", "params": {"Spread": 100, "Speed": 0.4, "Mix": 70}}
+]}

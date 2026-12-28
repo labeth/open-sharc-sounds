@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.modulation.touch_phaser","presets":[
+{"name": "Quack Phase", "params": {"Attack": 3, "Release": 120, "Feedback": 60}},
+{"name": "Falling Notes", "params": {"Range": -3, "Rest": 1800, "Level": -1.0}},
+{"name": "Slow Bow", "params": {"Attack": 150, "Release": 1200, "Sens": 18}},
+{"name": "Light Fingers", "params": {"Sens": 24, "Range": 2}},
+{"name": "Hollow Slap", "params": {"Feedback": -60, "Rest": 400, "Level": -1.7}}
+]}

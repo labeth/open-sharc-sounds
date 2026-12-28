@@ -1,0 +1,102 @@
+{
+ "name": "Acoustic on Stage",
+ "about": "Makes the pickup of an acoustic guitar sound like the guitar.",
+ "tempo": 100,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "amp/acoustic",
+   "set": {
+    "Body": 6
+   }
+  },
+  {
+   "sound": "cab/fullrange",
+   "set": {
+    "Level": 0.5
+   }
+  },
+  {
+   "sound": "eq/dynamic"
+  },
+  {
+   "sound": "reverb/chamber",
+   "set": {
+    "Mix": 16
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Strum",
+   "about": "Full chords without a boom."
+  },
+  {
+   "name": "Fingers",
+   "about": "Closer and warmer, for single strings.",
+   "plays": "line",
+   "set": {
+    "amp/acoustic": {
+     "Body": 8,
+     "Treble": -5
+    },
+    "reverb/chamber": {
+     "Mix": 7
+    },
+    "cab/fullrange": {
+     "Level": 5.5
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "Louder, with more middle.",
+   "plays": "line",
+   "louder": 3,
+   "set": {
+    "amp/acoustic": {
+     "Middle": 2
+    },
+    "cab/fullrange": {
+     "Level": 7.0
+    }
+   }
+  },
+  {
+   "name": "Band",
+   "about": "Thinner, to fit between bass and drums.",
+   "set": {
+    "amp/acoustic": {
+     "Bass": -8,
+     "Treble": 2
+    },
+    "cab/fullrange": {
+     "Level": 1.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "eq/dynamic",
+   "about": "Holds back boom and harshness only when they appear."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/chamber",
+   "about": "The room."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "reverb/chamber",
+  "control": "Mix",
+  "heel": 0,
+  "toe": 45,
+  "about": "From dry to a room around you."
+ }
+}

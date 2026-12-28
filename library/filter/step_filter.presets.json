@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.filter.step_filter","presets":[
+{"name": "Scatter Sixteenths", "params": {"Pattern": 5, "Sync": 6}},
+{"name": "Rising Steps", "params": {"Pattern": 0, "Speed": 2, "Glide": 30}},
+{"name": "Chop Pulse", "params": {"Pattern": 3, "Range": 5, "Low": 120, "Sync": 9, "Level": 3.1}},
+{"name": "Accent Groove", "params": {"Pattern": 4, "Sync": 6, "Resonance": 80, "Level": -1.2}},
+{"name": "Soft Zigzag", "params": {"Pattern": 2, "Glide": 120, "Resonance": 30, "Mix": 70, "Level": 2}}
+]}

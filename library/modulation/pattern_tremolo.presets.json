@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.modulation.pattern_tremolo","presets":[
+{"name": "Gallop Gate", "params": {"Pattern": 1, "Length": 55, "Level": 0.1}},
+{"name": "Pulse Pad", "params": {"Pattern": 0, "Soft": 40, "Depth": 70, "Level": 0.7}},
+{"name": "Ping Steps", "params": {"Pattern": 6, "Pan": 100, "Length": 60, "Level": 0.1}},
+{"name": "Clave Chop", "params": {"Pattern": 4, "Sync": 9, "Length": 80, "Level": -0.1}},
+{"name": "Broken Radio", "params": {"Pattern": 7, "Speed": 3, "Length": 45, "Soft": 2, "Level": 2.4}}
+]}

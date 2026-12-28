@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.amp.chimesmall","presets":[
+  {"name": "Sparkle Clean", "params": {"Volume": 2.5, "Tone": 7}},
+  {"name": "Edge of Breakup", "params": {"Volume": 4, "Tone": 6, "Cut": 3.5}},
+  {"name": "Indie Crunch", "params": {"Volume": 7.5, "Tone": 8, "Cut": 1.5}},
+  {"name": "Saturated Combo", "params": {"Volume": 10, "Master": 9, "Cut": 5}},
+  {"name": "Soft Blues", "params": {"Volume": 5, "Tone": 4, "Sag": 9}}
+]}

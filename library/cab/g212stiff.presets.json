@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.g212stiff","presets":[
+  {"name": "Studio Funk", "params": {"Mic": 2, "Position": 2, "Distance": 8, "Low Cut": 120, "Level": 3.5}},
+  {"name": "Pedalboard Platform", "params": {"Mic": 3, "Position": 4, "Distance": 6, "Level": 3}},
+  {"name": "Rounded Clean", "params": {"Mic": 1, "Position": 5, "Distance": 8}}
+]}

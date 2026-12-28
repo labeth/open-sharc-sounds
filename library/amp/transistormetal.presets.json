@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.transistormetal","presets":[
+  {"name": "Scooped Squeal", "params": {"Gain": 7, "Contour": 7, "Level": 1}},
+  {"name": "Razor Rhythm", "params": {"Gain": 4.5, "Contour": 2, "Treble": 8.5, "Low End": 3, "Level": -1.5}},
+  {"name": "Filled Middle", "params": {"Gain": 6, "Contour": 0, "Middle": 7, "Level": -2.5}},
+  {"name": "Squealing Lead", "params": {"Gain": 9, "Contour": 2, "Middle": 6, "Level": -1.5}}
+]}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.buzz","presets":[
+  {"name": "All the Way Up", "params": {"Distortion": 10, "Low": 10, "High": 10, "Level": -5}},
+  {"name": "Controlled Buzz", "params": {"Distortion": 6, "Low": 6, "High": 6, "Tight": 5, "Level": 4}},
+  {"name": "Low Tuned", "params": {"Distortion": 9, "Low": 7, "High": 9, "Tight": 8}},
+  {"name": "Rounded Buzz", "params": {"Distortion": 8, "Low": 9, "High": 5, "Level": 5.5}}
+]}

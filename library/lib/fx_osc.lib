@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ENGMODEL-OWNER-UNIT: FU-SND-LIBRARY
+// TRLC-LINKS: REQ-SND-838, REQ-SND-841, REQ-SND-850, REQ-SND-851
+// Oscillators, noise and sweeps.
+
+declare name "fx_osc.lib";
+declare author "open-helixlt contributors";
+declare license "GPL-3.0-or-later";
+declare version "1.0.0";
+
+import("fx_base.lib");
+
+wrap1(x) = select2(x >= 1.0, x, x - 1.0);
+phasor(f) = (+(f / FS) : wrap1) ~ _;        // 0 <= f < FS
+shift(o, ph) = wrap1(ph + o);               // 0 <= o < 1
+// What stays on the beat: samples are counted, and the way is their number times the part of a cycle that one of them
+// is. A phase that grows by fractions is rounded at every sample and leaves the beat by 25 ms in 13 s. There is no
+// division here nor in syncHz, for the unit rounds one differently, and a step would then begin a sample beside.
+// counted: whether a cycle of f Hz begins, and the way 0..1 through it; the next begins `early` samples before its time.
+// A new f goes on from the same place.
+counted(early, f) = count ~ (_, _) : \(n, p, over).(over, p + n * part)
+with { part = f * (1.0 / FS); new = part != part';
+  count(n, p) = select2(over, m, 0.0), select2(over, from, way - 1.0), over
+  with { from = select2(new, p, p + n * part'); m = select2(new, n, 0.0) + 1.0 - first; way = from + m * part;
+    over = way >= 1.0 - early * part; }; };
+// The step 0..n-1 that a cycle of f Hz is in (n a power of two), and the way through it 0..1: a step begins at the nearest
+// sample, and the way is that of the middle of a sample.
+steps(n, f) = counted(0.5, float(n) * f) : (+ ~ _ : &(n - 1)), +(0.5 * float(n) * f * (1.0 / FS));
+// The place 0..1 in a cycle of f Hz (f > 0), for every other movement that Sync drives.
+beat(f) = counted(0.0, f) : !, _;
+// Sine of a phase: parabola with one correction (error 0.1 %), for LFOs.
+sinp(ph) = y * (0.775 + 0.225 * abs(y)) with { x = ph - 0.5; y = x * (16.0 * abs(x) - 8.0); };
+// Sine of a phase for audio: odd polynomial on the folded wave (error below 4e-6).
+sinq(ph) = t * (1.5707963
+  + q * (-0.64596371 + q * (0.07969262 + q * (-0.00468175 + q * 0.00016044))))
+with { a = shift(0.75, ph); t = 4.0 * abs(a - 0.5) - 1.0 : *(-1.0); q = t * t; };
+trip(ph) = 1.0 - 4.0 * abs(ph - 0.5);       // triangle, -1 at 0, +1 at 0.5
+uni(x) = 0.5 + 0.5 * x;
+sqrp(w, ph) = clamp(-1.0, 1.0, trip(shift(0.25, ph)) / max(0.001, w));   // sloped square, + first
+
+// White noise, uniform -1..1 (linear congruential generator); `seed` gives independent streams.
+noise(seed) = (*(1103515245) + (12345 + 2 * seed)) ~ _ : *(4.656612875e-10);
+// Random curve: a new target every cycle, joined with a smooth line. -1..1.
+rndlfo(seed, f) = rndwalk(seed, phasor(f));
+rndwalk(seed, ph) = a + (b - a) * s                             // the same for a cycle that is given
+with { tick = ph < ph'; b = noise(seed) : hold(tick); a = b' : hold(tick);
+       s = ph * ph * (3.0 - 2.0 * ph); };
+
+// Band-limited saw of a phase and its increment dt = f/FS: polynomial correction of the step
+// (V. Valimaki, A. Huovilainen, "Antialiasing oscillators in subtractive synthesis", IEEE Signal
+// Processing Magazine 24(2), 2007).
+polysaw(ph, dt) = 2.0 * ph - 1.0 - blep
+with { a = ph / max(0.00001, dt); b = (ph - 1.0) / max(0.00001, dt);
+       blep = select2(ph < dt, select2(ph > 1.0 - dt, 0.0, (b + 1.0) * (b + 1.0)), 2.0 * a - a * a
+         - 1.0); };
+// Pink from white noise: five one-poles spaced two octaves apart, -3 dB per octave within 0.5 dB
+// from 30 Hz to 15 kHz.
+pink(x) = 0.5 * x * 0.12 + sum(i, 5, lp1(20.0 * pow(4.0, i), x) * pow(2.0, 0.0 - i) * 6.0)
+  : *(0.42);
+
+// 2^x for audio-rate sweeps, |x| <= 8, error below 0.2 %: (polynomial of x/8)^8.
+xp2(x) = p8 with { y = x * 0.08664340;
+  p = 1.0 + y * (1.0 + y * (0.5 + y * (0.16666667 + y * 0.0416666)));
+  p2 = p * p; p4 = p2 * p2; p8 = p4 * p4; };
+// Exponential sweep f0 * 2^(oct * u).
+sweep(f0, oct, u) = f0 * xp2(oct * u);
+// LFO shapes from one phase: 0 sine, 1 triangle, 2 square with soft edges.
+lfo(shape, ph) = select3(shape, sinp(ph), trip(ph), sqrp(0.15, ph));
+// Ratio of an interval in semitones, within 0.03 cents up to two octaves either way (0.11 up at three, 0.43 at four).
+// Multiplied only: `pow` is another one in the unit than on a PC, and the read head of a pitch shifter adds that up.
+semis(st) = xp2(st * (1.0 / 12.0));

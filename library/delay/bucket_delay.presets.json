@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.delay.bucket_delay","presets":[
+{"name": "Warm Repeat", "params": {"Time": 300}},
+{"name": "Chorus Echo", "params": {"Mod": 80, "Rate": 1.2, "Time": 250, "Feedback": 35}},
+{"name": "Murky Tail", "params": {"Time": 600, "Feedback": 70, "Tone": 30, "Grit": 60}},
+{"name": "Slap Box", "params": {"Time": 110, "Feedback": 20, "Tone": 80}},
+{"name": "Swampy", "params": {"Time": 380, "Feedback": 80, "Mod": 60, "Rate": 0.3, "Grit": 70}}
+]}

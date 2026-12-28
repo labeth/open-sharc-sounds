@@ -1,0 +1,31 @@
+[package]
+name = "soundc"
+description = "Sound module compiler: a Faust or C program to an OHSX file, and its measurement in the simulated ADSP-21469"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+soundpack = { path = "../soundpack" }
+sharc-as = { path = "../../../open-sharc-toolchain/crates/sharc-as" }
+sharc-cc = { path = "../../../open-sharc-toolchain/crates/sharc-cc", default-features = false }
+sir = { path = "../../../open-sharc-toolchain/crates/sir" }
+sir-bounds = { path = "../../../open-sharc-toolchain/crates/sir-bounds" }
+sharc-obj = { path = "../../../open-sharc-toolchain/crates/sharc-obj" }
+# `sim`: the simulator, to measure cycles and to render
+sharc-ld = { path = "../../../open-sharc-toolchain/crates/sharc-ld", optional = true }
+soundconv = { path = "../soundconv", optional = true }
+sound-bench = { path = "../sound-bench", optional = true, default-features = false }
+
+[features]
+default = ["sim", "jit"]
+jit = ["sound-bench?/jit"]
+sim = ["dep:sound-bench", "dep:soundconv", "dep:sharc-ld"]
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "soundc"
+path = "src/main.rs"
+required-features = ["sim"]

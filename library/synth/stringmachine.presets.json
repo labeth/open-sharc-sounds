@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.stringmachine","presets":[
+  {"name": "Full Orchestra", "params": {"Low Strings": 8, "High Strings": 9, "Brightness": 7500, "Body": 2, "Release": 1200, "Level": -2}},
+  {"name": "High Line", "params": {"Low Strings": 0, "High Strings": 9, "Brightness": 6500, "Level": 0.5}},
+  {"name": "Dark Cellos", "params": {"Low Strings": 9, "High Strings": 1, "Brightness": 1400, "Body": 7, "Attack": 200, "Level": 1.5}},
+  {"name": "Dry Divider", "params": {"Ensemble": 0, "Attack": 10, "Level": -3}}
+]}

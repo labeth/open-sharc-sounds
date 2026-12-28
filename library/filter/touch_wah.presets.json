@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.filter.touch_wah","presets":[
+{"name": "Funk Box", "params": {"Resonance": 70, "Level": 0.0}},
+{"name": "Bass Bubble", "params": {"Type": 0, "Frequency": 110, "Range": 3.5, "Resonance": 65, "Level": -1.1}},
+{"name": "Downward", "params": {"Range": -3, "Frequency": 2200, "Release": 350, "Level": -1.1}},
+{"name": "Synth Pluck", "params": {"Type": 0, "Attack": 1, "Release": 90, "Frequency": 150, "Range": 5, "Resonance": 80}},
+{"name": "Thin to Full", "params": {"Type": 2, "Range": -3, "Frequency": 900, "Resonance": 30, "Level": -0.5}}
+]}

@@ -1,0 +1,116 @@
+{
+ "name": "Chorused Ballad",
+ "about": "A wide, clean sound for slow songs.",
+ "tempo": 72,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "dynamics/softknee",
+   "set": {
+    "Ratio": 3
+   }
+  },
+  {
+   "sound": "amp/loudclean",
+   "set": {
+    "Gain": 3.5,
+    "Treble": 6
+   }
+  },
+  {
+   "sound": "cab/g212alnico",
+   "set": {
+    "Level": -1.5
+   }
+  },
+  {
+   "sound": "modulation/still_chorus",
+   "set": {
+    "Mode": "3"
+   }
+  },
+  {
+   "sound": "delay/digital_delay",
+   "set": {
+    "Sync": "1/4",
+    "Feedback": 30,
+    "Mix": 18,
+    "Duck": 14
+   }
+  },
+  {
+   "sound": "reverb/hall",
+   "set": {
+    "Decay": 2.8,
+    "Mix": 24
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Verse",
+   "about": "Wide and quiet in the background.",
+   "off": [
+    "delay/digital_delay"
+   ]
+  },
+  {
+   "name": "Chorus",
+   "about": "Larger, with an echo that steps back while you play.",
+   "set": {
+    "reverb/hall": {
+     "Mix": 32
+    },
+    "cab/g212alnico": {
+     "Level": -2.0
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "A singing clean line.",
+   "plays": "line",
+   "louder": 3,
+   "set": {
+    "delay/digital_delay": {
+     "Mix": 28
+    },
+    "cab/g212alnico": {
+     "Level": 4.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "modulation/still_chorus",
+   "about": "Makes the guitar wide."
+  },
+  {
+   "do": "block",
+   "sound": "delay/digital_delay",
+   "about": "The echo."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/hall",
+   "about": "The hall."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "reverb/hall",
+  "control": "Mix",
+  "heel": 10,
+  "toe": 60,
+  "about": "From near to far away."
+ }
+}

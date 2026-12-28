@@ -1,0 +1,1528 @@
+{
+ "ui": [
+  {
+   "type": "vgroup",
+   "label": "Latin Percussion",
+   "items": [
+    {
+     "type": "hgroup",
+     "label": "Kick",
+     "meta": [
+      {
+       "01": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Kick Level",
+       "address": "/Latin_Percussion/Kick/Kick_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": 0,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Kick Tune",
+       "address": "/Latin_Percussion/Kick/Kick_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Kick Decay",
+       "address": "/Latin_Percussion/Kick/Kick_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Kick Click",
+       "address": "/Latin_Percussion/Kick/Kick_Click",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Attack, or drive where the kit has a distorted drum"
+        }
+       ],
+       "init": 3,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Kick Pan",
+       "address": "/Latin_Percussion/Kick/Kick_Pan",
+       "meta": [
+        {
+         "05": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": 0,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Snare",
+     "meta": [
+      {
+       "02": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Snare Level",
+       "address": "/Latin_Percussion/Snare/Snare_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": 0,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Snare Tune",
+       "address": "/Latin_Percussion/Snare/Snare_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Snare Decay",
+       "address": "/Latin_Percussion/Snare/Snare_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Snare Snap",
+       "address": "/Latin_Percussion/Snare/Snare_Snap",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Wires, or the noise in place of them"
+        }
+       ],
+       "init": 4,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Snare Pan",
+       "address": "/Latin_Percussion/Snare/Snare_Pan",
+       "meta": [
+        {
+         "05": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": 0.5,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Stick",
+     "meta": [
+      {
+       "03": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Stick Level",
+       "address": "/Latin_Percussion/Stick/Stick_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -3,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Stick Tune",
+       "address": "/Latin_Percussion/Stick/Stick_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Stick Decay",
+       "address": "/Latin_Percussion/Stick/Stick_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Stick Pan",
+       "address": "/Latin_Percussion/Stick/Stick_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": 1,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Clap",
+     "meta": [
+      {
+       "04": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Clap Level",
+       "address": "/Latin_Percussion/Clap/Clap_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -2,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Clap Tune",
+       "address": "/Latin_Percussion/Clap/Clap_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Clap Decay",
+       "address": "/Latin_Percussion/Clap/Clap_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Clap Pan",
+       "address": "/Latin_Percussion/Clap/Clap_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": -1.5,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Hi-Hat",
+     "meta": [
+      {
+       "05": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Hat Level",
+       "address": "/Latin_Percussion/Hi-Hat/Hat_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -4,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Hat Tune",
+       "address": "/Latin_Percussion/Hi-Hat/Hat_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Hat Decay",
+       "address": "/Latin_Percussion/Hi-Hat/Hat_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length of the open hi-hat; the pedal and the closed one end it"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Hat Tone",
+       "address": "/Latin_Percussion/Hi-Hat/Hat_Tone",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Dark to bright"
+        }
+       ],
+       "init": 4,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Hat Pan",
+       "address": "/Latin_Percussion/Hi-Hat/Hat_Pan",
+       "meta": [
+        {
+         "05": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": 3,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Toms",
+     "meta": [
+      {
+       "06": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Tom Level",
+       "address": "/Latin_Percussion/Toms/Tom_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": 0,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Tom Tune",
+       "address": "/Latin_Percussion/Toms/Tom_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch of all toms"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Tom Decay",
+       "address": "/Latin_Percussion/Toms/Tom_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Tom Pan",
+       "address": "/Latin_Percussion/Toms/Tom_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Middle of the toms; the high ones are further right"
+        }
+       ],
+       "init": 0,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Crash",
+     "meta": [
+      {
+       "07": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Crash Level",
+       "address": "/Latin_Percussion/Crash/Crash_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -4,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Crash Tune",
+       "address": "/Latin_Percussion/Crash/Crash_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Crash Decay",
+       "address": "/Latin_Percussion/Crash/Crash_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Crash Pan",
+       "address": "/Latin_Percussion/Crash/Crash_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Place of the first crash; the others are further right"
+        }
+       ],
+       "init": -5,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Ride",
+     "meta": [
+      {
+       "08": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Ride Level",
+       "address": "/Latin_Percussion/Ride/Ride_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -5,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Ride Tune",
+       "address": "/Latin_Percussion/Ride/Ride_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Ride Decay",
+       "address": "/Latin_Percussion/Ride/Ride_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Ride Pan",
+       "address": "/Latin_Percussion/Ride/Ride_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": 5,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Percussion",
+     "meta": [
+      {
+       "09": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Perc Level",
+       "address": "/Latin_Percussion/Percussion/Perc_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -3,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Perc Tune",
+       "address": "/Latin_Percussion/Percussion/Perc_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Perc Decay",
+       "address": "/Latin_Percussion/Percussion/Perc_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Perc Pan",
+       "address": "/Latin_Percussion/Percussion/Perc_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": -4,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Drums",
+     "meta": [
+      {
+       "10": ""
+      },
+      {
+       "hidden": "1"
+      }
+     ],
+     "items": [
+      {
+       "type": "button",
+       "label": "Kick",
+       "meta": [
+        {
+         "midi": "key 35"
+        },
+        {
+         "midi": "key 36"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Kick"
+      },
+      {
+       "type": "button",
+       "label": "Stick",
+       "meta": [
+        {
+         "midi": "key 37"
+        },
+        {
+         "midi": "key 75"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Stick"
+      },
+      {
+       "type": "button",
+       "label": "Snare",
+       "meta": [
+        {
+         "midi": "key 38"
+        },
+        {
+         "midi": "key 40"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Snare"
+      },
+      {
+       "type": "button",
+       "label": "Clap",
+       "meta": [
+        {
+         "midi": "key 39"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Clap"
+      },
+      {
+       "type": "button",
+       "label": "Tom 1",
+       "meta": [
+        {
+         "midi": "key 41"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Tom_1"
+      },
+      {
+       "type": "button",
+       "label": "Closed Hat",
+       "meta": [
+        {
+         "midi": "key 42"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Closed_Hat"
+      },
+      {
+       "type": "button",
+       "label": "Tom 2",
+       "meta": [
+        {
+         "midi": "key 43"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Tom_2"
+      },
+      {
+       "type": "button",
+       "label": "Pedal Hat",
+       "meta": [
+        {
+         "midi": "key 44"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Pedal_Hat"
+      },
+      {
+       "type": "button",
+       "label": "Tom 3",
+       "meta": [
+        {
+         "midi": "key 45"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Tom_3"
+      },
+      {
+       "type": "button",
+       "label": "Open Hat",
+       "meta": [
+        {
+         "midi": "key 46"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Open_Hat"
+      },
+      {
+       "type": "button",
+       "label": "Tom 4",
+       "meta": [
+        {
+         "midi": "key 47"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Tom_4"
+      },
+      {
+       "type": "button",
+       "label": "Tom 5",
+       "meta": [
+        {
+         "midi": "key 48"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Tom_5"
+      },
+      {
+       "type": "button",
+       "label": "Crash",
+       "meta": [
+        {
+         "midi": "key 49"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Crash"
+      },
+      {
+       "type": "button",
+       "label": "Tom 6",
+       "meta": [
+        {
+         "midi": "key 50"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Tom_6"
+      },
+      {
+       "type": "button",
+       "label": "Ride",
+       "meta": [
+        {
+         "midi": "key 51"
+        },
+        {
+         "midi": "key 59"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Ride"
+      },
+      {
+       "type": "button",
+       "label": "China",
+       "meta": [
+        {
+         "midi": "key 52"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/China"
+      },
+      {
+       "type": "button",
+       "label": "Ride Bell",
+       "meta": [
+        {
+         "midi": "key 53"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Ride_Bell"
+      },
+      {
+       "type": "button",
+       "label": "Tambourine",
+       "meta": [
+        {
+         "midi": "key 54"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Tambourine"
+      },
+      {
+       "type": "button",
+       "label": "Splash",
+       "meta": [
+        {
+         "midi": "key 55"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Splash"
+      },
+      {
+       "type": "button",
+       "label": "Cowbell",
+       "meta": [
+        {
+         "midi": "key 56"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Cowbell"
+      },
+      {
+       "type": "button",
+       "label": "Large Crash",
+       "meta": [
+        {
+         "midi": "key 57"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Large_Crash"
+      },
+      {
+       "type": "button",
+       "label": "Vibraslap",
+       "meta": [
+        {
+         "midi": "key 58"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Vibraslap"
+      },
+      {
+       "type": "button",
+       "label": "Bongo High",
+       "meta": [
+        {
+         "midi": "key 60"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Bongo_High"
+      },
+      {
+       "type": "button",
+       "label": "Bongo Low",
+       "meta": [
+        {
+         "midi": "key 61"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Bongo_Low"
+      },
+      {
+       "type": "button",
+       "label": "Conga Mute",
+       "meta": [
+        {
+         "midi": "key 62"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Conga_Mute"
+      },
+      {
+       "type": "button",
+       "label": "Conga High",
+       "meta": [
+        {
+         "midi": "key 63"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Conga_High"
+      },
+      {
+       "type": "button",
+       "label": "Conga Low",
+       "meta": [
+        {
+         "midi": "key 64"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Conga_Low"
+      },
+      {
+       "type": "button",
+       "label": "Timbale High",
+       "meta": [
+        {
+         "midi": "key 65"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Timbale_High"
+      },
+      {
+       "type": "button",
+       "label": "Timbale Low",
+       "meta": [
+        {
+         "midi": "key 66"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Timbale_Low"
+      },
+      {
+       "type": "button",
+       "label": "Agogo High",
+       "meta": [
+        {
+         "midi": "key 67"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Agogo_High"
+      },
+      {
+       "type": "button",
+       "label": "Agogo Low",
+       "meta": [
+        {
+         "midi": "key 68"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Agogo_Low"
+      },
+      {
+       "type": "button",
+       "label": "Cabasa",
+       "meta": [
+        {
+         "midi": "key 69"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Cabasa"
+      },
+      {
+       "type": "button",
+       "label": "Maracas",
+       "meta": [
+        {
+         "midi": "key 70"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Maracas"
+      },
+      {
+       "type": "button",
+       "label": "Whistle Short",
+       "meta": [
+        {
+         "midi": "key 71"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Whistle_Short"
+      },
+      {
+       "type": "button",
+       "label": "Whistle Long",
+       "meta": [
+        {
+         "midi": "key 72"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Whistle_Long"
+      },
+      {
+       "type": "button",
+       "label": "Guiro Short",
+       "meta": [
+        {
+         "midi": "key 73"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Guiro_Short"
+      },
+      {
+       "type": "button",
+       "label": "Guiro Long",
+       "meta": [
+        {
+         "midi": "key 74"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Guiro_Long"
+      },
+      {
+       "type": "button",
+       "label": "Wood High",
+       "meta": [
+        {
+         "midi": "key 76"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Wood_High"
+      },
+      {
+       "type": "button",
+       "label": "Wood Low",
+       "meta": [
+        {
+         "midi": "key 77"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Wood_Low"
+      },
+      {
+       "type": "button",
+       "label": "Cuica Mute",
+       "meta": [
+        {
+         "midi": "key 78"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Cuica_Mute"
+      },
+      {
+       "type": "button",
+       "label": "Cuica Open",
+       "meta": [
+        {
+         "midi": "key 79"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Cuica_Open"
+      },
+      {
+       "type": "button",
+       "label": "Triangle Mute",
+       "meta": [
+        {
+         "midi": "key 80"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Triangle_Mute"
+      },
+      {
+       "type": "button",
+       "label": "Triangle Open",
+       "meta": [
+        {
+         "midi": "key 81"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Latin_Percussion/Drums/Triangle_Open"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

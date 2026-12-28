@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.hollow","presets":[
+  {"name": "Hollow Wall", "params": {"Fuzz": 10, "Octave": 6, "Tone": 0}},
+  {"name": "Thick Growl", "params": {"Fuzz": 9, "Octave": 5}},
+  {"name": "Ring Lead", "params": {"Fuzz": 3, "Octave": 10}},
+  {"name": "Stoner Riff", "params": {"Fuzz": 10, "Octave": 3, "Tone": 0}}
+]}

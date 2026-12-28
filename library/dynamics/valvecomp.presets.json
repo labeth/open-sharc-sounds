@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.dynamics.valvecomp","presets":[
+  {"name": "Barely There", "params": {"Input": 2, "Threshold": 2, "Time": 4, "Level": -2}},
+  {"name": "Thick Lead", "params": {"Input": 7, "Threshold": 6, "Time": 1}},
+  {"name": "Slow Bass", "params": {"Input": 6, "Threshold": 8, "Time": 3, "Level": 3}},
+  {"name": "Parallel Crush", "params": {"Input": 8, "Threshold": 9, "Time": 0, "Mix": 45, "Level": 4.5}}
+]}

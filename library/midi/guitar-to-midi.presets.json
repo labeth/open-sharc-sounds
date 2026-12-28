@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "module": "org.openhelix.midi.guitar_to_midi",
+ "presets": [
+  {
+   "name": "Guitar lead",
+   "params": {}
+  },
+  {
+   "name": "Keys and drums",
+   "params": {
+    "Pitch": 0,
+    "Dynamics": 0.8
+   }
+  },
+  {
+   "name": "Synth slurs",
+   "params": {
+    "Legato": 1,
+    "Pitch": 2,
+    "Hold": 0.7
+   }
+  },
+  {
+   "name": "Bass guitar",
+   "params": {
+    "Range": 1
+   }
+  },
+  {
+   "name": "Guitar plays bass",
+   "params": {
+    "Octave": -1,
+    "Pitch": 0,
+    "Legato": 1
+   }
+  },
+  {
+   "name": "Fast picking",
+   "params": {
+    "Joined": 1,
+    "Speed": 1,
+    "Sensitivity": 0.4,
+    "Hold": 0.2
+   }
+  }
+ ]
+}

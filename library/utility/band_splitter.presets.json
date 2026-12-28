@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.utility.band_splitter","presets":[
+{"name": "Biamp Bass", "params": {"Split": 250}},
+{"name": "Clean Lows", "params": {"Split": 180, "High": -3}},
+{"name": "Swapped", "params": {"Swap": 1}},
+{"name": "Balance Check", "params": {"Join": 1}}
+]}

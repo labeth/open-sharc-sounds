@@ -1,0 +1,45 @@
+# Files that the records and the documentation name and that are not in this repository (tests/names.rs).
+# name | in REPOSITORY              a neighbour has it; compared where the neighbour stands beside this checkout
+# name | made: by what and where    a run or a build writes it
+# name | example: of what           a name for the reader to fill in
+# name | others: whose it is        a file of a project that is not ours
+# name | past: why it is named      a decision or a note tells what was then; no test and no requirement may rest on it
+architecture/faust/gui/PathBuilder.h | others: Faust, named as the origin of a rule for names
+host/crates/ohfw-app/src/editor/tests/shared.rs | in open-helixlt-firmware
+blocks.toml | in open-helixlt-firmware
+docs/editor-protocol-impl.md | in open-helixlt-firmware
+docs/preset-format.md | in open-helixlt-firmware
+dsp/proto/blocks.toml | in open-helixlt-firmware
+proto/blocks.toml | in open-helixlt-firmware
+engine/proto.c | in open-helixlt-firmware
+scripts/miri.sh | in open-helixlt-sdk
+specs/09-presets-and-storage.md | in open-helixlt
+docs/libm.md | in open-sharc-toolchain
+docs/perf.md | in open-sharc-toolchain
+source.sh | in open-sharc-toolchain
+tools/faust-sir/build-wasm.sh | in open-sharc-toolchain
+tools/faust-sir/build.sh | in open-sharc-toolchain
+TRACE-MATRIX.json | made: by model/generate.sh, not committed
+la_data.c | made: by sound-bench lightamp c, not committed
+model/test-results/quint-formal.json | made: by the checks of the behaviour machines
+CFG.json | example: the settings of a training run
+aidax.json | example: a model file of the reader
+my-pack/ATTRIBUTION.md | example: a pack of the reader
+name.c | example: a sound of the reader
+name.dsp | example: a sound of the reader
+name.presets.json | example: the presets beside a sound
+name.ui.json | example: the controls beside a sound
+scripts/install-quint-toolchain.sh | others: of the engine that checks the models
+COPYING.txt | others: the licence text in Faust's own source
+SOURCE.txt | made: beside the Faust of the page, by the script that builds it
+RTNeural/model_loader.h | others: RTNeural, whose file format we read
+model_loader.h | others: RTNeural, whose file format we read
+VintageLadders.h | others: sst-filters, named as the origin of a formula
+include/sst/filters/VintageLadders.h | others: sst-filters, named as the origin of a formula
+include/sst/basic-blocks/dsp/FastMath.h | others: sst-basic-blocks, named as the origin of a formula
+tonestack.dsp | others: Guitarix, named as the origin of a table
+trunk/src/LV2/faust/tonestack.dsp | others: Guitarix, named as the origin of a table
+trunk/src/faust/guitarix.lib | others: Guitarix, named as the origin of a formula
+trunk/tools/tube_transfer.py | others: Guitarix, named as the origin of a table
+tube_transfer.py | others: Guitarix, named as the origin of a table
+dsp/blocks/drums.c | past: the firmware's drum voices before sounds became modules, kept here for comparison

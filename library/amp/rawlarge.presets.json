@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.amp.rawlarge","presets":[
+  {"name": "Everything Up", "params": {"Gain": 10, "Master": 10, "Bass": 2, "Sag": 8, "Level": 3}},
+  {"name": "Warm and Clean", "params": {"Gain": 2.5, "Master": 5, "Level": 2.5}},
+  {"name": "Slide", "params": {"Gain": 8.5, "Middle": 8, "Treble": 5, "Level": 1}}
+]}

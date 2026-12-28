@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.brass","presets":[
+  {"name": "Short Stab", "params": {"Decay": 500, "Sustain": 4, "Swell": 25, "Breath": 48, "Level": 4}},
+  {"name": "Slow Horns", "params": {"Attack": 120, "Swell": 400, "Breath": 30, "Edge": 0, "Release": 500, "Level": 1}},
+  {"name": "Fanfare", "params": {"Breath": 52, "Edge": 3, "Vibrato": 10, "Detune": 12}},
+  {"name": "Mellow Duo", "params": {"Breath": 22, "Detune": 5, "Vibrato": 12, "Level": 1}}
+]}

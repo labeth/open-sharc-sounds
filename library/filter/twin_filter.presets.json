@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.filter.twin_filter","presets":[
+{"name": "Drifting Window", "params": {"Speed": 0.1, "Move": 1.5}},
+{"name": "Breathing", "params": {"Motion": 1, "Move": 2, "Width": 4, "Speed": 0.3, "Level": -0.6}},
+{"name": "Lost Signal", "params": {"Motion": 2, "Speed": 1.5, "Width": 3, "Move": 1.5, "Level": -0.8}},
+{"name": "Narrow Voice", "params": {"Width": 1.2, "Move": 0, "Center": 1400, "Level": -1.4}},
+{"name": "Static Trim", "params": {"Move": 0, "Width": 6, "Resonance": 0, "Center": 700, "Level": 0.4}}
+]}

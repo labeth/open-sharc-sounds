@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.filter.sweep_knob","presets":[
+{"name": "Under Water", "params": {"Sweep": -70}},
+{"name": "Thin Radio", "params": {"Sweep": 62, "Resonance": 50}},
+{"name": "Slow Close", "params": {"Glide": 1800, "Sweep": -80, "Level": 2.5}},
+{"name": "Wide Open", "params": {"Sweep": 0}}
+]}

@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drums.deepanalog","presets":[
+  {"name": "Long Boom", "params": {"Kick Decay": 8, "Kick Tune": -2, "Snare Snap": 4, "Kick Level": -2, "Snare Level": -1}},
+  {"name": "Short Beat", "params": {"Kick Decay": 2, "Snare Decay": 3, "Hat Decay": 3, "Kick Click": 7, "Kick Level": 2, "Snare Level": 2}},
+  {"name": "High Snap", "params": {"Snare Tune": 4, "Snare Snap": 9, "Hat Tune": 2}}
+]}

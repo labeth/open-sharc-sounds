@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.breathpipe","presets":[
+  {"name": "Wooden Flute", "params": {"Air": 2, "Overtones": 2, "Chiff": 3}},
+  {"name": "Bottle", "params": {"Air": 9, "Overtones": 0, "Chiff": 8, "Stopped": 10, "Vibrato": 0}},
+  {"name": "Church Pipe", "params": {"Air": 1, "Overtones": 7, "Chiff": 3, "Vibrato": 0, "Attack": 60, "Sustain": 10, "Level": -1}},
+  {"name": "Pan Pipe", "params": {"Air": 7, "Overtones": 4, "Chiff": 10, "Stopped": 9, "Sustain": 5, "Level": 2}}
+]}

@@ -1,0 +1,104 @@
+{
+ "name": "Garage Noise",
+ "about": "A dying fuzz box into a small amplifier.",
+ "tempo": 160,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "drive/gated",
+   "set": {
+    "Fuzz": 3,
+    "Gate": 8
+   }
+  },
+  {
+   "sound": "dynamics/gate",
+   "set": {
+    "Threshold": -32,
+    "Release": 20,
+    "Hold": 10,
+    "Hysteresis": 3
+   }
+  },
+  {
+   "sound": "amp/rawsmall",
+   "set": {
+    "Volume": 3.5
+   }
+  },
+  {
+   "sound": "cab/g112alnico",
+   "set": {
+    "Level": -4.0
+   }
+  },
+  {
+   "sound": "reverb/spring",
+   "set": {
+    "Mix": 20
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Noise",
+   "about": "Torn chords that stop dead.",
+   "off": [
+    "reverb/spring"
+   ]
+  },
+  {
+   "name": "Rough",
+   "about": "The amplifier alone.",
+   "off": [
+    "drive/gated",
+    "dynamics/gate"
+   ],
+   "set": {
+    "cab/g112alnico": {
+     "Level": -2.5
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "Splatting single notes, louder.",
+   "plays": "line",
+   "louder": 2,
+   "set": {
+    "drive/gated": {
+     "Gate": 6
+    },
+    "cab/g112alnico": {
+     "Level": -3.0
+    }
+   },
+   "off": [
+    "dynamics/gate"
+   ]
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/gated",
+   "about": "The dying fuzz."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/spring",
+   "about": "The springs."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "drive/gated",
+  "control": "Gate",
+  "heel": 0,
+  "toe": 10,
+  "about": "From a fuzz that rings to one that dies at once."
+ }
+}

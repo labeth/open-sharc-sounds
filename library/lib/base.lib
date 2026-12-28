@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ENGMODEL-OWNER-UNIT: FU-SND-LIBRARY
+// TRLC-LINKS: REQ-SND-809
+// Arithmetic and filters that every library of the sound collection shares. Sources: V. Zavalishin,
+// "The art of VA filter design", rev. 2.1.2, 2018 (first order); A. Simper, "Linear trapezoidal state
+// variable filter", 2013 (second order); R. Bristow-Johnson, "Audio EQ cookbook" (shelves, bells).
+//
+// The unit runs at 48 kHz (docs/sound-modules.md), so the rate is a constant here: Faust folds every fixed
+// coefficient at compile time. A filter is a one-sample step and a runner, so that a library which works
+// at another rate (guitar.lib: pairs at 96 kHz) uses the same steps.
+declare name "base.lib";
+declare license "GPL-3.0-or-later";
+
+FS = 48000.0;
+PI = 3.14159265358979;
+
+bus(n) = par(i, n, _);
+drop(n) = par(i, n, !);
+clamp(lo, hi, x) = max(lo, min(hi, x));
+db(x) = exp(x * 0.115129254649702);              // decibels to a factor
+mix(a, b, w) = a + (b - a) * w;
+span(lo, hi, x) = lo * exp(x * log(hi / lo));    // 0..1 to lo..hi, logarithmic
+sq(x) = x * x;
+// Element i (a menu value) of a list of n constants.
+pick(n, i, l) = sum(q, n, take(q) * (i == q)) with { take(q) = l : (drop(q), _, drop(n - q - 1)); };
+
+// ---- one-sample steps (state..., x) -> (state..., y), and their runner ----
+run1(n, step) = (step ~ bus(n)) : (drop(n), _);
+
+cut(fs, f) = tan(PI * min(f, 0.45 * fs) / fs);
+g1(fs, f) = g / (1 + g) with { g = cut(fs, f); };
+// First order; mixs weights the low and the high part (shelves and tilts).
+lps(G, s, x) = y + v, y with { v = (x - s) * G; y = v + s; };
+hps(G, s, x) = y + v, x - y with { v = (x - s) * G; y = v + s; };
+mixs(G, a, b, s, x) = y + v, a * y + b * (x - y) with { v = (x - s) * G; y = v + s; };
+lp1(f) = run1(1, lps(g1(FS, f)));
+hp1(f) = run1(1, hps(g1(FS, f)));
+lo1(f, a, b) = run1(1, mixs(g1(FS, f), a, b)); // a below f, b above
+
+// Second order state variable filter; output m0 x + m1 band + m2 low. A state moves by a small step d: written as
+// 2 v - s, a low filter would hang on the last bit of its coefficients, which the unit and a PC round differently.
+svfs(g, k, m0, m1, m2, s1, s2, x) = v1 + d1, v2 + d2, m0 * x + m1 * v1 + m2 * v2 with {
+    h = g + k;
+    d1 = g / (1 + g * h) * (x - h * s1 - s2);
+    v1 = s1 + d1;
+    d2 = g * v1;
+    v2 = s2 + d2;
+};
+svf(f, q, m0, m1, m2) = run1(2, svfs(cut(FS, f), 1 / q, m0, m1, m2));
+lpq(f, q) = svf(f, q, 0, 0, 1);
+hpq(f, q) = svf(f, q, 1, 0 - 1 / q, -1);
+bpq(f, q) = svf(f, q, 0, 1 / q, 0); // unit gain at f
+// Bell at f with gain a (a factor), or belldb with x in dB; boost and cut are mirror images. The step is
+// svfs with k = 1 / (q r) and m1 = k (a - 1), r = sqrt(a), over a common denominator: one division.
+bells(g, qr, a, s1, s2, x) = 2 * v1 - s1, 2 * v2 - s2, x + (a - 1) * d * t with {
+    d = 1 / (qr * (1 + g * g) + g);
+    t = s1 + g * (x - s2);
+    v1 = qr * d * t;
+    v2 = s2 + g * v1;
+};
+bell(f, q, a) = run1(2, bells(cut(FS, f), q * sqrt(a), a));
+belldb(f, q, x) = run1(2, bells(cut(FS, f), q * r, r * r)) with { r = db(0.5 * x); };
+// Second order shelves with gain a (a factor) at the far end.
+loshelf(f, q, a) = run1(2, svfs(cut(FS, f) / sqrt(r), 1 / q, 1, (r - 1) / q, a - 1))
+    with { r = sqrt(a); };
+hishelf(f, q, a) = run1(2, svfs(cut(FS, f) * sqrt(r), 1 / q, a, (1 - r) * r / q, 1 - a))
+    with { r = sqrt(a); };
+
+// Band pass resonance with gain g (a factor of either sign) at f, transposed form II with two
+// multiplications less than svf: for the many fixed resonances of a loudspeaker.
+mode(f, q, g) = run1(2, st) with {
+    w = 2 * PI * f / FS;
+    al = sin(w) / (2 * q);
+    n = 1 / (1 + al);
+    b = g * al * n;
+    a1 = -2 * cos(w) * n;
+    a2 = (1 - al) * n;
+    st(s1, s2, x) = s2 - a1 * y, 0 - b * x - a2 * y, y with { y = b * x + s1; };
+};
+dcblock = hp1(12.0);

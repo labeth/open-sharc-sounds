@@ -1,0 +1,1999 @@
+{
+ "bells": [
+  {
+   "part": "the note",
+   "text": "mode(1, 0.8, 1)",
+   "without": "(_ : 0 * _)",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -30.5,
+    -24.5
+   ]
+  },
+  {
+   "part": "the first overtone",
+   "text": "over * mode(r1, 0.45, 0.6)",
+   "without": "(_ : 0 * _)",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -13.7,
+    -7.7
+   ]
+  },
+  {
+   "part": "the second overtone",
+   "text": "over * mode(r2, 0.36, 0.45)",
+   "without": "(_ : 0 * _)",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -16.3,
+    -10.3
+   ]
+  },
+  {
+   "part": "the third overtone",
+   "text": "over * mode(r3, 0.28, 0.3)",
+   "without": "(_ : 0 * _)",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -19.9,
+    -13.9
+   ]
+  },
+  {
+   "part": "the fourth overtone",
+   "text": "over * mode(r4, 0.2, 0.2)",
+   "without": "(_ : 0 * _)",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -24.5,
+    -18.5
+   ]
+  },
+  {
+   "part": "overtones fade first",
+   "text": "select2(in.on, min(damp, long * k), long * k)",
+   "without": "select2(in.on, min(damp, long), long)",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    600,
+    900
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -57.0,
+    -51.0
+   ]
+  },
+  {
+   "part": "the modes ring",
+   "text": "in.ringc(f * r, select2(in.on, min(damp, long * k), long * k))",
+   "without": "in.ringc(f * r, 0.05)",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -6.4,
+    -0.4
+   ]
+  },
+  {
+   "part": "high notes are shorter",
+   "text": "ring * in.semi(0 - 6 * in.key)",
+   "without": "ring",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    600,
+    900
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -40.8,
+    -34.8
+   ]
+  },
+  {
+   "part": "a hard mallet is brighter",
+   "text": " * in.semi(0 - in.vtone(24))",
+   "without": "",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -58.9,
+    -52.9
+   ]
+  },
+  {
+   "part": "the mallet",
+   "text": "in.mallet(in.span(1.5, 0.1, hard) * in.semi(0 - in.vtone(24)))",
+   "without": "in.mallet(3)",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -14.5,
+    -8.5
+   ]
+  }
+ ],
+ "combo": [
+  {
+   "part": "the flute",
+   "text": "flute * 1.6 * in.tri(f)",
+   "without": "0",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -24.6,
+    -18.6
+   ]
+  },
+  {
+   "part": "the reed of 8 feet",
+   "text": "reed8 * in.vco(1, 0.27, f)",
+   "without": "0",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    2828,
+    4000
+   ],
+   "dB": [
+    -38.0,
+    -32.0
+   ]
+  },
+  {
+   "part": "the reed of 4 feet",
+   "text": "0.8 * reed4 * in.vco(1, 0.5, 2 * f)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -10.9,
+    -6.2
+   ]
+  },
+  {
+   "part": "the bass of 16 feet",
+   "text": "bass * 1.6 * in.lp1c(700, in.vco(1, 0.5, 0.5 * f))",
+   "without": "0",
+   "key": 48,
+   "velocity": 0.7,
+   "settings": {
+    "Bass 16": 8
+   },
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    62,
+    88
+   ],
+   "dB": [
+    -8.1,
+    -2.1
+   ]
+  },
+  {
+   "part": "the bass is round",
+   "text": "in.lp1c(700, in.vco(1, 0.5, 0.5 * f))",
+   "without": "in.vco(1, 0.5, 0.5 * f)",
+   "key": 84,
+   "velocity": 0.7,
+   "settings": {
+    "Bass 16": 8
+   },
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -57.3,
+    -51.3
+   ]
+  },
+  {
+   "part": "the reeds are thin",
+   "text": " : in.hp1c(450)",
+   "without": "",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -18.6,
+    -12.6
+   ]
+  },
+  {
+   "part": "the reeds are not sharp",
+   "text": " : in.lp1c(6500)",
+   "without": "",
+   "key": 84,
+   "velocity": 0.7,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -54.9,
+    -48.9
+   ]
+  },
+  {
+   "part": "vibrato",
+   "text": "in.cent(vib * in.lfo(rate))",
+   "without": "1",
+   "key": 48,
+   "velocity": 0.7,
+   "settings": {
+    "Vibrato": 60
+   },
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -19.5,
+    -13.5
+   ]
+  }
+ ],
+ "drawbar": [
+  {
+   "part": "16 feet",
+   "text": "w(0.5, b0, c1)",
+   "without": "0",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -7.8,
+    -1.8
+   ]
+  },
+  {
+   "part": "5 1/3 feet",
+   "text": "w(1.4983, b1, g1)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -9.7,
+    -3.7
+   ]
+  },
+  {
+   "part": "8 feet",
+   "text": "w(1, b2, c2)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -9.6,
+    -3.6
+   ]
+  },
+  {
+   "part": "4 feet",
+   "text": "w(2, b3, c4)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "settings": {
+    "Bar 4": 8
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -12.6,
+    -6.6
+   ]
+  },
+  {
+   "part": "2 2/3 feet",
+   "text": "w(2.9966, b4, g2)",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "settings": {
+    "Bar 2 2/3": 8
+   },
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -10.6,
+    -4.6
+   ]
+  },
+  {
+   "part": "2 feet",
+   "text": "w(4, b5, c8)",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "settings": {
+    "Bar 2": 8
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -10.5,
+    -4.5
+   ]
+  },
+  {
+   "part": "1 3/5 feet",
+   "text": "w(5.0397, b6, in.cosc(in.phase(step(5.0397))))",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "settings": {
+    "Bar 1 3/5": 8
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -10.9,
+    -4.9
+   ]
+  },
+  {
+   "part": "1 1/3 feet",
+   "text": "w(5.9932, b7, g4)",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "settings": {
+    "Bar 1 1/3": 8
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -12.0,
+    -6.0
+   ]
+  },
+  {
+   "part": "1 foot",
+   "text": "w(8, b8, twice(c8))",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "settings": {
+    "Bar 1": 8
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -15.4,
+    -9.4
+   ]
+  },
+  {
+   "part": "the wheels of the note",
+   "text": "c1 = in.cosc(in.phase(step(0.5)))",
+   "without": "c1 = 0",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -7.8,
+    -1.8
+   ]
+  },
+  {
+   "part": "the wheels of the fifth",
+   "text": "g1 = in.cosc(in.phase(step(1.4983)))",
+   "without": "g1 = 0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -9.7,
+    -3.7
+   ]
+  },
+  {
+   "part": "the percussion",
+   "text": "select2(perc > 1.5, c4, g2) * in.fall(pd, 0.03, in.gate) * 1.3 * in.vdb(6)",
+   "without": "0",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    2828,
+    4000
+   ],
+   "dB": [
+    -17.2,
+    -11.2
+   ]
+  },
+  {
+   "part": "the click of the contacts",
+   "text": "in.fall(0.008, 0.005, in.gate) +",
+   "without": "0 +",
+   "key": 60,
+   "velocity": 0.3,
+   "settings": {
+    "Key Click": 10
+   },
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    4000,
+    5657
+   ],
+   "dB": [
+    -47.4,
+    -41.4
+   ]
+  },
+  {
+   "part": "the click when a key goes up",
+   "text": "0.5 * in.fall(0.006, 0.005, 1 - in.gate) * (contact > 0.001)",
+   "without": "0",
+   "key": 72,
+   "velocity": 0.3,
+   "settings": {
+    "Key Click": 10
+   },
+   "side": true,
+   "ms": [
+    600,
+    620
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -72.9,
+    -66.9
+   ]
+  },
+  {
+   "part": "the click is bright",
+   "text": "in.bp2(2600, 1, in.noise)",
+   "without": "in.lp1c(500, in.noise)",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    11314,
+    16000
+   ],
+   "dB": [
+    -66.5,
+    -60.5
+   ]
+  },
+  {
+   "part": "the contacts are fast",
+   "text": "in.adsr(0.0025, 1, 1, 0.012, in.gate)",
+   "without": "in.adsr(0.1, 1, 1, 0.1, in.gate)",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -22.3,
+    -16.3
+   ]
+  },
+  {
+   "part": "the rotor",
+   "text": "in.rotary(speed, dist, speed > 0.5)",
+   "without": "(_, _)",
+   "key": 84,
+   "velocity": 0.3,
+   "side": true,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -9.2,
+    -3.2
+   ]
+  },
+  {
+   "part": "the valve",
+   "text": "in.sat(x * (1 + 5 * drv))",
+   "without": "(x * (1 + 5 * drv))",
+   "key": 36,
+   "velocity": 0.3,
+   "settings": {
+    "Drive": 8
+   },
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -19.5,
+    -13.5
+   ]
+  }
+ ],
+ "funkstrings": [
+  {
+   "part": "the string",
+   "text": "in.string(2048, f, t60, 0.45 + 0.5 * bright, hit)",
+   "without": "hit",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -24.9,
+    -18.9
+   ]
+  },
+  {
+   "part": "the place of the hammer",
+   "text": " : in.comb(2048, f, 0.11)",
+   "without": "",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -49.7,
+    -43.7
+   ]
+  },
+  {
+   "part": "the pickup at the neck",
+   "text": "neck = in.comb(2048, f, 0.29, s)",
+   "without": "neck = 0",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    60,
+    90
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -29.3,
+    -23.3
+   ]
+  },
+  {
+   "part": "the pickup at the bridge",
+   "text": "bridge = 1.3 * in.comb(2048, f, 0.09, s)",
+   "without": "bridge = 0",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    44,
+    62
+   ],
+   "dB": [
+    -35.9,
+    -29.9
+   ]
+  },
+  {
+   "part": "no rumble",
+   "text": ": in.hp1c(cut) :",
+   "without": ":",
+   "key": 60,
+   "velocity": 1.0,
+   "settings": {
+    "Low Cut": 400
+   },
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -48.9,
+    -42.9
+   ]
+  },
+  {
+   "part": "overload",
+   "text": ": in.sat :",
+   "without": ":",
+   "key": 72,
+   "velocity": 1.0,
+   "settings": {
+    "Drive": 8
+   },
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    5657,
+    8000
+   ],
+   "dB": [
+    -21.9,
+    -15.9
+   ]
+  },
+  {
+   "part": "high notes are shorter",
+   "text": "in.semi(0 - 7 * in.key)",
+   "without": "1",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    4000,
+    5657
+   ],
+   "dB": [
+    -78.0,
+    -72.0
+   ]
+  },
+  {
+   "part": "the hammer",
+   "text": "in.mallet(in.span(1.6, 0.25, bright) * in.semi(0 - in.vtone(14)))",
+   "without": "in.mallet(3)",
+   "key": 84,
+   "velocity": 0.7,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -5.7,
+    0.3
+   ]
+  },
+  {
+   "part": "a hard hammer is brighter",
+   "text": " * in.semi(0 - in.vtone(14))",
+   "without": "",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    2828,
+    4000
+   ],
+   "dB": [
+    -37.9,
+    -31.9
+   ]
+  }
+ ],
+ "harpsichord": [
+  {
+   "part": "the strings of 8 feet",
+   "text": "l8 * wire(2048, f)",
+   "without": "0",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    2828,
+    4000
+   ],
+   "dB": [
+    -12.2,
+    -6.2
+   ]
+  },
+  {
+   "part": "the strings of 4 feet",
+   "text": "l4 * 0.7 * wire(1024, 2 * f)",
+   "without": "0",
+   "key": 72,
+   "velocity": 0.3,
+   "side": true,
+   "ms": [
+    20,
+    60
+   ],
+   "hz": [
+    2828,
+    4000
+   ],
+   "dB": [
+    -18.1,
+    -12.1
+   ]
+  },
+  {
+   "part": "the noise of the key going back",
+   "text": "0.25 * in.lp1c(2500, in.noise) * in.fall(0.03, 0.01, 1 - in.gate) * in.fall(8, 0.1, in.gate)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    600,
+    640
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -50.3,
+    -44.3
+   ]
+  },
+  {
+   "part": "no rumble",
+   "text": ": in.hp1c(110) <:",
+   "without": "<:",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    44,
+    62
+   ],
+   "dB": [
+    -66.4,
+    -60.4
+   ]
+  },
+  {
+   "part": "the soundboard",
+   "text": "+(0.5 * in.bp2(420, 0.4))",
+   "without": "(_ + 0 * _)",
+   "key": 48,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -15.9,
+    -14.0
+   ]
+  },
+  {
+   "part": "high notes are shorter",
+   "text": "ring * in.semi(0 - 5 * in.key)",
+   "without": "ring",
+   "key": 84,
+   "velocity": 0.7,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -18.1,
+    -16.0
+   ]
+  },
+  {
+   "part": "felt shortens the strings",
+   "text": " * (1 - 0.9 * lute)",
+   "without": "",
+   "key": 84,
+   "velocity": 1.0,
+   "settings": {
+    "Lute Stop": 10
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -36.4,
+    -30.4
+   ]
+  },
+  {
+   "part": "felt takes their treble",
+   "text": "0.93 - 0.5 * lute",
+   "without": "0.93",
+   "key": 84,
+   "velocity": 1.0,
+   "settings": {
+    "Lute Stop": 10
+   },
+   "ms": [
+    60,
+    90
+   ],
+   "hz": [
+    4000,
+    5657
+   ],
+   "dB": [
+    -64.2,
+    -58.2
+   ]
+  },
+  {
+   "part": "felt softens the quill",
+   "text": "0.12 + 0.5 * lute",
+   "without": "0.12",
+   "key": 84,
+   "velocity": 1.0,
+   "settings": {
+    "Lute Stop": 10
+   },
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    4000,
+    5657
+   ],
+   "dB": [
+    -28.0,
+    -22.0
+   ]
+  },
+  {
+   "part": "the strings",
+   "text": ": in.string(n, p, t60, 0.93 - 0.5 * lute)",
+   "without": "",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -8.7,
+    -2.7
+   ]
+  },
+  {
+   "part": "the place of the quill",
+   "text": "in.struck(0.12 + 0.5 * lute, in.held(in.FS / p * spot))",
+   "without": "in.struck(0.12 + 0.5 * lute, 60000)",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    44,
+    62
+   ],
+   "dB": [
+    -66.6,
+    -60.6
+   ]
+  }
+ ],
+ "marimba": [
+  {
+   "part": "the bar",
+   "text": "(0.7 + 0.5 * tube) * in.ringc(f, t)",
+   "without": "(_ : 0 * _)",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -22.0,
+    -16.0
+   ]
+  },
+  {
+   "part": "the resonator under the bar",
+   "text": "0.7 + 0.5 * tube",
+   "without": "0.7",
+   "key": 60,
+   "velocity": 1.0,
+   "settings": {
+    "Tube": 10
+   },
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -17.0,
+    -14.0
+   ]
+  },
+  {
+   "part": "the second mode",
+   "text": "0.4 * high(r2) * in.ringc(f * r2, t * 0.22)",
+   "without": "(_ : 0 * _)",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -17.0,
+    -11.0
+   ]
+  },
+  {
+   "part": "the third mode",
+   "text": "0.2 * high(9.2) * in.ringc(f * 9.2, t * 0.07)",
+   "without": "(_ : 0 * _)",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -26.7,
+    -20.7
+   ]
+  },
+  {
+   "part": "the low knock",
+   "text": "knock * 0.28 * in.ring(740, 0.03)",
+   "without": "(_ : 0 * _)",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -39.3,
+    -33.4
+   ]
+  },
+  {
+   "part": "the high knock",
+   "text": "knock * 0.28 * in.ring(1610, 0.02)",
+   "without": "(_ : 0 * _)",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -46.7,
+    -40.7
+   ]
+  },
+  {
+   "part": "high notes are shorter",
+   "text": "ring * in.semi(0 - 11 * in.key)",
+   "without": "ring",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -28.4,
+    -22.4
+   ]
+  },
+  {
+   "part": "the mallet",
+   "text": "in.mallet(in.span(2, 0.15, hard) * in.semi(0 - in.vtone(20)))",
+   "without": "in.mallet(4)",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -17.0,
+    -11.0
+   ]
+  },
+  {
+   "part": "a hard mallet is brighter",
+   "text": " * in.semi(0 - in.vtone(20))",
+   "without": "",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -59.1,
+    -53.1
+   ]
+  }
+ ],
+ "reed": [
+  {
+   "part": "the reed",
+   "text": "in.op(f, 1, 0) * in.fall(t, damp, in.gate) * hit",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    5657,
+    8000
+   ],
+   "dB": [
+    -56.9,
+    -50.9
+   ]
+  },
+  {
+   "part": "the stroke",
+   "text": " + 0.05 * in.high(6.3 * f) * in.op(f, 6.3, 0) * in.fall(t * 0.05, damp, in.gate) * in.sq(hit)",
+   "without": "",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    2828,
+    4000
+   ],
+   "dB": [
+    -40.6,
+    -34.6
+   ]
+  },
+  {
+   "part": "the reed growls near the plate",
+   "text": "(1 - a * reed)",
+   "without": "1",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -18.9,
+    -12.9
+   ]
+  },
+  {
+   "part": "no hiss",
+   "text": ": in.lp1c(bright * in.semi(in.vtone(14)))",
+   "without": "",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    5657,
+    8000
+   ],
+   "dB": [
+    -56.9,
+    -50.9
+   ]
+  },
+  {
+   "part": "high notes are shorter",
+   "text": "dec * in.semi(0 - 8 * in.key)",
+   "without": "dec",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    2828,
+    4000
+   ],
+   "dB": [
+    -76.6,
+    -70.6
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": "in.vtone(14)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    5657,
+    8000
+   ],
+   "dB": [
+    -54.7,
+    -53.0
+   ]
+  },
+  {
+   "part": "tremolo",
+   "text": "in.tremolo1(fx.syncHz(sync, rate), depth)",
+   "without": "(_, _)",
+   "key": 84,
+   "velocity": 0.3,
+   "settings": {
+    "Tremolo": 10
+   },
+   "ms": [
+    60,
+    90
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -43.6,
+    -37.6
+   ]
+  },
+  {
+   "part": "the amplifier",
+   "text": "in.sat(x * (1 + 4 * drv))",
+   "without": "(x * (1 + 4 * drv))",
+   "key": 36,
+   "velocity": 1.0,
+   "settings": {
+    "Drive": 8
+   },
+   "side": true,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -62.0,
+    -56.0
+   ]
+  }
+ ],
+ "thumb": [
+  {
+   "part": "the tongue",
+   "text": "0.8 * in.ringc(f, t)",
+   "without": "(_ : 0 * _)",
+   "key": 48,
+   "velocity": 0.7,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -22.5,
+    -16.5
+   ]
+  },
+  {
+   "part": "its second mode",
+   "text": "tongue * 0.75 * high(6.27) * in.ringc(f * 6.27, t * 0.12)",
+   "without": "(_ : 0 * _)",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -20.9,
+    -14.9
+   ]
+  },
+  {
+   "part": "its third mode",
+   "text": "tongue * 0.25 * high(17.5) * in.ringc(f * 17.5, t * 0.05)",
+   "without": "(_ : 0 * _)",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    60
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -42.1,
+    -36.1
+   ]
+  },
+  {
+   "part": "the low resonance of the box",
+   "text": "box * 0.35 * in.ring(190, 0.09)",
+   "without": "(_ : 0 * _)",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    20,
+    60
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -34.1,
+    -28.1
+   ]
+  },
+  {
+   "part": "the high resonance of the box",
+   "text": "box * 0.35 * in.ring(430, 0.05)",
+   "without": "(_ : 0 * _)",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -32.1,
+    -26.1
+   ]
+  },
+  {
+   "part": "the buzz",
+   "text": "buzz * 1.2 * in.hp1c(2500, max(0, x - 0.12) * (1 + in.noise))",
+   "without": "0",
+   "key": 84,
+   "velocity": 1.0,
+   "settings": {
+    "Buzz": 8
+   },
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -21.2,
+    -15.2
+   ]
+  },
+  {
+   "part": "the buzz is rough",
+   "text": "(1 + in.noise)",
+   "without": "1",
+   "key": 84,
+   "velocity": 1.0,
+   "settings": {
+    "Buzz": 8
+   },
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -21.2,
+    -15.2
+   ]
+  },
+  {
+   "part": "high notes are shorter",
+   "text": "ring * in.semi(0 - 7 * in.key)",
+   "without": "ring",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    600,
+    900
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -41.2,
+    -35.2
+   ]
+  },
+  {
+   "part": "the thumb",
+   "text": "in.mallet(in.span(2.2, 0.2, nail) * in.semi(0 - in.vtone(18)))",
+   "without": "in.mallet(4)",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -20.9,
+    -14.9
+   ]
+  },
+  {
+   "part": "a hard thumb is brighter",
+   "text": " * in.semi(0 - in.vtone(18))",
+   "without": "",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -49.2,
+    -43.2
+   ]
+  }
+ ],
+ "tine": [
+  {
+   "part": "the swing of the tine",
+   "text": "swing = in.op(f, 1, 0) * e",
+   "without": "swing = 0",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -11.5,
+    -5.5
+   ]
+  },
+  {
+   "part": "the second mode of the tine",
+   "text": "ring = in.op(f, 6.27, 0) * high",
+   "without": "ring = 0",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -61.0,
+    -55.0
+   ]
+  },
+  {
+   "part": "the second mode in the coil",
+   "text": "3.135 * in.op(f, 6.27, 0.25) * high",
+   "without": "0",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    60
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -32.3,
+    -26.3
+   ]
+  },
+  {
+   "part": "the second mode fades fast",
+   "text": "in.fall(t * 0.12, damp, in.gate)",
+   "without": "in.fall(t, damp, in.gate)",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    5657,
+    8000
+   ],
+   "dB": [
+    -50.0,
+    -44.0
+   ]
+  },
+  {
+   "part": "the coil",
+   "text": "in.op(f, 1, 0.25) * e +",
+   "without": "0 +",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    5657,
+    8000
+   ],
+   "dB": [
+    -36.9,
+    -30.9
+   ]
+  },
+  {
+   "part": "the tine fades",
+   "text": "e = in.fall(t, damp, in.gate) * hit",
+   "without": "e = in.fall(0.3, damp, in.gate) * hit",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -5.9,
+    0.1
+   ]
+  },
+  {
+   "part": "the magnet has a tip",
+   "text": "flux = 1 / (1 + x * x * (1 + 0.3 * x * x))",
+   "without": "flux = 0.6",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -31.9,
+    -25.9
+   ]
+  },
+  {
+   "part": "the hammer",
+   "text": "in.lp1c(900, in.noise * in.decay(0.02, in.strike * in.sq(in.gain))) * thump * 0.4",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.7,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    11314,
+    16000
+   ],
+   "dB": [
+    -59.6,
+    -53.6
+   ]
+  },
+  {
+   "part": "high notes are shorter",
+   "text": "dec * in.semi(0 - 7 * in.key)",
+   "without": "dec",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -36.9,
+    -30.9
+   ]
+  },
+  {
+   "part": "tremolo",
+   "text": "in.tremolo(rate, depth)",
+   "without": "(_, _)",
+   "key": 60,
+   "velocity": 0.3,
+   "settings": {
+    "Tremolo": 10
+   },
+   "side": true,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -7.6,
+    -1.6
+   ]
+  }
+ ],
+ "vibes": [
+  {
+   "part": "the bar",
+   "text": "0.8 * in.ringc(f, t)",
+   "without": "(_ : 0 * _)",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -35.2,
+    -29.2
+   ]
+  },
+  {
+   "part": "the second mode",
+   "text": "0.32 * high(3.98) * in.ringc(f * 3.98, t * 0.3)",
+   "without": "(_ : 0 * _)",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -16.1,
+    -10.1
+   ]
+  },
+  {
+   "part": "the third mode",
+   "text": "0.13 * high(9.9) * in.ringc(f * 9.9, t * 0.08)",
+   "without": "(_ : 0 * _)",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -31.4,
+    -25.4
+   ]
+  },
+  {
+   "part": "high notes are shorter",
+   "text": "ring * in.semi(0 - 7 * in.key)",
+   "without": "ring",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -38.9,
+    -32.9
+   ]
+  },
+  {
+   "part": "the mallet",
+   "text": "in.mallet(in.span(2.4, 0.25, hard) * in.semi(0 - in.vtone(18)))",
+   "without": "in.mallet(5)",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -17.5,
+    -11.5
+   ]
+  },
+  {
+   "part": "a hard mallet is brighter",
+   "text": " * in.semi(0 - in.vtone(18))",
+   "without": "",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -35.2,
+    -29.2
+   ]
+  },
+  {
+   "part": "the fans",
+   "text": "in.tremolo1(fx.syncHz(beat, rate), depth)",
+   "without": "(_, _)",
+   "key": 48,
+   "velocity": 0.3,
+   "settings": {
+    "Tremolo": 10
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -18.9,
+    -12.9
+   ]
+  }
+ ]
+}

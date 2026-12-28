@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.dynamics.bass2band","presets":[
+  {"name": "Slap Control", "params": {"Low Amount": 5, "High Amount": 7, "Balance": 2, "Crossover": 400}},
+  {"name": "Concrete Low", "params": {"Low Amount": 10, "High Amount": 0, "Crossover": 160}},
+  {"name": "Pick Even", "params": {"Low Amount": 3, "High Amount": 8}}
+]}

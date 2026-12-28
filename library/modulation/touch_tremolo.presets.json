@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.modulation.touch_tremolo","presets":[
+{"name": "Racing Heart", "params": {"Touch Speed": 2, "Speed": 3}},
+{"name": "Calm When Loud", "params": {"Touch Depth": -100, "Touch Speed": 0, "Depth": 80, "Level": -3.1}},
+{"name": "Dig In", "params": {"Depth": 0, "Touch Depth": 100, "Touch Speed": 0, "Speed": 6}},
+{"name": "Winding Down", "params": {"Touch Speed": -2, "Speed": 8, "Release": 1500, "Level": -1.0}},
+{"name": "Nervous Square", "params": {"Wave": 2, "Touch Speed": 1.5, "Depth": 45, "Level": -1.6}}
+]}

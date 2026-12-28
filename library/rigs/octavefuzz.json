@@ -1,0 +1,96 @@
+{
+ "name": "Octave Fuzz",
+ "about": "A solo with a ghost an octave higher; best on the neck pickup above the twelfth fret.",
+ "tempo": 100,
+ "plays": "line",
+ "chain": [
+  {
+   "sound": "drive/octave",
+   "set": {
+    "Fuzz": 7,
+    "Octave": 8
+   }
+  },
+  {
+   "sound": "amp/barking",
+   "set": {
+    "Gain": 4
+   }
+  },
+  {
+   "sound": "cab/g412woody",
+   "set": {
+    "Level": 2.5
+   }
+  },
+  {
+   "sound": "delay/tape_echo",
+   "set": {
+    "Sync": "1/4",
+    "Feedback": 28,
+    "Mix": 20
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Octave",
+   "about": "The ghost sings along.",
+   "louder": 3
+  },
+  {
+   "name": "Fuzz",
+   "about": "The same fuzz without the ghost.",
+   "louder": 3,
+   "set": {
+    "drive/octave": {
+     "Octave": 0
+    },
+    "cab/g412woody": {
+     "Level": 4.5
+    }
+   }
+  },
+  {
+   "name": "Rhythm",
+   "about": "Chords without the fuzz.",
+   "plays": "chords",
+   "off": [
+    "drive/octave",
+    "delay/tape_echo"
+   ],
+   "set": {
+    "cab/g412woody": {
+     "Level": 0.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/octave",
+   "about": "The fuzz with its ghost."
+  },
+  {
+   "do": "block",
+   "sound": "delay/tape_echo",
+   "about": "The echo."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "drive/octave",
+  "control": "Octave",
+  "heel": 0,
+  "toe": 10,
+  "about": "Fades the ghost in."
+ }
+}

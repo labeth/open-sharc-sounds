@@ -1,0 +1,106 @@
+{
+ "name": "Ambient Swells",
+ "about": "Chords without a beginning that hang in the air.",
+ "tempo": 70,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "dynamics/swell",
+   "set": {
+    "Rise": 500
+   }
+  },
+  {
+   "sound": "amp/loudclean",
+   "set": {
+    "Gain": 3
+   }
+  },
+  {
+   "sound": "cab/g212alnico",
+   "set": {
+    "Level": 2.0
+   }
+  },
+  {
+   "sound": "reverb/shimmer",
+   "set": {
+    "Mix": 38
+   }
+  },
+  {
+   "sound": "delay/smear_delay",
+   "set": {
+    "Sync": "1/2",
+    "Mix": 32
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Swell",
+   "about": "Every chord fades in."
+  },
+  {
+   "name": "Bells",
+   "about": "Plucked, with the same cloud behind it.",
+   "off": [
+    "dynamics/swell"
+   ],
+   "set": {
+    "cab/g212alnico": {
+     "Level": -1.0
+    }
+   }
+  },
+  {
+   "name": "Dry",
+   "about": "A clean guitar in a small cloud.",
+   "off": [
+    "dynamics/swell",
+    "delay/smear_delay"
+   ],
+   "set": {
+    "reverb/shimmer": {
+     "Mix": 16,
+     "Shimmer": 15
+    },
+    "cab/g212alnico": {
+     "Level": 0.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "dynamics/swell",
+   "about": "Takes away the start of the notes."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/shimmer",
+   "about": "The cloud."
+  },
+  {
+   "do": "block",
+   "sound": "delay/smear_delay",
+   "about": "The echo that dissolves."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "reverb/shimmer",
+  "control": "Shimmer",
+  "heel": 0,
+  "toe": 90,
+  "about": "How much of the cloud climbs an octave."
+ }
+}

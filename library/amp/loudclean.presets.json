@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.amp.loudclean","presets":[
+  {"name": "Pushed Hard", "params": {"Gain": 9, "Master": 9, "Normal Ch": 6, "Level": -4}},
+  {"name": "Fuzz Platform", "params": {"Gain": 3, "Bass": 3, "Middle": 8, "Presence": 3}},
+  {"name": "Bright Arena", "params": {"Gain": 5, "Treble": 7, "Presence": 7, "Normal Ch": 2, "Level": 2.5}}
+]}

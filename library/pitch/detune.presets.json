@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.pitch.detune","presets":[
+{"name": "Studio Width", "params": {"Detune": 7, "Mix": 45}},
+{"name": "Double Track", "params": {"Detune": 12, "Delay": 24, "Mix": 50}},
+{"name": "Eighties Lead", "params": {"Detune": 16, "Delay": 14, "Mix": 60}},
+{"name": "Honky Tonk", "params": {"Detune": 32, "Spread": 40}}
+]}

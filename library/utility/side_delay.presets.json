@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.utility.side_delay","presets":[
+{"name": "Double Wide", "params": {"Right": 18, "Mono In": 1}},
+{"name": "Cab Align", "params": {"Left": 0, "Right": 0.3}},
+{"name": "Late Left", "params": {"Left": 25, "Right": 0, "Mono In": 1}}
+]}

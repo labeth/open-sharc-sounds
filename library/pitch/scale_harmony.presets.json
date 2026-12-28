@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.pitch.scale_harmony","presets":[
+{"name": "Minor Thirds in A", "params": {"Key": 9, "Scale": 1, "Voice 1": 2}},
+{"name": "Major Triad in G", "params": {"Key": 7, "Scale": 0, "Voice 1": 2, "Voice 2": 4, "Level 2": 60, "Level": -1.5}},
+{"name": "Sixth Below in E", "params": {"Key": 4, "Scale": 0, "Voice 1": -5}},
+{"name": "Neoclassic", "params": {"Key": 4, "Scale": 4, "Voice 1": 2, "Level 1": 85, "Level": -1.0}},
+{"name": "Dorian Fifths in D", "params": {"Key": 2, "Scale": 2, "Voice 1": 4, "Voice 2": -3, "Level 2": 50, "Spread": 80, "Level": -2.1}}
+]}

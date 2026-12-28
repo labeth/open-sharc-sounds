@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.amp.acoustic","presets":[
+  {"name": "Fingerpicked", "params": {"Body": 8, "De-Quack": 2, "Bass": 2, "Treble": 4, "Level": -1}},
+  {"name": "Cuts the Band", "params": {"Body": 2, "Bass": -6, "Middle": 2, "Treble": 3}},
+  {"name": "Electric to Acoustic", "params": {"Body": 10, "Middle": -8, "Treble": 6, "Bass": -2}}
+]}

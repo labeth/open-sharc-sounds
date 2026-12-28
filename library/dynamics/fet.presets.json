@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.dynamics.fet","presets":[
+  {"name": "Snappy Rhythm", "params": {"Attack": 0, "Release": 9, "Ratio": 1, "Input": 6}},
+  {"name": "Over-Compressed", "params": {"Input": 7, "Ratio": 4, "Attack": 6, "Release": 9, "Mix": 60, "Level": 5}},
+  {"name": "Bass Grab", "params": {"Input": 6, "Attack": 2, "Release": 5, "Ratio": 1}},
+  {"name": "Peak Catch", "params": {"Input": 3, "Ratio": 3, "Attack": 9}}
+]}

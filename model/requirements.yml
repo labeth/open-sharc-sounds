@@ -1,0 +1,665 @@
+schemaVersion: 3
+lintRun:
+  id: helixlt-sounds-requirements
+  mode: strict
+  catalogRef: ./catalog.yml
+requirements:
+- id: REQ-SND-001
+  title: Reference blocks
+  text: The sound layer shall provide a reference implementation of every block in f32 and f64 that renders WAV
+    files on a PC.
+  status: verified
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  verificationMethods: &id001
+  - test
+  verificationCriteria: Reference tests against analytic results and published examples per block.
+- id: REQ-SND-002
+  title: NAM and LSTM inference
+  text: The sound layer shall run every NAM WaveNet or LSTM model read from its public file format.
+  status: verified
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - FU-SND-DSP
+  verificationMethods: *id001
+  verificationCriteria: Models we train ourselves render identically in sound-ref and within bounds in sound-dsp.
+- id: REQ-SND-003
+  title: Partitioned convolution
+  text: The sound layer shall convolve cabinet IRs with uniform and non-uniform partitioned convolution.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-REF
+  - FU-SND-DSP
+  verificationMethods: *id001
+  verificationCriteria: Output equals direct convolution within stated error; latency per partition scheme documented.
+- id: REQ-SND-010
+  title: Bit comparison with the reference
+  text: When a SHARC block changes, the sound layer shall compare its simulator output with the reference implementation
+    and report the error against the block's stated bound.
+  status: verified
+  realizes:
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  - FU-SND-BENCH
+  - FLOW-SND-BLOCK-DEVELOPMENT
+  verificationMethods: *id001
+  verificationCriteria: CI runs every block in the simulator and checks the error bound.
+- id: REQ-SND-020
+  title: Measured budgets
+  text: When the developer runs the bench, the sound layer shall measure the cycles per sample, cycles per block and
+    memory of every SHARC block it runs in the simulator.
+  status: verified
+  realizes:
+  - CAP-SND-BUDGET
+  category: functional
+  appliesTo:
+  - FU-SND-BENCH
+  verificationMethods: *id001
+  verificationCriteria: Bench report per block in CI.
+- id: REQ-SND-030
+  title: Convert user content
+  text: When the user converts content, the sound layer shall write a sound pack with the converted model or IR,
+    its manifest and its licence metadata.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - FU-SND-PACK
+  - SM-SND-CONV-ITEM
+  verificationMethods: *id001
+  verificationCriteria: Round-trip tests on our own generated content.
+- id: REQ-SND-031
+  title: Licence required
+  text: If the content lacks licence information, then the sound layer shall refuse the conversion with a message naming
+    the options --licence, --licence-text and --personal-use that supply the licence the item records.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - SM-SND-CONV-ITEM
+  verificationMethods: *id001
+  verificationCriteria: 'Tests: conversion without a licence records the user''s answer, never a default.'
+- id: REQ-SND-032
+  title: No third-party content
+  text: The sound layer shall ship no models, IRs, captures or presets made by others.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22. Narrowed to the content of others by ADR-SND-OWN-LIBRARY.'
+  status: verified
+  realizes:
+  - CAP-SND-PROVENANCE
+  category: constraint
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-CONV
+  - FU-SND-REF
+  - FU-SND-POLICY
+  verificationMethods:
+  - inspection
+  verificationCriteria: Inspection and the content scan before each push.
+- id: REQ-SND-040
+  title: Own editor protocol
+  text: While the unit is connected, the studio shall exchange with the unit only the frames of our own
+    documented editor protocol, docs/editor-protocol.md.
+  status: approved
+  realizes:
+  - CAP-SND-ACCESS
+  category: functional
+  appliesTo:
+  - FU-SND-STUDIO
+  verificationMethods: *id001
+  verificationCriteria: Protocol document and tests against the simulator over USB/IP.
+- id: REQ-SND-050
+  title: GPL-3-compatible code only
+  text: The sound layer shall contain only our own code and imports under GPL-3-compatible licences, each recorded
+    in docs/third-party.md with its notices.
+  status: verified
+  realizes:
+  - CAP-SND-PROVENANCE
+  category: constraint
+  appliesTo:
+  - FU-SND-REF
+  - FU-SND-DSP
+  - FU-SND-BENCH
+  - FU-SND-PACK
+  - FU-SND-CONV
+  - FU-SND-SOUNDC
+  - FU-SND-LIBRARY
+  - FU-SND-GUITAR-MIDI
+  - FU-SND-STUDIO
+  - FU-SND-POLICY
+  verificationMethods:
+  - inspection
+  - test
+  verificationCriteria: cargo-deny licence check in CI; inspection of docs/third-party.md.
+- id: REQ-SND-051
+  title: No vendor or third-party content
+  text: The sound layer shall not contain vendor models, IRs, parameters, names or data, or third-party captures
+    or IRs.
+  status: verified
+  realizes:
+  - CAP-SND-PROVENANCE
+  category: constraint
+  appliesTo:
+  - FU-SND-REF
+  - FU-SND-DSP
+  - FU-SND-BENCH
+  - FU-SND-PACK
+  - FU-SND-CONV
+  - FU-SND-SOUNDC
+  - FU-SND-LIBRARY
+  - FU-SND-GUITAR-MIDI
+  - FU-SND-STUDIO
+  - FU-SND-POLICY
+  verificationMethods:
+  - inspection
+  verificationCriteria: The provenance and content scan is clean before visibility changes.
+- id: REQ-SND-011
+  title: DSP code built with the loop check
+  text: The sound layer shall build all SHARC code with the hardware-loop restriction check enabled.
+  status: verified
+  realizes:
+  - CAP-SND-EXACT
+  category: constraint
+  appliesTo:
+  - FU-SND-DSP
+  - FU-SND-POLICY
+  verificationMethods:
+  - test
+  verificationCriteria: 'The repo-policy test hardware_loop_check_not_disabled finds no unreviewed --no-loop-check
+    or no_loop_check: true.'
+- id: REQ-SND-052
+  title: Generic content names
+  text: The sound layer shall name content, presets and models with generic descriptions, never with product or
+    brand names.
+  status: verified
+  realizes:
+  - CAP-SND-PROVENANCE
+  category: constraint
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-CONV
+  - FU-SND-REF
+  - FU-SND-POLICY
+  verificationMethods:
+  - test
+  - review
+  verificationCriteria: The repo-policy test no_vendor_names finds none of the vendor's names; other brand and product
+    names are checked in review of each content change (ADR-SND-GENERIC-NAMES).
+- id: REQ-SND-033
+  title: Strict third-party import
+  text: When the user imports third-party content, the sound layer shall accept it only under a free GPL-3.0-compatible
+    SPDX licence with author, source URL and the source file's recorded sha256.
+  status: verified
+  realizes:
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-CONV
+  - FLOW-SND-CONV-IMPORT
+  verificationMethods:
+  - test
+  verificationCriteria: 'soundconv''s strict_import test: import refused without a licence, author or source, refused
+    under a non-free or GPL-incompatible licence, and the source sha256 recorded. Importing is user-side: --bundle
+    only writes attribution rows into the user''s own pack and never adds files to this repository.'
+# ---- sound modules (docs/sound-modules.md): one requirement per capability; the areas refine them ----
+- id: REQ-SND-060
+  title: Every sound is a module
+  text: The sound layer shall deliver every sound as a sound module.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  - FU-SND-PACK
+  - FU-SND-LIBRARY
+  - FLOW-SND-MODULE
+  verificationMethods:
+  - test
+  verificationCriteria: The build of library/ writes one valid module file per source.
+- id: REQ-SND-061
+  title: Sounds added and removed over USB
+  text: When the user changes the library of the unit, the studio shall add or remove the sound module without a firmware
+    update.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-STUDIO
+  - FLOW-SND-MODULE
+  verificationMethods:
+  - test
+  verificationCriteria: A test adds, lists and removes a module on the simulated unit over the editor protocol; the firmware partitions
+    are unchanged.
+- id: REQ-SND-062
+  title: No server
+  text: The studio shall run each of its functions on the user's computer.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-STUDIO
+  category: constraint
+  appliesTo:
+  - FU-SND-STUDIO
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: A test builds, plays, exports and imports a sound with the network blocked after the page has loaded.
+- id: REQ-SND-063
+  title: A library in every class
+  text: The sound library shall hold at least one sound of every class of docs/sound-modules.md section 3.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  - FU-SND-GUITAR-MIDI
+  verificationMethods:
+  - test
+  verificationCriteria: A test reads the class of every source in library/ and finds each of the fourteen classes.
+- id: REQ-SND-064
+  title: Untrusted modules checked
+  text: If a sound module fails its checks, then the sound layer shall
+    refuse the sound module.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  - FU-SND-STUDIO
+  verificationMethods:
+  - test
+  verificationCriteria: Tests damage each checked field in turn, and a fuzz target reads random files; none is accepted or crashes the reader.
+- id: REQ-SND-065
+  title: Notes from guitar and bass
+  text: When a guitar string is played, the guitar-to-MIDI module shall send the note as MIDI events.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-GUITAR-MIDI
+  category: functional
+  appliesTo:
+  - FU-SND-GUITAR-MIDI
+  verificationMethods:
+  - test
+  verificationCriteria: The scoring of library/midi/test on synthesised strings; the limits are in REQ-SND-860 and following.
+- id: REQ-SND-066
+  title: One set of limits
+  text: The sound layer shall check every sound module against the limits of crates/soundpack/abi/limits.toml.
+  notes: 'ADR-SND-BUDGET. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: constraint
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  - FU-SND-STUDIO
+  verificationMethods:
+  - test
+  verificationCriteria: Tests of soundc and the studio change a limit in a copy of the file and see the verdict on a sound module change with it.
+- id: REQ-SND-067
+  title: What soundc accepts can be placed
+  text: The module compiler shall refuse a sound module that takes more cycles than the unit can place when the module is the only sound of a preset.
+  notes: 'Contract section 6. The limits per size are sums in crates/soundpack/abi/limits.toml, engine and fixed nodes included. The unit''s part is REQ-FW-285. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: constraint
+  appliesTo:
+  - FU-SND-SOUNDC
+  - FU-SND-STUDIO
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    For normal, large and whole-unit modules, soundc accepts a module exactly at the limit and refuses one cycle more;
+    the studio's check places the module at the limit alone in each part of a preset; the studio's test with the unit's
+    own application loads the same files there. For a whole-unit module each part is at the limit in turn.
+- id: REQ-SND-068
+  title: Cost of an item
+  text: "The sound layer shall give the cycles that a neural model or an impulse response adds to a sound module by the shape of the item."
+  notes: 'Contract section 4. The figures are in crates/soundpack/abi/limits.toml. A model whose shape has no figure has no cost, so that the host refuses it. Impulse responses of all lengths have one figure: the module bounds the work of a block, and the module compiler refuses one that costs more with a response (REQ-SND-071). AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: "soundpack tests the_constants_are_the_numbers_of_the_file and a_model_costs_by_its_shape_whatever_its_weights."
+- id: REQ-SND-069
+  title: Cycles of an item in the report
+  text: "When the module compiler measures a sound module that plays an item of the library, the module compiler shall report the cycles that the item adds to the measurement."
+  notes: 'Contract section 4. For a model it says that they depend on the shape. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_module_that_plays_an_item_says_what_the_item_adds."
+- id: REQ-SND-075
+  title: Convolution on the FIR accelerator
+  text: "The sound library shall give the same output from a convolution on the FIR accelerator as from the sum that defines the convolution."
+  notes: 'The unit runs the accelerator path, a build host the path on the core; a fault of the first showed only when both were compared. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: "library/test/test_accfir.py: both paths against the sum, sample by sample, for numbers of taps one less than, equal to, and one more than whole blocks, partitions and the taps of the modules, with every write outside an array reported."
+- id: REQ-SND-140
+  title: A late output of the FIR accelerator is a short gap
+  text: "If an output of the FIR accelerator is missing when it is due, then the sound library shall fade the part of the convolution that the accelerator computes to silence within the block of that output."
+  notes: 'An output is missing when the accelerator is late with a run or the engine did not take the channel; its buffer then holds old or incomplete sums, which would be heard as a jump. The part on the core plays on, and the tail fades in again with the next output that is there. AI approved: claude-opus-5-6 2026-12-26'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: "library/test/test_accfir.py, with accfir_late_test.c: no to four outputs in a row are missing, because a late run is stopped, because it goes on, or because the channel is not taken, with the taps of the reverb and of the cabinet. The output is the convolution before and after the gap, no step between two samples is larger than 12 % of the peak, every missing output is counted, and nothing of the sound is heard after a reset."
+- id: REQ-SND-071
+  title: Cost of a loaded impulse response
+  text: "If a sound module with the longest impulse responses it plays takes more cycles than without a response plus the listed cycles of each response, then the module compiler shall refuse the sound module."
+  notes: 'Contract section 4. The unit counts the cycles without a response and one figure for each control that takes a response. A module that convolves in its own code may cost more; one with a voice of its own may cost less with a response. An experimental module gets a warning. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_response_may_cost_no_more_than_the_unit_counts: dearer with a response, dearer without."
+- id: REQ-SND-070
+  title: Samples of an impulse response that a module plays
+  text: "Where a sound module declares helix_ir_samples, the module compiler shall write the declared number of samples into the header of the sound module."
+  notes: 'Contract sections 2 and 4. The unit and the studio show how much of a response is used. A number outside 1 to 144 000 is refused, and one in a module without a control for an impulse response. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test the_samples_a_module_plays_are_in_its_header; soundpack test the_header_holds_the_samples_of_a_response."
+- id: REQ-SND-081
+  title: Limits of the tests are those of the model
+  text: "If a test holds a limit that differs from the number in its requirement, then the repository policy check shall fail with the name of the limit and both numbers."
+  notes: 'A limit moves by a decision first, and only then in the test (ADR-SND-SOUND-COST). The check covers the requirements that state their limits in the form that scripts/limits_check.py describes. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: constraint
+  appliesTo:
+  - FU-SND-POLICY
+  verificationMethods:
+  - test
+  verificationCriteria: "scripts/test_limits_check.py: a number changed on either side, an end of a range, a class or a constant that one side lacks, a sound with a limit of its own that no requirement has, and a sound that plans with other cycles than a module of its size and class may take. scripts/lint.sh limits runs these tests and the check itself."
+- id: REQ-SND-089
+  title: A complete run belongs to one commit
+  text: "If a complete run could test something else than its commit, then the repository policy check shall fail with the reason."
+  notes: 'The checkout may hold changes at the start or the end of the run, or the build directory may be that of another commit or checkout; the same holds for the repositories beside it, whose crates are built too. With one build directory for two checkouts, cargo 1.94 ran the code of the first for the tests of the second (seen on 2026-12-23). AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: constraint
+  appliesTo:
+  - FU-SND-POLICY
+  verificationMethods:
+  - test
+  verificationCriteria: "scripts/test_clean_run.py: on small repositories, each reason once, for the checkout and for a neighbour, and a run that passes; the crate of a second checkout with older files, which one build directory for both takes for the first."
+- id: REQ-SND-129
+  title: A complete run leans on fixed commits
+  text: "If a repository beside the checkout can move during the run, then the repository policy check shall fail with the reason."
+  notes: 'On 2026-12-24 the simulator''s working checkout moved while links of other areas led to it. A link has to lead to a detached commit or to main, also a link beside the real place of a linked repository; the log names every commit at the start and at the end. AI approved: claude-opus-5-6 2026-12-24'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: constraint
+  appliesTo:
+  - FU-SND-POLICY
+  verificationMethods:
+  - test
+  verificationCriteria: "scripts/test_clean_run.py: a link to a checkout on a branch, and one behind a link, each refused; a commit behind a link that moves during the run; the names and commits at both ends; a neighbour that is no link may have a branch."
+- id: REQ-SND-128
+  title: The history begins at one known commit
+  text: "If a commit comes from another history, then the repository policy check shall fail with the reason."
+  notes: 'Nobody shall go on with data of another history. The hooks of a checkout are missing in a new clone, and none runs for a rebase; this
+    check runs before each complete run, from the day on which scripts/first-commit names the new beginning. AI approved: claude-opus-5-6 2026-12-24'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: constraint
+  appliesTo:
+  - FU-SND-POLICY
+  verificationMethods:
+  - test
+  verificationCriteria: "scripts/test_clean_run.py: a history of its own, a neighbour on another one, an old history that is merged in, and a commit with another address of its author or its committer."
+- id: REQ-SND-082
+  title: A complete chain fits the unit
+  text: "The sound library shall fit a chain of a gate, a compressor, two drives, an amplifier, a cabinet, an equaliser, a modulation effect, a delay and a reverb, each the dearest of its class, into 90 % of the time of both DSPs, and likewise a chain of the chord shifter, an amplifier, a cabinet, a delay and a reverb."
+  notes: 'The condition of ADR-SND-SOUND-COST. Placed by hand on 2026-12-23 with the guitar sounds of that day: 61.8 and 59.4 % of a block; with the chord shifter 85.7 and 69.5 %, once the host followed ADR-SND-MONO-INPUT (112 % of the time for sounds before). With the amplifier set to stereo a chain of a modulation effect, amplifier, cabinet, delay and reverb takes 62.8 and 54.3 %; behind the chord shifter it is refused. The status follows the first run of the test in the weekly mode. A sound that can play an impulse response counts with one. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: performance
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: "library/test/complete.py takes the dearest sounds by the cost that soundc measured and places them with ohfw-xtask fits, the code of the unit's host, which also counts code and memory and the engine under stress. Runs with LIBRARY_SHARC=1."
+- id: REQ-SND-084
+  title: Unfinished sounds are marked
+  text: "When a source declares its sound unfinished, the module compiler shall mark the sound module as unfinished and check it like any other sound module."
+  notes: 'Contract sections 2 and 6 (docs/sound-modules.md): bit 3 of flags, by declare helix_unfinished "1". Unfinished means that the sound passed every check and does not reach its goals yet. Experimental, bit 0, is another mark and comes only from the build option: the module was built without one of the checks. The description of an unfinished sound says what does not work; without a description soundc refuses the declaration. The first such sound is guitar to MIDI (ADR-SND-MIDI-PROOF-SET). The studio and the unit show each mark by its own name. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "Tests of soundc: an unfinished sound over a limit is refused; the declaration without a description is refused; it sets bit 3 and not bit 0; with the build option both marks are set. A test of soundpack reads a module with bit 3."
+- id: REQ-SND-085
+  title: Stack of a sound module
+  text: "If a sound module can use more stack than the limit, then the module compiler shall refuse the module."
+  notes: 'Contract section 6 (docs/sound-modules.md); the limit is stack_words in crates/soundpack/abi/limits.toml: the stack, less what the engine itself needs at most with nested interrupts, less a reserve of 256 words. Recursion and a call through an unknown pointer cannot be followed. Found on 2026-12-23: a local array of 3 000 words was accepted, although the stack has 2 048 words and the state of the sounds lies directly under it. REQ-FW-320 is the part of the engine, also for files that another program built. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: constraint
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "Tests of soundc: a module with exactly stack_words is built and one with a word more is refused, imports included; recursion is refused; the message names the function that uses the most."
+- id: REQ-SND-086
+  title: Data of others is read only
+  text: "If a sound module can write to data that it only reads, then the module compiler shall refuse the module."
+  notes: 'The input signals and the transport of the engine belong to others: another sound reads the same signal afterwards, and the transport sets the tempo of all sounds. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: constraint
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "Tests of soundc: a write to in[0] and one to g_tp are refused, reading both is accepted."
+
+- id: REQ-SND-097
+  title: No sound is as loud as a fault
+  text: "The sound library shall stay below the levels at which the unit cuts the output or switches a sound off as faulty, with every control where it is loudest."
+  notes: 'The levels are limits.toml [guard]: 221 dB above full scale for the mix, 206 dB for one sound. The chain that counts is three boosts or drives, an amplifier and a cabinet, each at its loudest: 185 dB, and 20 dB of room are kept. The mix has 15 dB more, 12 for the level of a part and 3 for a second part as loud. Longer chains are possible and can reach more: every further equaliser adds up to 53 dB. AI approved: claude-opus-5-6 2026-12-23 (AI decides).'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: constraint
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: "library/test/loudest.py plays a chord at full scale through the loudest chain of five sounds and through every sound alone, each control tried at both ends: the chain stays 20 dB below the level at which a sound is bypassed, and that level 15 dB below the one that cuts the mix."
+- id: REQ-SND-130
+  title: External memory that is refused
+  text: "The module compiler shall give a sound from Faust a start that fails without any one of the external memories that the sound requests."
+  notes: 'A sound whose start failed is no node of the graph: the engine calls none of its functions (REQ-FW-202 of the firmware, tested there with a sound that fails). So no function of the sound works with memory that it did not get, and the check of the pointers in compute, which the proof of the memory accesses needs, may simply return. AI approved: Claude Opus 5.6 2026-12-23 (AI decides).'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "A test of soundc starts a sound with a table and two delays in external memory, and refuses each of the three requests in turn: the start fails each time, and succeeds when none is refused."
+
+- id: REQ-SND-098
+  title: Voices in the options of Faust
+  text: "The module compiler shall build a Faust program that declares its number of voices in its options into the same instrument as one that declares this number in a line of its own."
+  notes: 'The usual form on the web is declare options "[midi:on][nvoices:8]"; and such a synth was built without voices, so that no key played it. The studio reads the number in the same way. AI approved: claude-opus-5-6 2026-12-24 (AI decides).'
+  status: approved
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  - FU-SND-STUDIO
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc web test voices_in_the_options_are_those_of_the_own_line: both forms give the same image, another number another one. test/polyphony.test.ts of the studio plays the same program."
+
+- id: REQ-SND-099
+  title: What the unit does otherwise is said
+  text: "The module compiler shall name in a message of the build each option, number of voices and MIDI metadata of a Faust program that the unit does not follow as declared."
+  notes: 'Section 4 of docs/sound-modules.md lists the cases. A program from elsewhere is not to be silent or to play otherwise without a word. AI approved: claude-opus-5-6 2026-12-24 (AI decides).'
+  status: approved
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  - FU-SND-STUDIO
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc unit tests what_the_unit_does_otherwise_is_told and what_no_note_and_no_wheel_moves_is_told; test/polyphony.test.ts of the studio."
+
+- id: REQ-SND-131
+  title: Names of controls in groups
+  text: "The module compiler shall give each parameter of a sound a name of its own: the label of its control, with the names of the control's groups in front where the label stands in several groups."
+  notes: 'Faust makes one control for each group that a slider stands in, and names it in the same way (computeShortNames in architecture/faust/gui/PathBuilder.h). Presets, knobs and MIDI maps know a control by its name. A label that stands once keeps its name, so the names of a sound change only when its own source does. The studio follows the same rule. AI approved: claude-opus-5-6 2026-12-24 (AI decides).'
+  status: approved
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  - FU-SND-STUDIO
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc tests a_label_in_several_groups_gets_their_names and controls_of_the_same_name_in_two_groups_are_two; test/polyphony.test.ts of the studio with the same cases and the same program."
+
+- id: REQ-SND-092
+  title: The cost of a changed control
+  text: "The module compiler shall give the writing of a control of a sound from Faust a cost that does not depend on the number of controls of the sound."
+  notes: 'The engine writes every smoothed control in each block of a ramp, so a search for the place of a control costs with the square of their number: a chain of comparisons made the brush kit with its 39 controls 6.9 % dearer. The place comes from a constant table, whose values the check of the memory accesses (REQ-SND-074) knows. AI approved: Claude Opus 5.6 2026-12-23 (AI decides).'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: performance
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "A test of soundc writes each control of a sound that has 40, the most it may have: every one reaches its own place, and the first and the last take the same number of cycles."
+
+- id: REQ-SND-091
+  title: Code that stops the DSP
+  text: "If the code of a sound module can stop the DSP, then the module compiler shall refuse the module."
+  notes: 'Code can stop the DSP if it holds an idle instruction or an instruction from which no return can be reached: all sound of the DSP would end there for good. The measurement of the cycles finds only the ways that it takes; this check reads all of the code, so it also finds a loop behind a condition that is never true in the measurement. It follows the jumps, so that a loop in several pieces or with branches inside it is found too. A loop that waits for a value has a branch that leads out of it, and is allowed. AI approved: Claude Opus 5.6 2026-12-23 (AI decides).'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: constraint
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "Tests of soundc: an idle instruction, an empty loop, loops with a store, a load, a call or a branch in them and a loop in two pieces are refused with the name of the source; loops that a value can end are accepted."
+
+- id: REQ-SND-115
+  title: Code that reads behind a ring buffer
+  text: "If the code of a sound module can access memory with an offset from an index register while that is circular, then the module compiler shall refuse the module."
+  notes: 'Such an address does not go back to the start of the buffer. The compiler of the releases v0.1.0 to v0.3.2, and the one that builds the sounds until its next release, can make it from a correct source (its known problem 24): the word behind the buffer is read in place of the first one. A register is circular only from where it gets its length to where that is 0 again: reverb/irverb.c uses the same one with an offset elsewhere, and was refused for it on 2026-12-25. Drafted by an AI agent on 2026-12-25.'
+  status: proposed
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: constraint
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "Tests of soundc: loads and stores with an offset or an M register before the index register are refused with the instruction in the message, also in an instruction with other operations; steps after the access, and offsets from other registers, and from the same one on ways where its length is 0, are accepted. The code that release v0.3.2 makes of the program of the known problem is refused. That program is refused, or compiled without such an access."
+
+- id: REQ-SND-087
+  title: Two tables of a C module agree
+  text: "If the parameter table of a C module differs from its description, then the module compiler shall refuse the module."
+  notes: 'A sound in C has its ranges twice: the engine limits a value by the table in the C source, the studio and the screen of the unit use the .ui.json. With a smaller range in C a knob stops acting partway. Found on 2026-12-23 by a breakage in cab/ircab that no test noticed. soundc does not write the table itself, so that a module stays a complete C file. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: constraint
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "Tests of soundc: a difference in min, in max, in the default and in a flag that has a counterpart in the .ui.json is refused each, with the control, the field and both values in the message; equal tables are accepted."
+- id: REQ-SND-088
+  title: Sound that does not end
+  text: "If a function of a sound module runs longer than its limit, then the module compiler shall refuse the module."
+  notes: 'The limit is return_cycles in crates/soundpack/abi/limits.toml, 45 000 000 simulated cycles, a tenth of a second on the unit. It counts simulated cycles and not seconds, so that a busy computer gives the same verdict. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: constraint
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "Tests of soundc: init, param, process, event and idle without an end are refused with the name of the sound in the message; one that ends at 98 % of the limit is accepted."

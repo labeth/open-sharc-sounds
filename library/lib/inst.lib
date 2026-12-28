@@ -1,0 +1,345 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Building blocks of the instruments: voice controls, envelopes, band-limited oscillators,
+// filters, FM, strings, modes, drum voices, ensemble effects. Own code after published methods:
+//   polyBLEP    V. Valimaki, J. Pekonen, J. Nam, "Perceptually informed synthesis of bandlimited
+//               classical waveforms using integrated polynomial interpolation", JASA 131(1), 2012
+//               (the 4-point B-spline residual)
+//   filters     V. Zavalishin, "The art of VA filter design", rev. 2.1.2, 2018; A. Simper, "Linear
+//               trapezoidal state variable filter", 2013
+//   FM          J. Chowning, JAES 21(7), 1973; feedback FM: N. Tomisawa, US 4249447 (expired)
+//   PD          phase distortion as in expired US 4658691
+//   strings     K. Karplus, A. Strong, CMJ 7(2), 1983; D. Jaffe, J. O. Smith, CMJ 7(2), 1983;
+//               J. O. Smith, "Physical audio signal processing"
+//   pianos      F. Pfeifle, S. Bader, "Real-time finite difference physical models of musical
+//               instruments: tone production of the electromechanical pianos", 2014-2016 (the
+//               pickup, not the tine, makes most of the overtones); N. Fletcher, T. Rossing, "The
+//               physics of musical instruments" (bars, plates, membranes, bells, strings)
+//   drums       G. Reid, "Synth secrets", Sound on Sound, 1999-2004; K. Werner, J. Abel, J. Smith,
+//               DAFx-14 (bridged-T bass drum behaviour)
+// Filters with a c in their name (lp1c, svfc) take coefficients at the control rate, for cutoffs that
+// move; the fixed ones come from base.lib.
+declare name "inst.lib";
+declare license "GPL-3.0-or-later";
+
+import("base.lib");
+
+// ---- small things ----
+take1(i, l) = l : (drop(i), _, drop(outputs(l) - i - 1));   // element i of a list, from 0
+semi(x) = exp(x * 0.0577622650466621);                 // semitones to a ratio
+cent(x) = exp(x * 0.000577622650466621);
+frac(x) = x - floor(x);
+hold(t, x) = (\(s).(select2(t > 0, s, x))) ~ _;        // x when t, else the last one
+noise = (+(12345) ~ *(1103515245)) : *(4.656612875e-10);
+// one pole: coefficient for a time constant in seconds, and the smoother
+pole(t) = 1 - exp(0 - 1 / (FS * max(t, 1e-5)));
+slew(t, x) = x : (\(y, u).(y + (u - y) * max(first, pole(t)))) ~ _;
+first = 1 - 1';                                        // 1 in the first sample: what follows something begins there
+
+// ---- control rate: Faust computes `held` only in the samples where the tick falls. What depends on
+// knobs, freq or gain alone is computed once per block already and needs no `held`; what depends on
+// `pitch`, an envelope or an LFO does. ----
+CTL = 16;
+tick = (+(1) ~ &(CTL - 1)) == 1;
+held(x) = hold(tick, x);                               // steps every 16 samples
+// Steps of the control rate as a phase, and a sine from it
+cphase(f) = (\(p).(select2(tick, p, frac(p + f * (CTL / FS))))) ~ _;
+lfo(f) = held(cosc(cphase(f)));
+ramp(x) = (\(y).(y + held((x - y) * (1.0 / CTL)))) ~ _;  // straight lines between them
+
+// ---- the voice: soundc's polyphony names ----
+freq = nentry("freq[unit:Hz]", 440, 8, 12600, 0.002);
+gain = nentry("gain", 0.7, 0, 1, 0.001);
+gate = button("gate");
+bend = nentry("bend[unit:semitones]", 0, -48, 48, 0.001);
+// The wheel and the pressure on the keys do the same; the pedal is the player's volume. Neither has a knob.
+mod = max(nentry("mod", 0, 0, 1, 0.001), nentry("Pressure[hidden:1][midi:ctrl 128]", 0, 0, 1, 0.001));
+pedal = nentry("Pedal[hidden:1][midi:ctrl 11]", 1, 0, 1, 0.001);
+
+on = gate > 0.5;
+strike = on > on';                                     // one sample at a note on
+// Another note on this voice. What rings by itself, a string or a bar, begins it at rest: the old note would go on at
+// the new pitch, however soft the new one is. `age` counts the samples from there.
+taken = strike & (freq != freq');
+age = (\(n).(select2(taken, min(n + 1, 65536), 0))) ~ _;
+// Level by velocity, `range` dB between the softest and the hardest. A stroke makes it jump: see `joined`
+vdb(range) = db((gain - 1) * range);
+key = log(freq / 261.6256) * 1.442695041;              // octaves from middle C
+// Pitch in Hz with bend and mod wheel vibrato (up to 45 cents), after `glide` seconds.
+vib = 1 + mod * 0.026 * lfo(5.6);
+pitch = held(freq * semi(bend) * vib);
+pitchg(glide) = held(slide(glide, freq) * semi(bend) * vib);
+// The same, but only to a tied note, which begins without a stroke; any other one is at its pitch at once
+pitchtied(glide) = held(((\(y).(select2(strike, y + (freq - y) * pole(0.2 * glide), freq))) ~ _) * semi(bend) * vib);
+slide(t, x) = slew(0.2 * t, x);                        // there, but for 0.7 % of the way, after t seconds
+// A place in the stereo picture from the key: low left, high right (width 0..1), reached in some ms.
+place(width, x) = x * side(0 - 1), x * side(1) with {
+    side(q) = slew(0.003, sqrt(0.5 + q * clamp(-0.45, 0.45, key * 0.16 * width)));
+};
+// The wave without a step where a stroke changes a voice that still sounds: velocity, key and pitch jump
+// there. What the wave jumps by, seen from where it was going, is added to it and fades in 5 ms, softly
+// at both ends (two equal poles). A voice that is silent begins as its note does. It costs 600 to 2200 cycles
+// for each voice: only for a sound that clicks without it in the tests.
+joined(x) = x : (step ~ (_, _, _, _)) : (_, !, !, !) with {
+    step(y1, y2, gap1, gap2, u) = u + gap, y1, gap, select2(strike, gap1, gap) with {
+        gap = select2(strike, 1.96 * gap1 - 0.9604 * gap2, (2 * y1 - y2 - u) * (abs(y1) + abs(y2) > 0.0001));
+    };
+};
+// For a voice of oscillators that run on, `joined` is no help: high partials bend more within a sample than it can
+// foresee. There it is enough that nothing jumps: `eased` leads x to its new value in some ms while the envelope e
+// still sounds, and is there at once on a silent voice.
+eased(e, x) = (\(y).(select2(e' > 0.001, x, y + (x - y) * pole(0.003)))) ~ _;
+pan(p, x) = x * sqrt(0.5 - 0.5 * p), x * sqrt(0.5 + 0.5 * p);
+
+// Semitones that velocity adds to a filter: 0 at 0.8, `range` between the softest and the hardest.
+vtone(range) = range * (gain - 0.8);
+
+// ---- controls that most instruments share; page 1 is the group Tone, whose knob 6 is the level ----
+level = hgroup("[01]Tone", hslider("[06]Level[style:knob][unit:dB][tooltip:Output level]", 0, -24, 12, 0.5)) : db : loud;
+// A gain as the pedal leaves it (it falls by 12 dB to its middle), without steps
+loud(x) = slew(0.0015, x * sq(pedal));
+// Attack, decay, release in seconds, sustain 0..1; the arguments are the defaults in ms and 0..10
+envelope(a, d, s, r) = hgroup("[07]Envelope", (
+    hslider("[01]Attack[style:knob][unit:ms][scale:log][tooltip:Time to full level]", a, 1, 5000, 1) / 1000,
+    hslider("[02]Decay[style:knob][unit:ms][scale:log][tooltip:Time to the sustain level]", d, 10, 15000, 1) / 1000,
+    hslider("[03]Sustain[style:knob][tooltip:Level while the key is held]", s, 0, 10, 0.1) / 10,
+    hslider("[04]Release[style:knob][unit:ms][scale:log][tooltip:Time to silence after the key]", r, 10, 8000, 1) / 1000));
+
+// ---- envelopes: they go on from where they are, so a retrigger or a stolen voice never clicks ----
+// Attack, decay, release in seconds (to -60 dB for decay and release), sustain 0..1.
+adsr(a, d, s, r, g) = (step ~ (_, _)) : (!, _) with {
+    ka = 1 - exp(0 - 1.4663 / (FS * max(a, 0.0005)));  // towards 1.3, so that 1 is reached in time
+    down = pole(0.145 * select2(on, r, d));             // 6.9 time constants are 60 dB
+    on = g > 0.5;
+    step(rising, e) = select2(e1 < 1, 0, now), e1 with {
+        now = select2(on > on', rising, 1) * on;
+        e1 = e + select2(now, down, ka) * (select2(now, on * s, 1.3) - e);
+    };
+};
+ar(a, r, g) = adsr(a, 1, 1, r, g);
+// Decay from the note on (t60 seconds) that falls faster (r) once the key is up; attack 0.7 ms.
+fall(d, r, g) = adsr(0.0007, d, 0, min(d, r), g);        // a damper never makes it longer
+// Struck: a trigger t (any level > 0, one sample) raises it to that level; t60 in seconds. A stroke softer
+// than what still sounds changes nothing: it would cut the sound off.
+decay(t60, t) = (\(e).(max(e * k, t))) ~ _ with { k = loss(t60); };
+
+// The same for a t60 that changes
+decayto(t60, t) = (\(e).(max(e * k, t))) ~ _ with { k = held(loss(t60)); };
+
+// ---- phases and sines ----
+phase(dt) = (+(dt) : frac) ~ _;                        // 0..1
+phase_at(start, dt) = phase(dt + start * first);    // from another place at the very first note
+// The samples, up to four periods, by which a voice is ahead at its very first note. All its oscillators are, so it
+// sounds the same; but the waves of a first chord do not begin together and add up.
+ahead = 4 * frac(5.3 * abs(key)) * FS / freq;
+phase0(t, dt) = (\(p).(select2(t > 0, frac(p + dt), 0))) ~ _;     // restarts on t
+// Cosine of 2 pi p for a phase p in 0..1, error under 6e-7
+cosc(p) = y * (6.28316395 + z * (-41.33713 + z * (81.3403718 - z * 70.9897796))) with {
+    y = abs(p - 0.5) - 0.25;
+    z = y * y;
+};
+sinw(x) = cosc(frac(x - 0.25));                        // sine of any x, in turns
+osc(f) = cosc(phase(f / FS));
+osc0(t, f) = sinw(phase0(t, f / FS));                  // from zero at t
+
+// ---- band-limited oscillators, all from a phase p, its step dt and rdt = 1 / dt ----
+// The residual of a unit step (blep) and of a unit corner (blamp) smoothed by a cubic B-spline, as
+// truncated powers; d >= 0 in samples from the event.
+blep(d) = (sq(sq(max(0, 2 - d))) - 4 * sq(sq(max(0, 1 - d)))) * 0.0416666667;
+blamp(d) = (pow5(max(0, 2 - d)) - 4 * pow5(max(0, 1 - d))) * 0.00833333333 with { pow5(x) = x * sq(sq(x)); };
+saw_at(p, rdt) = q + q + select2(q < 0, 0 - b, b) with {
+    q = p - 0.5;
+    b = 2 * blep((0.5 - abs(q)) * rdt);
+};
+trip(p, dt, rdt) = 1 - 4 * q + 8 * dt * (blamp((0.5 - q) * rdt) - blamp(q * rdt)) with { q = abs(p - 0.5); };
+
+// A saw at `ratio` (>= 1) times the pitch that starts again with every period of the phase p
+syncp(p, rdt, ratio) = 2 * in - 1 - 2 * rest * edge(p, 1) + 2 * inner with {
+    x = ratio * p;
+    in = x - floor(x);
+    rest = ratio - floor(ratio) + (ratio == floor(ratio));  // where the saw is when it is cut
+    k = floor(x + 0.5);                                 // the nearest reset of the saw itself
+    inner = 0 - (k > 0) * (k < ratio) * drop((x - k) * rdt / ratio);
+    edge(q, w) = drop(select2(q < 0.5, q - w, q) * rdt);
+    // Residual of a falling unit step at d samples after it
+    drop(d) = select2(d < 0, 0 - blep(abs(d)), blep(abs(d)));
+};
+
+saw(f) = saw_from(0, f);
+saw_from(start, f) = saw_at(phase_at(start + dt * ahead, dt), held(FS / f)) with { dt = held(f / FS); };
+tri(f) = trip(phase_at(dt * ahead, dt), dt, held(FS / f)) with { dt = held(f / FS); };
+// Saw, or pulse of width w when `wave` is 1. The difference of two saws has no constant part at any width: an envelope
+// would make a thump of it, and a filter that saturates would lean to one side.
+vco(wave, w, f) = saw_at(p, rdt) - wave * saw_at(frac(p + 1 - w), rdt) with {
+    dt = held(f / FS);
+    p = phase_at(dt * ahead, dt);
+    rdt = held(FS / f);
+};
+
+// ---- shapers ----
+// tanh by a rational function (error under 2.4 %), limited at +-3
+sat(x) = c * (27 + c * c) / (27 + 9 * c * c) with { c = clamp(-3, 3, x); };
+soft(x) = c * (1.5 - 0.5 * c * c) with { c = clamp(-1, 1, x); };
+
+// ---- FM and formants ----
+// Sine at ratio r of the pitch f, bent by m turns of phase modulation
+op(f, r, m) = sinw(phase(held(f * r / FS)) + m);
+// Sine with feedback fb (0..0.25 turns), averaged over two samples as the classic chips do
+opfb(f, r, fb) = (\(y1, y2).(sinw(p + fb * 0.5 * (y1 + y2)), y1)) ~ (_, _) : (_, !) with { p = phase(held(f * r / FS)); };
+// Modulation depth that shrinks where sidebands would pass 18 kHz: carrier f, modulator step r
+index(f, r, m) = held(min(m, max(0, (18000 / (f * r) - 2) * 0.08)));
+// A formant at fc for a pitch f with phase p: the window w times two neighbouring harmonics, so it
+// is harmonic and band-limited at any fc. Its place moves only when p starts again, where every
+// harmonic is at its peak: no step is heard. `w` has to be smooth.
+harmonic(f, fc, p) = hold(p < p', held(min(fc, 15000) / f));
+formant(f, fc, p, w) = w * mix(cosc(frac(n * p)), cosc(frac((n + 1) * p)), r - n) with { r = harmonic(f, fc, p); n = floor(r); };
+
+// ---- filters ----
+// tan(pi f / fs) by a rational function: 0.1 % at 10 kHz, usable to 17 kHz
+warp(f) = w * (15 - z) / (15 - 6 * z) with { w = min(1.12, f * (PI / FS)); z = w * w; };
+gain1(f) = g / (1 + g) with { g = warp(f); };
+lp1c(f, x) = x : ((\(s, u).(y + v, y with { v = (u - s) * G; y = v + s; })) ~ _) : (!, _) with { G = held(gain1(f)); };
+hp1c(f, x) = x - lp1c(f, x);
+// State variable filter; q is 1/Q (2 = none, 0.05 = near oscillation): low, band, high
+svfc(f, q, x) = x : ((step ~ (_, _)) : (!, !, _, _, _)) with {
+    gh = held(warp(f));
+    qh = held(q);
+    g = ramp(gh);
+    a1 = ramp(1 / (1 + gh * (gh + qh)));
+    step(s1, s2, u) = 2 * v1 - s1, 2 * v2 - s2, v2, v1, u - qh * v1 - v2 with {
+        v1 = a1 * (s1 + g * (u - s2));
+        v2 = s2 + g * v1;
+    };
+};
+lp2(f, q, x) = svfc(f, q, x) : (_, !, !);
+bp2(f, q, x) = svfc(f, q, x) : (!, *(q), !);            // 0 dB at the centre
+hp2(f, q, x) = svfc(f, q, x) : (!, !, _);
+// Four poles with resonance r 0..1.1 (1 = the edge of oscillation), saturating at the input. The
+// one-sample solution is linear, the loop is closed through sat().
+ladder(f, r, x) = x : ((step ~ si4) : (!, !, !, !, _)) with {
+    si4 = _, _, _, _;
+    now = held(gain1(f));
+    G = ramp(now);
+    k = held(4 * r);
+    den = ramp(1 / (1 + k * sq(sq(now))));
+    step(s1, s2, s3, s4, u) = 2 * y1 - s1, 2 * y2 - s2, 2 * y3 - s3, 2 * y4 - s4, y4 with {
+        b = 1 - G;
+        sum4 = b * (s4 + G * (s3 + G * (s2 + G * s1)));
+        in = sat((u * (1 + 0.5 * k) - k * sum4) * den);
+        y1 = G * in + b * s1;
+        y2 = G * y1 + b * s2;
+        y3 = G * y2 + b * s3;
+        y4 = G * y3 + b * s4;
+    };
+};
+
+// ---- resonators ----
+// What a string struck or plucked at the fraction `spot` of its length gives, from its loop y
+// The place is whole samples, and is one exactly on some keys (48 on A2 for 0.11), where a PC and the unit come out a
+// hair beside it: 0.005 keeps it off the border.
+comb(n, f, spot, y) = y - since(d, at(n, d, y)) with { d = held(FS / f * spot + 0.005); };
+since(d, x) = x * (age >= int(d));                      // what was played d samples ago, if by this note
+// A mallet: a pulse of `ms` milliseconds and unit area at each note on; short is bright. A bar throws it back within
+// one swing: a pulse of two swings has nothing at the note's pitch.
+mallet(ms) = (1 - cosc(left)) * held(inc) with {
+    inc = max(freq / FS, 1 / (0.001 * FS * max(0.05, ms)));
+    left = (\(c).(select2(strike, max(0, c - inc), 1))) ~ _;
+};
+// The same pulse less its copy d samples later: a string struck at the fraction d f / FS of its
+// length. It does before a `string` what `comb` does after it, without a delay line.
+struck(ms, d) = pulse(t) - pulse(t - d) with {
+    inc = 1 / (0.001 * FS * max(0.05, ms));
+    t = 65536 - ((\(c).(select2(strike, max(0, c - 1), 65536))) ~ _);     // at rest it is long past
+    pulse(u) = (1 - cosc(in01(u * held(inc)))) * held(inc);
+    in01(u) = max(0, min(0.9999999, u));
+};
+// A struck mode: rings at f for t60 seconds after an input; gain 1 for an impulse. It turns a vector,
+// so a voice that takes another pitch while it sounds keeps its level.
+ring(f, t60, x) = partial(f, fading(t60), x);
+// The same by its fading, for many modes of one body: a factor in place of a division for each
+partial(f, fade, x) = turned(faded(fade) * turn_cos(w), faded(fade) * turn_sin(w), x) with { w = step(f); };
+// The same for a pitch that moves
+// and that is at rest when another note takes the voice
+ringc(f, t60, x) = turned(rest * held(r * turn_cos(w)), rest * held(r * turn_sin(w)), x) with { r = faded(fading(t60)); w = step(f); rest = 1 - taken; };
+turned(c, s, x) = x : (\(a, b, u).(c * a - s * b + u, s * a + c * b)) ~ (_, _) : (!, _);
+step(f) = 2 * PI / FS * min(f, 0.46 * FS);
+// Cosine and sine of a step up to 2.9: least squares on Chebyshev points; 0.001 cent, a radius true to 2e-7. The
+// functions of the library take four times as long, and one knob of a kit moves many modes.
+turn_cos(w) = 1 - z * (0.499999849 - z * (0.041665764 - z * (0.001388023493 - z * (2.450970177e-5 - z * 2.348701604e-7)))) with { z = w * w; };
+turn_sin(w) = w * (0.9999999757 - z * (0.1666664574 - z * (0.008333041571 - z * (0.0001982635237 - z * (2.721078007e-6 - z * 2.12938776e-8))))) with { z = w * w; };
+// What is left after one sample of a fall of 60 dB in t60 seconds: a series, as its exponent is small
+loss(t60) = faded(fading(t60));
+faded(fade) = 1 - x * (1 - x * 0.5 * (1 - x * 0.33333333)) with { x = min(1, fade); };    // min: or Faust divides three times
+fading(t60) = 6.9078 / (FS * max(0.001, t60));
+// A delay of d samples (>= 2) in a line of at most n (power of two), cubic interpolation. The four
+// points come from one read and its own past: long lines lie in slow memory. d may only glide.
+tap(n, d, x) = u * f * (f - 1) * (f - 2) * -0.1666666667 + u' * (f + 1) * (f - 1) * (f - 2) * 0.5
+    + u'' * (f + 1) * f * (f - 2) * -0.5 + u''' * (f + 1) * f * (f - 1) * 0.1666666667 with {
+    f = d - int(d);
+    u = since(d, at(n, int(d) - 1, x));                 // x is a sample late in the loop of a `string`
+};
+at(n, d, x) = x@(int(clamp(0, n - 1, d)));
+// A plucked or struck string: line n long, pitch f, t60 seconds at the fundamental, bright 0..1
+// (the loop's treble loss), input x. The loss filter's delay is taken off the line, so it is in tune.
+// The output is the line's own input: a `comb` behind it needs no memory.
+string(n, f, t60, bright, x) = (line : +(x)) ~ _ with {
+    b = 0.5 * (1 - bright) + 0.002;                    // y = (1 - b) x + b x'
+    w = 2 * PI * f / FS;
+    // Phase delay and loss of that filter as series in w, within 0.1 cent and 0.1 dB up to 4 kHz
+    delay = b * (1 - w * w * (1 - b) * (1 - 2 * b) * 0.1666667);
+    m = b * (1 - b) * w * w * (0.5 - w * w * 0.0416667);
+    g = held(min(0.99999, exp(0 - 6.9078 / (f * max(0.01, t60))) * (1 + m + 1.5 * m * m)));
+    d = held(max(2, FS / f - delay - 1));
+    // `since` once more: at a stroke the past of `tap` and of the filter is still that of the old note
+    line(y) = since(d, tap(n, d, y) : (\(u).(((1 - b) * u + b * u') * g)));
+};
+
+bottom = 24;                                           // Hz that a line of 2048 samples can hold: two semitones under A0
+// Time to silence of a string or bar: `t` while the key is held, afterwards that of its damper unless `t` is shorter
+ringing(t, damp) = select2(on, min(damp, t), t);
+// Overtones over 17 kHz are left out: they would come back as wrong notes
+high(f) = f < 17000;
+
+// ---- stereo effects, once after the voices ----
+// A soundboard: it answers a pluck with many modes at once, so the corner of the string comes out spread
+// over some milliseconds, at the same level at every frequency. Each side has its own, which
+// drift apart from 2 kHz up: under that their sum in mono would lose whole notes.
+board(l, r) = (l : pass(0.6, 113) : pass(0.6, 37) : pass(0.55, 241)), (r : pass(0.6, 115) : pass(0.6, 38) : pass(0.55, 239)) with {
+    pass(g, n) = (+ <: @(n - 1), *(g)) ~ *(0 - g) : mem, _ : +;
+};
+// Ensemble: two modulated lines per side; depth in ms.
+ensemble(rate, depth, wet, l, r) = l * dry + wet * v(0), r * dry + wet * v(0.25) with {
+    dry = 1 - 0.35 * wet;
+    m = 0.5 * (l + r);
+    p = phase(rate / FS);
+    v(o) = 0.6 * (t(o) - t(o + 0.5));
+    t(o) = line(m, 48 * (6 + depth * (1 + sinw(p + o))));
+};
+line(x, d) = x@(i) + (d - i) * (x@(i + 1) - x@(i)) with { i = int(clamp(1, 1020, d)); };
+// Three phases, two rates: the string machine
+strings3(wet, l, r) = l * (1 - wet) + wet * 0.7 * (v(0) - 0.6 * v(1)), r * (1 - wet) + wet * 0.7 * (v(2) - 0.6 * v(1)) with {
+    m = 0.5 * (l + r);
+    p = phase(0.61 / FS); q = phase(5.9 / FS);
+    v(k) = line(m, 48 * (7 + 2.2 * sinw(p + k / 3) + 0.22 * sinw(q + k / 3)));
+};
+// Tremolo: from side to side, and in volume
+tremolo(rate, depth, l, r) = l * (1 - depth * (0.5 + m)), r * (1 - depth * (0.5 - m)) with { m = ramp(0.5 * lfo(rate)); };
+tremolo1(rate, depth, l, r) = l * g, r * g with { g = 1 - depth * ramp(0.5 + 0.5 * lfo(rate)); };
+// Rotating speaker: speed 1 slow, 2 fast; horn and drum turn at their own speeds and take time to
+// change them. Two microphones hear Doppler shift, level and tone of the horn, the level of the drum.
+// A fifth of each side is in the other, so that the sum of both keeps the sound.
+rotary(speed, near, on, l, r) = select2(on, l, 0.8 * wet(0) + 0.2 * wet(0.25)), select2(on, r, 0.8 * wet(0.25) + 0.2 * wet(0)) with {
+    m = 0.5 * (l + r);
+    fast = speed > 1.5;
+    low = lp1c(800, lp1c(800, m));
+    high = m - low;
+    horn = phase(held(slew(0.35, 0.7 + 6.0 * fast) / FS));
+    drum = phase(held(slew(1.6, 0.62 + 5.2 * fast) / FS));
+    depth = 0.75 - 0.5 * near;
+    wet(o) = turn + 0.35 * back + low * (1 - 0.5 * depth * (0.5 + 0.5 * d)) with {
+        c = ramp(held(cosc(frac(horn + o))));
+        d = ramp(held(cosc(frac(drum + o))));
+        doppler(q) = line(high, 60 - 26 * q);             // the horn's mouth moves on a circle of 18 cm
+        turn = mix(lp1c(3000, doppler(c)), doppler(c), 0.5 + 0.5 * c) * (1 - depth * (0.5 - 0.5 * c));
+        back = doppler(0 - c) * (1 - depth * (0.5 + 0.5 * c));
+    };
+};

@@ -1,0 +1,120 @@
+{
+ "name": "Thrash Rhythm",
+ "about": "Palm-muted riffs that stop when your hand does.",
+ "tempo": 190,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "dynamics/gate",
+   "set": {
+    "Threshold": -52,
+    "Release": 40
+   }
+  },
+  {
+   "sound": "drive/tight",
+   "set": {
+    "Gain": 3,
+    "Tight": 7
+   }
+  },
+  {
+   "sound": "amp/focused",
+   "set": {
+    "Gain": 6
+   }
+  },
+  {
+   "sound": "cab/g412forward",
+   "set": {
+    "Low Cut": 80,
+    "Level": -4.0
+   }
+  },
+  {
+   "sound": "eq/cuts",
+   "set": {
+    "Low Cut": 70,
+    "High Cut": 9000
+   }
+  },
+  {
+   "sound": "delay/digital_delay",
+   "set": {
+    "Sync": "1/8.",
+    "Feedback": 25,
+    "Mix": 20
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Rhythm",
+   "about": "Tight low strings and silence between them.",
+   "off": [
+    "delay/digital_delay"
+   ]
+  },
+  {
+   "name": "Lead",
+   "about": "A louder line with an echo.",
+   "plays": "line",
+   "louder": 3,
+   "set": {
+    "amp/focused": {
+     "Middle": 6.5
+    },
+    "cab/g412forward": {
+     "Level": -1.0
+    }
+   }
+  },
+  {
+   "name": "Clean",
+   "about": "For the quiet start.",
+   "off": [
+    "drive/tight"
+   ],
+   "set": {
+    "amp/focused": {
+     "Gain": 1.5
+    },
+    "cab/g412forward": {
+     "Level": 2.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "dynamics/gate",
+   "about": "Closes when you stop."
+  },
+  {
+   "do": "block",
+   "sound": "drive/tight",
+   "about": "Tightens the low strings."
+  },
+  {
+   "do": "block",
+   "sound": "delay/digital_delay",
+   "about": "The echo."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "delay/digital_delay",
+  "control": "Mix",
+  "heel": 0,
+  "toe": 45,
+  "about": "How much echo is heard."
+ }
+}

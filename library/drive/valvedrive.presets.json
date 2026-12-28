@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.valvedrive","presets":[
+  {"name": "Warm Valve", "params": {"Drive": 4}},
+  {"name": "Hot Bias Lead", "params": {"Drive": 8, "Bias": 1, "Treble": 6}},
+  {"name": "Cold Splutter", "params": {"Drive": 7, "Bias": 10}},
+  {"name": "Clean Warmth", "params": {"Drive": 1, "Bass": 6}}
+]}

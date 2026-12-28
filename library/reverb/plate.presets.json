@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.reverb.plate","presets":[
+{"name": "Studio Plate", "params": {"Decay": 2.2}},
+{"name": "Short Bright", "params": {"Decay": 0.8, "Damp": 5, "High Cut": 16}},
+{"name": "Dark Plate", "params": {"Decay": 3, "Damp": 70, "High Cut": 5}},
+{"name": "Big Ballad", "params": {"Decay": 4.5, "Pre Delay": 60, "Mix": 32}},
+{"name": "Rough Sheet", "params": {"Diffusion": 20, "Mod": 0, "Decay": 1.4}}
+]}

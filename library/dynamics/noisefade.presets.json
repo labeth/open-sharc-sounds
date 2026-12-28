@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.dynamics.noisefade","presets":[
+  {"name": "Set and Forget", "params": {"Threshold": -60}},
+  {"name": "Heavy Pedalboard", "params": {"Threshold": -50, "Reduction": 9, "Filter": 8}},
+  {"name": "Only Hiss", "params": {"Reduction": 1, "Filter": 9}},
+  {"name": "Fast Riffs", "params": {"Release": 60, "Reduction": 9}}
+]}

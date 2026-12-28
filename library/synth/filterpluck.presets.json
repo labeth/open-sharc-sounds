@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.filterpluck","presets":[
+  {"name": "Tight Sequence", "params": {"Decay": 290, "Release": 80, "Resonance": 6, "Level": 1.5}},
+  {"name": "Long Drops", "params": {"Decay": 3200, "Release": 1800, "Snap": 36, "Resonance": 2, "Level": -2.5}},
+  {"name": "Rubber Band", "params": {"Square": 9, "Cutoff": 160, "Snap": 50, "Resonance": 7, "Level": -2}},
+  {"name": "Bright Bits", "params": {"Cutoff": 1200, "Snap": 40, "Decay": 400, "Square": 0, "Level": -0.5}}
+]}

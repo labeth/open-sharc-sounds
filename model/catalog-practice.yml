@@ -1,0 +1,100 @@
+schemaVersion: 3
+# Terms of the requirements of the practice mode (requirements-practice.yml).
+catalog:
+  systems:
+  - id: SYS-PRA-PROOF
+    name: proof
+    definition: studio/listen-proof, the programs that measure the checker of expected notes on recordings.
+  events:
+  - id: EVT-PRA-BOTH-WAYS
+    name: the strokes on a step of a pattern went both ways
+    definition: In two rounds or more they were named down, and in two or more up.
+  - id: EVT-PRA-BEFORE-FIRST-CHORD
+    name: the chosen bars of a song begin before its first chord
+    definition: No chord of the song is struck in the first of the chosen bars.
+  - id: EVT-PRA-SOFT-SOUND
+    name: a soft sound stands at the place of a due stroke
+    definition: What sounds is at most 6 dB softer than the usual stroke of the player and is not surely a stroke.
+  - id: EVT-PRA-COACH-CAUSE
+    name: the coach names a cause
+    definition: After a run the coach says what the mistakes have in common.
+  - id: EVT-PRA-OPENS-SONG-FILE
+    name: the user opens a song file
+    definition: 'A song is read from its file, one of the studio''s own or one that the user brings.'
+  - id: EVT-PRA-OPENS-PRACTICE-PAGE
+    name: the user opens the Practice page
+    definition: 'The user chooses Practice in the top bar.'
+  - id: EVT-PRA-CHOOSES-EASIER
+    name: the user chooses an easier version
+    definition: 'The user picks First beat only or Every beat before playing.'
+  - id: EVT-PRA-NOTE-MARKED
+    name: a mark is ready
+    definition: 'The checker or the MIDI keyboard has given its answer for a note or chord of the song.'
+  - id: EVT-PRA-PRESSES-KEY-IN-SONG
+    name: the user presses a key of a MIDI keyboard in a song
+    definition: 'A note-on message arrives while a song runs.'
+  - id: EVT-PRA-RUN-ENDS
+    name: a run ends
+    definition: 'The last chosen bar is over, or the user presses Finish.'
+  - id: EVT-PRA-ROUND-ENDS
+    name: a round of an exercise ends
+    definition: 'The loop of an exercise has been played once.'
+  - id: EVT-PRA-GETS-READY
+    name: the user gets ready to play a song
+    definition: 'The user chose a song and sees its settings.'
+  - id: EVT-PRA-NOTES-DUE-GUITAR
+    name: the notes of a song are due on a guitar
+    definition: 'The run reaches a note or chord of a guitar part.'
+  - id: EVT-PRA-STRING-STRUCK
+    name: a string is struck near a beat
+    definition: 'The level above 300 Hz rises within 250 ms of the beat.'
+  - id: EVT-PRA-STARTS-PROOF
+    name: a developer starts the proof of the checker
+    definition: 'ways.py or runs.ts of listen-proof is run on a folder of recordings.'
+  - id: EVT-PRA-PLAYS-WITHOUT-SONG
+    name: the user plays a chord without a song
+    definition: 'Several strings are struck while no song runs.'
+  - id: EVT-PRA-CHOOSES-PATTERN
+    name: the user chooses a strumming pattern for a song
+    definition: 'The user picks a pattern among the settings of a song with chords.'
+  - id: EVT-PRA-STRUM-HEARD
+    name: a strum is heard
+    definition: 'The network of the listener finds the strings of a chord struck within a few hundredths of a second.'
+  - id: EVT-PRA-OPEN-STRING
+    name: an open string sounds while the user tunes
+    definition: 'One string sounds while the tuning step is open.'
+  - id: EVT-PRA-EIGHT-CLICKS
+    name: the user plays along with eight clicks
+    definition: 'The step that measures the delay of the input has played its clicks.'
+  - id: EVT-PRA-STRUMMING-STEP
+    name: the user has played the strumming step
+    definition: 'Eight strums have been heard, four down and then four up.'
+  - id: EVT-PRA-RECORD
+    name: the user presses the button to record
+    definition: '"Start and record", which stands below the words on what is recorded and what the file holds.'
+  - id: EVT-PRA-RECORDED
+    name: a recorded run has ended
+    definition: 'The last chosen bar of a run that was recorded is over, or the user pauses or presses Finish.'
+  - id: EVT-PRA-SAVES-RECORDING
+    name: the user saves a recording
+    definition: '"Save as a file" beside the drawing of the recording.'
+  states:
+  - id: STATE-PRA-THIRD-SURE
+    name: fewer than a third of the marks of a run are sure
+    definition: Of the marks of the run, less than one in three is one that the studio is certain of.
+  - id: STATE-PRA-HALF-SURE
+    name: fewer than half of the marks of a run are sure
+    definition: Of the marks of the run, less than one in two is one that the studio is certain of.
+  - id: STATE-PRA-SONG-RUNS
+    name: a song runs
+    definition: From the count-in until the last chosen bar or until the user stops.
+  - id: STATE-PRA-SONG-RUNS-INPUT
+    name: a song runs with an audio input
+    definition: A song runs and the user has let the studio listen to a guitar.
+  - id: STATE-PRA-NOTHING-CONNECTED
+    name: the practice page has no instrument
+    definition: The user has not let the studio listen to an instrument.
+  conditions:
+  - id: CND-PRA-NO-CHORD-NAMES
+    name: a song brings no chord names
+    definition: The song file has no list of chords.

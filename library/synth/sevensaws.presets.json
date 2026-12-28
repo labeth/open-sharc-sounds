@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.sevensaws","presets":[
+  {"name": "Big Chords", "params": {"Spread": 6, "Mix": 9, "Cutoff": 9000, "Release": 700, "Level": -1}},
+  {"name": "Pluck Stack", "params": {"Decay": 700, "Sustain": 3, "Cutoff": 3500, "Release": 300, "Level": 6.5}},
+  {"name": "Slow Dawn", "params": {"Attack": 900, "Release": 2200, "Cutoff": 2200, "Spread": 6, "Low Cut": 2}},
+  {"name": "Lead Beam", "params": {"Mix": 5, "Spread": 3, "Cutoff": 12000, "Low Cut": 8, "Sustain": 10}}
+]}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.optical_tremolo","presets":[
+{"name": "Classic Chop", "params": {"Depth": 85, "Shape": 70}},
+{"name": "Soft Lamp", "params": {"Shape": 0, "Speed": 3, "Cell Lag": 80, "Level": 1.8}},
+{"name": "Machine Gun", "params": {"Shape": 100, "Depth": 100, "Speed": 10, "Cell Lag": 5, "Level": -2.5}},
+{"name": "Quarter Chop", "params": {"Sync": 9, "Shape": 90, "Depth": 90}}
+]}

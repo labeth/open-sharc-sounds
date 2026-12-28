@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.cab.b115","presets":[
+  {"name": "Old Flatwounds", "params": {"Mic": 1, "Position": 7, "Distance": 6, "Level": -6.5}},
+  {"name": "Finger Definition", "params": {"Mic": 0, "Position": 0, "Distance": 6, "Low Cut": 45}},
+  {"name": "Direct-Like", "params": {"Mic": 5, "Position": 0, "Distance": 30, "Level": -2.5}},
+  {"name": "Dub Weight", "params": {"Mic": 4, "Position": 9, "Distance": 3, "High Cut": 2500, "Level": -3}}
+]}

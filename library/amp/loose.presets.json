@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.amp.loose","presets":[
+  {"name": "Scooped Wall", "params": {"Gain": 7.5, "Bass": 7, "Middle": 0.5, "Treble": 7, "Presence": 8}},
+  {"name": "Tight with Boost", "params": {"Gain": 4.5, "Bass": 3, "Deep": 3, "Middle": 6}},
+  {"name": "Doom", "params": {"Gain": 7, "Bass": 8, "Middle": 5, "Treble": 4, "Presence": 2, "Deep": 8}}
+]}

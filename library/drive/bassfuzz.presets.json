@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drive.bassfuzz","presets":[
+  {"name": "Synth Bass", "params": {"Fuzz": 9, "Clean": 2, "Tone": 2, "Scoop": 2}},
+  {"name": "Scooped Stoner", "params": {"Fuzz": 10, "Scoop": 7, "Tone": 6}},
+  {"name": "Hint of Hair", "params": {"Fuzz": 3, "Clean": 8}}
+]}

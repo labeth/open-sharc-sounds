@@ -1,0 +1,134 @@
+# The room on a DSP (docs/sound-modules.md section 6), as numbers `key = number`, each key once.
+# soundpack::limits offers them as constants to soundc and the host; the studio reads the file.
+#
+# Measured on the engine image in the simulated ADSP-21469 by open-helixlt-firmware
+# dsp/tools/engine_cost.py (cycles, it says what "under stress" is) and dsp/harness/dsp-tests
+# tests/modules.rs (memory), which fail when a figure is too small; rounded up. No figure is from a
+# real unit yet.
+
+[time]
+# cycles of an audio block (32 samples at 48 kHz, 450 MHz), and those a DSP may use (90 %)
+block = 300000
+full = 270000
+
+[engine]
+# the longest block with the nodes that every graph has: the ways between the DSPs, to the outputs and
+# over USB, the strips; tuner, looper and metronome are there but switched off. What a block waits for a
+# step of the engine's work between blocks is not in it: that has to fit between full and block
+engine_dsp1 = 32000
+engine_dsp2 = 32000
+
+[nodes]
+# what a node adds to the longest block; the first three only while in use
+tuner = 11000
+looper = 13000
+metronome = 1500
+strip = 1300
+gain = 800
+gain2 = 900
+mono = 900
+# what the engine does around a sound of two channels, its bypass ramp included; soundc measures the
+# sound itself
+sound = 1500
+
+[items]
+# what an item of the library adds to the module that plays it, beside what soundc measured
+# (dsp/tools/item_cost.py)
+# a neural model by its shape, the CRC-32 of its ARCH chunk with head_scale 0: 4x7 and 2x3 channels,
+# nano, feather. The engine runs no other shape, and one model on a DSP
+wavenet_4cc91c7e = 26000
+wavenet_6e069b95 = 38000
+wavenet_c9374a5c = 122000
+# the words of internal memory it takes from those of the modules (dsp-tests tests/nam.rs)
+wavenet_4cc91c7e_words = 5950
+wavenet_6e069b95_words = 10870
+wavenet_c9374a5c_words = 21290
+model_nodes = 1
+# an impulse response of any length: the kernels of the engine that play it, at most, beside what
+# soundc measures; the FIR accelerator, which works beside the processor, is in time for so many nodes
+# with one on a DSP, also when each start comes as late as was seen and the processor waits for the
+# accelerator in everything it does before
+ir = 5500
+ir_nodes = 5
+# reckoned from the manual, not measured: while the accelerator works, the processor waits for memory that both
+# use at once, at most two cycles for each word (ADSP-21469 programming reference rev. 2.4, pages 7-20 and 7-21).
+# That one word never costs more is our conclusion, not printed there. The longest channel, 1856 taps in two
+# passes, moves 3885 words in a block (reckoned from the hardware reference rev. 1.1, pages 7-33, 7-34 and 7-42).
+# Other DMA in the same block of memory is not in it. It counts with `ir`,
+# which item_cost.py measures without this wait: the simulator shows only what happens to meet in one block
+ir_wait = 7800
+
+[memory]
+# for the modules of a DSP: instructions of 48 bits; words of internal memory, state and data, that
+# the nodes of the engine leave
+code_words = 24576
+internal_words = 26000
+
+[module]
+# most of a sound that shares its DSP (why so many: ADR-SND-BUDGET)
+normal_cycles = 210000
+normal_code = 8192
+normal_internal = 16384
+# most of a sound that declares helix_size "large": alone on either DSP, with the engine's work around
+# it, a gain2 for its way to the other one and a mono before it
+large_cycles = 234700
+# most of a drum kit, so that a drive, an amplifier and a cabinet fit beside it
+kit_cycles = 150000
+# most of one call of idle(). The engine calls it after a block only if so many are left before the next
+# one: they fit beside a full DSP (300 000 - 270 000)
+idle_cycles = 20000
+# most of the stack that a call of one of its functions takes, with everything that it calls: the
+# 2 048 words of the DSP less the deepest path of the engine to that call with an interrupt on top
+# (135), and a reserve of 256; rounded down
+stack_words = 1600
+# most of these that a function of the engine takes that a sound can call, beside what the call pushes
+# (the remainder of 64-bit integers)
+import_stack_words = 35
+# a call of one of its functions that takes more has not ended, says soundc: a tenth of a second, six
+# times what the engine has for a whole graph
+return_cycles = 45000000
+
+[file]
+# what a sound's file may say, the same for soundc, the studio and the unit.
+# A range, default or step of a control: its size at most. The unit counts the steps of a control in 32-bit
+# floats, which are exact up to here; a control has no more steps than this either
+control_most = 8000000
+# one part of so many is the smallest step, span, or lowest value above 0: with less, the curve of a control has
+# no slope left in 32-bit floats
+control_parts = 1000000
+# the user interface and the ready-made settings: bytes of the text of each, and how many settings. A text takes
+# up to 26 times its size in memory while it is read, on a unit with 4 MiB (host/crates/ohfw-app/tests/memory.rs
+# of open-helixlt-firmware measures it)
+ui_bytes = 24576
+settings_bytes = 24576
+settings_most = 128
+# most of each of the three numbers of a version
+version_most = 65535
+
+[guard]
+# what protects the ears from a sound out of control: at the outputs of the unit (dsp/blocks/guard.c of
+# open-helixlt-firmware, whose tests/guard.rs compares) and of the studio's page
+# no sample goes out above this, in percent of full scale; both sides are turned down together
+ceiling_percent = 95
+# with this time constant the limit lets go again
+release_ms = 100
+# a mix whose mean square over this time is so far over full scale, or that is no number, fades out
+# within the time below and stays silent until someone opens it. On the unit that is a last resort against
+# numbers that grow without end or are none: the ears are protected by the ceiling above, at any level, and
+# nobody falls silent on stage for turning up too far. It is sound_far_db, 12 dB for the level of a part and
+# 3 dB for a second part as loud, so that one sound out of control is bypassed before the whole mix falls
+# silent. The page has no stage
+mean_ms = 20
+mix_far_db = 221
+page_far_db = 18
+fade_ms = 5
+# opened again on the unit, the outputs come back in a straight line over this time
+open_ms = 20
+# the page also stops a sound that its limit holds down by more than this for so long. The unit does not,
+# for the same reason; it says which sound is too loud
+page_held_db = 6
+page_held_ms = 500
+# a single sound so far over full scale is bypassed on the unit, whatever comes after it. Three equalisers, an
+# amplifier and a cabinet of the library with every control at full reach 185 dB; at least 20 dB are kept
+# above that (library/test/loudest.py). A longer chain can reach more: there is no natural end
+sound_far_db = 206

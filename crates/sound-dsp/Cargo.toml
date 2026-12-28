@@ -1,0 +1,12 @@
+[package]
+name = "sound-dsp"
+description = "SHARC (ADSP-2146x) implementations of the sound blocks in C and assembly, exposed as source text for building"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+sound-ref = { path = "../sound-ref" }
+
+[lints]
+workspace = true

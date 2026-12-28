@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.still_chorus","presets":[
+{"name": "One", "params": {"Mode": 0}},
+{"name": "Two", "params": {"Mode": 1, "Mix": 60}},
+{"name": "Four", "params": {"Mode": 3, "Mix": 70}},
+{"name": "Glass Clean", "params": {"Mode": 2, "Low Keep": 400, "Tone": 16}}
+]}

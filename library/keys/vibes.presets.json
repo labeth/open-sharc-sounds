@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.keys.vibes","presets":[
+  {"name": "Soft Ballad", "params": {"Mallet": 2, "Tremolo": 3, "Trem Rate": 3.5}},
+  {"name": "Bright Motor", "params": {"Mallet": 7, "Tremolo": 7, "Trem Rate": 6, "Level": 1}},
+  {"name": "No Motor", "params": {"Tremolo": 0, "Mallet": 10, "Ring": 5.5, "Level": 0.5}},
+  {"name": "Long Bow", "params": {"Mallet": 0, "Ring": 18, "Damper": 900}}
+]}

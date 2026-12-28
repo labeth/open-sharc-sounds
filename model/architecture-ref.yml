@@ -1,0 +1,27 @@
+schemaVersion: 3
+# Interfaces and data of the reference blocks (FU-SND-REF, crates/sound-ref) beyond the block API.
+architecture:
+  interfaces:
+  - id: IF-SND-REF-FACTORY-CONTENT
+    name: Factory content generators
+    protocol: 'Rust (sound_ref::cabs, sound_ref::fwdrums kits, sound_ref::wavetables, sound_ref::synthpresets):
+      generated cabinet IRs, drum kit one-shots and presets, wavetable sets and synth presets that soundconv content
+      writes as containers'
+    owner: FU-SND-REF
+  - id: IF-SND-REF-TRAINING
+    name: NAM training API
+    protocol: 'Rust (sound_ref::di, sound_ref::patch, sound_ref::train): generated DI performances, the reference
+      amps that render the targets, and the WaveNet trainer that sound-bench train-nam runs'
+    owner: FU-SND-REF
+  dataObjects:
+  - id: DO-SND-REF-CAB-IR
+    name: Generated cabinet IR (1024 taps, generic name)
+  - id: DO-SND-REF-DRUM-KIT
+    name: Drum kit (one-shot per voice and the drums block preset)
+  - id: DO-SND-REF-WAVETABLE-SET
+    name: Wavetable set (8 frames x 6 mip levels x 256, stride 258)
+  - id: DO-SND-REF-SYNTH-PRESET
+    name: Synth preset (overrides of a block parameter table)
+  - id: DO-SND-REF-DI-PERFORMANCE
+    name: Generated DI performance
+    termRef: TERM-REF-DI-PERFORMANCE

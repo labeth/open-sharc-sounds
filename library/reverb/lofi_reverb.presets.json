@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.reverb.lofi_reverb","presets":[
+{"name": "Old Rack", "params": {"Rate": 16, "Bits": 11}},
+{"name": "Toy Hall", "params": {"Rate": 5, "Bits": 7, "Decay": 3}},
+{"name": "Warped Tape Room", "params": {"Warp": 90, "Rate": 9, "High Cut": 3}},
+{"name": "Grit Box", "params": {"Bits": 5, "Decay": 0.8, "Size": 40, "Mix": 20}}
+]}

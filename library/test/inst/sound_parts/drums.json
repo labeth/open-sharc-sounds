@@ -1,0 +1,5624 @@
+[
+ {
+  "table": "kick_wood_modes",
+  "row": 0,
+  "part": "kick_wood_modes 0",
+  "kit": "bigroom",
+  "key": 36,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   44,
+   62
+  ],
+  "dB": [
+   -5.7,
+   0.3
+  ]
+ },
+ {
+  "table": "kick_wood_modes",
+  "row": 1,
+  "part": "kick_wood_modes 1",
+  "kit": "bigroom",
+  "key": 36,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   88,
+   125
+  ],
+  "dB": [
+   -23.6,
+   -17.6
+  ]
+ },
+ {
+  "table": "kick_wood_modes",
+  "row": 2,
+  "part": "kick_wood_modes 2",
+  "kit": "bigroom",
+  "key": 36,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   132,
+   144
+  ],
+  "dB": [
+   -29.9,
+   -23.9
+  ]
+ },
+ {
+  "table": "kick_wood_modes",
+  "row": 3,
+  "part": "kick_wood_modes 3",
+  "kit": "bigroom",
+  "key": 36,
+  "velocity": 0.7,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   154,
+   167
+  ],
+  "dB": [
+   -46.9,
+   -40.9
+  ]
+ },
+ {
+  "table": "kick_wood_modes",
+  "row": 4,
+  "part": "kick_wood_modes 4",
+  "kit": "bigroom",
+  "key": 36,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1752,
+   1899
+  ],
+  "dB": [
+   -44.6,
+   -38.6
+  ]
+ },
+ {
+  "table": "kick_wood_modes",
+  "row": 5,
+  "part": "kick_wood_modes 5",
+  "kit": "studio",
+  "key": 36,
+  "velocity": 1.0,
+  "settings": {
+   "Kick Click": 10.0
+  },
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2976,
+   3225
+  ],
+  "dB": [
+   -47.1,
+   -45.4
+  ]
+ },
+ {
+  "table": "kick_wood_bursts",
+  "row": 0,
+  "part": "kick_wood_bursts 0",
+  "kit": "bigroom",
+  "key": 36,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -36.6,
+   -30.6
+  ]
+ },
+ {
+  "table": "kick_dry_modes",
+  "row": 0,
+  "part": "kick_dry_modes 0",
+  "kit": "seventies",
+  "key": 36,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   62,
+   88
+  ],
+  "dB": [
+   -11.6,
+   -5.6
+  ]
+ },
+ {
+  "table": "kick_dry_modes",
+  "row": 1,
+  "part": "kick_dry_modes 1",
+  "kit": "seventies",
+  "key": 36,
+  "velocity": 0.7,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   125,
+   177
+  ],
+  "dB": [
+   -49.7,
+   -43.7
+  ]
+ },
+ {
+  "table": "kick_dry_modes",
+  "row": 2,
+  "part": "kick_dry_modes 2",
+  "kit": "seventies",
+  "key": 36,
+  "velocity": 0.3,
+  "settings": {
+   "Kick Click": 10.0
+  },
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -18.1,
+   -16.4
+  ]
+ },
+ {
+  "table": "kick_dry_modes",
+  "row": 3,
+  "part": "kick_dry_modes 3",
+  "kit": "seventies",
+  "key": 36,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -63.7,
+   -57.8
+  ]
+ },
+ {
+  "table": "kick_dry_bursts",
+  "row": 0,
+  "part": "kick_dry_bursts 0",
+  "kit": "seventies",
+  "key": 36,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -49.7,
+   -43.7
+  ]
+ },
+ {
+  "table": "kick_soft_modes",
+  "row": 0,
+  "part": "kick_soft_modes 0",
+  "kit": "brush",
+  "key": 36,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   44,
+   62
+  ],
+  "dB": [
+   -10.3,
+   -4.3
+  ]
+ },
+ {
+  "table": "kick_soft_modes",
+  "row": 1,
+  "part": "kick_soft_modes 1",
+  "kit": "brush",
+  "key": 36,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   88,
+   125
+  ],
+  "dB": [
+   -33.5,
+   -27.5
+  ]
+ },
+ {
+  "table": "kick_soft_modes",
+  "row": 2,
+  "part": "kick_soft_modes 2",
+  "kit": "brush",
+  "key": 36,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   125,
+   177
+  ],
+  "dB": [
+   -51.4,
+   -45.4
+  ]
+ },
+ {
+  "table": "kick_soft_modes",
+  "row": 3,
+  "part": "kick_soft_modes 3",
+  "kit": "brush",
+  "key": 36,
+  "velocity": 1.0,
+  "settings": {
+   "Kick Click": 10.0
+  },
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   1414,
+   2000
+  ],
+  "dB": [
+   -48.3,
+   -44.6
+  ]
+ },
+ {
+  "table": "kick_soft_bursts",
+  "row": 0,
+  "part": "kick_soft_bursts 0",
+  "kit": "brush",
+  "key": 36,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -57.5,
+   -51.5
+  ]
+ },
+ {
+  "table": "kick_deep_tones",
+  "row": 0,
+  "part": "kick_deep_tones 0",
+  "kit": "deepanalog",
+  "key": 36,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -53.4,
+   -47.4
+  ]
+ },
+ {
+  "table": "kick_deep_bursts",
+  "row": 0,
+  "part": "kick_deep_bursts 0",
+  "kit": "deepanalog",
+  "key": 36,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -57.0,
+   -51.0
+  ]
+ },
+ {
+  "table": "kick_club_tones",
+  "row": 0,
+  "part": "kick_club_tones 0",
+  "kit": "clubanalog",
+  "key": 36,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -45.8,
+   -39.8
+  ]
+ },
+ {
+  "table": "kick_club_bursts",
+  "row": 0,
+  "part": "kick_club_bursts 0",
+  "kit": "clubanalog",
+  "key": 36,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -41.2,
+   -35.2
+  ]
+ },
+ {
+  "table": "kick_fm_tones",
+  "row": 0,
+  "part": "kick_fm_tones 0",
+  "kit": "digital",
+  "key": 36,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -41.2,
+   -35.2
+  ]
+ },
+ {
+  "table": "kick_fm_bursts",
+  "row": 0,
+  "part": "kick_fm_bursts 0",
+  "kit": "digital",
+  "key": 36,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -40.4,
+   -34.4
+  ]
+ },
+ {
+  "table": "kick_hard_tones",
+  "row": 0,
+  "part": "kick_hard_tones 0",
+  "kit": "industrial",
+  "key": 36,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -46.0,
+   -40.0
+  ]
+ },
+ {
+  "table": "kick_hard_bursts",
+  "row": 0,
+  "part": "kick_hard_bursts 0",
+  "kit": "industrial",
+  "key": 36,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -38.7,
+   -32.7
+  ]
+ },
+ {
+  "table": "snare_wood_modes",
+  "row": 0,
+  "part": "snare_wood_modes 0",
+  "kit": "bigroom",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   125,
+   177
+  ],
+  "dB": [
+   -10.7,
+   -4.7
+  ]
+ },
+ {
+  "table": "snare_wood_modes",
+  "row": 1,
+  "part": "snare_wood_modes 1",
+  "kit": "bigroom",
+  "key": 40,
+  "velocity": 0.3,
+  "side": true,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   250,
+   354
+  ],
+  "dB": [
+   -18.4,
+   -16.0
+  ]
+ },
+ {
+  "table": "snare_wood_modes",
+  "row": 2,
+  "part": "snare_wood_modes 2",
+  "kit": "bigroom",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   250,
+   354
+  ],
+  "dB": [
+   -7.5,
+   -3.3
+  ]
+ },
+ {
+  "table": "snare_wood_modes",
+  "row": 3,
+  "part": "snare_wood_modes 3",
+  "kit": "bigroom",
+  "key": 40,
+  "velocity": 1.0,
+  "side": true,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -63.8,
+   -57.8
+  ]
+ },
+ {
+  "table": "snare_wood_modes",
+  "row": 4,
+  "part": "snare_wood_modes 4",
+  "kit": "bigroom",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -26.2,
+   -21.8
+  ]
+ },
+ {
+  "table": "snare_wood_modes",
+  "row": 5,
+  "part": "snare_wood_modes 5",
+  "kit": "studio",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -23.9,
+   -19.4
+  ]
+ },
+ {
+  "table": "snare_wood_bursts",
+  "row": 0,
+  "part": "snare_wood_bursts 0",
+  "kit": "bigroom",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -14.3,
+   -8.3
+  ]
+ },
+ {
+  "table": "snare_wood_bursts",
+  "row": 1,
+  "part": "snare_wood_bursts 1",
+  "kit": "studio",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -20.2,
+   -18.6
+  ]
+ },
+ {
+  "table": "snare_dry_modes",
+  "row": 0,
+  "part": "snare_dry_modes 0",
+  "kit": "seventies",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -21.4,
+   -15.4
+  ]
+ },
+ {
+  "table": "snare_dry_modes",
+  "row": 1,
+  "part": "snare_dry_modes 1",
+  "kit": "seventies",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   303,
+   329
+  ],
+  "dB": [
+   -58.0,
+   -52.0
+  ]
+ },
+ {
+  "table": "snare_dry_modes",
+  "row": 2,
+  "part": "snare_dry_modes 2",
+  "kit": "seventies",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -44.1,
+   -38.1
+  ]
+ },
+ {
+  "table": "snare_dry_modes",
+  "row": 3,
+  "part": "snare_dry_modes 3",
+  "kit": "seventies",
+  "key": 40,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   540,
+   586
+  ],
+  "dB": [
+   -23.7,
+   -22.0
+  ]
+ },
+ {
+  "table": "snare_dry_bursts",
+  "row": 0,
+  "part": "snare_dry_bursts 0",
+  "kit": "seventies",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -20.3,
+   -14.3
+  ]
+ },
+ {
+  "table": "snare_dry_bursts",
+  "row": 1,
+  "part": "snare_dry_bursts 1",
+  "kit": "seventies",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -23.1,
+   -21.5
+  ]
+ },
+ {
+  "table": "snare_analog_tones",
+  "row": 0,
+  "part": "snare_analog_tones 0",
+  "kit": "deepanalog",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -3.7,
+   2.3
+  ]
+ },
+ {
+  "table": "snare_analog_tones",
+  "row": 1,
+  "part": "snare_analog_tones 1",
+  "kit": "deepanalog",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   250,
+   354
+  ],
+  "dB": [
+   -26.5,
+   -20.5
+  ]
+ },
+ {
+  "table": "snare_analog_bursts",
+  "row": 0,
+  "part": "snare_analog_bursts 0",
+  "kit": "deepanalog",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -11.9,
+   -5.9
+  ]
+ },
+ {
+  "table": "snare_club_tones",
+  "row": 0,
+  "part": "snare_club_tones 0",
+  "kit": "clubanalog",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -4.0,
+   2.0
+  ]
+ },
+ {
+  "table": "snare_club_bursts",
+  "row": 0,
+  "part": "snare_club_bursts 0",
+  "kit": "clubanalog",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -11.8,
+   -5.8
+  ]
+ },
+ {
+  "table": "snare_fm_tones",
+  "row": 0,
+  "part": "snare_fm_tones 0",
+  "kit": "digital",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -3.9,
+   2.1
+  ]
+ },
+ {
+  "table": "snare_fm_tones",
+  "row": 1,
+  "part": "snare_fm_tones 1",
+  "kit": "digital",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -34.8,
+   -28.8
+  ]
+ },
+ {
+  "table": "snare_fm_bursts",
+  "row": 0,
+  "part": "snare_fm_bursts 0",
+  "kit": "digital",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -12.3,
+   -6.3
+  ]
+ },
+ {
+  "table": "snare_hard_tones",
+  "row": 0,
+  "part": "snare_hard_tones 0",
+  "kit": "industrial",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -9.8,
+   -3.8
+  ]
+ },
+ {
+  "table": "snare_hard_bursts",
+  "row": 0,
+  "part": "snare_hard_bursts 0",
+  "kit": "industrial",
+  "key": 40,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -9.4,
+   -3.4
+  ]
+ },
+ {
+  "table": "snare_brush_modes",
+  "row": 0,
+  "part": "snare_brush_modes 0",
+  "kit": "brush",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -18.9,
+   -12.9
+  ]
+ },
+ {
+  "table": "snare_brush_modes",
+  "row": 1,
+  "part": "snare_brush_modes 1",
+  "kit": "brush",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   250,
+   354
+  ],
+  "dB": [
+   -32.4,
+   -29.4
+  ]
+ },
+ {
+  "table": "snare_brush_modes",
+  "row": 2,
+  "part": "snare_brush_modes 2",
+  "kit": "brush",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -13.4,
+   -8.4
+  ]
+ },
+ {
+  "table": "snare_brush_bursts",
+  "row": 0,
+  "part": "snare_brush_bursts 0",
+  "kit": "brush",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -15.2,
+   -9.2
+  ]
+ },
+ {
+  "table": "snare_brush_bursts",
+  "row": 1,
+  "part": "snare_brush_bursts 1",
+  "kit": "brush",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -18.7,
+   -17.2
+  ]
+ },
+ {
+  "table": "snare_hand_modes",
+  "row": 0,
+  "part": "snare_hand_modes 0",
+  "kit": "latin",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -10.2,
+   -4.2
+  ]
+ },
+ {
+  "table": "snare_hand_modes",
+  "row": 1,
+  "part": "snare_hand_modes 1",
+  "kit": "latin",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   60,
+   90
+  ],
+  "hz": [
+   500,
+   707
+  ],
+  "dB": [
+   -52.5,
+   -46.8
+  ]
+ },
+ {
+  "table": "snare_hand_modes",
+  "row": 2,
+  "part": "snare_hand_modes 2",
+  "kit": "latin",
+  "key": 40,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -45.1,
+   -39.1
+  ]
+ },
+ {
+  "table": "snare_hand_bursts",
+  "row": 0,
+  "part": "snare_hand_bursts 0",
+  "kit": "latin",
+  "key": 40,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -32.0,
+   -26.0
+  ]
+ },
+ {
+  "table": "stick_wood_modes",
+  "row": 0,
+  "part": "stick_wood_modes 0",
+  "kit": "bigroom",
+  "key": 76,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -4.9,
+   1.1
+  ]
+ },
+ {
+  "table": "stick_wood_modes",
+  "row": 1,
+  "part": "stick_wood_modes 1",
+  "kit": "bigroom",
+  "key": 76,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1414,
+   2000
+  ],
+  "dB": [
+   -2.2,
+   3.8
+  ]
+ },
+ {
+  "table": "stick_wood_modes",
+  "row": 2,
+  "part": "stick_wood_modes 2",
+  "kit": "bigroom",
+  "key": 76,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -7.8,
+   -1.8
+  ]
+ },
+ {
+  "table": "stick_wood_modes",
+  "row": 3,
+  "part": "stick_wood_modes 3",
+  "kit": "bigroom",
+  "key": 76,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -49.7,
+   -43.7
+  ]
+ },
+ {
+  "table": "stick_analog_modes",
+  "row": 0,
+  "part": "stick_analog_modes 0",
+  "kit": "clubanalog",
+  "key": 76,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -3.4,
+   2.6
+  ]
+ },
+ {
+  "table": "stick_analog_modes",
+  "row": 1,
+  "part": "stick_analog_modes 1",
+  "kit": "clubanalog",
+  "key": 76,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1414,
+   2000
+  ],
+  "dB": [
+   -1.5,
+   4.5
+  ]
+ },
+ {
+  "table": "clave_modes",
+  "row": 0,
+  "part": "clave_modes 0",
+  "kit": "clubanalog",
+  "key": 74,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -19.2,
+   -13.2
+  ]
+ },
+ {
+  "table": "clave_modes",
+  "row": 1,
+  "part": "clave_modes 1",
+  "kit": "clubanalog",
+  "key": 74,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -16.7,
+   -10.7
+  ]
+ },
+ {
+  "table": "clap_hands_bursts",
+  "row": 0,
+  "part": "clap_hands_bursts 0",
+  "kit": "bigroom",
+  "key": 39,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -70.0,
+   -64.0
+  ]
+ },
+ {
+  "table": "clap_hands_bursts",
+  "row": 1,
+  "part": "clap_hands_bursts 1",
+  "kit": "bigroom",
+  "key": 39,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -70.0,
+   -64.0
+  ]
+ },
+ {
+  "table": "clap_hands_bursts",
+  "row": 2,
+  "part": "clap_hands_bursts 2",
+  "kit": "bigroom",
+  "key": 39,
+  "velocity": 1.0,
+  "side": true,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   62,
+   88
+  ],
+  "dB": [
+   -63.5,
+   -57.5
+  ]
+ },
+ {
+  "table": "clap_hands_bursts",
+  "row": 3,
+  "part": "clap_hands_bursts 3",
+  "kit": "bigroom",
+  "key": 39,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -58.0,
+   -53.4
+  ]
+ },
+ {
+  "table": "clap_hands_bursts",
+  "row": 4,
+  "part": "clap_hands_bursts 4",
+  "kit": "latin",
+  "key": 39,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -9.3,
+   -7.2
+  ]
+ },
+ {
+  "table": "clap_hands_bursts",
+  "row": 5,
+  "part": "clap_hands_bursts 5",
+  "kit": "bigroom",
+  "key": 39,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -68.2,
+   -65.9
+  ]
+ },
+ {
+  "table": "clap_hands_bursts",
+  "row": 6,
+  "part": "clap_hands_bursts 6",
+  "kit": "latin",
+  "key": 39,
+  "velocity": 0.7,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -28.8,
+   -26.5
+  ]
+ },
+ {
+  "table": "clap_hands_bursts",
+  "row": 7,
+  "part": "clap_hands_bursts 7",
+  "kit": "latin",
+  "key": 39,
+  "velocity": 0.7,
+  "ms": [
+   60,
+   90
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -61.7,
+   -56.5
+  ]
+ },
+ {
+  "table": "clap_analog_bursts",
+  "row": 0,
+  "part": "clap_analog_bursts 0",
+  "kit": "deepanalog",
+  "key": 39,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   -2.8,
+   -0.5
+  ]
+ },
+ {
+  "table": "clap_analog_bursts",
+  "row": 1,
+  "part": "clap_analog_bursts 1",
+  "kit": "clubanalog",
+  "key": 39,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   250,
+   354
+  ],
+  "dB": [
+   -21.3,
+   -18.0
+  ]
+ },
+ {
+  "table": "clap_analog_bursts",
+  "row": 2,
+  "part": "clap_analog_bursts 2",
+  "kit": "clubanalog",
+  "key": 39,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   44,
+   62
+  ],
+  "dB": [
+   -43.0,
+   -39.3
+  ]
+ },
+ {
+  "table": "clap_analog_bursts",
+  "row": 3,
+  "part": "clap_analog_bursts 3",
+  "kit": "clubanalog",
+  "key": 39,
+  "velocity": 1.0,
+  "ms": [
+   60,
+   90
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   -37.7,
+   -31.7
+  ]
+ },
+ {
+  "table": "snap_bursts",
+  "row": 0,
+  "part": "snap_bursts 0",
+  "kit": "brush",
+  "key": 39,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -13.9,
+   -8.7
+  ]
+ },
+ {
+  "table": "snap_bursts",
+  "row": 1,
+  "part": "snap_bursts 1",
+  "kit": "brush",
+  "key": 39,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -29.7,
+   -23.7
+  ]
+ },
+ {
+  "table": "snap_modes",
+  "row": 0,
+  "part": "snap_modes 0",
+  "kit": "brush",
+  "key": 39,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   1414,
+   2000
+  ],
+  "dB": [
+   -3.0,
+   2.5
+  ]
+ },
+ {
+  "table": "hat_plate_bursts",
+  "row": 0,
+  "part": "hat_plate_bursts 0",
+  "kit": "bigroom",
+  "key": 44,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -14.3,
+   -11.6
+  ]
+ },
+ {
+  "table": "hat_plate_bursts",
+  "row": 1,
+  "part": "hat_plate_bursts 1",
+  "kit": "bigroom",
+  "key": 46,
+  "velocity": 0.3,
+  "ms": [
+   600,
+   900
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -48.6,
+   -42.6
+  ]
+ },
+ {
+  "table": "hat_plate_bursts",
+  "row": 2,
+  "part": "hat_plate_bursts 2",
+  "kit": "bigroom",
+  "key": 42,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -6.1,
+   -2.6
+  ]
+ },
+ {
+  "table": "hat_plate_bursts",
+  "row": 3,
+  "part": "hat_plate_bursts 3",
+  "kit": "bigroom",
+  "key": 46,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -7.1,
+   -1.1
+  ]
+ },
+ {
+  "table": "hat_dark_bursts",
+  "row": 0,
+  "part": "hat_dark_bursts 0",
+  "kit": "lofi",
+  "key": 44,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -9.7,
+   -5.2
+  ]
+ },
+ {
+  "table": "hat_dark_bursts",
+  "row": 1,
+  "part": "hat_dark_bursts 1",
+  "kit": "lofi",
+  "key": 46,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -10.3,
+   -4.3
+  ]
+ },
+ {
+  "table": "hat_dark_bursts",
+  "row": 2,
+  "part": "hat_dark_bursts 2",
+  "kit": "lofi",
+  "key": 46,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -15.8,
+   -9.8
+  ]
+ },
+ {
+  "table": "hat_thin_bursts",
+  "row": 0,
+  "part": "hat_thin_bursts 0",
+  "kit": "brush",
+  "key": 46,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -66.4,
+   -60.4
+  ]
+ },
+ {
+  "table": "hat_thin_bursts",
+  "row": 1,
+  "part": "hat_thin_bursts 1",
+  "kit": "brush",
+  "key": 46,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -15.0,
+   -9.0
+  ]
+ },
+ {
+  "table": "hat_thin_bursts",
+  "row": 2,
+  "part": "hat_thin_bursts 2",
+  "kit": "brush",
+  "key": 42,
+  "velocity": 1.0,
+  "ms": [
+   60,
+   90
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -47.4,
+   -41.4
+  ]
+ },
+ {
+  "table": "hat_metal_bursts",
+  "row": 0,
+  "part": "hat_metal_bursts 0",
+  "kit": "clubanalog",
+  "key": 46,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   -34.0,
+   -28.0
+  ]
+ },
+ {
+  "table": "hat_metal_bursts",
+  "row": 1,
+  "part": "hat_metal_bursts 1",
+  "kit": "clubanalog",
+  "key": 44,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -19.3,
+   -16.0
+  ]
+ },
+ {
+  "table": "hat_digital_bursts",
+  "row": 0,
+  "part": "hat_digital_bursts 0",
+  "kit": "digital",
+  "key": 42,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   -20.1,
+   -14.1
+  ]
+ },
+ {
+  "table": "hat_digital_bursts",
+  "row": 1,
+  "part": "hat_digital_bursts 1",
+  "kit": "digital",
+  "key": 42,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -8.0,
+   -2.0
+  ]
+ },
+ {
+  "table": "hat_shaker_bursts",
+  "row": 0,
+  "part": "hat_shaker_bursts 0",
+  "kit": "latin",
+  "key": 44,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1414,
+   2000
+  ],
+  "dB": [
+   -24.4,
+   -18.4
+  ]
+ },
+ {
+  "table": "hat_shaker_bursts",
+  "row": 1,
+  "part": "hat_shaker_bursts 1",
+  "kit": "latin",
+  "key": 42,
+  "velocity": 1.0,
+  "settings": {
+   "Hat Tone": 10.0
+  },
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -1.8,
+   1.2
+  ]
+ },
+ {
+  "table": "tom_wood_modes",
+  "row": 0,
+  "part": "tom_wood_modes 0",
+  "kit": "bigroom",
+  "key": 41,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   62,
+   88
+  ],
+  "dB": [
+   -6.3,
+   -0.3
+  ]
+ },
+ {
+  "table": "tom_wood_modes",
+  "row": 1,
+  "part": "tom_wood_modes 1",
+  "kit": "bigroom",
+  "key": 43,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   125,
+   177
+  ],
+  "dB": [
+   -16.6,
+   -10.6
+  ]
+ },
+ {
+  "table": "tom_wood_modes",
+  "row": 2,
+  "part": "tom_wood_modes 2",
+  "kit": "bigroom",
+  "key": 43,
+  "velocity": 1.0,
+  "side": true,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -31.8,
+   -25.8
+  ]
+ },
+ {
+  "table": "tom_wood_modes",
+  "row": 3,
+  "part": "tom_wood_modes 3",
+  "kit": "bigroom",
+  "key": 41,
+  "velocity": 0.3,
+  "side": true,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -51.8,
+   -45.8
+  ]
+ },
+ {
+  "table": "tom_wood_modes",
+  "row": 4,
+  "part": "tom_wood_modes 4",
+  "kit": "studio",
+  "key": 43,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   250,
+   354
+  ],
+  "dB": [
+   -48.5,
+   -42.5
+  ]
+ },
+ {
+  "table": "tom_wood_modes",
+  "row": 5,
+  "part": "tom_wood_modes 5",
+  "kit": "studio",
+  "key": 45,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -61.8,
+   -55.8
+  ]
+ },
+ {
+  "table": "tom_bursts",
+  "row": 0,
+  "part": "tom_bursts 0",
+  "kit": "bigroom",
+  "key": 45,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -47.9,
+   -41.9
+  ]
+ },
+ {
+  "table": "tom_jazz_modes",
+  "row": 0,
+  "part": "tom_jazz_modes 0",
+  "kit": "brush",
+  "key": 45,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   125,
+   177
+  ],
+  "dB": [
+   -5.7,
+   0.3
+  ]
+ },
+ {
+  "table": "tom_jazz_modes",
+  "row": 1,
+  "part": "tom_jazz_modes 1",
+  "kit": "brush",
+  "key": 41,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   125,
+   177
+  ],
+  "dB": [
+   -17.8,
+   -11.8
+  ]
+ },
+ {
+  "table": "tom_jazz_modes",
+  "row": 2,
+  "part": "tom_jazz_modes 2",
+  "kit": "brush",
+  "key": 41,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -22.9,
+   -16.9
+  ]
+ },
+ {
+  "table": "tom_jazz_modes",
+  "row": 3,
+  "part": "tom_jazz_modes 3",
+  "kit": "brush",
+  "key": 41,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   250,
+   354
+  ],
+  "dB": [
+   -33.5,
+   -27.5
+  ]
+ },
+ {
+  "table": "tom_soft_bursts",
+  "row": 0,
+  "part": "tom_soft_bursts 0",
+  "kit": "brush",
+  "key": 41,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -58.1,
+   -52.1
+  ]
+ },
+ {
+  "table": "tom_dry_modes",
+  "row": 0,
+  "part": "tom_dry_modes 0",
+  "kit": "lofi",
+  "key": 41,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   88,
+   125
+  ],
+  "dB": [
+   -10.1,
+   -4.1
+  ]
+ },
+ {
+  "table": "tom_dry_modes",
+  "row": 1,
+  "part": "tom_dry_modes 1",
+  "kit": "lofi",
+  "key": 45,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -25.0,
+   -19.0
+  ]
+ },
+ {
+  "table": "tom_dry_modes",
+  "row": 2,
+  "part": "tom_dry_modes 2",
+  "kit": "lofi",
+  "key": 45,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   250,
+   354
+  ],
+  "dB": [
+   -56.3,
+   -50.3
+  ]
+ },
+ {
+  "table": "tom_dry_modes",
+  "row": 3,
+  "part": "tom_dry_modes 3",
+  "kit": "lofi",
+  "key": 43,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   250,
+   354
+  ],
+  "dB": [
+   -64.8,
+   -58.8
+  ]
+ },
+ {
+  "table": "tom_hand_modes",
+  "row": 0,
+  "part": "tom_hand_modes 0",
+  "kit": "latin",
+  "key": 41,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   125,
+   177
+  ],
+  "dB": [
+   -7.6,
+   -1.6
+  ]
+ },
+ {
+  "table": "tom_hand_modes",
+  "row": 1,
+  "part": "tom_hand_modes 1",
+  "kit": "latin",
+  "key": 41,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -27.3,
+   -21.3
+  ]
+ },
+ {
+  "table": "tom_hand_modes",
+  "row": 2,
+  "part": "tom_hand_modes 2",
+  "kit": "latin",
+  "key": 45,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -39.3,
+   -33.3
+  ]
+ },
+ {
+  "table": "tom_hand_modes",
+  "row": 3,
+  "part": "tom_hand_modes 3",
+  "kit": "latin",
+  "key": 43,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   500,
+   707
+  ],
+  "dB": [
+   -51.5,
+   -45.5
+  ]
+ },
+ {
+  "table": "tom_analog_tones",
+  "row": 0,
+  "part": "tom_analog_tones 0",
+  "kit": "deepanalog",
+  "key": 45,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   125,
+   177
+  ],
+  "dB": [
+   -4.0,
+   2.0
+  ]
+ },
+ {
+  "table": "tom_analog_bursts",
+  "row": 0,
+  "part": "tom_analog_bursts 0",
+  "kit": "deepanalog",
+  "key": 45,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -39.4,
+   -33.4
+  ]
+ },
+ {
+  "table": "tom_sweep_tones",
+  "row": 0,
+  "part": "tom_sweep_tones 0",
+  "kit": "clubanalog",
+  "key": 43,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   177,
+   250
+  ],
+  "dB": [
+   -3.9,
+   2.1
+  ]
+ },
+ {
+  "table": "tom_fm_tones",
+  "row": 0,
+  "part": "tom_fm_tones 0",
+  "kit": "digital",
+  "key": 45,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   125,
+   177
+  ],
+  "dB": [
+   -3.9,
+   2.1
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 0,
+  "part": "crash_plate 0",
+  "kit": "bigroom",
+  "key": 49,
+  "velocity": 0.3,
+  "ms": [
+   300,
+   600
+  ],
+  "hz": [
+   307,
+   334
+  ],
+  "dB": [
+   -39.3,
+   -33.3
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 1,
+  "part": "crash_plate 1",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   492,
+   534
+  ],
+  "dB": [
+   -37.5,
+   -31.5
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 2,
+  "part": "crash_plate 2",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   682,
+   739
+  ],
+  "dB": [
+   -27.7,
+   -21.7
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 3,
+  "part": "crash_plate 3",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   834,
+   905
+  ],
+  "dB": [
+   -29.8,
+   -23.8
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 4,
+  "part": "crash_plate 4",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   300,
+   600
+  ],
+  "hz": [
+   992,
+   1076
+  ],
+  "dB": [
+   -23.6,
+   -17.6
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 5,
+  "part": "crash_plate 5",
+  "kit": "bigroom",
+  "key": 49,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1404,
+   1522
+  ],
+  "dB": [
+   -26.9,
+   -20.9
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 6,
+  "part": "crash_plate 6",
+  "kit": "bigroom",
+  "key": 49,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   1765,
+   1913
+  ],
+  "dB": [
+   -22.8,
+   -16.8
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 7,
+  "part": "crash_plate 7",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   1787,
+   1937
+  ],
+  "dB": [
+   -22.4,
+   -16.4
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 8,
+  "part": "crash_plate 8",
+  "kit": "bigroom",
+  "key": 49,
+  "velocity": 0.3,
+  "ms": [
+   300,
+   600
+  ],
+  "hz": [
+   2413,
+   2615
+  ],
+  "dB": [
+   -23.1,
+   -17.1
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 9,
+  "part": "crash_plate 9",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   2227,
+   2414
+  ],
+  "dB": [
+   -17.6,
+   -11.6
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 10,
+  "part": "crash_plate 10",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   300,
+   600
+  ],
+  "hz": [
+   2502,
+   2712
+  ],
+  "dB": [
+   -23.6,
+   -17.6
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 11,
+  "part": "crash_plate 11",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   300,
+   600
+  ],
+  "hz": [
+   2781,
+   3014
+  ],
+  "dB": [
+   -22.8,
+   -16.8
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 12,
+  "part": "crash_plate 12",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   2998,
+   3249
+  ],
+  "dB": [
+   -20.2,
+   -14.2
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 13,
+  "part": "crash_plate 13",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   3248,
+   3520
+  ],
+  "dB": [
+   -20.5,
+   -14.7
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 14,
+  "part": "crash_plate 14",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   600,
+   900
+  ],
+  "hz": [
+   3498,
+   3790
+  ],
+  "dB": [
+   -26.2,
+   -20.2
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 15,
+  "part": "crash_plate 15",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   3744,
+   4057
+  ],
+  "dB": [
+   -22.3,
+   -17.2
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 16,
+  "part": "crash_plate 16",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   4121,
+   4465
+  ],
+  "dB": [
+   -19.5,
+   -15.7
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 17,
+  "part": "crash_plate 17",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4548,
+   4928
+  ],
+  "dB": [
+   -23.6,
+   -20.7
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 18,
+  "part": "crash_plate 18",
+  "kit": "brush",
+  "key": 49,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   5051,
+   5473
+  ],
+  "dB": [
+   -20.6,
+   -18.4
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 19,
+  "part": "crash_plate 19",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   5154,
+   5585
+  ],
+  "dB": [
+   -20.5,
+   -17.7
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 20,
+  "part": "crash_plate 20",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.7,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   5509,
+   5969
+  ],
+  "dB": [
+   -19.9,
+   -16.8
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 21,
+  "part": "crash_plate 21",
+  "kit": "bigroom",
+  "key": 49,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   7128,
+   7723
+  ],
+  "dB": [
+   -25.1,
+   -21.6
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 22,
+  "part": "crash_plate 22",
+  "kit": "bigroom",
+  "key": 49,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   7548,
+   8178
+  ],
+  "dB": [
+   -24.9,
+   -20.9
+  ]
+ },
+ {
+  "table": "crash_plate",
+  "row": 23,
+  "part": "crash_plate 23",
+  "kit": "bigroom",
+  "key": 49,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   7980,
+   8646
+  ],
+  "dB": [
+   -25.4,
+   -22.1
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 0,
+  "part": "splash_plate 0",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 0.3,
+  "side": true,
+  "ms": [
+   300,
+   600
+  ],
+  "hz": [
+   500,
+   707
+  ],
+  "dB": [
+   -48.6,
+   -42.6
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 1,
+  "part": "splash_plate 1",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 0.3,
+  "ms": [
+   600,
+   900
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   -55.4,
+   -49.4
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 2,
+  "part": "splash_plate 2",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 0.3,
+  "ms": [
+   600,
+   900
+  ],
+  "hz": [
+   1414,
+   2000
+  ],
+  "dB": [
+   -55.0,
+   -49.0
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 3,
+  "part": "splash_plate 3",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 0.3,
+  "side": true,
+  "ms": [
+   60,
+   90
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -32.4,
+   -27.8
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 4,
+  "part": "splash_plate 4",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 0.3,
+  "ms": [
+   600,
+   900
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -42.9,
+   -38.1
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 5,
+  "part": "splash_plate 5",
+  "kit": "brush",
+  "key": 55,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -17.6,
+   -15.8
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 6,
+  "part": "splash_plate 6",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -17.8,
+   -14.2
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 7,
+  "part": "splash_plate 7",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 0.3,
+  "ms": [
+   600,
+   900
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -39.3,
+   -34.0
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 8,
+  "part": "splash_plate 8",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 0.3,
+  "side": true,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -26.0,
+   -23.6
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 9,
+  "part": "splash_plate 9",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -11.9,
+   -10.4
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 10,
+  "part": "splash_plate 10",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 1.0,
+  "side": true,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -29.2,
+   -26.3
+  ]
+ },
+ {
+  "table": "splash_plate",
+  "row": 11,
+  "part": "splash_plate 11",
+  "kit": "brush",
+  "key": 55,
+  "velocity": 1.0,
+  "ms": [
+   600,
+   900
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -49.8,
+   -44.1
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 0,
+  "part": "china_plate 0",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   214,
+   233
+  ],
+  "dB": [
+   -39.2,
+   -33.2
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 1,
+  "part": "china_plate 1",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   612,
+   664
+  ],
+  "dB": [
+   -27.6,
+   -21.6
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 2,
+  "part": "china_plate 2",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   948,
+   1028
+  ],
+  "dB": [
+   -24.7,
+   -20.9
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 3,
+  "part": "china_plate 3",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   1306,
+   1415
+  ],
+  "dB": [
+   -18.8,
+   -12.8
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 4,
+  "part": "china_plate 4",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   300,
+   600
+  ],
+  "hz": [
+   1597,
+   1731
+  ],
+  "dB": [
+   -24.2,
+   -20.2
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 5,
+  "part": "china_plate 5",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   1997,
+   2164
+  ],
+  "dB": [
+   -16.9,
+   -11.7
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 6,
+  "part": "china_plate 6",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   300,
+   600
+  ],
+  "hz": [
+   2480,
+   2688
+  ],
+  "dB": [
+   -19.6,
+   -13.6
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 7,
+  "part": "china_plate 7",
+  "kit": "brush",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   2355,
+   2552
+  ],
+  "dB": [
+   -20.9,
+   -19.0
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 8,
+  "part": "china_plate 8",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   3035,
+   3289
+  ],
+  "dB": [
+   -19.2,
+   -15.2
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 9,
+  "part": "china_plate 9",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   3300,
+   3576
+  ],
+  "dB": [
+   -21.2,
+   -16.7
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 10,
+  "part": "china_plate 10",
+  "kit": "brush",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   3240,
+   3511
+  ],
+  "dB": [
+   -20.7,
+   -17.0
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 11,
+  "part": "china_plate 11",
+  "kit": "brush",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   3600,
+   3901
+  ],
+  "dB": [
+   -18.8,
+   -14.5
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 12,
+  "part": "china_plate 12",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4596,
+   4980
+  ],
+  "dB": [
+   -17.4,
+   -13.4
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 13,
+  "part": "china_plate 13",
+  "kit": "brush",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4392,
+   4759
+  ],
+  "dB": [
+   -19.0,
+   -16.2
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 14,
+  "part": "china_plate 14",
+  "kit": "brush",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   4711,
+   5105
+  ],
+  "dB": [
+   -17.6,
+   -16.5
+  ]
+ },
+ {
+  "table": "china_plate",
+  "row": 15,
+  "part": "china_plate 15",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   6107,
+   6617
+  ],
+  "dB": [
+   -19.4,
+   -18.8
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 0,
+  "part": "ride_plate 0",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   368,
+   400
+  ],
+  "dB": [
+   -42.0,
+   -36.0
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 1,
+  "part": "ride_plate 1",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   781,
+   847
+  ],
+  "dB": [
+   -35.7,
+   -29.7
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 2,
+  "part": "ride_plate 2",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   1242,
+   1346
+  ],
+  "dB": [
+   -32.4,
+   -26.4
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 3,
+  "part": "ride_plate 3",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   1414,
+   2000
+  ],
+  "dB": [
+   -19.6,
+   -13.6
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 4,
+  "part": "ride_plate 4",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   2016,
+   2185
+  ],
+  "dB": [
+   -18.1,
+   -12.1
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 5,
+  "part": "ride_plate 5",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   2432,
+   2636
+  ],
+  "dB": [
+   -17.1,
+   -11.1
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 6,
+  "part": "ride_plate 6",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   2765,
+   2996
+  ],
+  "dB": [
+   -20.2,
+   -14.2
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 7,
+  "part": "ride_plate 7",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   3270,
+   3544
+  ],
+  "dB": [
+   -20.9,
+   -14.9
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 8,
+  "part": "ride_plate 8",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   3603,
+   3904
+  ],
+  "dB": [
+   -15.0,
+   -9.0
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 9,
+  "part": "ride_plate 9",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   3904,
+   4230
+  ],
+  "dB": [
+   -14.9,
+   -8.9
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 10,
+  "part": "ride_plate 10",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   4278,
+   4636
+  ],
+  "dB": [
+   -14.4,
+   -8.4
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 11,
+  "part": "ride_plate 11",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 1.0,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   4688,
+   5080
+  ],
+  "dB": [
+   -17.2,
+   -11.2
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 12,
+  "part": "ride_plate 12",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   5250,
+   5689
+  ],
+  "dB": [
+   -22.7,
+   -16.7
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 13,
+  "part": "ride_plate 13",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 1.0,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   5834,
+   6321
+  ],
+  "dB": [
+   -17.4,
+   -11.4
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 14,
+  "part": "ride_plate 14",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   6298,
+   6823
+  ],
+  "dB": [
+   -22.9,
+   -16.9
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 15,
+  "part": "ride_plate 15",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   6713,
+   7273
+  ],
+  "dB": [
+   -26.5,
+   -20.5
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 16,
+  "part": "ride_plate 16",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   7326,
+   7937
+  ],
+  "dB": [
+   -26.8,
+   -20.8
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 17,
+  "part": "ride_plate 17",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   7850,
+   8505
+  ],
+  "dB": [
+   -27.8,
+   -21.8
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 18,
+  "part": "ride_plate 18",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.7,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   8455,
+   9161
+  ],
+  "dB": [
+   -28.4,
+   -22.4
+  ]
+ },
+ {
+  "table": "ride_plate",
+  "row": 19,
+  "part": "ride_plate 19",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.7,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   9179,
+   9945
+  ],
+  "dB": [
+   -28.6,
+   -22.6
+  ]
+ },
+ {
+  "table": "crash_bursts",
+  "row": 0,
+  "part": "crash_bursts 0",
+  "kit": "bigroom",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   600,
+   620
+  ],
+  "hz": [
+   125,
+   177
+  ],
+  "dB": [
+   -77.1,
+   -71.1
+  ]
+ },
+ {
+  "table": "crash_bursts",
+  "row": 1,
+  "part": "crash_bursts 1",
+  "kit": "bigroom",
+  "key": 49,
+  "velocity": 0.3,
+  "ms": [
+   600,
+   900
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -31.4,
+   -25.4
+  ]
+ },
+ {
+  "table": "crash_bursts",
+  "row": 2,
+  "part": "crash_bursts 2",
+  "kit": "bigroom",
+  "key": 49,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -11.3,
+   -5.3
+  ]
+ },
+ {
+  "table": "splash_bursts",
+  "row": 0,
+  "part": "splash_bursts 0",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -47.5,
+   -41.5
+  ]
+ },
+ {
+  "table": "splash_bursts",
+  "row": 1,
+  "part": "splash_bursts 1",
+  "kit": "bigroom",
+  "key": 55,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -6.4,
+   -0.4
+  ]
+ },
+ {
+  "table": "china_bursts",
+  "row": 0,
+  "part": "china_bursts 0",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   300,
+   600
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -41.0,
+   -35.0
+  ]
+ },
+ {
+  "table": "china_bursts",
+  "row": 1,
+  "part": "china_bursts 1",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -20.1,
+   -14.1
+  ]
+ },
+ {
+  "table": "china_bursts",
+  "row": 2,
+  "part": "china_bursts 2",
+  "kit": "bigroom",
+  "key": 52,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -21.1,
+   -15.1
+  ]
+ },
+ {
+  "table": "square_bursts",
+  "row": 0,
+  "part": "square_bursts 0",
+  "kit": "deepanalog",
+  "key": 57,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -20.7,
+   -14.7
+  ]
+ },
+ {
+  "table": "square_bursts",
+  "row": 1,
+  "part": "square_bursts 1",
+  "kit": "industrial",
+  "key": 49,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -16.7,
+   -14.7
+  ]
+ },
+ {
+  "table": "square_splash_bursts",
+  "row": 0,
+  "part": "square_splash_bursts 0",
+  "kit": "deepanalog",
+  "key": 55,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   -28.4,
+   -22.4
+  ]
+ },
+ {
+  "table": "square_splash_bursts",
+  "row": 1,
+  "part": "square_splash_bursts 1",
+  "kit": "deepanalog",
+  "key": 55,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -19.9,
+   -14.3
+  ]
+ },
+ {
+  "table": "square_china_bursts",
+  "row": 0,
+  "part": "square_china_bursts 0",
+  "kit": "deepanalog",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   60,
+   90
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -20.5,
+   -14.5
+  ]
+ },
+ {
+  "table": "square_china_bursts",
+  "row": 1,
+  "part": "square_china_bursts 1",
+  "kit": "deepanalog",
+  "key": 52,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -35.2,
+   -29.2
+  ]
+ },
+ {
+  "table": "static_bursts",
+  "row": 0,
+  "part": "static_bursts 0",
+  "kit": "clubanalog",
+  "key": 49,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -40.1,
+   -34.1
+  ]
+ },
+ {
+  "table": "static_bursts",
+  "row": 1,
+  "part": "static_bursts 1",
+  "kit": "clubanalog",
+  "key": 49,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -8.8,
+   -2.8
+  ]
+ },
+ {
+  "table": "static_splash_bursts",
+  "row": 0,
+  "part": "static_splash_bursts 0",
+  "kit": "clubanalog",
+  "key": 55,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -5.0,
+   1.0
+  ]
+ },
+ {
+  "table": "static_china_bursts",
+  "row": 0,
+  "part": "static_china_bursts 0",
+  "kit": "clubanalog",
+  "key": 52,
+  "velocity": 1.0,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   -23.0,
+   -17.0
+  ]
+ },
+ {
+  "table": "static_china_bursts",
+  "row": 1,
+  "part": "static_china_bursts 1",
+  "kit": "clubanalog",
+  "key": 52,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -8.9,
+   -4.6
+  ]
+ },
+ {
+  "table": "ride_bursts",
+  "row": 0,
+  "part": "ride_bursts 0",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   600,
+   900
+  ],
+  "hz": [
+   500,
+   707
+  ],
+  "dB": [
+   -62.6,
+   -56.6
+  ]
+ },
+ {
+  "table": "ride_bursts",
+  "row": 1,
+  "part": "ride_bursts 1",
+  "kit": "brush",
+  "key": 59,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -49.8,
+   -47.2
+  ]
+ },
+ {
+  "table": "ride_bursts",
+  "row": 2,
+  "part": "ride_bursts 2",
+  "kit": "bigroom",
+  "key": 59,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -25.3,
+   -19.3
+  ]
+ },
+ {
+  "table": "cup_modes",
+  "row": 0,
+  "part": "cup_modes 0",
+  "kit": "bigroom",
+  "key": 81,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   500,
+   707
+  ],
+  "dB": [
+   -19.4,
+   -13.4
+  ]
+ },
+ {
+  "table": "cup_modes",
+  "row": 1,
+  "part": "cup_modes 1",
+  "kit": "bigroom",
+  "key": 81,
+  "velocity": 0.3,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   -8.7,
+   -2.7
+  ]
+ },
+ {
+  "table": "cup_modes",
+  "row": 2,
+  "part": "cup_modes 2",
+  "kit": "bigroom",
+  "key": 81,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -11.3,
+   -5.3
+  ]
+ },
+ {
+  "table": "cup_modes",
+  "row": 3,
+  "part": "cup_modes 3",
+  "kit": "bigroom",
+  "key": 81,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -16.4,
+   -10.4
+  ]
+ },
+ {
+  "table": "cup_modes",
+  "row": 4,
+  "part": "cup_modes 4",
+  "kit": "bigroom",
+  "key": 81,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -27.5,
+   -21.5
+  ]
+ },
+ {
+  "table": "cup_modes",
+  "row": 5,
+  "part": "cup_modes 5",
+  "kit": "bigroom",
+  "key": 81,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -29.2,
+   -23.2
+  ]
+ },
+ {
+  "table": "cup_bursts",
+  "row": 0,
+  "part": "cup_bursts 0",
+  "kit": "bigroom",
+  "key": 81,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   11314,
+   16000
+  ],
+  "dB": [
+   -47.8,
+   -41.8
+  ]
+ },
+ {
+  "table": "square_ride_bursts",
+  "row": 0,
+  "part": "square_ride_bursts 0",
+  "kit": "clubanalog",
+  "key": 59,
+  "velocity": 1.0,
+  "ms": [
+   100,
+   400
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -26.5,
+   -20.5
+  ]
+ },
+ {
+  "table": "square_ride_bursts",
+  "row": 1,
+  "part": "square_ride_bursts 1",
+  "kit": "deepanalog",
+  "key": 59,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -13.4,
+   -11.5
+  ]
+ },
+ {
+  "table": "bell_ride_modes",
+  "row": 0,
+  "part": "bell_ride_modes 0",
+  "kit": "digital",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -7.7,
+   -1.7
+  ]
+ },
+ {
+  "table": "bell_ride_modes",
+  "row": 1,
+  "part": "bell_ride_modes 1",
+  "kit": "digital",
+  "key": 59,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1414,
+   2000
+  ],
+  "dB": [
+   -8.1,
+   -2.1
+  ]
+ },
+ {
+  "table": "bell_ride_modes",
+  "row": 2,
+  "part": "bell_ride_modes 2",
+  "kit": "digital",
+  "key": 59,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -9.0,
+   -3.0
+  ]
+ },
+ {
+  "table": "bell_ride_modes",
+  "row": 3,
+  "part": "bell_ride_modes 3",
+  "kit": "digital",
+  "key": 59,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -14.8,
+   -8.8
+  ]
+ },
+ {
+  "table": "bell_ride_modes",
+  "row": 4,
+  "part": "bell_ride_modes 4",
+  "kit": "digital",
+  "key": 59,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -25.3,
+   -19.3
+  ]
+ },
+ {
+  "table": "tambourine_bursts",
+  "row": 0,
+  "part": "tambourine_bursts 0",
+  "kit": "bigroom",
+  "key": 70,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -8.8,
+   -2.8
+  ]
+ },
+ {
+  "table": "tambourine_bursts",
+  "row": 1,
+  "part": "tambourine_bursts 1",
+  "kit": "bigroom",
+  "key": 70,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   20
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -17.9,
+   -11.9
+  ]
+ },
+ {
+  "table": "tambourine_bursts",
+  "row": 2,
+  "part": "tambourine_bursts 2",
+  "kit": "bigroom",
+  "key": 70,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -8.7,
+   -3.7
+  ]
+ },
+ {
+  "table": "tambourine_bursts",
+  "row": 3,
+  "part": "tambourine_bursts 3",
+  "kit": "bigroom",
+  "key": 70,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   16000,
+   22627
+  ],
+  "dB": [
+   -17.0,
+   -11.0
+  ]
+ },
+ {
+  "table": "cowbell_modes",
+  "row": 0,
+  "part": "cowbell_modes 0",
+  "kit": "clubanalog",
+  "key": 68,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   500,
+   707
+  ],
+  "dB": [
+   -5.7,
+   0.3
+  ]
+ },
+ {
+  "table": "cowbell_modes",
+  "row": 1,
+  "part": "cowbell_modes 1",
+  "kit": "clubanalog",
+  "key": 68,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -5.7,
+   0.3
+  ]
+ },
+ {
+  "table": "cowbell_modes",
+  "row": 2,
+  "part": "cowbell_modes 2",
+  "kit": "clubanalog",
+  "key": 68,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1414,
+   2000
+  ],
+  "dB": [
+   -9.0,
+   -3.0
+  ]
+ },
+ {
+  "table": "cowbell_modes",
+  "row": 3,
+  "part": "cowbell_modes 3",
+  "kit": "deepanalog",
+  "key": 68,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -4.1,
+   -1.5
+  ]
+ },
+ {
+  "table": "cowbell_modes",
+  "row": 4,
+  "part": "cowbell_modes 4",
+  "kit": "clubanalog",
+  "key": 68,
+  "velocity": 1.0,
+  "ms": [
+   60,
+   90
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -36.2,
+   -30.2
+  ]
+ },
+ {
+  "table": "cowbell_modes",
+  "row": 5,
+  "part": "cowbell_modes 5",
+  "kit": "clubanalog",
+  "key": 68,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -17.3,
+   -11.3
+  ]
+ },
+ {
+  "table": "cowbell_bar_modes",
+  "row": 0,
+  "part": "cowbell_bar_modes 0",
+  "kit": "bigroom",
+  "key": 68,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   500,
+   707
+  ],
+  "dB": [
+   -2.4,
+   3.6
+  ]
+ },
+ {
+  "table": "cowbell_bar_modes",
+  "row": 1,
+  "part": "cowbell_bar_modes 1",
+  "kit": "bigroom",
+  "key": 68,
+  "velocity": 1.0,
+  "side": true,
+  "ms": [
+   60,
+   90
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -18.9,
+   -12.9
+  ]
+ },
+ {
+  "table": "cowbell_bar_modes",
+  "row": 2,
+  "part": "cowbell_bar_modes 2",
+  "kit": "bigroom",
+  "key": 68,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -11.6,
+   -5.6
+  ]
+ },
+ {
+  "table": "cowbell_bar_modes",
+  "row": 3,
+  "part": "cowbell_bar_modes 3",
+  "kit": "bigroom",
+  "key": 68,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -35.7,
+   -29.7
+  ]
+ },
+ {
+  "table": "vibraslap_bursts",
+  "row": 0,
+  "part": "vibraslap_bursts 0",
+  "kit": "bigroom",
+  "key": 74,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -2.5,
+   3.5
+  ]
+ },
+ {
+  "table": "shaker_bursts",
+  "row": 0,
+  "part": "shaker_bursts 0",
+  "kit": "brush",
+  "key": 70,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   11314,
+   16000
+  ],
+  "dB": [
+   -5.0,
+   1.0
+  ]
+ },
+ {
+  "table": "agogo_modes",
+  "row": 0,
+  "part": "agogo_modes 0",
+  "kit": "digital",
+  "key": 70,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -0.7,
+   5.3
+  ]
+ },
+ {
+  "table": "agogo_modes",
+  "row": 1,
+  "part": "agogo_modes 1",
+  "kit": "digital",
+  "key": 70,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -8.7,
+   -2.7
+  ]
+ },
+ {
+  "table": "agogo_modes",
+  "row": 2,
+  "part": "agogo_modes 2",
+  "kit": "digital",
+  "key": 70,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -42.2,
+   -36.2
+  ]
+ },
+ {
+  "table": "blip_tones",
+  "row": 0,
+  "part": "blip_tones 0",
+  "kit": "digital",
+  "key": 74,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1414,
+   2000
+  ],
+  "dB": [
+   -1.5,
+   4.5
+  ]
+ },
+ {
+  "table": "bongo_modes",
+  "row": 0,
+  "part": "bongo_modes 0",
+  "kit": "latin",
+  "key": 60,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   0.1,
+   6.1
+  ]
+ },
+ {
+  "table": "bongo_modes",
+  "row": 1,
+  "part": "bongo_modes 1",
+  "kit": "latin",
+  "key": 60,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   500,
+   707
+  ],
+  "dB": [
+   -29.0,
+   -23.0
+  ]
+ },
+ {
+  "table": "bongo_modes",
+  "row": 2,
+  "part": "bongo_modes 2",
+  "kit": "latin",
+  "key": 60,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -55.2,
+   -49.2
+  ]
+ },
+ {
+  "table": "bongo_modes",
+  "row": 3,
+  "part": "bongo_modes 3",
+  "kit": "latin",
+  "key": 61,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -60.7,
+   -54.7
+  ]
+ },
+ {
+  "table": "conga_modes",
+  "row": 0,
+  "part": "conga_modes 0",
+  "kit": "latin",
+  "key": 64,
+  "velocity": 0.3,
+  "ms": [
+   20,
+   150
+  ],
+  "hz": [
+   125,
+   177
+  ],
+  "dB": [
+   -7.9,
+   -1.9
+  ]
+ },
+ {
+  "table": "conga_modes",
+  "row": 1,
+  "part": "conga_modes 1",
+  "kit": "latin",
+  "key": 63,
+  "velocity": 0.3,
+  "ms": [
+   60,
+   90
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -36.9,
+   -30.9
+  ]
+ },
+ {
+  "table": "conga_modes",
+  "row": 2,
+  "part": "conga_modes 2",
+  "kit": "latin",
+  "key": 64,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -37.4,
+   -31.4
+  ]
+ },
+ {
+  "table": "conga_modes",
+  "row": 3,
+  "part": "conga_modes 3",
+  "kit": "latin",
+  "key": 64,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   500,
+   707
+  ],
+  "dB": [
+   -48.5,
+   -42.5
+  ]
+ },
+ {
+  "table": "timbale_modes",
+  "row": 0,
+  "part": "timbale_modes 0",
+  "kit": "latin",
+  "key": 65,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   250,
+   354
+  ],
+  "dB": [
+   -2.6,
+   3.4
+  ]
+ },
+ {
+  "table": "timbale_modes",
+  "row": 1,
+  "part": "timbale_modes 1",
+  "kit": "latin",
+  "key": 66,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   354,
+   500
+  ],
+  "dB": [
+   -8.4,
+   -2.4
+  ]
+ },
+ {
+  "table": "timbale_modes",
+  "row": 2,
+  "part": "timbale_modes 2",
+  "kit": "latin",
+  "key": 66,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   500,
+   707
+  ],
+  "dB": [
+   -17.3,
+   -11.3
+  ]
+ },
+ {
+  "table": "timbale_modes",
+  "row": 3,
+  "part": "timbale_modes 3",
+  "kit": "latin",
+  "key": 66,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -23.5,
+   -17.5
+  ]
+ },
+ {
+  "table": "timbale_modes",
+  "row": 4,
+  "part": "timbale_modes 4",
+  "kit": "latin",
+  "key": 66,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   -30.1,
+   -24.1
+  ]
+ },
+ {
+  "table": "timbale_modes",
+  "row": 5,
+  "part": "timbale_modes 5",
+  "kit": "latin",
+  "key": 66,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   1414,
+   2000
+  ],
+  "dB": [
+   -41.5,
+   -35.5
+  ]
+ },
+ {
+  "table": "finger_bursts",
+  "row": 0,
+  "part": "finger_bursts 0",
+  "kit": "latin",
+  "key": 60,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -32.1,
+   -26.1
+  ]
+ },
+ {
+  "table": "slap_bursts",
+  "row": 0,
+  "part": "slap_bursts 0",
+  "kit": "latin",
+  "key": 62,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -18.5,
+   -12.5
+  ]
+ },
+ {
+  "table": "block_modes",
+  "row": 0,
+  "part": "block_modes 0",
+  "kit": "latin",
+  "key": 76,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   0.7,
+   6.7
+  ]
+ },
+ {
+  "table": "block_modes",
+  "row": 1,
+  "part": "block_modes 1",
+  "kit": "latin",
+  "key": 76,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -8.6,
+   -2.6
+  ]
+ },
+ {
+  "table": "triangle_modes",
+  "row": 0,
+  "part": "triangle_modes 0",
+  "kit": "latin",
+  "key": 80,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   -18.2,
+   -12.2
+  ]
+ },
+ {
+  "table": "triangle_modes",
+  "row": 1,
+  "part": "triangle_modes 1",
+  "kit": "latin",
+  "key": 80,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -6.4,
+   -0.4
+  ]
+ },
+ {
+  "table": "triangle_modes",
+  "row": 2,
+  "part": "triangle_modes 2",
+  "kit": "latin",
+  "key": 80,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   4000,
+   5657
+  ],
+  "dB": [
+   -2.3,
+   3.7
+  ]
+ },
+ {
+  "table": "triangle_modes",
+  "row": 3,
+  "part": "triangle_modes 3",
+  "kit": "latin",
+  "key": 81,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   5657,
+   8000
+  ],
+  "dB": [
+   -14.7,
+   -8.7
+  ]
+ },
+ {
+  "table": "triangle_modes",
+  "row": 4,
+  "part": "triangle_modes 4",
+  "kit": "latin",
+  "key": 80,
+  "velocity": 1.0,
+  "ms": [
+   20,
+   60
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -36.6,
+   -30.6
+  ]
+ },
+ {
+  "table": "triangle_modes",
+  "row": 5,
+  "part": "triangle_modes 5",
+  "kit": "latin",
+  "key": 80,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   11314,
+   16000
+  ],
+  "dB": [
+   -25.3,
+   -19.3
+  ]
+ },
+ {
+  "table": "cabasa_bursts",
+  "row": 0,
+  "part": "cabasa_bursts 0",
+  "kit": "latin",
+  "key": 69,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   11314,
+   16000
+  ],
+  "dB": [
+   -5.0,
+   1.0
+  ]
+ },
+ {
+  "table": "maracas_bursts",
+  "row": 0,
+  "part": "maracas_bursts 0",
+  "kit": "latin",
+  "key": 70,
+  "velocity": 0.3,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   8000,
+   11314
+  ],
+  "dB": [
+   -3.7,
+   2.3
+  ]
+ },
+ {
+  "table": "guiro_bursts",
+  "row": 0,
+  "part": "guiro_bursts 0",
+  "kit": "latin",
+  "key": 73,
+  "velocity": 1.0,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   2828,
+   4000
+  ],
+  "dB": [
+   -2.7,
+   3.3
+  ]
+ },
+ {
+  "table": "whistle_tones",
+  "row": 0,
+  "part": "whistle_tones 0",
+  "kit": "latin",
+  "key": 72,
+  "velocity": 0.3,
+  "ms": [
+   60,
+   90
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -6.8,
+   -5.2
+  ]
+ },
+ {
+  "table": "whistle_tones",
+  "row": 1,
+  "part": "whistle_tones 1",
+  "kit": "latin",
+  "key": 72,
+  "velocity": 1.0,
+  "ms": [
+   60,
+   90
+  ],
+  "hz": [
+   2000,
+   2828
+  ],
+  "dB": [
+   -6.8,
+   -5.2
+  ]
+ },
+ {
+  "table": "cuica_mute_tones",
+  "row": 0,
+  "part": "cuica_mute_tones 0",
+  "kit": "latin",
+  "key": 78,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   1000,
+   1414
+  ],
+  "dB": [
+   -3.9,
+   2.1
+  ]
+ },
+ {
+  "table": "cuica_open_tones",
+  "row": 0,
+  "part": "cuica_open_tones 0",
+  "kit": "latin",
+  "key": 79,
+  "velocity": 0.7,
+  "ms": [
+   0,
+   80
+  ],
+  "hz": [
+   707,
+   1000
+  ],
+  "dB": [
+   -4.7,
+   1.3
+  ]
+ }
+]

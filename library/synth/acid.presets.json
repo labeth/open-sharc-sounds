@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.acid","presets":[
+  {"name": "Squelch", "params": {"Cutoff": 220, "Resonance": 9.2, "Env Depth": 38, "Level": -1}},
+  {"name": "Rubber", "params": {"Cutoff": 400, "Resonance": 5, "Env Depth": 20, "Wave": 1, "Decay": 180, "Level": -2}},
+  {"name": "Hard Drive", "params": {"Drive": 9, "Resonance": 8.5, "Accent": 10}},
+  {"name": "Slow Sweep", "params": {"Decay": 2000, "Cutoff": 150, "Env Depth": 48, "Slide": 120, "Release": 400}}
+]}

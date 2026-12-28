@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.utility.input_blend","presets":[
+{"name": "Even Mix", "params": {"Blend": 50}},
+{"name": "Only A", "params": {"Blend": 0}},
+{"name": "Only B", "params": {"Blend": 100}},
+{"name": "Side by Side", "params": {"Stereo": 100}}
+]}

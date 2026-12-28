@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.transistor","presets":[
+  {"name": "Crystal", "params": {"Gain": 3, "Treble": 6.5, "Bright": 1}},
+  {"name": "Flat Pedal Platform", "params": {"Gain": 3, "Middle": 10, "Bass": 3, "Treble": 5, "Level": -2}},
+  {"name": "Cold Distortion", "params": {"Gain": 5, "Distortion": 7, "Level": -7}},
+  {"name": "Round Jazz", "params": {"Gain": 3, "Treble": 3, "Middle": 7, "Level": -0.5}}
+]}

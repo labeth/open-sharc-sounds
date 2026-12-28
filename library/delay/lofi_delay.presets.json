@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.delay.lofi_delay","presets":[
+{"name": "Early Rack", "params": {"Rate": 16, "Bits": 11, "Smooth": 80}},
+{"name": "Toy Memory", "params": {"Rate": 5, "Bits": 7, "Smooth": 20}},
+{"name": "Phone Echo", "params": {"Rate": 3.5, "Bits": 8, "Smooth": 70, "Feedback": 55}},
+{"name": "Broken Clock", "params": {"Jitter": 100, "Rate": 7, "Time": 240}}
+]}

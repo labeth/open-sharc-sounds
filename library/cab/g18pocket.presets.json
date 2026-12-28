@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.g18pocket","presets":[
+  {"name": "Toy Solo", "params": {"Mic": 0, "Position": 0, "Low Cut": 250, "Level": 3.5}},
+  {"name": "Boxy Overdub", "params": {"Mic": 3, "Position": 5, "Cone Push": 8}},
+  {"name": "Porch Recording", "params": {"Mic": 2, "Position": 4, "Distance": 60, "Level": 5}}
+]}

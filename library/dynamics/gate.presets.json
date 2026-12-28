@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.dynamics.gate","presets":[
+  {"name": "High Gain Tight", "params": {"Threshold": -48, "Release": 40, "Hold": 15}},
+  {"name": "Gentle Cleaner", "params": {"Threshold": -62, "Range": -15, "Release": 250}},
+  {"name": "Staccato Machine", "params": {"Threshold": -32, "Release": 15, "Hold": 5}},
+  {"name": "Fade In", "params": {"Threshold": -32, "Attack": 50, "Release": 500}}
+]}

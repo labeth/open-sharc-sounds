@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.delay.stutter","presets":[
+{"name": "On the Switch", "params": {"Slice": 125}},
+{"name": "Last Quarter", "params": {"Auto": 2, "Sync": 6, "Repeats": 4}},
+{"name": "Machine Gun", "params": {"Slice": 45, "Auto": 1, "Repeats": 8, "Level": -1.0}},
+{"name": "Fading Echo", "params": {"Fade": 4, "Slice": 250, "Auto": 2}},
+{"name": "Over the Loop", "params": {"Under": 80, "Sync": 9, "Auto": 1}}
+]}

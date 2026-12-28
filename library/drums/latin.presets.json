@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drums.latin","presets":[
+  {"name": "Street Band", "params": {"Tom Tune": 3, "Perc Level": 0, "Snare Tune": 2}},
+  {"name": "Quiet Hands", "params": {"Tom Decay": 3, "Perc Level": -8, "Hat Level": -9}},
+  {"name": "Low Skins", "params": {"Tom Tune": -5, "Snare Tune": -5, "Tom Decay": 7}}
+]}

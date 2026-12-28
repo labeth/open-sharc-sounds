@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.delay.reverse_delay","presets":[
+{"name": "Backwards Lead", "params": {"Time": 600, "Mix": 60}},
+{"name": "All Reverse", "params": {"Mix": 100, "Time": 450, "Feedback": 0, "Level": 2.9}},
+{"name": "Short Suck", "params": {"Time": 180, "Feedback": 40}},
+{"name": "Bar of Mist", "params": {"Sync": 12, "Edge": 0, "Feedback": 55, "High Cut": 3.5}}
+]}

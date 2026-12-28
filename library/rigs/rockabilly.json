@@ -1,0 +1,93 @@
+{
+ "name": "Rockabilly",
+ "about": "One quick echo makes every note bounce.",
+ "tempo": 176,
+ "plays": "line",
+ "chain": [
+  {
+   "sound": "drive/cleanboost",
+   "set": {
+    "Boost": 6
+   }
+  },
+  {
+   "sound": "amp/rawsmall",
+   "set": {
+    "Volume": 4
+   }
+  },
+  {
+   "sound": "cab/g112open",
+   "set": {
+    "Level": -1.5
+   }
+  },
+  {
+   "sound": "delay/tape_echo",
+   "set": {
+    "Time": 125,
+    "Feedback": 0,
+    "Mix": 38,
+    "Wow Flutter": 10
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Bounce",
+   "about": "Single notes with one echo.",
+   "off": [
+    "drive/cleanboost"
+   ]
+  },
+  {
+   "name": "Chords",
+   "about": "The same echo, a little less of it.",
+   "plays": "chords",
+   "off": [
+    "drive/cleanboost"
+   ],
+   "set": {
+    "delay/tape_echo": {
+     "Mix": 26
+    },
+    "cab/g112open": {
+     "Level": -2.0
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "Pushed and louder.",
+   "louder": 3,
+   "set": {
+    "cab/g112open": {
+     "Level": -0.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/cleanboost",
+   "about": "Pushes the amplifier."
+  },
+  {
+   "do": "block",
+   "sound": "delay/tape_echo",
+   "about": "The echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "delay/tape_echo",
+  "control": "Mix",
+  "heel": 0,
+  "toe": 50,
+  "about": "How much echo is heard."
+ }
+}

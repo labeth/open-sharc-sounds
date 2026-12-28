@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.reverb.chamber","presets":[
+{"name": "Classic Vocal", "params": {"Decay": 1.9, "Pre Delay": 30}},
+{"name": "Tight Chamber", "params": {"Size": 50, "Decay": 0.8}},
+{"name": "Long Basement", "params": {"Size": 140, "Decay": 3.8, "Damp": 70, "Mix": 32}},
+{"name": "Open Grain", "params": {"Density": 15, "Decay": 1.5}}
+]}

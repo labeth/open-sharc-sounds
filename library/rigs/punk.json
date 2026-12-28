@@ -1,0 +1,77 @@
+{
+ "name": "Punk",
+ "about": "Fast, loud and dry.",
+ "tempo": 184,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "drive/stackbox",
+   "set": {
+    "Gain": 4,
+    "Middle": 6.5
+   }
+  },
+  {
+   "sound": "amp/barking",
+   "set": {
+    "Gain": 6
+   }
+  },
+  {
+   "sound": "cab/g412forward"
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Full",
+   "about": "Down strokes at full speed.",
+   "off": [
+    "drive/stackbox"
+   ]
+  },
+  {
+   "name": "Verse",
+   "about": "Half as rough, under the voice.",
+   "off": [
+    "drive/stackbox"
+   ],
+   "set": {
+    "amp/barking": {
+     "Gain": 3
+    },
+    "cab/g412forward": {
+     "Level": 1.0
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "More gain, and louder.",
+   "plays": "line",
+   "louder": 3,
+   "set": {
+    "cab/g412forward": {
+     "Level": 4.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/stackbox",
+   "about": "More gain."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "amp/barking",
+  "control": "Gain",
+  "heel": 2,
+  "toe": 8,
+  "about": "From clean to rough, as with the knob on the guitar."
+ }
+}

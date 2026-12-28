@@ -1,0 +1,96 @@
+{
+ "name": "Loud Blues",
+ "about": "A large amplifier near its limit, for heavy strings and strong hands.",
+ "tempo": 92,
+ "plays": "line",
+ "chain": [
+  {
+   "sound": "drive/middle",
+   "set": {
+    "Drive": 2.5,
+    "Low End": 5
+   }
+  },
+  {
+   "sound": "amp/touch",
+   "set": {
+    "Gain": 5
+   }
+  },
+  {
+   "sound": "cab/g410open",
+   "set": {
+    "Level": 5.5
+   }
+  },
+  {
+   "sound": "reverb/room",
+   "set": {
+    "Decay": 0.8,
+    "Mix": 18
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Lead",
+   "about": "Thick and direct.",
+   "louder": 3
+  },
+  {
+   "name": "Rhythm",
+   "about": "Shuffle chords with a rough edge.",
+   "plays": "chords",
+   "off": [
+    "drive/middle"
+   ],
+   "set": {
+    "amp/touch": {
+     "Gain": 5
+    },
+    "cab/g410open": {
+     "Level": 0.5
+    }
+   }
+  },
+  {
+   "name": "Clean",
+   "about": "Nearly clean, for the quiet verse.",
+   "plays": "chords",
+   "off": [
+    "drive/middle"
+   ],
+   "set": {
+    "amp/touch": {
+     "Gain": 1.5
+    },
+    "cab/g410open": {
+     "Level": 1.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/middle",
+   "about": "Pushes the amplifier over its limit."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/room",
+   "about": "The room."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "amp/touch",
+  "control": "Gain",
+  "heel": 1,
+  "toe": 7,
+  "about": "From clean to rough, as with the knob on the guitar."
+ }
+}

@@ -1,0 +1,575 @@
+schemaVersion: 3
+# Time, modulation, pitch, filter and utility effects of library/ (REQ-SND-830..859). The checks every sound passes
+# are in requirements-guitar.yml (library/test/check.py).
+requirements:
+- id: REQ-SND-830
+  title: Effects fall silent
+  text: 'When the input of an effect ends, the sound library shall let the output fall, at every setting of the
+    controls that does not hold the sound.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_time_test.py (ends): with every control at its maximum, hold and ducking off, each
+    delay and reverb is at least 1 dB lower 11 to 14 s after a noise burst than 1 to 4 s after it, or below -80
+    dBFS.'
+- id: REQ-SND-831
+  title: Controls move without a click
+  text: 'When the user moves a control of an effect, the sound library shall change the sound without a click.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_move_test.py (smooth): each control of each modulation, delay, reverb, pitch, filter
+    and utility sound goes from end to end and back under a steady tone; the largest second difference of the
+    output stays below four times that of the steady sound, or below 0.0015, a click that nobody hears.
+    fx_promise_test.py (quick, at_any_moment): turned from end to end in 20 ms, or switched, at moments that are no
+    whole part of anything in the sound, no control leaves a snap above 40 dB under the sound.
+    Limits in library/test/fx_move_test.py: STEEPER 4; FLOOR 0.0015. Limits in library/test/fx_promise_test.py: SNAP -40; SAME -60.
+- id: REQ-SND-832
+  title: Repeats as the controls show
+  text: 'The sound library shall repeat a sound after the time that Time shows or Sync selects, within 2 %, on
+    the sides, in the direction, at the pitch and with the loss per pass that the controls of the delay show,
+    and alike whether the time was turned to or was there from the start.'
+  notes: |-
+    AI approved: claude-opus-5-6 2026-12-24
+    Before, a time that was turned glided near its goal and stopped short of it. A player heard repeats up to
+    0.3 ms early or late and duller with each pass, as the line then came to rest between two samples.
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_time_test.py: the first repeat of an impulse at two times and at a quarter note at
+    150 bpm; the level of every pass against Feedback within 2 dB; and per delay what makes it one: the sides of
+    the ping pong, the backward pieces, the taps of each rhythm, the fraction of the second line, the interval
+    of the pitched repeats, the heads, the slice that sticks, the share, pitch and reach of the grains.
+    fx_promise_test.py: the repeat at eight notes and four tempos, on the note or halved until it fits; a turn of
+    Time by one percent; the end of the repeats at the highest Feedback. fx_whole_test.py: twelve glides reach
+    their goal to the sample; each delay that glides, the echo room, the pre-delay of the hall and the swell
+    of the reverse reverb sound the same with a time that was turned as with one from the start (-60 dB).'
+- id: REQ-SND-833
+  title: Reverbs as the controls show
+  text: 'The sound library shall make the tail of a reverb fall by 60 dB in the time that Decay shows, within 20
+    %, after the pre-delay shown, with treble that dies as Damp shows, on two unlike sides.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22, 2026-12-24'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: |-
+    fx_reverb_test.py: the slope of the tail between 250 and 1000 Hz at the lowest, the default and the highest
+    Decay; the treble at both ends of Damp; the first arrival; and per reverb what makes it one: the reflections
+    at their places, the density of the echoes, the gate that closes, the chirp of the spring, the swell, the
+    vowels, the intervals of the shimmer, each tap of a known impulse response, also of one
+    chosen while the room plays (swaps_wholly), without a click (swaps_softly); that no single note hangs on
+    (evenly), and that rooms of any colour are as loud as heard (as_loud). Limits in
+    library/test/fx_reverb_test.py: DECAY_OFF 20; SAME_LOUD 0 to 4. SAME_LOUD was set on 2026-12-25 after
+    measuring: rooms added 1.9 to 3.0 dB. Before, only the spread between rooms was held, to 4 dB; the owner has not seen the change.
+- id: REQ-SND-834
+  title: Held sounds stay
+  text: 'While hold is on, the sound library shall keep the level of the held sound within 1 dB over eight
+    seconds.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_time_test.py (stays) and fx_reverb_test.py (freezes): the levels of the hold delay
+    and the freeze reverb early and late in the hold, and their fall after it.'
+- id: REQ-SND-835
+  title: Exact intervals
+  text: 'The sound library shall play a shifted single note within 5 cents of the interval that the controls
+    show.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22, 2026-12-24'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_pitch_test.py (moves, fine, divides, octaves, two_voices, sequence, howls): the
+    frequency of each shifted note from 82 to 659 Hz at the intervals of each pitch effect. test_effects.py:
+    the frequency of every period that a tracker finds.'
+- id: REQ-SND-836
+  title: Chords stay chords
+  text: 'The sound library shall shift chords so that what lies beside the shifted notes stays at least 25 dB
+    below them for shifts of up to four semitones, 20 dB up to seven and 18 dB up to twelve, within 50 ms.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_pitch_test.py (chords, prompt): twelve major, minor, seventh, suspended and power
+    chords in open, closed and high positions at every shift from -12 to +12, as steady partials and as strummed
+    plucked strings, through the chord shifter; the time until the shifted sound is up. The light shifters are
+    measured on single notes at 25 dB and say in their descriptions that chords belong to the chord shifter. reads_its_own
+    with chord_shifter_test.c: words that are no numbers behind the spectrum of a voice change nothing.'
+- id: REQ-SND-837
+  title: Harmonies in key
+  text: 'The sound library shall choose the interval of a scale harmony so that the voice is a note of the
+    chosen scale.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_pitch_test.py (harmony): every note of every scale in two keys, for each voice and
+    interval of the menu.'
+- id: REQ-SND-838
+  title: Modulation as shown
+  text: 'The sound library shall run a modulation at the rate that its controls show or Sync selects, as deep as
+    Depth shows, with the sides as far apart as Spread shows.'
+  notes: |-
+    AI approved: claude-opus-5-6 2026-12-24
+    Not where a note or a change of the rate itself moves the modulation: touch_tremolo and eight_voice_chorus
+    say so in their descriptions.
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_mod_test.py: a steady tone comes out the same after one cycle and not after half of
+    one; the bend in cents or the dip in dB at three depths, that of the vibrato also as a triangle, and its cycle on notes
+    of 2.4 and 3 s; the lead of the right side in shares of a cycle;
+    and per effect what makes it one: the rhythm of the steps, the rotors, the sidebands, the scanned line, the
+    moving notches.'
+- id: REQ-SND-839
+  title: The direct sound at Mix 0
+  text: 'While the effect is mixed out, the sound library shall pass the direct sound unchanged.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_move_test.py (transparent): the difference between output and input is below -90
+    dBFS. The effects without a Mix that has a Level beside it are named there and are checked for lacking
+    them (unmixed). The tape flanger is exempt: its direct sound is one of its two delayed machines.'
+- id: REQ-SND-840
+  title: Filters at the frequency shown
+  text: 'The sound library shall place the peak or the corner of a filter at the frequency that its controls
+    show.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_tone_test.py (stands, levels, touched, follows, tuned): peaks and slopes of the
+    responses of the wah, comb, ladder, twin, sweep and vowel filters; the movement of the touch and tracking
+    filters; the note of the resonator; that the filter of the sweep knob which is not in use has no peak.'
+- id: REQ-SND-841
+  title: Exact utilities
+  text: 'The sound library shall change level, place, polarity, width, delay and band of a utility by the amount
+    that its controls show.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_tone_test.py (gain_pan, width, keeps_sum, splits, late, blends, generates): measured
+    gains, delays, sums and frequencies of the utilities. The level of triangle and saw is measured
+    also from 740 to 1010 Hz, where one way of making them fades over to another.'
+- id: REQ-SND-842
+  title: Broken sounds are noticed
+  text: 'The sound library shall bring tests that fail once a behaviour that a requirement asks of an effect is
+    broken.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_breakages.py: over 150 breakages, at least one in every effect, each applied to a
+    private copy of the library, whose tests must fail. The list is made from the requirements and not from the
+    tests. fx_control_sweep.py: every control of every effect made dead, and made to work backwards, one at a time;
+    a test other than those of the presets and of smooth movement must fail each time.'
+- id: REQ-SND-843
+  title: Loudness of the effects
+  text: 'The sound library shall leave a played phrase as loud as it was, within 1 dB, or up to 3 dB louder with the
+    repeats of a delay or the tail of a reverb, at the default and in every preset of an effect.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_loud_test.py, by ITU-R BS.1770 (loudness.py) on a phrase at -23 LUFS: the default and every preset; a soft
+    and a loud touch for what follows the playing; a chord and a low line alone; the direct sound under a delay or
+    a reverb, and what they add against it. Sounds with another purpose are named there with their own
+    figures. Limits in library/test/fx_loud_test.py: EVEN -1 to 1; ECHOES 0 to 3; PEAK 3; TOUCHED -2 to 2;
+    DIRECT 0.2; ALONE 2.
+- id: REQ-SND-847
+  title: Every control is heard
+  text: 'The sound library shall give every control of an effect a change of the sound that is heard.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_preset_test.py (alive) and fx_knob_test.py: every control changes the response, the
+    harmonics or the times by more than a listener needs, at the default or in a preset.'
+- id: REQ-SND-848
+  title: A time that is turned is heard
+  text: 'While the time of an effect moves, the sound library shall keep the effect audible.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_promise_test.py (turned, trembles): with only the effect to hear, no 50 ms are more than 9 dB softer than at
+    rest while Time, Reach, Pre Delay or Length goes through its range, steadily or in steps, and no more than 3 dB
+    under a tempo that trembles by 0.2 bpm. Limits in library/test/fx_promise_test.py: SILENT -9.
+- id: REQ-SND-844
+  title: Effects survive mono
+  text: 'The sound library shall lose less than 6 dB of what an effect with two outputs adds to the sound in the
+    mean of both outputs, at the default and at every preset.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22. A drive or an amplifier behind a stereo effect
+    plays the mean of both sides (ADR-SND-MONO-INPUT), so this is the normal case. 6 dB is the loss of two unlike halves; more means that the sides
+    cancel. The signal was changed on 2026-12-23 after five presets had failed with four steady tones: dual_delay
+    Golden Drift, ambience Single Bounces, bloom Slow Garden and Pad Only, chamber Open Grain lost 6.1 to 7.0 dB; with
+    the chord they lose 1.7 to 4.1 dB and with noise 2.9 to 3.0 dB. The reason: a steady tone among echoes measures
+    where it stands, not the sound, since two sides without relation lose 3 dB on average but one tone of them anything.
+    The limit for octaves holds for reverbs, whose sides have no relation in any octave. It does not hold for
+    choruses and doublers: the sum of two short delays always is a comb, and the effect lives on that (loose_doubler
+    Tight Stack 9.9 dB at 125 Hz, classic_chorus Slow Wide 7.0 dB at 250 Hz, drift_chorus 6.5 dB at 500 Hz).'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_preset_test.py (mono): the level of the mean of both sides against that of the sides, for a
+    strummed chord and for noise, at Mix 100 without the direct sound, in the default setting and in every preset of
+    every effect with two outputs; for a reverb also in each octave of the noise from 125 Hz to 4 kHz.'
+- id: REQ-SND-083
+  title: The middle stays in the middle
+  text: 'The sound library shall keep a sound that is equal on both sides equal on both sides in every effect that does
+    not say that it spreads the sound.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_frame_test.py (centred): noise that is equal on both sides comes out equal, the difference 60 dB
+    down, in the 46 effects of the list there.'
+- id: REQ-SND-845
+  title: Controls that many effects share
+  text: 'The sound library shall make the level, mix, tone and tempo controls of an effect do exactly what they show.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_frame_test.py: Level moves the whole sound by its dB, the rest 60 dB down; Mix 0
+    is the direct sound, the rest 60 dB down; a note length
+    under Sync gives the same samples as its time or rate on the knob, the rest 60 dB down; Tone in kHz takes at
+    most 1.5 dB two octaves below its corner, 1.5 to 9 dB there and more than 9 dB two octaves above.
+    Limits in library/test/fx_frame_test.py: SAME -60.
+- id: REQ-SND-846
+  title: Single controls
+  text: 'The sound library shall make each control of an effect change what its name says, in the direction and by
+    about the amount that its name and unit say.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_turn_test.py and fx_knob_test.py: a quantity that belongs to the control, such as a time,
+    a frequency, a level or the harmonics, is measured at two settings on both sides of the default, and changes by
+    an amount whose limits come from the unit or from the design and stand in the test.'
+- id: REQ-SND-849
+  title: A chord begins afresh
+  text: 'When a chord follows one that has died away, the sound library shall shift it as it did the first.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-25. What rounding leaves of a dead partial differs between the unit and a PC.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_pitch_test.py (forgets): the same chord twice, with four seconds of rest between them,
+    comes out equal to -80 dB.'
+- id: REQ-SND-850
+  title: The same interval in the unit and on a PC
+  text: 'The sound library shall shift by a ratio that is the same in the unit and on a PC, within 0.03 cents of
+    the exact one for up to two octaves either way and within 0.5 cents for up to four octaves up.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-24. A read head adds up what a ratio is beside, so the ratio is
+    multiplied only. Shifters offer at most two octaves; only the strings of the chord resonator are tuned higher, up to
+    four octaves above their lowest note, where the ratio is up to 0.43 cents low.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'test_effects.py: the ratio by itself, from two octaves down to four up, and that it is
+    reckoned without a division or a power.'
+- id: REQ-SND-851
+  title: Synced modulation stays on the beat
+  text: 'While Sync selects a rate, the sound library shall keep the modulation within 1 ms of the beat.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-24'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: 'fx_whole_test.py: 92 songs of 13 s at all divisions, two of them with changes of tempo, and
+    each synced movement ten seconds later at the same place in the song; the counters divide nowhere, for the
+    unit rounds that differently. random_filter and bit_crusher have the same counter and are not measured there:
+    the one is random and the other samples the tone at a rate of its own.'
+- id: REQ-SND-853
+  title: Unintended changes of an effect show
+  text: 'When an effect moves from its record, the sound library shall report the effect.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-25'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_record_test.py: the difference from the sound whose record is in library/test/records, for a phrase at the
+    default, at every preset and at two settings between the ends of the controls, told from 24 sums of the samples with
+    random signs. A record shows change; it is no evidence that a sound is right. fx_record_test.py --record writes it
+    after an intended change. Limits in library/test/fx_record_test.py: MOVED -50.
+- id: REQ-SND-854
+  title: An effect has the response of its design
+  text: 'The sound library shall give an effect that stands still the response of its design within -36 dB.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-25. The limits were set after the first measurement: effects that stand
+    still came within -38 dB and most within -60 dB, those that move on while the click passes within -31 dB, and the
+    rooms whose lines always sway within -20 dB.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_model_mod_test.py, fx_model_time_test.py, fx_model_tone_test.py and fx_model_room_test.py: the response to a soft
+    click, at 90 frequencies from 70 Hz to 9 kHz, against delays, filters and gains that are reckoned from the settings
+    with complex numbers; -30 dB where a sweep moves on while the click passes, -18 dB for the rooms whose lines always
+    sway. Not covered are effects without such a response, which shift, count, reverse, sample or follow the playing.
+    Limits in library/test/fx_model.py: NEAR -36; MOVING -30. Limits in library/test/fx_model_room_test.py: SWAYS -18.
+- id: REQ-SND-855
+  title: The engine and the screen know the same controls
+  text: 'The sound library shall give every control of a sound in C the same range and first value in its table for the
+    engine as in its user interface.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-25. A sample of breakages in irverb on 2026-12-25 changed such a table four
+    times, and no test noticed.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    test_param_table.py: the table `params` of every sound in C, read by the compiler, against the controls in its
+    .ui.json, in their order: lowest, highest and first value.
+- id: REQ-SND-852
+  title: A smooth end of a shortened room
+  text: 'When Length shortens a recorded room, the sound library shall fade the last quarter of what is left tap by tap
+    within 1 s.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-25. For some days each partition had one gain, and the end went down in steps
+    of up to its whole height at 0.29 s. The 1 s is the time to read the taps again beside the playing (measured 0.6 s);
+    until then the steps stand in for them. It holds while a new room is still being read, too: the partitions that the
+    turn concerns come first.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_reverb_test.py, on a room of dense noise at Length 2.9, 0.9, 0.5 and 0.3 s: the same as one whose taps were
+    faded before it was chosen (fading), from the start, after Length was turned up or down, and when it was turned
+    after 0.6 s of the 2.4 s that the room takes to be read; after 51 turns one upon the other (settles);
+    fx_promise_test.py: no snap during a turn, at eight moments of the partitions. Limits in
+    library/test/fx_reverb_test.py: TAPERED -40; SMOOTH 1.
+- id: REQ-SND-856
+  title: An effect that turns one sound into another does as designed
+  text: 'The sound library shall give an effect that bends, steps, shifts or reverses the wave of its design within -36 dB,
+    or its voices within 0.5 dB of their designed levels.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-25. The limits were set after the first measurement: the waves came within
+    -40 dB and the voices within 0.3 dB. The designs were written from the effects and the publications that they name, so
+    they hold a sound to what it is meant to do now; whether that is the right thing to do they do not say.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_wave_test.py: thirteen effects against a loop over the samples that is written a second time, with noise in three struck
+    notes; fx_voice_test.py: the partials that twelve effects make of a steady tone, each at its frequency and height, on both
+    sides. Limits in library/test/fx_wave_test.py: ALIKE -36. Limits in library/test/fx_voice_test.py: WRONG 0.5.
+- id: REQ-SND-942
+  title: A note of the menu lasts as long as it says at every tempo
+  text: 'When the player chooses a note length for an effect, the sound library shall use the length of that note at the song tempo, halved until the effect can hold it.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-25.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_ends_test.py (in_time): every effect with a menu of notes and a knob that it stands for, ten notes at 30, 53, 120, 187
+    and 300 bpm: the output is within -40 dB of the one with the length of the note set by the knob.
+- id: REQ-SND-943
+  title: No setting makes an effect run away
+  text: 'While knobs of an effect stand at their ends, the sound library shall keep the output of the effect finite and below 12 dBFS.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-25.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_ends_test.py: under chords every knob at each of its ends (singles), and every two knobs at each of theirs (pairs, by
+    hand with --pairs, for it is long); afterwards the effect at its defaults is within 4 dB of a fresh one.
+- id: REQ-SND-944
+  title: An effect falls silent after the playing at every end of its knobs
+  text: 'When the playing stops, the sound library shall let the sound of an effect that does not hold it fall by 1 dB or more within 4 s.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-25.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_ends_test.py (falls_silent): after a chord, with each knob at each of its ends, the fifth second is 1 dB below the
+    three before it or below -80 dBFS. Hold and Freeze are left out when they are on.
+- id: REQ-SND-945
+  title: A held sound that is fed has a level at which it is full
+  text: 'While the player feeds a held sound, the sound library shall keep its level within 0.25 dB once it is full.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-25. Until then the freeze reverb with Feed got louder without end.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_reverb_test.py (fills_up): the freeze reverb with Feed 100 under chords for 38 s, soft and 16 dB louder: it gets at
+    most 7 dB louder, moves by less than 0.25 dB between the twenties and the thirties and by less than 1 dB in a pause,
+    a new note is still taken in, and no tenth of a second is 6 dB beside the one before it.
+- id: REQ-SND-946
+  title: A swept flanger moves through its whole cycle
+  text: 'While the sweep of a flanger runs, the sound library shall keep its delay moving at every setting of its centre and range.'
+  notes: 'AI approved: claude-opus-5-6 2026-12-25. Until then the classic flanger stood still for up to 42 % of a cycle, and the touch flanger did nothing more beyond some Range.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    fx_mod_test.py: the classic flanger with Manual 5 ms and Depth 100 never stands (never_rests); the touch flanger still
+    answers to the last part of Range at Manual 0.5, 5 and 8 ms (reaches).

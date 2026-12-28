@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.g412clear","presets":[
+  {"name": "Metal Definition", "params": {"Mic": 0, "Position": 1, "Distance": 2, "Low Cut": 100}},
+  {"name": "Wide Rhythm Double", "params": {"Mic": 1, "Position": 3, "Distance": 8, "Low Cut": 80}},
+  {"name": "Hall Riff", "params": {"Mic": 2, "Position": 5, "Distance": 65, "Level": 5.5}}
+]}

@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.filter.ladder_filter","presets":[
+{"name": "Dark Round", "params": {"Cutoff": 450, "Resonance": 20, "Touch": 0, "Level": 1.2}},
+{"name": "Acid Pick", "params": {"Cutoff": 250, "Resonance": 85, "Touch": 3.5, "Drive": 15, "Level": -5.8}},
+{"name": "Slow Breath", "params": {"Sweep": 2, "Speed": 0.12, "Touch": 0}},
+{"name": "Quarter Wobble", "params": {"Sweep": 2.5, "Sync": 9, "Cutoff": 500, "Resonance": 60, "Touch": 0}},
+{"name": "Hot Bass", "params": {"Drive": 20, "Cutoff": 600, "Resonance": 35, "Level": -3.6}}
+]}

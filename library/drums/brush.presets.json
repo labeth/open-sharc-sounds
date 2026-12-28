@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drums.brush","presets":[
+  {"name": "Ballad", "params": {"Snare Decay": 7, "Snare Level": 3, "Kick Level": -3, "Ride Decay": 7}},
+  {"name": "Swing", "params": {"Ride Level": -2, "Hat Level": -7, "Snare Snap": 3}},
+  {"name": "Whisper", "params": {"Snare Snap": 8, "Snare Level": 4, "Kick Level": -4, "Tom Level": -4, "Crash Level": -8, "Hat Level": 0}}
+]}

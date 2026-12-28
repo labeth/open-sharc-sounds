@@ -1,0 +1,104 @@
+{
+ "name": "Death Metal Saw",
+ "about": "A tone like a chain saw, all knobs up.",
+ "tempo": 200,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "dynamics/gate",
+   "set": {
+    "Threshold": -48,
+    "Release": 40
+   }
+  },
+  {
+   "sound": "drive/buzz",
+   "set": {
+    "Distortion": 7
+   }
+  },
+  {
+   "sound": "amp/thick",
+   "set": {
+    "Gain": 3
+   }
+  },
+  {
+   "sound": "cab/g412over",
+   "set": {
+    "Level": -3.0
+   }
+  },
+  {
+   "sound": "eq/graphic10",
+   "set": {
+    "500 Hz": 2,
+    "1 kHz": 2,
+    "8 kHz": -3
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Saw",
+   "about": "The full saw."
+  },
+  {
+   "name": "Slow",
+   "about": "More low end for the slow part.",
+   "set": {
+    "eq/graphic10": {
+     "63 Hz": 2,
+     "125 Hz": 3
+    },
+    "cab/g412over": {
+     "Level": -3.5
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "The middle comes forward, and it is louder.",
+   "plays": "line",
+   "louder": 3,
+   "set": {
+    "eq/graphic10": {
+     "1 kHz": 6,
+     "2 kHz": 4,
+     "500 Hz": 4
+    },
+    "cab/g412over": {
+     "Level": -2.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "dynamics/gate",
+   "about": "Closes when you stop."
+  },
+  {
+   "do": "block",
+   "sound": "drive/buzz",
+   "about": "The saw."
+  },
+  {
+   "do": "block",
+   "sound": "eq/graphic10",
+   "about": "The shape of the tone."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "drive/buzz",
+  "control": "High",
+  "heel": 3,
+  "toe": 10,
+  "about": "How sharp the saw is."
+ }
+}

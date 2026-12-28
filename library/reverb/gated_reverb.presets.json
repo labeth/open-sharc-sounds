@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.reverb.gated_reverb","presets":[
+{"name": "Big Snare", "params": {"Open Time": 300, "Mix": 38}},
+{"name": "Short Punch", "params": {"Open Time": 110, "Size": 45, "Release": 15}},
+{"name": "Soft Close", "params": {"Open Time": 350, "Release": 300}},
+{"name": "Chug Room", "params": {"Open Time": 140, "Threshold": -30, "Damp": 50, "Size": 50}},
+{"name": "Slow Wall", "params": {"Open Time": 800, "Size": 140, "Mix": 36}}
+]}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.filter.tracking_filter","presets":[
+{"name": "Third Overtone", "params": {"Harmonic": 3, "Resonance": 85, "Level": 2.2}},
+{"name": "Even Bass", "params": {"Type": 0, "Harmonic": 2, "Touch": 0, "Level": -4.9}},
+{"name": "Whistle Lead", "params": {"Harmonic": 6, "Resonance": 100, "Glide": 60, "Mix": 70, "Level": 6.0}},
+{"name": "Hollow", "params": {"Type": 2, "Harmonic": 4, "Resonance": 40, "Level": 1.9}}
+]}

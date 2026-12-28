@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.modulation.classic_flanger","presets":[
+{"name": "Jet Slow", "params": {"Speed": 0.08, "Depth": 90, "Feedback": 75}},
+{"name": "Hollow Tube", "params": {"Feedback": -75, "Speed": 0.15, "Level": -2.1}},
+{"name": "Metal Shake", "params": {"Speed": 3.5, "Depth": 35, "Manual": 1.2, "Feedback": 60, "Level": 1.1}},
+{"name": "Light Air", "params": {"Feedback": 15, "Depth": 50, "Mix": 35, "Level": 1.3}},
+{"name": "One Bar Sweep", "params": {"Sync": 15, "Depth": 90, "Feedback": 70}}
+]}

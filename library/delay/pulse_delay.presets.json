@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.delay.pulse_delay","presets":[
+{"name": "Quarter Chop", "params": {"Sync": 9, "Pulses": 4, "Soft": 20}},
+{"name": "Triplet Swirl", "params": {"Pulses": 3, "Pan": 100, "Sync": 12}},
+{"name": "Slow Breath", "params": {"Pulses": 1, "Time": 900, "Soft": 100}},
+{"name": "Helicopter", "params": {"Pulses": 8, "Soft": 0, "Pulse": 100, "Pan": 0}}
+]}

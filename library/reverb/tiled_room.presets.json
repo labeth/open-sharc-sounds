@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.reverb.tiled_room","presets":[
+{"name": "Bathroom", "params": {"Size": 50, "Decay": 0.9, "Flutter": 45, "Mix": 20}},
+{"name": "Stairwell", "params": {"Size": 140, "Decay": 2.6, "Flutter": 70, "Damp": 25, "Mix": 13}},
+{"name": "Snare Tiles", "params": {"Size": 40, "Decay": 0.6, "Flutter": 20, "Mix": 35}},
+{"name": "Glass Box", "params": {"Decay": 1.8, "Damp": 0, "High Cut": 16, "Size": 30, "Mix": 10}}
+]}

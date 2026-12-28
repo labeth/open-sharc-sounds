@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.octave","presets":[
+  {"name": "Neck Solo", "params": {"Fuzz": 9, "Octave": 10, "Tone": 3}},
+  {"name": "Half and Half", "params": {"Fuzz": 8, "Octave": 5}},
+  {"name": "Plain Fuzz", "params": {"Fuzz": 8, "Octave": 0}},
+  {"name": "Clean Octave", "params": {"Fuzz": 1, "Octave": 10, "Tone": 6.5}}
+]}

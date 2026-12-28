@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drums.seventies","presets":[
+  {"name": "Tea Towels", "params": {"Snare Decay": 3, "Tom Decay": 3, "Kick Decay": 4, "Hat Tone": 1}},
+  {"name": "Looser", "params": {"Snare Decay": 7, "Kick Decay": 7, "Tom Decay": 7, "Kick Level": -2, "Snare Level": -2, "Tom Level": -2}},
+  {"name": "Small Hats", "params": {"Hat Tune": 4, "Hat Level": -8, "Ride Level": -9}}
+]}

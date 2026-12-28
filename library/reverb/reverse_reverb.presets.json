@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.reverb.reverse_reverb","presets":[
+{"name": "Backward Lead", "params": {"Time": 600, "Shape": 75}},
+{"name": "Slow Wave", "params": {"Time": 1700, "Smooth": 100, "Mix": 50}},
+{"name": "Pre Echo", "params": {"Time": 250, "Shape": 90}},
+{"name": "Tidal", "params": {"Time": 1100, "Repeat": 55, "High Cut": 4}},
+{"name": "Only Behind", "params": {"Mix": 100, "Time": 900, "Shape": 50, "Level": 6.0}}
+]}

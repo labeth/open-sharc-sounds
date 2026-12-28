@@ -1,0 +1,1318 @@
+{
+ "ui": [
+  {
+   "type": "vgroup",
+   "label": "Club Analog",
+   "items": [
+    {
+     "type": "hgroup",
+     "label": "Kick",
+     "meta": [
+      {
+       "01": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Kick Level",
+       "address": "/Club_Analog/Kick/Kick_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": 0,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Kick Tune",
+       "address": "/Club_Analog/Kick/Kick_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Kick Decay",
+       "address": "/Club_Analog/Kick/Kick_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Kick Click",
+       "address": "/Club_Analog/Kick/Kick_Click",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Attack, or drive where the kit has a distorted drum"
+        }
+       ],
+       "init": 4,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Kick Pan",
+       "address": "/Club_Analog/Kick/Kick_Pan",
+       "meta": [
+        {
+         "05": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": 0,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Snare",
+     "meta": [
+      {
+       "02": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Snare Level",
+       "address": "/Club_Analog/Snare/Snare_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": 0,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Snare Tune",
+       "address": "/Club_Analog/Snare/Snare_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Snare Decay",
+       "address": "/Club_Analog/Snare/Snare_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Snare Snap",
+       "address": "/Club_Analog/Snare/Snare_Snap",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Wires, or the noise in place of them"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Snare Pan",
+       "address": "/Club_Analog/Snare/Snare_Pan",
+       "meta": [
+        {
+         "05": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": 0.5,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Stick",
+     "meta": [
+      {
+       "03": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Stick Level",
+       "address": "/Club_Analog/Stick/Stick_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -3,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Stick Tune",
+       "address": "/Club_Analog/Stick/Stick_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Stick Decay",
+       "address": "/Club_Analog/Stick/Stick_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Stick Pan",
+       "address": "/Club_Analog/Stick/Stick_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": 1,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Clap",
+     "meta": [
+      {
+       "04": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Clap Level",
+       "address": "/Club_Analog/Clap/Clap_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -2,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Clap Tune",
+       "address": "/Club_Analog/Clap/Clap_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Clap Decay",
+       "address": "/Club_Analog/Clap/Clap_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Clap Pan",
+       "address": "/Club_Analog/Clap/Clap_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": -1.5,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Hi-Hat",
+     "meta": [
+      {
+       "05": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Hat Level",
+       "address": "/Club_Analog/Hi-Hat/Hat_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -4,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Hat Tune",
+       "address": "/Club_Analog/Hi-Hat/Hat_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Hat Decay",
+       "address": "/Club_Analog/Hi-Hat/Hat_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length of the open hi-hat; the pedal and the closed one end it"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Hat Tone",
+       "address": "/Club_Analog/Hi-Hat/Hat_Tone",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Dark to bright"
+        }
+       ],
+       "init": 7,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Hat Pan",
+       "address": "/Club_Analog/Hi-Hat/Hat_Pan",
+       "meta": [
+        {
+         "05": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": 3,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Toms",
+     "meta": [
+      {
+       "06": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Tom Level",
+       "address": "/Club_Analog/Toms/Tom_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": 0,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Tom Tune",
+       "address": "/Club_Analog/Toms/Tom_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch of all toms"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Tom Decay",
+       "address": "/Club_Analog/Toms/Tom_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Tom Pan",
+       "address": "/Club_Analog/Toms/Tom_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Middle of the toms; the high ones are further right"
+        }
+       ],
+       "init": 0,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Crash",
+     "meta": [
+      {
+       "07": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Crash Level",
+       "address": "/Club_Analog/Crash/Crash_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -4,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Crash Tune",
+       "address": "/Club_Analog/Crash/Crash_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Crash Decay",
+       "address": "/Club_Analog/Crash/Crash_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Crash Pan",
+       "address": "/Club_Analog/Crash/Crash_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Place of the first crash; the others are further right"
+        }
+       ],
+       "init": -5,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Ride",
+     "meta": [
+      {
+       "08": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Ride Level",
+       "address": "/Club_Analog/Ride/Ride_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -5,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Ride Tune",
+       "address": "/Club_Analog/Ride/Ride_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Ride Decay",
+       "address": "/Club_Analog/Ride/Ride_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Ride Pan",
+       "address": "/Club_Analog/Ride/Ride_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": 5,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Percussion",
+     "meta": [
+      {
+       "09": ""
+      }
+     ],
+     "items": [
+      {
+       "type": "hslider",
+       "label": "Perc Level",
+       "address": "/Club_Analog/Percussion/Perc_Level",
+       "meta": [
+        {
+         "01": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Level; fully left is off"
+        },
+        {
+         "unit": "dB"
+        }
+       ],
+       "init": -3,
+       "min": -40,
+       "max": 6,
+       "step": 0.5
+      },
+      {
+       "type": "hslider",
+       "label": "Perc Tune",
+       "address": "/Club_Analog/Percussion/Perc_Tune",
+       "meta": [
+        {
+         "02": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Pitch"
+        },
+        {
+         "unit": "semitones"
+        }
+       ],
+       "init": 0,
+       "min": -12,
+       "max": 12,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Perc Decay",
+       "address": "/Club_Analog/Percussion/Perc_Decay",
+       "meta": [
+        {
+         "03": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Length"
+        }
+       ],
+       "init": 5,
+       "min": 0,
+       "max": 10,
+       "step": 0.1
+      },
+      {
+       "type": "hslider",
+       "label": "Perc Pan",
+       "address": "/Club_Analog/Percussion/Perc_Pan",
+       "meta": [
+        {
+         "04": ""
+        },
+        {
+         "style": "knob"
+        },
+        {
+         "tooltip": "Left to right"
+        }
+       ],
+       "init": -4,
+       "min": -10,
+       "max": 10,
+       "step": 0.1
+      }
+     ]
+    },
+    {
+     "type": "hgroup",
+     "label": "Drums",
+     "meta": [
+      {
+       "10": ""
+      },
+      {
+       "hidden": "1"
+      }
+     ],
+     "items": [
+      {
+       "type": "button",
+       "label": "Kick",
+       "meta": [
+        {
+         "midi": "key 35"
+        },
+        {
+         "midi": "key 36"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Kick"
+      },
+      {
+       "type": "button",
+       "label": "Stick",
+       "meta": [
+        {
+         "midi": "key 37"
+        },
+        {
+         "midi": "key 75"
+        },
+        {
+         "midi": "key 76"
+        },
+        {
+         "midi": "key 77"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Stick"
+      },
+      {
+       "type": "button",
+       "label": "Snare",
+       "meta": [
+        {
+         "midi": "key 38"
+        },
+        {
+         "midi": "key 40"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Snare"
+      },
+      {
+       "type": "button",
+       "label": "Clap",
+       "meta": [
+        {
+         "midi": "key 39"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Clap"
+      },
+      {
+       "type": "button",
+       "label": "Tom 1",
+       "meta": [
+        {
+         "midi": "key 41"
+        },
+        {
+         "midi": "key 79"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Tom_1"
+      },
+      {
+       "type": "button",
+       "label": "Closed Hat",
+       "meta": [
+        {
+         "midi": "key 42"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Closed_Hat"
+      },
+      {
+       "type": "button",
+       "label": "Tom 2",
+       "meta": [
+        {
+         "midi": "key 43"
+        },
+        {
+         "midi": "key 66"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Tom_2"
+      },
+      {
+       "type": "button",
+       "label": "Pedal Hat",
+       "meta": [
+        {
+         "midi": "key 44"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Pedal_Hat"
+      },
+      {
+       "type": "button",
+       "label": "Tom 3",
+       "meta": [
+        {
+         "midi": "key 45"
+        },
+        {
+         "midi": "key 64"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Tom_3"
+      },
+      {
+       "type": "button",
+       "label": "Open Hat",
+       "meta": [
+        {
+         "midi": "key 46"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Open_Hat"
+      },
+      {
+       "type": "button",
+       "label": "Tom 4",
+       "meta": [
+        {
+         "midi": "key 47"
+        },
+        {
+         "midi": "key 62"
+        },
+        {
+         "midi": "key 63"
+        },
+        {
+         "midi": "key 78"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Tom_4"
+      },
+      {
+       "type": "button",
+       "label": "Tom 5",
+       "meta": [
+        {
+         "midi": "key 48"
+        },
+        {
+         "midi": "key 61"
+        },
+        {
+         "midi": "key 65"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Tom_5"
+      },
+      {
+       "type": "button",
+       "label": "Crash",
+       "meta": [
+        {
+         "midi": "key 49"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Crash"
+      },
+      {
+       "type": "button",
+       "label": "Tom 6",
+       "meta": [
+        {
+         "midi": "key 50"
+        },
+        {
+         "midi": "key 60"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Tom_6"
+      },
+      {
+       "type": "button",
+       "label": "Ride",
+       "meta": [
+        {
+         "midi": "key 51"
+        },
+        {
+         "midi": "key 59"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Ride"
+      },
+      {
+       "type": "button",
+       "label": "China",
+       "meta": [
+        {
+         "midi": "key 52"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/China"
+      },
+      {
+       "type": "button",
+       "label": "Ride Bell",
+       "meta": [
+        {
+         "midi": "key 53"
+        },
+        {
+         "midi": "key 80"
+        },
+        {
+         "midi": "key 81"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Ride_Bell"
+      },
+      {
+       "type": "button",
+       "label": "Shaker",
+       "meta": [
+        {
+         "midi": "key 54"
+        },
+        {
+         "midi": "key 69"
+        },
+        {
+         "midi": "key 70"
+        },
+        {
+         "midi": "key 71"
+        },
+        {
+         "midi": "key 72"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Shaker"
+      },
+      {
+       "type": "button",
+       "label": "Splash",
+       "meta": [
+        {
+         "midi": "key 55"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Splash"
+      },
+      {
+       "type": "button",
+       "label": "Cowbell",
+       "meta": [
+        {
+         "midi": "key 56"
+        },
+        {
+         "midi": "key 67"
+        },
+        {
+         "midi": "key 68"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Cowbell"
+      },
+      {
+       "type": "button",
+       "label": "Large Crash",
+       "meta": [
+        {
+         "midi": "key 57"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Large_Crash"
+      },
+      {
+       "type": "button",
+       "label": "Clave",
+       "meta": [
+        {
+         "midi": "key 58"
+        },
+        {
+         "midi": "key 73"
+        },
+        {
+         "midi": "key 74"
+        },
+        {
+         "hidden": "1"
+        }
+       ],
+       "address": "/Club_Analog/Drums/Clave"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

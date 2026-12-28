@@ -1,0 +1,29 @@
+# What a module may assume (docs/sound-modules.md section 2), for the check of its memory accesses
+# (src/bounds.rs; the directives are those of open-sharc-toolchain's crates/sir-bounds/src/config.rs).
+# The values of parameters and events are not limited here: a module must hold for any of them.
+
+# The methods of module_class, by the word of the class that holds each, and what they are given.
+blockclass n_in=1 n_out=2 n_params=3 state=5 init=6 param=7 process=8 event=9 reset=10 idle=11 words=12 buf=32 n=32 event_max=1021 event_kinds=1:2,2:1,3:1,4:2,5:0,6:0,7:n,8:n,9:n
+contexts 64
+
+# Memory: null, or as many words as asked for; and the transport the engine keeps (a structure).
+alloc mem_alloc 0 zeroed
+alloc mem_alloc_hot 0 zeroed slot=1
+alloc mem_alloc_raw 0 raw
+extern-data g_tp 21
+# The transport is the engine's, and the inputs may be read by other sounds, too.
+read-only g_tp inputs
+
+# What the other functions of the import table read and write through their arguments.
+# Those that ask more of their caller, or give memory back, are in imports.c.
+asm mem_zero clears 0 0 a1-1
+asm memset writes 0 0 a2-1
+asm memcpy reads 1 0 a2-1 writes 0 0 a2-1
+asm memmove reads 1 0 a2-1 writes 0 0 a2-1
+asm engine_report reads 1 0 a2-1
+asm memcmp reads 0 0 a2-1 reads 1 0 a2-1
+asm modff writes 1 0 0
+asm frexpf writes 1 0 0
+asm sincosf writes 1 0 0 writes 2 0 0
+asm-pure any_word acc_available acc_ready mem_region_words transport_phase hf hf01
+asm-pure fabsf copysignf floorf ceilf truncf roundf rintf nearbyintf lrintf lroundf fmodf remainderf fminf fmaxf fdimf ldexpf scalbnf logbf ilogbf sqrtf expf exp2f exp10f expm1f logf log2f log10f log1pf sinf cosf tanf sinpif cospif atanf atan2f asinf acosf sinhf coshf tanhf powf hypotf cbrtf

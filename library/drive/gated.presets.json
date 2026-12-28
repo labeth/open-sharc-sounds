@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.gated","presets":[
+  {"name": "Hard Rip", "params": {"Fuzz": 6, "Gate": 9}},
+  {"name": "Square Synth", "params": {"Fuzz": 10, "Squash": 10, "Gate": 4, "Tone": 4}},
+  {"name": "Just Zippy", "params": {"Fuzz": 5, "Gate": 3}},
+  {"name": "Bass Synth", "params": {"Fuzz": 9, "Gate": 5, "Tone": 2.5}}
+]}

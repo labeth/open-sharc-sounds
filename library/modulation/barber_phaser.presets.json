@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.barber_phaser","presets":[
+{"name": "Endless Up", "params": {"Speed": 0.1}},
+{"name": "Endless Down", "params": {"Speed": -0.1}},
+{"name": "Rising Alarm", "params": {"Speed": 1.2, "Width": 35, "Level": -1.1}},
+{"name": "Slow Drain", "params": {"Speed": -0.04, "Width": 100, "Level": 3.9}}
+]}

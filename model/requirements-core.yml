@@ -1,0 +1,642 @@
+schemaVersion: 3
+# Sound modules: file format (FU-SND-PACK) and compiler (FU-SND-SOUNDC); docs/sound-modules.md.
+requirements:
+- id: REQ-SND-072
+  title: Place of an unproven access
+  text: "When the module compiler reports a memory access that it cannot prove, the module compiler shall name the source line or the control on which the access depends."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc tests/bounds.rs (the line of each refused C module) and the unit tests of bounds.rs (the controls of a Faust sound)."
+- id: REQ-SND-073
+  title: Library modules with proven accesses
+  text: "The sound library shall contain only modules whose memory accesses are all proven."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "library/test/proven.py, from scripts/library-tests.sh: soundc prove accepts every sound. Not met yet by the sounds in library/unproven.txt; a sound outside the list that is not proven fails, and so does one of the list that is."
+- id: REQ-SND-074
+  title: Memory accesses of a module
+  text: "If the module compiler cannot prove that a memory access of a module stays inside the memory of the module interface, then the module compiler shall refuse the module unless it is built as experimental."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc tests/bounds.rs: arrays, delay lines, tables, voices and arguments of the engine's functions, each up to its last word and one word further; an_experimental_module_is_built_with_a_warning; a_check_that_gives_up_refuses_the_module_and_names_no_fault."
+- id: REQ-SND-080
+  title: Array bounds inside a module
+  text: "If a memory access of a module may leave its array but stays inside the module's memory, then the module compiler shall warn with the place of the access."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-23. The store is still modelled at every word it may reach, so a pointer or a length behind the array counts as overwritten and REQ-SND-074 does not rest on this warning.'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc tests/bounds.rs: an index one past the end of an array inside the state gives the warning and a module, the same index one lower neither; an index past the whole state is refused and gives no such warning; a pointer behind the array is not trusted after such a store."
+- id: REQ-SND-600
+  title: Module file
+  text: "The sound layer shall write a sound module as one content container with its header, parameters, UI tree, DSP image, metadata and licence."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundpack module::round_trip; soundc tests a_module_file_describes_the_sound."
+- id: REQ-SND-601
+  title: Damaged modules refused
+  text: "If a check of a sound module fails, then the sound layer shall refuse the module with the name of the failed check."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundpack module::damaged_files_are_refused, dspx tests (every byte changed, every length, every field); soundc test the_command_line_builds_checks_and_refuses_a_flipped_bit."
+- id: REQ-SND-602
+  title: Signed bytes
+  text: "The sound layer shall compute the digest a module signature covers over the prefix OHSX-SIGN-1 followed by the tag, size and data of each earlier chunk."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: "soundpack module::round_trip compares the digest of a written module with that of the parsed file."
+- id: REQ-SND-603
+  title: Presets checked
+  text: "When a sound is built, the module compiler shall refuse a preset with an unknown label or a value outside the range of its control."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundpack module::damaged_files_are_refused; soundc test presets_are_checked_and_embedded."
+- id: REQ-SND-604
+  title: Position-independent image
+  text: "The sound layer shall store the code of a module with relocations, so that it runs at any address of the module arena."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundpack dspx relocation tests; soundc image::an_object_becomes_an_image; every simulator test runs a relocated image."
+- id: REQ-SND-605
+  title: Only listed imports
+  text: "If a module calls an unlisted function, then the module compiler shall refuse the module with the name of the function."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc image::what_a_module_cannot_have_is_refused."
+- id: REQ-SND-610
+  title: Same sound as Faust
+  text: "The module compiler shall build a Faust program into a module whose output differs from the same program on a computer by less than 2e-5 of the peak."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_module_sounds_like_the_faust_program_on_a_computer compares 600 blocks."
+- id: REQ-SND-611
+  title: Modules in C
+  text: "The module compiler shall build a C source that defines the block class module_class into a module."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc tests a_c_module_plays_and_sends_events and the_c_sound_carries_its_header."
+- id: REQ-SND-612
+  title: Controls become pages
+  text: "The module compiler shall turn the controls of a source into parameters on pages of at most six controls, meters included, a new page starting at each top-level group."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc ui and control tests."
+- id: REQ-SND-613
+  title: Messages with a position
+  text: "If a source has a fault, then the module compiler shall report the message of the failed step with its file, line and column where the step gives them."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_fault_in_the_source_is_located."
+- id: REQ-SND-614
+  title: Delay lines in external memory
+  text: "The module compiler shall place arrays of 4096 words or more in external memory, then the largest others until the internal state of a node is at most 4096 words."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc part::large_arrays_go_to_external_memory and a_reset_clears_external_delays_and_keeps_the_controls."
+- id: REQ-SND-615
+  title: Voices
+  text: "When an instrument module receives a note, the module shall play it on one of its declared voices with the rules of docs/sound-modules.md section 4 for its controls, the pitch wheel, stealing, sustain, last-note priority and legato."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-25'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc play tests of voices.dsp, mono.dsp and organ.dsp; soundc web tests of web_groups.dsp, whose notes move two members of each control, of web_wheel.dsp, whose wheel is a factor, and of web_numbers.dsp and web_both.dsp, whose notes are numbers of MIDI. crates/soundc/tests/host/voices.c plays more notes than there are voices, by key and by pedal: the lowest held note keeps its voice, wherever in the row it came."
+- id: REQ-SND-616
+  title: Drum keys
+  text: "When a note strikes a control with a MIDI key, the module shall set the control to the velocity for exactly one block."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_key_is_the_velocity_for_one_block."
+- id: REQ-SND-617
+  title: MIDI controllers
+  text: "When a module receives a controller that a control names, the module shall move the control over its range."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_controller_moves_its_control_over_the_range."
+- id: REQ-SND-618
+  title: Meters
+  text: "While a module plays, the module shall hand the value of each of its meters to the engine once per block."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test the_voices_go_through_the_effect_which_shares_a_control."
+- id: REQ-SND-619
+  title: Effect after the voices
+  text: "While an instrument plays with an effect of its own, the module shall run it once per block on the sum of the voices."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc tests the_voices_go_through_the_effect_which_shares_a_control and an_effect_is_found_wherever_the_source_defines_it, and an_effect_with_one_input_gets_the_sum_of_a_stereo_voice."
+- id: REQ-SND-620
+  title: Worst block measured
+  text: "When a sound is built, the module compiler shall enter into the module the most cycles of any block measured in the simulated DSP at default settings, with ramped random settings and with all voices sounding."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_build_measures_the_worst_block."
+- id: REQ-SND-621
+  title: Numbers only
+  text: "If the measurement finds a non-finite number, then the module compiler shall refuse the sound with the settings that caused it."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_build_measures_the_worst_block."
+- id: REQ-SND-622
+  title: Source travels with its files
+  text: "Where a module carries its source, the module compiler shall include every file of ours the source imports, so that the carried text builds the same module."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc source tests and the_source_in_a_module_builds_the_same_module."
+- id: REQ-SND-623
+  title: Limits of a normal sound
+  text: "If a sound exceeds a limit of its size, then the module compiler shall refuse it unless it is built as experimental."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_module_over_a_limit_is_refused_unless_experimental."
+- id: REQ-SND-436
+  title: The file names all internal memory of a sound
+  text: "If a sound asks for internal memory beside its state, then the module compiler shall refuse the sound."
+  status: approved
+  notes: 'The unit and the studio add up the size in the file to say whether sounds fit on a DSP. A sound that took more in its init was offered twice where the DSP had room for one. AI approved: claude-opus-5-6 2026-12-26'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test internal_memory_beside_the_state_is_refused; the engine reserves what the file names: dsp-tests test each_c_sound_takes_the_memory_its_file_names (open-helixlt-firmware)."
+- id: REQ-SND-624
+  title: Library licences
+  text: "If a sound uses a library function under an incompatible licence, then the module compiler shall refuse the sound with the name of the function."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc licence tests and sounds_a_module_cannot_be_are_refused."
+- id: REQ-SND-625
+  title: Reset
+  text: "When a module is reset, the module shall clear its delays and stop its voices with its parameters unchanged."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_reset_clears_external_delays_and_keeps_the_controls."
+- id: REQ-SND-627
+  title: Large sounds
+  text: "Where a sound declares the size large, the module compiler shall accept it up to the time and memory the engine leaves for modules on one DSP."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_large_sound_has_the_limits_of_a_whole_dsp."
+- id: REQ-SND-076
+  title: Whole-unit sounds
+  text: "Where a sound declares the size unit, the module compiler shall build one image for each DSP from the source of the sound."
+  status: approved
+  notes: 'Contract section 6. A piano may take the whole unit. The constant helix_part is 0 for DSP 1, 1 for DSP 2. The header has the inputs of the first image, the outputs of the second one, and the larger of the two amounts of state, code, cycles. For sounds in C; a Faust program is refused with a message. AI approved: claude-opus-5-6 2026-12-23'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc tests a_whole_unit_sound_is_built_for_both_dsps, both_parts_of_a_whole_unit_sound_are_checked; soundpack test a_whole_unit_module_has_an_image_for_each_dsp."
+- id: REQ-SND-078
+  title: Events are declared
+  text: "If a sound module has an event function without a declaration of events, then the module compiler shall refuse the sound module with a message."
+  status: approved
+  notes: 'The unit sends a module only the events of its header. The piano had no declaration: it would have stayed silent on the unit, with no word from the compiler. AI approved: claude-opus-5-6 2026-12-23'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test an_event_function_needs_declared_events."
+- id: REQ-SND-628
+  title: Size recorded
+  text: "The module compiler shall record the size of a sound in the header of the module."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_large_sound_has_the_limits_of_a_whole_dsp."
+- id: REQ-SND-629
+  title: Order prefixes of one length
+  text: "If the order prefixes of a group of controls have different lengths, then the module compiler shall refuse the sound with the label of a control whose prefix is the shortest."
+  status: approved
+  notes: 'Faust sorts the prefixes as text, [10] before [2]. One digit alone sorts well and is common in the libraries of Faust, so it is no fault. AI approved: claude-opus-5-6 2026-12-24'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test an_order_shorter_than_others_is_refused_with_its_label."
+- id: REQ-SND-630
+  title: Library for the unit
+  text: "The module compiler shall compile the Faust oscillators without a sine table in external memory."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test library_patches_apply."
+- id: REQ-SND-631
+  title: Rendered to a file
+  text: "When the user renders a sound, the module compiler shall write the output of the module in the simulated DSP to a WAV file."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_rendered_file_holds_the_notes."
+- id: REQ-SND-606
+  title: UI tree checked
+  text: "If an item of a UI tree fails its checks, then the sound layer shall refuse the module."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: "soundpack module::damaged_files_are_refused and json tests."
+- id: REQ-SND-607
+  title: Unmeasured modules marked
+  text: "If a module without a cycle count is unmarked, then the sound layer shall refuse the module."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  verificationMethods:
+  - test
+  verificationCriteria: "soundpack module::an_unmeasured_module_is_experimental and damaged_files_are_refused."
+- id: REQ-SND-626
+  title: Events from a module
+  text: "When a C module sends an event, the module compiler shall record the kind of the event in the header of the module."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_c_module_plays_and_sends_events."
+- id: REQ-SND-632
+  title: Command line
+  text: "When the user runs soundc, the module compiler shall carry out the named command on each named file or end with a message that names the fault."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test the_command_line_builds_checks_and_refuses_a_flipped_bit."
+- id: REQ-SND-090
+  title: Services of the engine counted
+  text: "The module compiler shall add to the measured cycles of a sound module at least the cycles that the firmware takes for the services that the sound module calls."
+  notes: 'The simulated DSP of the module compiler has no engine: it answers the calls of a sound itself, for almost nothing. AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "A test of open-helixlt-firmware (dsp-tests modules, soundc_counts_the_services_of_the_engine) calls each service from a sound on the engine and in the module compiler, and fails when the engine takes more."
+- id: REQ-SND-633
+  title: Simulated DSP
+  text: "The module compiler shall run modules in the simulated DSP from their relocated image with the block interface of the engine."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc play tests, which all run this way."
+- id: REQ-SND-079
+  title: Idle work in small steps
+  text: "If a call of the idle work of a sound module takes more cycles than the listed figure, then the module compiler shall refuse the sound module with a message."
+  status: approved
+  notes: 'The engine calls the idle work of a playing sound only when that many cycles are left before the next block (REQ-FW-227 of open-helixlt-firmware), so the work needs no place in the cycles of the sound. AI approved: claude-opus-5-6 2026-12-23'
+  realizes:
+  - CAP-SND-MODULES
+  category: performance
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_call_of_idle_fits_between_two_blocks."
+- id: REQ-SND-634
+  title: Meters after the controls
+  text: "If a meter comes before a control of the same top-level group, then the module compiler shall refuse the sound with the labels of both."
+  status: approved
+  notes: 'A meter takes one of the six places of a page and would push the control off its knob; hidden controls have no place. AI approved: claude-opus-5-6 2026-12-23'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc test a_meter_before_a_control_of_its_group_is_refused."
+- id: REQ-SND-931
+  title: No bend after all notes off
+  text: "When a note begins after all notes were turned off, the module shall play it without the pitch bend from before, unless a new bend came."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-25'
+  realizes:
+  - CAP-SND-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-SOUNDC
+  verificationMethods:
+  - test
+  verificationCriteria: "soundc play test after_all_off_the_next_note_is_not_bent; studio/test/voices.test.ts: the same in the studio."
+- id: REQ-SND-969
+  title: Figures of a control
+  text: "If a control has a figure that cannot be calculated with, then the sound layer shall refuse the sound."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-25'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  - FU-SND-STUDIO
+  verificationMethods:
+  - test
+  verificationCriteria: "protocol/figures.json lists good and bad figures. The test of soundpack, whose reader the unit uses too, and studio/test/figures.test.ts take and refuse the same ones; NaN and infinities are refused in every place of the table. crates/soundc/tests/library.rs: soundc takes the controls of every sound of the library."
+- id: REQ-SND-970
+  title: Limits of the texts of a sound
+  text: "If the texts of a sound are above a limit, then the sound layer shall refuse the sound with the limit in the message."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-25'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  - FU-SND-STUDIO
+  verificationMethods:
+  - test
+  verificationCriteria: "crates/soundpack/src/module.rs: 128 are taken, 129 and a text of more than 24576 bytes are refused with the limit in the message, and so is a longer user interface; soundc says the limit (crates/soundc/src/ui.rs). studio/test/moduletext.test.ts: the same for the studio's reader."
+- id: REQ-SND-971
+  title: Version numbers
+  text: "If one of the three numbers of a sound's version is above 65535, then the sound layer shall refuse the sound."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-25'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  - FU-SND-STUDIO
+  verificationMethods:
+  - test
+  verificationCriteria: "protocol/figures.json lists versions with their numbers, which the reader of soundpack and that of the studio both give; what follows the numbers does not count."
+- id: REQ-SND-972
+  title: No part twice
+  text: "If a file holds a part twice, then the sound layer shall refuse the file."
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-25'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  - FU-SND-STUDIO
+  verificationMethods:
+  - test
+  verificationCriteria: "crates/soundpack/src/container.rs and module.rs: each part of a sound is doubled in turn, and each file is refused. studio/test/ohx.test.ts: a part twice is refused."
+- id: REQ-SND-977
+  title: Parameters of a file and of its image agree
+  text: "If the parameters of a sound differ from the table in its DSP image, then the sound layer shall refuse the sound."
+  status: approved
+  notes: 'The engine limits a value by the table in the image, the studio and the screen show the parameters of the file. soundc compares them when it builds (REQ-SND-087); this is about files made elsewhere. The unit does not read the table when a file comes from a USB stick. AI approved: claude-opus-5-6 2026-12-25'
+  realizes:
+  - CAP-SND-SAFE-MODULES
+  category: functional
+  appliesTo:
+  - FU-SND-PACK
+  - FU-SND-SOUNDC
+  - FU-SND-STUDIO
+  verificationMethods:
+  - test
+  verificationCriteria: "crates/soundpack/src/module.rs and studio/test/figures.test.ts: another lowest, highest or default value or flag in the file than in the image is refused, for a whole-unit sound in either image; another step is not, as the image has none, nor another mark for smoothing, which changes nothing that a player sees."

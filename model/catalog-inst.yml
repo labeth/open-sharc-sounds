@@ -1,0 +1,92 @@
+schemaVersion: 3
+catalog:
+  events:
+  - id: EVT-INST-STRING-KEY
+    name: a key is played on an instrument with the shared string model
+    definition: A note begins on an instrument with plucked or struck strings that uses the string model of library/lib.
+  - id: EVT-INST-NOTE-APART
+    name: a note begins after the one before it was let go
+    definition: No key is held when the note begins.
+  - id: EVT-INST-KEY-LET-GO
+    name: a key is let go
+    definition: The note-off of a note that sounds.
+  - id: EVT-INST-OVERTONE-HIGH
+    name: an overtone of a note would lie over 17 kHz
+    definition: The frequency of the note times the number of the overtone is over 17 kHz.
+  - id: EVT-INST-PRESET
+    name: a preset is loaded
+    definition: The controls of a sound take the values that its presets file gives for a name.
+  - id: EVT-INST-MONO
+    name: a preset is heard in mono
+    definition: One loudspeaker or one output gives the mean of both channels of a sound.
+  - id: EVT-INST-CONTROL
+    name: a control is moved from one end to the other
+    definition: A knob, a menu or a switch of a sound goes from its lowest to its highest value.
+  - id: EVT-INST-NOTE-PLAYED
+    name: a guitar note is played
+    definition: A string is picked, plucked or struck so that it sounds with a pitch.
+  - id: EVT-INST-NOTE-AFTER-GAP
+    name: a guitar note is played after a gap
+    definition: A guitar note is played, and the level of the string signal was 8 dB or more under it within the 60 ms before.
+  - id: EVT-INST-NOTE-JOINED
+    name: a guitar note is played without a gap before it
+    definition: A guitar note is played, and the level of the string signal stayed within 8 dB of it during the 60 ms before.
+  - id: EVT-INST-PITCH-STEP
+    name: the pitch of a sounding string steps
+    definition: The pitch moves by at least one fret within a few milliseconds without a new pick (hammer-on, pull-off
+      or slide).
+  - id: EVT-INST-NOTE-ENDS
+    name: a guitar note ends
+    definition: A sounding string has faded below the level that Hold sets, or a hand has damped it.
+  - id: EVT-INST-KEY
+    name: a key is played
+    definition: An instrument module receives a note on.
+  - id: EVT-INST-KEY-HARDER
+    name: a key is played harder
+    definition: An instrument module receives a note on with a higher velocity than before.
+  - id: EVT-INST-NOTE-STATE
+    name: a voice changes its note state
+    definition: A sounding voice is released, is triggered again, or is taken for another note.
+  - id: EVT-INST-RELEASED
+    name: all keys are released
+    definition: An instrument module has received the note off of every note and the sustain pedal is up.
+  - id: EVT-INST-UNDAMPED-RELEASED
+    name: the key of an instrument without dampers is released
+    definition: A marimba, a thumb piano, bells or an FM bell receives the note off of a sounding note.
+  - id: EVT-INST-PERCUSSION
+    name: a General MIDI percussion note is played
+    definition: A drum kit module receives a note on with a number of the General MIDI percussion map that the kit has
+      a voice for.
+  - id: EVT-INST-PIANO-KEY
+    name: a piano key is played
+    definition: The grand piano receives a note on from 21 to 108.
+  conditions:
+  - id: CND-INST-NO-PITCH
+    name: the strings make a sound without a pitch
+    definition: Dead notes, pick scrapes, string squeaks and hum reach the input.
+  states:
+  - id: STATE-INST-PULSE
+    name: an oscillator plays a pulse of any width
+    definition: The oscillator of a synthesiser plays a pulse wave, also while its width moves.
+  - id: STATE-INST-ALL-VOICES
+    name: all voices sound
+    definition: Every voice that the sound may have plays a note, each at its own pitch.
+  - id: STATE-INST-RINGING
+    name: another string still rings
+    definition: The previous note goes on sounding on its own string.
+  - id: STATE-INST-SOUNDS
+    name: a guitar note sounds
+    definition: The guitar-to-MIDI module has sent a note on whose note off is still to come.
+  - id: STATE-INST-PEDAL
+    name: the sustain pedal is down
+    definition: The last sustain controller that the module received was over 95 % of its range.
+  - id: STATE-INST-PIANO
+    name: a piano note sounds
+    definition: A string of the grand piano has been struck and has not faded yet.
+  features:
+  - id: FEAT-INST-BASS
+    name: the bass range is selected
+    definition: The module's Range control is set to Bass.
+  - id: FEAT-INST-GUITAR-SYNTH
+    name: the guitar synthesiser is used
+    definition: The module org.openhelix.pitch.guitar_synth stands in the signal path of a guitar.

@@ -1,0 +1,12 @@
+[package]
+name = "sound-ref"
+description = "Reference (f32/f64) implementations of every sound block: NAM WaveNet and LSTM inference, partitioned convolution, filters, effects, oscillators, drum voices"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

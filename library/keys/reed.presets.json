@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.keys.reed","presets":[
+  {"name": "Soul Reeds", "params": {"Growl": 10, "Brightness": 9000, "Tremolo": 4, "Drive": 4}},
+  {"name": "Soft Reeds", "params": {"Growl": 1, "Brightness": 1600, "Tremolo": 2, "Level": -1}},
+  {"name": "Dirty Stage", "params": {"Growl": 9, "Drive": 9, "Tremolo": 0, "Brightness": 5000}},
+  {"name": "Deep Tremolo", "params": {"Growl": 3, "Brightness": 2800, "Decay": 10, "Tremolo": 9, "Trem Rate": 6.4, "Level": 2.5}}
+]}

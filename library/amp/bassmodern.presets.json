@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.bassmodern","presets":[
+  {"name": "Slap", "params": {"Bass": 4, "Low Mid": -4, "Treble": 4, "Compress": 5}},
+  {"name": "Fretless", "params": {"High Mid": 4, "Treble": -3, "Valve Drive": 4}},
+  {"name": "Modern Rock", "params": {"Valve Drive": 7, "Low Mid": 2, "High Mid": 3}},
+  {"name": "Transparent", "params": {"Valve Drive": 0, "Compress": 0}}
+]}

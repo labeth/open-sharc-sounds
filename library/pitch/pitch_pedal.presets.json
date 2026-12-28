@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.pitch.pitch_pedal","presets":[
+{"name": "Octave Up", "params": {"Toe": 12}},
+{"name": "Two Octaves", "params": {"Toe": 24, "Glide": 60}},
+{"name": "Dive Bomb", "params": {"Toe": -24, "Glide": 120}},
+{"name": "Fourth to Fifth", "params": {"Heel": 5, "Toe": 7, "Mix": 50, "Level": 2.1}},
+{"name": "Whole Step Bend", "params": {"Toe": 2, "Glide": 90}}
+]}

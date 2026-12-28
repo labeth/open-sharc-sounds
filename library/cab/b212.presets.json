@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.b212","presets":[
+  {"name": "Quick Fingers", "params": {"Mic": 0, "Position": 1, "Distance": 5, "Low Cut": 50, "Level": -1.5}},
+  {"name": "Soft Soul", "params": {"Mic": 1, "Position": 7, "Distance": 6, "Level": -6.5}},
+  {"name": "Room Upright", "params": {"Mic": 5, "Position": 3, "Distance": 60, "Level": -4.5}}
+]}

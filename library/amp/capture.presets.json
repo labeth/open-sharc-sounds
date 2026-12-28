@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.amp.capture","presets":[
+  {"name": "Pushed", "params": {"Input": 9}},
+  {"name": "Cleaner", "params": {"Input": -10, "Treble": 1.5}},
+  {"name": "Scooped", "params": {"Bass": 3, "Middle": -5, "Treble": 3}}
+]}

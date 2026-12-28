@@ -1,0 +1,12 @@
+{"ui": [{"type": "vgroup", "label": "spring", "items": [
+  {"type": "hslider", "label": "Decay", "meta": [{"style": "knob"}, {"unit": "s"}, {"scale": "log"}, {"tooltip": "Time to fade by 60 dB"}], "init": 2.2, "min": 0.5, "max": 5, "step": 0.01},
+  {"type": "hslider", "label": "Dwell", "meta": [{"style": "knob"}, {"unit": "%"}, {"tooltip": "Drive into the springs"}], "init": 30, "min": 0, "max": 100, "step": 1},
+  {"type": "hslider", "label": "Drip", "meta": [{"style": "knob"}, {"unit": "%"}, {"tooltip": "Length of the chirp"}], "init": 60, "min": 0, "max": 100, "step": 1},
+  {"type": "hslider", "label": "Tone", "meta": [{"style": "knob"}, {"unit": "kHz"}, {"scale": "log"}, {"tooltip": "Highest frequency the springs carry"}], "init": 3.6, "min": 1.5, "max": 4, "step": 0.1},
+  {"type": "hslider", "label": "Mix", "meta": [{"style": "knob"}, {"unit": "%"}, {"tooltip": "Dry signal to effect"}], "init": 30, "min": 0, "max": 100, "step": 1},
+  {"type": "hslider", "label": "Level", "meta": [{"style": "knob"}, {"unit": "dB"}, {"tooltip": "Output level"}], "init": 0, "min": -24, "max": 6, "step": 0.1},
+  {"type": "hslider", "label": "Splash", "meta": [{"style": "knob"}, {"unit": "%"}, {"tooltip": "Second, high chirp on hard notes"}], "init": 25, "min": 0, "max": 100, "step": 1},
+  {"type": "hslider", "label": "Tension", "meta": [{"style": "knob"}, {"unit": "%"}, {"tooltip": "Long and loose to tight and fast"}], "init": 50, "min": 0, "max": 100, "step": 1},
+  {"type": "hslider", "label": "Low Cut", "meta": [{"style": "knob"}, {"unit": "Hz"}, {"scale": "log"}, {"tooltip": "Takes bass out of the reverb"}], "init": 160, "min": 20, "max": 800, "step": 1},
+  {"type": "hslider", "label": "Wobble", "meta": [{"style": "knob"}, {"unit": "%"}, {"tooltip": "Uneven motion of the springs"}], "init": 30, "min": 0, "max": 100, "step": 1}
+]}]}

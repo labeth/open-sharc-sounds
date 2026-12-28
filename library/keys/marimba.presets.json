@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.keys.marimba","presets":[
+  {"name": "Rosewood", "params": {"Mallet": 3, "Tube": 9, "Ring": 2, "Knock": 1.5, "Level": -1.5}},
+  {"name": "Xylophone", "params": {"Bar": 1, "Mallet": 9, "Ring": 0.7, "Tube": 2, "Knock": 6, "Level": 2.5}},
+  {"name": "Deep Rolls", "params": {"Mallet": 1, "Ring": 2.5, "Tube": 10, "Knock": 1, "Level": -3.5}},
+  {"name": "Toy Wood", "params": {"Mallet": 8, "Ring": 0.5, "Knock": 5, "Level": 2}}
+]}

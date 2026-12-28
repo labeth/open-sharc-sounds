@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.keys.funkstrings","presets":[
+  {"name": "Sixteenths", "params": {"Pickup": 3, "Brightness": 8, "Mute": 3}},
+  {"name": "Thick Neck", "params": {"Pickup": 0, "Brightness": 5, "Low Cut": 40, "Level": 3.5}},
+  {"name": "Muted Chop", "params": {"Mute": 8, "Brightness": 9, "Low Cut": 250, "Level": 1}},
+  {"name": "Driven", "params": {"Drive": 4, "Pickup": 1, "Brightness": 6}}
+]}

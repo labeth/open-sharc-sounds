@@ -1,0 +1,3 @@
+{"ui": [{"type": "vgroup", "label": "Late Run", "items": [
+  {"type": "nentry", "label": "Channels", "meta": [{"tooltip": "How many runs of 4000 taps are added to every block"}], "init": 0, "min": 0, "max": 7, "step": 1}
+]}], "meta": [{"name": "Late Run"}, {"author": "open-helixlt contributors"}, {"license": "GPL-3.0-or-later"}, {"version": "1.0.0"}, {"helix_class": "utility"}, {"helix_module": "org.openhelix.test.late_run"}, {"description": "Test only: keeps the FIR accelerator busy for longer than a block"}, {"tags": "test"}]}

@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.modulation.classic_chorus","presets":[
+{"name": "Slow Wide", "params": {"Speed": 0.35, "Depth": 60, "Tone": 10}},
+{"name": "Fast Water", "params": {"Speed": 4.5, "Depth": 55, "Delay": 5}},
+{"name": "Dark Double", "params": {"Speed": 0.6, "Depth": 30, "Tone": 3.5, "Delay": 13}},
+{"name": "Bass Bed", "params": {"Speed": 0.5, "Depth": 30, "Mix": 35, "Delay": 10}},
+{"name": "Half-Note Swirl", "params": {"Sync": 12, "Depth": 70}}
+]}

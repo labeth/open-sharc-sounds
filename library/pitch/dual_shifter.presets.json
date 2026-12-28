@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.pitch.dual_shifter","presets":[
+{"name": "Power Fifth", "params": {"Shift 1": 7, "Level 1": 70, "Level 2": 0}},
+{"name": "Fifth and Octave", "params": {"Shift 1": -5, "Shift 2": -12}},
+{"name": "Wide Octaves", "params": {"Shift 1": 12, "Shift 2": -12, "Spread": 100, "Level": -0.9}},
+{"name": "Suspended Cloud", "params": {"Shift 1": 5, "Shift 2": 12, "Level 1": 60, "Level 2": 40, "Tone": 5}},
+{"name": "Dissonant", "params": {"Shift 1": 6, "Shift 2": -1}}
+]}

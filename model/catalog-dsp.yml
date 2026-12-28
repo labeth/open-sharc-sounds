@@ -1,0 +1,19 @@
+schemaVersion: 3
+catalog:
+  events:
+  - id: EVT-DSP-WEIGHTS-LOAD
+    name: the firmware loads model weights at run time
+    definition: The DSP firmware fills a placed NAM WaveNet, LSTM or GRU instance from the model's flat weights with
+      _wl_load (docs/budgets.md, NAM / LSTM / GRU weights loaded at run time).
+  - id: EVT-DSP-IR-LOAD
+    name: the firmware loads a cab IR at run time
+    definition: The DSP firmware builds a reserved convolver context from plain float32 IR taps with _cv_load
+      (docs/budgets.md, Cab IR loaded at run time).
+  states:
+  - id: CST-DSP-INSTANCE-ACTIVE
+    name: an instance is active
+    definition: The engine passes this kernel instance's context to the kernel's run entry for every block.
+  - id: CST-DSP-TRANSFER
+    name: a block transfer is in flight
+    definition: An overlapped EP DMA stream driver (epdma_lines2, sampler_fetch2, wt_cache2) has started the chain for
+      the next block and the chain has not finished.

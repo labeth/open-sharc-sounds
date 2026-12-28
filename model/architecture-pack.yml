@@ -1,0 +1,37 @@
+schemaVersion: 3
+architecture:
+  referencedElements:
+  - id: REF-RIFF-WAVE
+    kind: specification
+    name: Microsoft RIFF/WAVE and WAVE_FORMAT_EXTENSIBLE documentation
+    publisher: Microsoft
+  - id: REF-RTNEURAL-FORMAT
+    kind: specification
+    name: RTNeural and AIDA-X model JSON (RTNeural model_loader.h, AIDA-X model_variant.hpp)
+    publisher: RTNeural and AIDA-X projects
+  interfaces:
+  - id: IF-SND-PATCH-FILE
+    name: Patch file (OHPR)
+    protocol: The host firmware's preset file OHPR (open-helixlt-firmware docs/preset-format.md section 3, docs/formats.md
+      section 11), as a pack item of kind 7
+    owner: FU-SND-PACK
+  - id: IF-REF-RIFF-WAVE
+    name: WAV impulse response file
+    protocol: RIFF/WAVE PCM and float files, WAVE_FORMAT_EXTENSIBLE
+    owner: REF-RIFF-WAVE
+  - id: IF-REF-RTNEURAL-FORMAT
+    name: RTNeural and AIDA-X model file
+    protocol: RTNeural JSON (layers, in_shape) with the AIDA-X keys in_skip, in_gain and out_gain
+    owner: REF-RTNEURAL-FORMAT
+  dataObjects:
+  - id: DO-SND-CONTENT-ITEM
+    name: Content container (model, IR, drum kit, wavetable set or block preset bank)
+    termRef: TERM-PACK-CONTAINER
+  - id: DO-SND-PATCH
+    name: Patch (OHPR preset file)
+  - id: DO-SND-IR-WAV
+    name: Impulse response WAV file
+  - id: DO-SND-RTNEURAL-MODEL
+    name: RTNeural or AIDA-X model JSON
+  - id: DO-SND-ATTRIBUTION
+    name: Attribution file of a user's own pack (import --bundle)

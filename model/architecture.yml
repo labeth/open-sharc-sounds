@@ -1,0 +1,286 @@
+schemaVersion: 3
+architecture:
+  functionalGroups:
+  - id: FG-SND-RUNTIME
+    name: Sound runtime
+    description: Reference blocks, their SHARC implementations and the budget bench.
+    prose: Reference blocks, their SHARC implementations and the budget bench.
+  - id: FG-SND-CONTENT
+    name: Content and access
+    description: Content formats, the converter and the repository policy checks.
+    prose: Content formats, the converter and the repository policy checks.
+  - id: FG-SND-MODULES
+    name: Sound modules
+    description: The module compiler, the library of sounds, guitar to MIDI and Sound Studio.
+    prose: The module compiler, the library of sounds, guitar to MIDI and Sound Studio (docs/sound-modules.md).
+  functionalUnits:
+  - id: FU-SND-REF
+    name: Reference blocks
+    group: FG-SND-RUNTIME
+    prose: 'sound-ref: reference implementations in Rust (f32/f64) of every block: NAM WaveNet and LSTM inference,
+      uniform and non-uniform partitioned convolution, filters, reverbs, oscillators, drum voices. Ground truth
+      for tests; also renders WAV offline on a PC.'
+    tags:
+    - crate:sound-ref
+  - id: FU-SND-DSP
+    name: SHARC blocks
+    group: FG-SND-RUNTIME
+    prose: 'sound-dsp: the same blocks for the SHARC in C and assembly for open-sharc-toolchain, using SIMD, hardware
+      loops, circular buffers and the 2146x FIR/IIR/FFT accelerators; bit-compared against sound-ref in the simulator.'
+    tags:
+    - crate:sound-dsp
+  - id: FU-SND-BENCH
+    name: DSP budget bench
+    group: FG-SND-RUNTIME
+    prose: 'sound-bench: runs each block in the simulated DSP and reports cycles per sample and per block and memory:
+      what fits in one DSP at 48 kHz. Documented in: docs/budgets.md.'
+    tags:
+    - crate:sound-bench
+  - id: FU-SND-PACK
+    name: Content formats
+    group: FG-SND-CONTENT
+    prose: 'soundpack: the file formats a unit and the tools read: sound modules (OHSX, with the DSP image and the
+      import table crates/soundpack/abi/imports.txt), neural amp models, impulse responses and packs, with licence and
+      provenance metadata. Documented in: docs/sound-modules.md and docs/formats.md.'
+    tags:
+    - crate:soundpack
+  - id: FU-SND-CONV
+    name: Content converter
+    group: FG-SND-CONTENT
+    prose: 'soundconv: CLI converting .nam, LSTM JSON and IR WAV files into soundpack; resampling, IR trimming and
+      minimum-phase options, licence check, budget estimate from sound-bench.'
+    tags:
+    - crate:soundconv
+  - id: FU-SND-SOUNDC
+    name: Module compiler
+    group: FG-SND-MODULES
+    prose: 'soundc: turns a Faust or C source into a sound module: the engine''s block class around it, parameters,
+      voices, events and data items, the UI tree, the DSP image, the measured cycles and the limits of
+      docs/sound-modules.md section 6. A library, a command line and a WebAssembly module with the same build API.'
+    tags:
+    - crate:soundc
+  - id: FU-SND-LIBRARY
+    name: Sound library
+    group: FG-SND-MODULES
+    prose: 'library/: our own effects, amplifiers, cabinets, instruments and drum kits as Faust and C sources with their
+      presets, the shared Faust libraries (library/lib) and the checks every sound passes (library/test).'
+    tags:
+    - dir:library
+  - id: FU-SND-GUITAR-MIDI
+    name: Guitar to MIDI
+    group: FG-SND-MODULES
+    prose: 'library/midi: the MIDI source module that detects the notes of a guitar or a bass and sends them as events,
+      with its synthesised test signals and scoring.'
+    tags:
+    - dir:library/midi
+  - id: FU-SND-STUDIO
+    name: Sound Studio
+    group: FG-SND-MODULES
+    prose: 'studio/: the web page and the native program (one code base) in which users write, hear, build, sign and
+      share sounds, add them to and remove them from a unit over USB, edit presets and update the base firmware.
+      No server takes part.'
+    tags:
+    - dir:studio
+  - id: FU-SND-POLICY
+    name: Repository policy checks
+    group: FG-SND-CONTENT
+    prose: 'repo-policy: tests run in CI that check the repository against its own rules: the licence of every crate,
+      every registry dependency recorded in docs/third-party.md, no vendor or vendor-product names (by hash), no
+      firmware images, vendor tool output, captures, impulse responses or build directories, and a source citation
+      in every modelling source file (exempt files listed with reasons).'
+    tags:
+    - crate:repo-policy
+  contract:
+    provides:
+    - id: CAP-SND-RUNTIME
+      kind: capability
+      note: Run neural amp models, cabinet IRs, effects and synth/drum blocks on the SHARC within the measured budget.
+    - id: CAP-SND-EXACT
+      kind: capability
+      note: Make every SHARC block match its reference implementation within stated bounds.
+    - id: CAP-SND-BUDGET
+      kind: capability
+      note: Know what each block costs on one DSP at 48 kHz before designing with it.
+    - id: CAP-SND-USER-CONTENT
+      kind: capability
+      note: Let users load their own content, converted to compact DSP formats with its licence recorded.
+    - id: CAP-SND-ACCESS
+      kind: capability
+      note: Give users access to content through a browser editor and a USB drive mode whose code refuses to write to the
+        firmware partitions.
+    - id: CAP-SND-PROVENANCE
+      kind: capability
+      note: Contain only our own code, GPL-3-compatible imports and our own generated test content.
+    - id: CAP-SND-MODULES
+      kind: capability
+      note: Add a sound to a unit and remove it over USB without a firmware update.
+    - id: CAP-SND-STUDIO
+      kind: capability
+      note: Make a sound in Faust or C and hear it, build it, share it and put it on a unit, in a web page or a native
+        program, without a server.
+    - id: CAP-SND-LIBRARY
+      kind: capability
+      note: Choose from a large library of our own open sounds in every class of docs/sound-modules.md section 3.
+    - id: CAP-SND-GUITAR-MIDI
+      kind: capability
+      note: Play instruments from a guitar or a bass by turning its notes into MIDI events.
+    - id: CAP-SND-SAFE-MODULES
+      kind: capability
+      note: Keep the unit playing and recoverable when a sound is damaged, too heavy or made by a stranger.
+  actors:
+  - id: ACT-MUSICIAN
+    name: Musician
+    description: Loads own models, IRs and presets and plays the unit.
+  - id: ACT-SOUND-DEVELOPER
+    name: Sound developer
+    description: Writes and measures DSP blocks.
+  - id: ACT-MAINTAINER
+    name: Sounds maintainer
+    description: Keeps the provenance and content-licence rules.
+  referencedElements:
+  - id: REF-NAM-FORMAT
+    kind: specification
+    name: Neural Amp Modeler model file format (public documentation)
+    publisher: NAM project
+  - id: REF-DSP-LITERATURE
+    kind: standard
+    name: Published DSP algorithms (partitioned convolution, filters, reverbs), cited per block
+    publisher: various
+  - id: REF-WEBUSB
+    kind: standard
+    name: WebUSB and Web MIDI APIs
+    publisher: W3C / WICG
+  - id: REF-OPEN-HELIXLT-SPECS
+    kind: specification
+    name: open-helixlt specifications (spec 09 storage map)
+    publisher: open-helixlt
+  interfaces:
+  - id: IF-SND-BLOCK-API
+    name: Block API
+    protocol: Rust (sound-ref) and C (sound-dsp)
+    owner: FU-SND-REF
+  - id: IF-SND-PACK
+    name: Sound pack
+    protocol: soundpack container with manifest and licence metadata
+    owner: FU-SND-PACK
+  - id: IF-SND-EDITOR-PROTOCOL
+    name: Editor protocol
+    protocol: OHEP frames (docs/editor-protocol.md) over USB, and over WebSocket to the simulator
+    owner: FU-SND-STUDIO
+  - id: IF-SND-BENCH-REPORT
+    name: Budget report
+    protocol: Cycles and memory per block
+    owner: FU-SND-BENCH
+  - id: IF-SND-DSP-BLOCKS
+    name: SHARC block objects
+    protocol: C and assembly blocks built by the open SHARC toolchain into objects the bench and firmware link
+    owner: FU-SND-DSP
+  - id: IF-SND-CONV-CLI
+    name: soundconv command line
+    protocol: CLI (models, IRs and presets in, sound packs with licence metadata out)
+    owner: FU-SND-CONV
+  - id: IF-SND-MODULE-FILE
+    name: Sound module file
+    protocol: 'OHSX container, library item kind 8 (docs/sound-modules.md section 2): header, parameters, UI tree, DSP
+      image, presets, source, signature'
+    owner: FU-SND-PACK
+  - id: IF-SND-MODULE-ABI
+    name: Module ABI and import table
+    protocol: 'DSP image DSPX (docs/sound-modules.md section 5), the engine''s block class blk_class (block.h) and the
+      append-only import table crates/soundpack/abi/imports.txt'
+    owner: FU-SND-PACK
+  - id: IF-SND-BUILD-API
+    name: Module build API
+    protocol: 'soundc as a Rust library, a command line and a WebAssembly module: source and options in; module file,
+      report (cycles, memory, limits) and located messages out'
+    owner: FU-SND-SOUNDC
+  - id: IF-SND-MODULE-UI
+    name: Module UI tree
+    protocol: UIJS JSON (docs/sound-modules.md section 4), drawn by Sound Studio and by the unit's screen
+    owner: FU-SND-SOUNDC
+  - id: IF-SND-MODULE-PRESETS
+    name: Module preset file
+    protocol: name.presets.json beside the source (docs/sound-modules.md section 4), embedded as PRES
+    owner: FU-SND-LIBRARY
+  - id: IF-SND-STUDIO-UI
+    name: Sound Studio
+    protocol: Web page from any static host, and the same page in a native program for Linux, macOS and Windows
+    owner: FU-SND-STUDIO
+  - id: IF-REF-NAM-FORMAT
+    name: NAM model file
+    protocol: NAM model JSON as publicly documented
+    owner: REF-NAM-FORMAT
+  - id: IF-REF-DSP-LITERATURE
+    name: Published DSP algorithms
+    protocol: Papers and public descriptions, cited per block
+    owner: REF-DSP-LITERATURE
+  - id: IF-REF-WEBUSB
+    name: WebUSB and Web MIDI
+    protocol: Browser APIs (W3C / WICG)
+    owner: REF-WEBUSB
+  - id: IF-REF-OPEN-HELIXLT-SPECS
+    name: open-helixlt specification sections
+    protocol: Specification documents, cited by spec and section
+    owner: REF-OPEN-HELIXLT-SPECS
+  dataObjects:
+  - id: DO-SND-PACK
+    name: Sound pack
+    termRef: TERM-PACK
+  - id: DO-SND-LICENCE
+    name: Content licence metadata
+    termRef: TERM-CONTENT-LICENCE
+  - id: DO-SND-NAM-MODEL
+    name: NAM model file
+  - id: DO-SND-BLOCK-IO
+    name: Block audio samples and parameters
+  - id: DO-SND-DSP-OBJECT
+    name: SHARC block object
+  - id: DO-SND-BUDGET
+    name: DSP budget report (cycles and memory per block)
+  - id: DO-SND-EDITOR-MESSAGE
+    name: Editor protocol message
+  - id: DO-SND-MODULE
+    name: Sound module file
+    termRef: TERM-MODULE
+  - id: DO-SND-MODULE-SOURCE
+    name: Sound source (Faust or C, with its metadata and UI description)
+  - id: DO-SND-MODULE-UI
+    name: UI tree of a module (pages, controls, meters, look)
+  - id: DO-SND-MODULE-IMAGE
+    name: DSP image of a module (code, data, relocations, imports)
+  - id: DO-SND-MODULE-REPORT
+    name: Build report (cycles, memory, limits, messages)
+  - id: DO-SND-MODULE-PRESET
+    name: Preset of a sound (parameter values by label)
+  - id: DO-SND-SOURCE-SECTION
+    name: Cited source section (paper, format documentation or specification)
+  - id: DO-SND-FW-FIXTURE
+    name: Firmware-derived test fixture (drum sources, block tables, wavetable layout)
+    termRef: TERM-FW-FIXTURE
+  deploymentTargets:
+  - id: DEP-DEV-PC
+    name: Developer PC
+    environment: development
+  - id: DEP-UNIT
+    name: Helix LT DSPs
+    environment: target
+  - id: DEP-BROWSER
+    name: User's computer (browser or native program)
+    environment: client
+  composition:
+    subsystems:
+    - id: SUB-SIMULATOR
+      name: open-helixlt-sim
+      dependency: sim
+      publication: public
+      description: Runs the DSP blocks for bit comparison and budgets.
+    - id: SUB-SHARC-TOOLCHAIN
+      name: open-sharc-toolchain
+      dependency: tc
+      publication: public
+      description: Builds sound-dsp.
+    - id: SUB-SDK
+      name: open-helixlt-sdk
+      dependency: sdk
+      publication: public
+      description: Hosts the USB drive mode in its firmware templates.

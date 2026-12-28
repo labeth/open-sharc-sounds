@@ -1,0 +1,3513 @@
+{
+ "acid": [
+  {
+   "part": "a saw",
+   "text": "in.vco(w, 0.5, f) * 0.35",
+   "without": "in.osc(f) * 0.35",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -7.5,
+    -1.5
+   ]
+  },
+  {
+   "part": "four poles over the cutoff",
+   "text": "in.ladder(fc, res * 1.02)",
+   "without": "in.lp2(fc, 2 - 1.9 * res)",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    44,
+    62
+   ],
+   "dB": [
+    -32.4,
+    -26.4
+   ]
+  },
+  {
+   "part": "overload",
+   "text": ": in.sat :",
+   "without": ":",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -24.8,
+    -18.8
+   ]
+  },
+  {
+   "part": "the sweep of the filter",
+   "text": "fe * (depth + 24 * hard)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    0.3,
+    6.3
+   ]
+  },
+  {
+   "part": "an accent sweeps further",
+   "text": "fe * (depth + 24 * hard)",
+   "without": "fe * depth",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    60
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -18.2,
+    -12.2
+   ]
+  },
+  {
+   "part": "an accent decays faster",
+   "text": "d * (1 - 0.4 * hard)",
+   "without": "d",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    44,
+    62
+   ],
+   "dB": [
+    -68.8,
+    -62.8
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": " + in.vtone(16)",
+   "without": "",
+   "key": 48,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -31.8,
+    -25.8
+   ]
+  },
+  {
+   "part": "the body falls while the key is held",
+   "text": "in.adsr(0.002, 4, 0.5, r, in.gate)",
+   "without": "in.adsr(0.002, 4, 1, r, in.gate)",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -78.2,
+    -72.2
+   ]
+  },
+  {
+   "part": "resonance does not thin the bass",
+   "text": "(1 + res) * (1 + 6 * drive)",
+   "without": "(1 + 6 * drive)",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -55.0,
+    -49.0
+   ]
+  }
+ ],
+ "brass": [
+  {
+   "part": "two players",
+   "text": "in.saw(f) + in.saw(f * in.cent(det))",
+   "without": "2 * in.saw(f)",
+   "key": 36,
+   "velocity": 0.7,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -28.6,
+    -22.6
+   ]
+  },
+  {
+   "part": "the filter",
+   "text": ": in.lp2(fc, 2 - 1.7 * edge) :",
+   "without": ":",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    4000,
+    5657
+   ],
+   "dB": [
+    -39.5,
+    -33.5
+   ]
+  },
+  {
+   "part": "no rumble",
+   "text": ": in.hp1c(60)",
+   "without": "",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    44,
+    62
+   ],
+   "dB": [
+    -51.6,
+    -47.6
+   ]
+  },
+  {
+   "part": "vibrato comes in late",
+   "text": "vib * late * in.lfo(5.2)",
+   "without": "0",
+   "key": 48,
+   "velocity": 0.3,
+   "settings": {
+    "Vibrato": 40
+   },
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -31.2,
+    -25.2
+   ]
+  },
+  {
+   "part": "the lip finds the note",
+   "text": " + slip",
+   "without": "",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -48.2,
+    -42.2
+   ]
+  },
+  {
+   "part": "the tone opens and closes",
+   "text": "open * breath",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -19.7,
+    -13.7
+   ]
+  },
+  {
+   "part": "brighter in the treble",
+   "text": "6 * in.key + ",
+   "without": "",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -43.4,
+    -37.4
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": " + in.vtone(26)",
+   "without": "",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -43.4,
+    -37.4
+   ]
+  }
+ ],
+ "breathpipe": [
+  {
+   "part": "the second harmonic",
+   "text": "h(2, 0.5 * o * (1 - stop) + chf)",
+   "without": "0",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -19.0,
+    -13.0
+   ]
+  },
+  {
+   "part": "the third harmonic",
+   "text": "h(3, 0.35 * o + 0.6 * chf)",
+   "without": "0",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -20.3,
+    -14.3
+   ]
+  },
+  {
+   "part": "the fourth harmonic",
+   "text": "h(4, 0.16 * o * (1 - stop))",
+   "without": "0",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -24.7,
+    -22.4
+   ]
+  },
+  {
+   "part": "the fifth harmonic",
+   "text": "h(5, 0.12 * o)",
+   "without": "0",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    60,
+    90
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -49.4,
+    -43.4
+   ]
+  },
+  {
+   "part": "the pipe",
+   "text": "h(1, 1)",
+   "without": "0",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -5.9,
+    0.1
+   ]
+  },
+  {
+   "part": "harmonics",
+   "text": "g * in.cosc(in.frac(n * p))",
+   "without": "g * in.cosc(p)",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -19.0,
+    -13.0
+   ]
+  },
+  {
+   "part": "wind around the note",
+   "text": "in.bp2(min(9000, 2 * f), 0.25, in.noise) * (blow + 3 * chf)",
+   "without": "0",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    60
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -42.0,
+    -36.0
+   ]
+  },
+  {
+   "part": "wind over everything",
+   "text": " + 0.08 * blow * in.noise",
+   "without": "",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -41.3,
+    -35.3
+   ]
+  },
+  {
+   "part": "the chiff in the wind",
+   "text": "(blow + 3 * chf)",
+   "without": "blow",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -51.3,
+    -45.3
+   ]
+  },
+  {
+   "part": "the chiff",
+   "text": "in.fall(0.09, 0.05, in.gate) * chiff",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -49.1,
+    -43.1
+   ]
+  },
+  {
+   "part": "vibrato in the breath",
+   "text": "vib * late * in.lfo(4.9)",
+   "without": "0",
+   "key": 36,
+   "velocity": 1.0,
+   "settings": {
+    "Vibrato": 10
+   },
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -37.7,
+    -34.2
+   ]
+  },
+  {
+   "part": "vibrato comes in late",
+   "text": "late = in.adsr(0.9, 1, 1, 0.1, in.gate)",
+   "without": "late = 1",
+   "key": 36,
+   "velocity": 1.0,
+   "settings": {
+    "Vibrato": 10
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -42.5,
+    -38.6
+   ]
+  }
+ ],
+ "chiplead": [
+  {
+   "part": "steps of the chord",
+   "text": "in.semi((place == 1) * second + (place == 2) * third)",
+   "without": "1",
+   "key": 36,
+   "velocity": 0.7,
+   "settings": {
+    "Chord": 2
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -12.5,
+    -6.5
+   ]
+  },
+  {
+   "part": "the pulse",
+   "text": "in.vco(1, width, f) with { width",
+   "without": "in.osc(f) with { width",
+   "key": 84,
+   "velocity": 0.7,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -12.1,
+    -6.1
+   ]
+  },
+  {
+   "part": "four bits",
+   "text": "floor(16 * in.trip(in.phase(dt), dt, rdt) * 0.5) + 0.5",
+   "without": "16 * in.trip(in.phase(dt), dt, rdt) * 0.5 + 0.5",
+   "key": 36,
+   "velocity": 1.0,
+   "settings": {
+    "Wave": 3
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -33.5,
+    -27.5
+   ]
+  },
+  {
+   "part": "softened steps",
+   "text": " : in.lp1c(9000)",
+   "without": "",
+   "key": 84,
+   "velocity": 0.7,
+   "settings": {
+    "Wave": 3
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -50.3,
+    -44.3
+   ]
+  },
+  {
+   "part": "vibrato",
+   "text": "0.01 * vib * late * in.lfo(6)",
+   "without": "0",
+   "key": 48,
+   "velocity": 0.3,
+   "settings": {
+    "Vibrato": 60
+   },
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -23.8,
+    -17.8
+   ]
+  },
+  {
+   "part": "vibrato comes in late",
+   "text": "late = in.adsr(0.8, 1, 1, 0.1, in.gate)",
+   "without": "late = 1",
+   "key": 72,
+   "velocity": 1.0,
+   "settings": {
+    "Vibrato": 60
+   },
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -53.3,
+    -47.3
+   ]
+  },
+  {
+   "part": "slides into the note",
+   "text": "slide * bendin",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.7,
+   "settings": {
+    "Slide In": -12
+   },
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -16.8,
+    -10.8
+   ]
+  }
+ ],
+ "choir": [
+  {
+   "part": "the air has the vowel",
+   "text": "in.bp2(f2, 0.4, in.noise)",
+   "without": "in.noise",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -64.0,
+    -58.0
+   ]
+  },
+  {
+   "part": "the first formant",
+   "text": "in.formant(f, f1, p, w) +",
+   "without": "0 +",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -6.3,
+    -0.3
+   ]
+  },
+  {
+   "part": "the second formant",
+   "text": "g2 * in.formant(f, f2, p, w * w)",
+   "without": "0",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -11.8,
+    -5.8
+   ]
+  },
+  {
+   "part": "the third formant",
+   "text": "g3 * in.formant(f, f3, p, w * w)",
+   "without": "0",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -16.7,
+    -10.7
+   ]
+  },
+  {
+   "part": "air in the voice",
+   "text": "breath * air * w",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -39.6,
+    -33.6
+   ]
+  },
+  {
+   "part": "the air comes in puffs",
+   "text": "breath * air * w",
+   "without": "breath * air * 0.5",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -51.9,
+    -45.9
+   ]
+  },
+  {
+   "part": "vibrato",
+   "text": "vib * late * in.lfo(5.1 + 0.6 * in.frac(in.key * 2.3))",
+   "without": "0",
+   "key": 72,
+   "velocity": 1.0,
+   "settings": {
+    "Vibrato": 60
+   },
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -41.2,
+    -35.2
+   ]
+  },
+  {
+   "part": "vibrato comes in late",
+   "text": "late = in.adsr(0.9, 1, 1, 0.2, in.gate)",
+   "without": "late = 1",
+   "key": 84,
+   "velocity": 0.3,
+   "settings": {
+    "Vibrato": 60
+   },
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -53.9,
+    -47.9
+   ]
+  },
+  {
+   "part": "the vowel moves",
+   "text": "motion * 1.5 * in.lfo(0.21)",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.7,
+   "settings": {
+    "Motion": 10
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -6.7,
+    -0.7
+   ]
+  },
+  {
+   "part": "a loud voice opens the vowel",
+   "text": " + 0.6 * (in.gain - 0.7)",
+   "without": "",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -39.6,
+    -33.6
+   ]
+  },
+  {
+   "part": "a loud voice is brighter, second formant",
+   "text": " * (0.4 + 0.9 * in.gain)",
+   "without": " * 1.03",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -13.7,
+    -11.6
+   ]
+  },
+  {
+   "part": "a loud voice is brighter, third formant",
+   "text": " * (0.1 + 1.2 * in.gain)",
+   "without": " * 0.94",
+   "key": 48,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -24.2,
+    -20.2
+   ]
+  },
+  {
+   "part": "smooth windows",
+   "text": "w = 0.5 + 0.5 * in.cosc(p)",
+   "without": "w = 0.5",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -10.2,
+    -4.2
+   ]
+  },
+  {
+   "part": "many singers",
+   "text": "in.ensemble(0.7, 1.6, wet)",
+   "without": "(_, _)",
+   "key": 60,
+   "velocity": 0.3,
+   "side": true,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -11.6,
+    -5.6
+   ]
+  }
+ ],
+ "filterpluck": [
+  {
+   "part": "overload",
+   "text": ": in.sat : *(0.38",
+   "without": ": *(0.38",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -49.7,
+    -43.7
+   ]
+  },
+  {
+   "part": "the saw",
+   "text": "in.saw(f) * (1 - sqr)",
+   "without": "0",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    60
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -22.3,
+    -16.3
+   ]
+  },
+  {
+   "part": "the square an octave below",
+   "text": "in.vco(1, 0.5, 0.5 * f * in.cent(det)) * sqr",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -6.2,
+    -0.2
+   ]
+  },
+  {
+   "part": "the second saw",
+   "text": "0.5 * in.saw(f * in.cent(0 - det))",
+   "without": "0",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    60,
+    90
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -39.7,
+    -34.2
+   ]
+  },
+  {
+   "part": "the filter",
+   "text": ": in.lp2(fc, 2 - 1.85 * res) :",
+   "without": ":",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -38.8,
+    -32.8
+   ]
+  },
+  {
+   "part": "the filter snaps shut",
+   "text": "fe * snap",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -12.4,
+    -6.4
+   ]
+  },
+  {
+   "part": "it shuts before the note ends",
+   "text": "in.sq(in.fall(t * 0.625, r, in.gate))",
+   "without": "in.sq(in.fall(t * 3, r, in.gate))",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    4000,
+    5657
+   ],
+   "dB": [
+    -42.8,
+    -36.8
+   ]
+  },
+  {
+   "part": "brighter in the treble",
+   "text": "7 * in.key + ",
+   "without": "",
+   "key": 84,
+   "velocity": 0.7,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    11314,
+    16000
+   ],
+   "dB": [
+    -42.3,
+    -36.3
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": " + in.vtone(30)",
+   "without": "",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -80.1,
+    -74.1
+   ]
+  },
+  {
+   "part": "high notes are shorter",
+   "text": "d * in.semi(0 - 2 * in.key)",
+   "without": "d",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -44.8,
+    -39.4
+   ]
+  }
+ ],
+ "fmbass": [
+  {
+   "part": "the octave below",
+   "text": " + 0.35 * in.op(f, 0.5, 0)",
+   "without": "",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -14.5,
+    -8.5
+   ]
+  },
+  {
+   "part": "the note",
+   "text": "in.op(f, 1, m1 + m2)",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    62,
+    88
+   ],
+   "dB": [
+    -7.9,
+    -1.9
+   ]
+  },
+  {
+   "part": "the bite",
+   "text": "in.op(f, br, 0) * in.fall(bd, r, in.gate) * in.index(f, br, 0.8 * bite * v)",
+   "without": "0",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -15.4,
+    -9.4
+   ]
+  },
+  {
+   "part": "the bite fades",
+   "text": "in.fall(bd, r, in.gate) * in.index",
+   "without": "in.index",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -45.2,
+    -39.2
+   ]
+  },
+  {
+   "part": "the body",
+   "text": "in.opfb(f, 1, fb) * in.index(f, 1, 0.55 * body * (0.6 + 0.5 * v) + 0.4 * in.mod)",
+   "without": "0",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -12.2,
+    -6.2
+   ]
+  },
+  {
+   "part": "feedback",
+   "text": "in.opfb(f, 1, fb)",
+   "without": "in.opfb(f, 1, 0)",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -34.4,
+    -28.4
+   ]
+  },
+  {
+   "part": "a hard key bites more",
+   "text": "v = 0.3 + 0.9 * in.sq(in.gain)",
+   "without": "v = 0.88",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -23.9,
+    -17.9
+   ]
+  }
+ ],
+ "fmbell": [
+  {
+   "part": "the long tone ends",
+   "text": "a1 = in.fall(t, damp, in.gate)",
+   "without": "a1 = 1",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    600,
+    900
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -21.8,
+    -15.8
+   ]
+  },
+  {
+   "part": "the long tone",
+   "text": "in.op(f, 1, m1) * a1",
+   "without": "0",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -11.5,
+    -5.5
+   ]
+  },
+  {
+   "part": "the short tone",
+   "text": " + in.op(f + beat, 1, m2) * a2 * 0.4",
+   "without": "",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -36.5,
+    -30.5
+   ]
+  },
+  {
+   "part": "metal of the long tone",
+   "text": "in.op(f, ratio, 0) * a2 * in.index(f, ratio, 0.6 * hit)",
+   "without": "0",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -11.5,
+    -5.5
+   ]
+  },
+  {
+   "part": "metal of the stroke",
+   "text": "in.op(f, ratio * 1.41, 0) * in.sq(a2) * in.index(f, ratio * 1.41, 0.5 * hit)",
+   "without": "0",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -36.5,
+    -30.5
+   ]
+  },
+  {
+   "part": "the metal fades",
+   "text": "in.op(f, ratio, 0) * a2 *",
+   "without": "in.op(f, ratio, 0) *",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -35.5,
+    -29.5
+   ]
+  },
+  {
+   "part": "the two tones beat",
+   "text": "in.op(f + beat, 1, m2)",
+   "without": "in.op(f, 1, m2)",
+   "key": 60,
+   "velocity": 0.7,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -60.8,
+    -54.8
+   ]
+  },
+  {
+   "part": "a hard key has more metal",
+   "text": "metal * (0.25 + in.sq(in.gain))",
+   "without": "metal * 0.9",
+   "key": 48,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -51.1,
+    -45.1
+   ]
+  },
+  {
+   "part": "the short tone",
+   "text": "a2 = in.fall(t * 0.45, damp, in.gate)",
+   "without": "a2 = in.fall(t, damp, in.gate)",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    5657,
+    8000
+   ],
+   "dB": [
+    -63.3,
+    -57.3
+   ]
+  },
+  {
+   "part": "high notes are shorter",
+   "text": "ring * in.semi(0 - 5 * in.key)",
+   "without": "ring",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    5657,
+    8000
+   ],
+   "dB": [
+    -63.3,
+    -57.3
+   ]
+  }
+ ],
+ "fourop": [
+  {
+   "part": "operator 1",
+   "text": "in.op(f, r1, o2 * (alg < 4) + o3 * is(2) + o4 * is(4) + (o2 + o3 + o4) * is(6))",
+   "without": "0",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -8.9,
+    -2.9
+   ]
+  },
+  {
+   "part": "operator 2",
+   "text": "in.op(f, r2, o3 * is(0) + (o3 + o4) * is(1) + o4 * is(4)) * depth(r2, l2, heard2)",
+   "without": "0",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -29.1,
+    -23.1
+   ]
+  },
+  {
+   "part": "operator 3",
+   "text": "in.op(f, r3 * c, o4 * (is(0) | is(2) | is(3) | is(4) | is(5))) * depth(r3, l3, heard3)",
+   "without": "0",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    2828,
+    4000
+   ],
+   "dB": [
+    -15.1,
+    -9.1
+   ]
+  },
+  {
+   "part": "operator 4",
+   "text": "in.opfb(f, r4 * c, fb) * depth(r4, l4, is(7))",
+   "without": "0",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    2828,
+    4000
+   ],
+   "dB": [
+    -15.1,
+    -9.1
+   ]
+  },
+  {
+   "part": "feedback",
+   "text": "in.opfb(f, r4 * c, fb)",
+   "without": "in.op(f, r4 * c, 0)",
+   "key": 72,
+   "velocity": 0.7,
+   "settings": {
+    "Feedback": 10,
+    "Algorithm": 7,
+    "Ratio 4": 2,
+    "Level 4": 8
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -24.4,
+    -18.4
+   ]
+  },
+  {
+   "part": "the modulators fade",
+   "text": "in.adsr(a * 0.5, md, ms, r, in.gate) * bright",
+   "without": "bright",
+   "key": 36,
+   "velocity": 0.7,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    62,
+    88
+   ],
+   "dB": [
+    -6.1,
+    -0.1
+   ]
+  },
+  {
+   "part": "a hard key modulates more",
+   "text": "(1 - vel + vel * in.sq(in.gain) * 1.6)",
+   "without": "1",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -15.9,
+    -9.9
+   ]
+  }
+ ],
+ "glasspad": [
+  {
+   "part": "the note",
+   "text": "in.op(f, 1, soft)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -5.6,
+    0.4
+   ]
+  },
+  {
+   "part": "warmth of the note",
+   "text": "0.12 * in.gain * in.op(f, 1, 0)",
+   "without": "0",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -27.3,
+    -21.3
+   ]
+  },
+  {
+   "part": "the octave",
+   "text": " + 0.5 * in.op(f, near(2, 0.8), 0) * w(0.1)",
+   "without": "",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    600,
+    900
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -20.7,
+    -14.7
+   ]
+  },
+  {
+   "part": "the second octave",
+   "text": "0.4 * in.op(f, near(4, 1.6), 0) * w(0.4)",
+   "without": "0",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -19.5,
+    -13.5
+   ]
+  },
+  {
+   "part": "the seventh partial",
+   "text": " + 0.3 * in.op(f, near(7, 2.6), 0) * w(0.7)",
+   "without": "",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -21.2,
+    -15.2
+   ]
+  },
+  {
+   "part": "the tenth partial",
+   "text": " + 0.25 * in.op(f, near(10, -5.2), 0) * w(0.9)",
+   "without": "",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    4000,
+    5657
+   ],
+   "dB": [
+    -23.9,
+    -17.9
+   ]
+  },
+  {
+   "part": "air",
+   "text": "breath * in.bp2(min(9000, f * 4), 0.5, in.noise) * in.adsr(a, 0.5, 0, 0.2, in.gate)",
+   "without": "0",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    11314,
+    16000
+   ],
+   "dB": [
+    -49.5,
+    -43.5
+   ]
+  },
+  {
+   "part": "the air is at the start",
+   "text": " * in.adsr(a, 0.5, 0, 0.2, in.gate)",
+   "without": "",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    11314,
+    16000
+   ],
+   "dB": [
+    -78.3,
+    -72.3
+   ]
+  },
+  {
+   "part": "shimmer",
+   "text": "1 - shim * (0.5 + 0.5 * in.lfo(speed * (1 + 0.37 * o)))",
+   "without": "1 - shim * 0.5",
+   "key": 48,
+   "velocity": 1.0,
+   "settings": {
+    "Shimmer": 10
+   },
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -50.5,
+    -44.5
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": "(0.3 + in.sq(in.gain) + in.mod)",
+   "without": "0.94",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -30.5,
+    -25.5
+   ]
+  },
+  {
+   "part": "many voices",
+   "text": "in.ensemble(0.6, 1.5, wet)",
+   "without": "(_, _)",
+   "key": 60,
+   "velocity": 0.3,
+   "side": true,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -9.7,
+    -3.7
+   ]
+  }
+ ],
+ "ladder": [
+  {
+   "part": "the first oscillator",
+   "text": "in.vco(w, 0.35, f) +",
+   "without": "0 +",
+   "key": 36,
+   "velocity": 0.7,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    44,
+    62
+   ],
+   "dB": [
+    -28.0,
+    -22.0
+   ]
+  },
+  {
+   "part": "the second oscillator",
+   "text": "l2 * in.vco(w, 0.5, f * in.semi(i2 + det / 100))",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.7,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -57.5,
+    -51.5
+   ]
+  },
+  {
+   "part": "the third oscillator",
+   "text": "l3 * 1.6 * in.tri(f * in.semi(i3))",
+   "without": "0",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -6.9,
+    -0.9
+   ]
+  },
+  {
+   "part": "the filter",
+   "text": "in.ladder(fc, res * 1.05)",
+   "without": "in.lp2(fc, 2 - 1.9 * res)",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    44,
+    62
+   ],
+   "dB": [
+    -38.0,
+    -32.0
+   ]
+  },
+  {
+   "part": "the sweep of the filter",
+   "text": "fe * fenv",
+   "without": "0",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -17.0,
+    -11.0
+   ]
+  },
+  {
+   "part": "the filter follows the keys",
+   "text": "12 * track * in.key + ",
+   "without": "",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -17.6,
+    -11.6
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": " + in.vtone(30)",
+   "without": "",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -36.5,
+    -30.5
+   ]
+  },
+  {
+   "part": "the filter has its own envelope",
+   "text": "fe = in.adsr(a, fd, fs, r, in.gate)",
+   "without": "fe = in.adsr(a, d, s, r, in.gate)",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -36.5,
+    -30.5
+   ]
+  }
+ ],
+ "morph": [
+  {
+   "part": "the pair of harmonics",
+   "text": "in.formant(f * k, fc, p, in.sq(w) * w)",
+   "without": "0",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -13.0,
+    -7.0
+   ]
+  },
+  {
+   "part": "the note itself",
+   "text": " + 0.5 * in.cosc(p) with",
+   "without": " with",
+   "key": 60,
+   "velocity": 0.7,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -10.2,
+    -4.2
+   ]
+  },
+  {
+   "part": "the window",
+   "text": "w = 1 - 0.5 * (1 - in.cosc(p)) * (0.25 + 0.75 * width)",
+   "without": "w = 0.6",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -20.3,
+    -14.3
+   ]
+  },
+  {
+   "part": "the second wave",
+   "text": "second * wave(in.cent(det), place + 0.18)",
+   "without": "0",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -22.7,
+    -16.7
+   ]
+  },
+  {
+   "part": "it scans at the stroke",
+   "text": "es * in.adsr(0.004, sd, 0, r, in.gate) * (0.3 + 0.9 * in.gain)",
+   "without": "0",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -36.4,
+    -30.4
+   ]
+  },
+  {
+   "part": "it scans slowly",
+   "text": "ls * in.lfo(fx.syncHz(sync, lr))",
+   "without": "0",
+   "key": 72,
+   "velocity": 0.3,
+   "settings": {
+    "LFO Scan": 6
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -33.9,
+    -27.9
+   ]
+  }
+ ],
+ "phasebend": [
+  {
+   "part": "the second line",
+   "text": " + line(in.cent(det))",
+   "without": "",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -18.1,
+    -12.1
+   ]
+  },
+  {
+   "part": "the bend",
+   "text": "in.adsr(a, bd, bh, r, in.gate) * bend",
+   "without": "0",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -17.0,
+    -11.0
+   ]
+  },
+  {
+   "part": "the bend fades",
+   "text": "in.adsr(a, bd, bh, r, in.gate) * bend",
+   "without": "bend",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -43.3,
+    -37.3
+   ]
+  },
+  {
+   "part": "a hard key bends more",
+   "text": "0.25 + in.gain + 0.4 * in.mod",
+   "without": "0.95",
+   "key": 48,
+   "velocity": 0.3,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -49.7,
+    -43.7
+   ]
+  },
+  {
+   "part": "the resonance",
+   "text": "in.mix(first, in.cosc(in.frac((n + 1) * p)), h - n)",
+   "without": "in.cosc(p)",
+   "key": 84,
+   "velocity": 1.0,
+   "settings": {
+    "Shape": 2
+   },
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    4000,
+    5657
+   ],
+   "dB": [
+    -8.3,
+    -2.3
+   ]
+  },
+  {
+   "part": "the window",
+   "text": "window * in.mix",
+   "without": "0.5 * in.mix",
+   "key": 60,
+   "velocity": 0.3,
+   "settings": {
+    "Shape": 2
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -12.2,
+    -6.2
+   ]
+  },
+  {
+   "part": "the bent phase",
+   "text": "first = in.cosc(select3(shape, saw, square, in.frac(n * p)))",
+   "without": "first = in.cosc(p)",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -17.0,
+    -11.0
+   ]
+  }
+ ],
+ "pluckstring": [
+  {
+   "part": "the string",
+   "text": ": in.string(2048, f, t60, 0.35 + 0.6 * bright) :",
+   "without": ":",
+   "key": 72,
+   "velocity": 0.7,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -7.2,
+    -1.2
+   ]
+  },
+  {
+   "part": "the place of the pick",
+   "text": ": in.comb(2048, f, spot) <:",
+   "without": "<:",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    44,
+    62
+   ],
+   "dB": [
+    -64.6,
+    -58.6
+   ]
+  },
+  {
+   "part": "the low resonance of the box",
+   "text": "1.6 * in.bp2(105, 0.25)",
+   "without": "(_ : 0 * _)",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    88,
+    125
+   ],
+   "dB": [
+    -50.8,
+    -44.8
+   ]
+  },
+  {
+   "part": "the high resonance of the box",
+   "text": "0.9 * in.bp2(215, 0.3)",
+   "without": "(_ : 0 * _)",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -56.3,
+    -50.3
+   ]
+  },
+  {
+   "part": "high notes are shorter",
+   "text": "ring * in.semi(0 - 6 * in.key)",
+   "without": "ring",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -16.6,
+    -13.1
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": " + in.vtone(30)",
+   "without": "",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    4000,
+    5657
+   ],
+   "dB": [
+    -6.4,
+    -4.4
+   ]
+  },
+  {
+   "part": "a pick is softer than a hiss",
+   "text": "in.lp1c(min(15000, 500 * in.semi(60 * bright + in.vtone(30))), in.noise * env)",
+   "without": "in.noise * env",
+   "key": 48,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -34.4,
+    -28.4
+   ]
+  }
+ ],
+ "rollingbass": [
+  {
+   "part": "the first saw",
+   "text": "in.saw(f * in.cent(0.5 * beat)) -",
+   "without": "0 -",
+   "key": 48,
+   "velocity": 0.7,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -55.0,
+    -49.0
+   ]
+  },
+  {
+   "part": "the second saw",
+   "text": " - in.saw(f * in.cent(0 - 0.5 * beat)) * 0.95",
+   "without": "",
+   "key": 48,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -51.3,
+    -45.3
+   ]
+  },
+  {
+   "part": "the third saw",
+   "text": " + 0.5 * in.saw(f * 1.0012)",
+   "without": "",
+   "key": 48,
+   "velocity": 0.7,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -55.0,
+    -49.0
+   ]
+  },
+  {
+   "part": "the saws leave the bottom free",
+   "text": ": in.hp1c(f * 1.4) <:",
+   "without": "<:",
+   "key": 48,
+   "velocity": 0.7,
+   "ms": [
+    20,
+    60
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -22.7,
+    -16.7
+   ]
+  },
+  {
+   "part": "the notch",
+   "text": "-(notch * in.bp2(400 * in.semi(16 * in.lfo(0.23)), 0.7))",
+   "without": "(_ + 0 * _)",
+   "key": 72,
+   "velocity": 0.3,
+   "settings": {
+    "Notch": 10
+   },
+   "ms": [
+    20,
+    60
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -50.6,
+    -44.6
+   ]
+  },
+  {
+   "part": "the filter",
+   "text": ": in.lp2(fc, 1)",
+   "without": "",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -45.0,
+    -39.0
+   ]
+  },
+  {
+   "part": "overload",
+   "text": ": in.sat :",
+   "without": ":",
+   "key": 60,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -60.8,
+    -54.8
+   ]
+  },
+  {
+   "part": "the clean octave",
+   "text": "0.55 * sub * in.osc(f) * amp",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -45.0,
+    -39.0
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": "in.vtone(24)",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -55.9,
+    -49.9
+   ]
+  }
+ ],
+ "sevensaws": [
+  {
+   "part": "six saws around one",
+   "text": "mx * 0.62 * (outer : par(i, 6, *(1 + q * width * w(i))) :> _)",
+   "without": "0",
+   "key": 48,
+   "velocity": 0.3,
+   "side": true,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -5.2,
+    0.8
+   ]
+  },
+  {
+   "part": "the six are out of tune",
+   "text": "in.saw_from(0.07 * (i + 1), f * (1 + c * x))",
+   "without": "in.saw_from(0.07 * (i + 1), f)",
+   "key": 48,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -9.4,
+    -3.4
+   ]
+  },
+  {
+   "part": "the saw in the middle",
+   "text": "mid = in.saw(f)",
+   "without": "mid = 0",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    60,
+    90
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -23.6,
+    -17.6
+   ]
+  },
+  {
+   "part": "the saws on both sides",
+   "text": "1 + q * width * w(i)",
+   "without": "1",
+   "key": 48,
+   "velocity": 0.3,
+   "side": true,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -5.2,
+    0.8
+   ]
+  },
+  {
+   "part": "the filter",
+   "text": "in.lp2(fc, 1.3) :",
+   "without": "_ :",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    8000,
+    11314
+   ],
+   "dB": [
+    -51.1,
+    -45.1
+   ]
+  },
+  {
+   "part": "no rumble under the note",
+   "text": ": in.hp1c(max(10, f * low))",
+   "without": "",
+   "key": 60,
+   "velocity": 0.3,
+   "settings": {
+    "Low Cut": 10
+   },
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    44,
+    62
+   ],
+   "dB": [
+    -56.0,
+    -50.3
+   ]
+  },
+  {
+   "part": "brighter in the treble",
+   "text": " + 6 * in.key",
+   "without": "",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -40.2,
+    -34.2
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": "in.vtone(24)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    11314,
+    16000
+   ],
+   "dB": [
+    -43.1,
+    -37.1
+   ]
+  }
+ ],
+ "stringmachine": [
+  {
+   "part": "the lower strings",
+   "text": "low * in.saw(f)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1000,
+    1414
+   ],
+   "dB": [
+    -10.5,
+    -4.5
+   ]
+  },
+  {
+   "part": "the upper strings",
+   "text": "high * in.saw(2 * f)",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -23.1,
+    -17.1
+   ]
+  },
+  {
+   "part": "no bass",
+   "text": ": in.hp1c(180)",
+   "without": "",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    62,
+    88
+   ],
+   "dB": [
+    -24.2,
+    -19.8
+   ]
+  },
+  {
+   "part": "the treble falls",
+   "text": ": in.lp1c(bright * in.semi(in.vtone(12) + 12 * in.mod))",
+   "without": "",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -55.2,
+    -49.2
+   ]
+  },
+  {
+   "part": "the body",
+   "text": "+(1.5 * body * in.bp2(700, 1.2))",
+   "without": "(_ + 0 * _)",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -11.7,
+    -10.2
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": "in.vtone(12)",
+   "without": "0",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    5657,
+    8000
+   ],
+   "dB": [
+    -33.0,
+    -31.4
+   ]
+  },
+  {
+   "part": "the ensemble",
+   "text": "in.strings3(wet)",
+   "without": "(_, _)",
+   "key": 60,
+   "velocity": 0.3,
+   "side": true,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -9.0,
+    -3.0
+   ]
+  }
+ ],
+ "subbass": [
+  {
+   "part": "the note",
+   "text": "in.osc(f) +",
+   "without": "0 +",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -6.1,
+    -0.1
+   ]
+  },
+  {
+   "part": "the octave",
+   "text": "0.5 * up * in.osc(2 * f)",
+   "without": "0",
+   "key": 36,
+   "velocity": 0.3,
+   "settings": {
+    "Octave Up": 8
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -14.8,
+    -8.8
+   ]
+  },
+  {
+   "part": "warmth",
+   "text": ": in.sat :",
+   "without": ":",
+   "key": 36,
+   "velocity": 1.0,
+   "settings": {
+    "Warmth": 8
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    177,
+    250
+   ],
+   "dB": [
+    -17.4,
+    -11.4
+   ]
+  },
+  {
+   "part": "the click",
+   "text": "in.lp1c(2500, in.noise) * in.decay(0.012, in.strike * in.sq(in.gain)) * click * 0.312 * in.level",
+   "without": "0",
+   "key": 36,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    20
+   ],
+   "hz": [
+    4000,
+    5657
+   ],
+   "dB": [
+    -52.1,
+    -46.1
+   ]
+  },
+  {
+   "part": "the punch",
+   "text": "in.adsr(0.001, 0.06, 0, 0.05, in.gate)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.7,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -22.4,
+    -16.4
+   ]
+  },
+  {
+   "part": "a hard key is warmer",
+   "text": "(0.15 + in.sq(in.gain))",
+   "without": "0.79",
+   "key": 36,
+   "velocity": 0.3,
+   "settings": {
+    "Warmth": 8
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -49.7,
+    -43.7
+   ]
+  }
+ ],
+ "synclead": [
+  {
+   "part": "the synchronised saw",
+   "text": "in.syncp(in.phase_at(dt * in.ahead, dt), in.held(1 / f1), ratio)",
+   "without": "in.osc(f)",
+   "key": 84,
+   "velocity": 0.7,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    2828,
+    4000
+   ],
+   "dB": [
+    -6.7,
+    -0.7
+   ]
+  },
+  {
+   "part": "the octave below",
+   "text": " + 0.4 * in.saw(f * 0.5)",
+   "without": "",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -11.9,
+    -5.9
+   ]
+  },
+  {
+   "part": "the filter",
+   "text": ": in.lp2(fc, 1.2)",
+   "without": "",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    8000,
+    11314
+   ],
+   "dB": [
+    -40.1,
+    -34.1
+   ]
+  },
+  {
+   "part": "the sweep",
+   "text": "e = in.adsr(0.002, sweep, 0, r, in.gate)",
+   "without": "e = 0",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    20,
+    150
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -11.6,
+    -5.6
+   ]
+  },
+  {
+   "part": "a hard key sweeps further",
+   "text": "(0.4 + 0.75 * in.gain)",
+   "without": "0.925",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    20,
+    60
+   ],
+   "hz": [
+    354,
+    500
+   ],
+   "dB": [
+    -32.5,
+    -26.5
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": "in.vtone(24)",
+   "without": "0",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    5657,
+    8000
+   ],
+   "dB": [
+    -36.1,
+    -30.1
+   ]
+  }
+ ],
+ "twin": [
+  {
+   "part": "the first oscillator",
+   "text": "o1 * (1 - mx)",
+   "without": "0",
+   "key": 72,
+   "velocity": 1.0,
+   "ms": [
+    60,
+    90
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -44.8,
+    -38.8
+   ]
+  },
+  {
+   "part": "the second oscillator",
+   "text": "o2 * mx",
+   "without": "0",
+   "key": 84,
+   "velocity": 1.0,
+   "settings": {
+    "Interval": 7
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -11.5,
+    -5.5
+   ]
+  },
+  {
+   "part": "the first is a saw",
+   "text": "o1 = in.vco(w1, width, f)",
+   "without": "o1 = in.osc(f)",
+   "key": 36,
+   "velocity": 0.3,
+   "settings": {
+    "Mix": 0
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -14.6,
+    -8.6
+   ]
+  },
+  {
+   "part": "the second is a saw",
+   "text": "o2 = in.vco(w2, width, f * in.semi(itv + det / 100))",
+   "without": "o2 = in.osc(f)",
+   "key": 36,
+   "velocity": 0.3,
+   "settings": {
+    "Mix": 10
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -14.6,
+    -8.6
+   ]
+  },
+  {
+   "part": "the octave below",
+   "text": "sub * in.osc(f * 0.5)",
+   "without": "0",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    500,
+    707
+   ],
+   "dB": [
+    -13.5,
+    -7.5
+   ]
+  },
+  {
+   "part": "the filter",
+   "text": "filter = in.lp2(fc, 2 - 1.9 * res)",
+   "without": "filter = _",
+   "key": 84,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    4000,
+    5657
+   ],
+   "dB": [
+    -39.4,
+    -33.4
+   ]
+  },
+  {
+   "part": "the sweep of the filter",
+   "text": "fe * fenv",
+   "without": "0",
+   "key": 72,
+   "velocity": 0.3,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -22.0,
+    -16.0
+   ]
+  },
+  {
+   "part": "the filter follows the keys",
+   "text": "12 * track * in.key + ",
+   "without": "",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    0,
+    80
+   ],
+   "hz": [
+    16000,
+    22627
+   ],
+   "dB": [
+    -53.0,
+    -47.0
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": " + in.vtone(30)",
+   "without": "",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -45.2,
+    -39.2
+   ]
+  },
+  {
+   "part": "the filter has its own envelope",
+   "text": "fe = in.adsr(a, fd, fs, r, in.gate)",
+   "without": "fe = in.adsr(a, d, s, r, in.gate)",
+   "key": 84,
+   "velocity": 1.0,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    8000,
+    11314
+   ],
+   "dB": [
+    -43.1,
+    -37.1
+   ]
+  }
+ ],
+ "warmpad": [
+  {
+   "part": "the first saw",
+   "text": "in.saw(f) +",
+   "without": "0 +",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    600,
+    900
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -25.7,
+    -19.7
+   ]
+  },
+  {
+   "part": "the second saw",
+   "text": " + in.saw(f * in.cent(det))",
+   "without": "",
+   "key": 48,
+   "velocity": 1.0,
+   "ms": [
+    600,
+    900
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -25.7,
+    -19.7
+   ]
+  },
+  {
+   "part": "the octave below",
+   "text": "oct * in.saw(0.5 * f)",
+   "without": "0",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    125,
+    177
+   ],
+   "dB": [
+    -17.0,
+    -11.0
+   ]
+  },
+  {
+   "part": "the filter",
+   "text": ": in.lp2(fc, 1.4)",
+   "without": "",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    2000,
+    2828
+   ],
+   "dB": [
+    -47.2,
+    -41.2
+   ]
+  },
+  {
+   "part": "a third pole",
+   "text": ": in.lp1c(fc * 2)",
+   "without": "",
+   "key": 60,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    5657,
+    8000
+   ],
+   "dB": [
+    -81.6,
+    -75.6
+   ]
+  },
+  {
+   "part": "the filter moves",
+   "text": "9 * motion * in.lfo(0.13 + 0.07 * in.frac(in.key * 3.7))",
+   "without": "0",
+   "key": 84,
+   "velocity": 1.0,
+   "settings": {
+    "Motion": 10
+   },
+   "ms": [
+    100,
+    400
+   ],
+   "hz": [
+    8000,
+    11314
+   ],
+   "dB": [
+    -42.0,
+    -36.0
+   ]
+  },
+  {
+   "part": "brighter in the treble",
+   "text": "8 * in.key + ",
+   "without": "",
+   "key": 36,
+   "velocity": 0.7,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    1414,
+    2000
+   ],
+   "dB": [
+    -58.0,
+    -52.0
+   ]
+  },
+  {
+   "part": "a hard key is brighter",
+   "text": " + in.vtone(20)",
+   "without": "",
+   "key": 36,
+   "velocity": 0.3,
+   "ms": [
+    300,
+    600
+   ],
+   "hz": [
+    707,
+    1000
+   ],
+   "dB": [
+    -46.9,
+    -40.9
+   ]
+  },
+  {
+   "part": "many voices",
+   "text": "in.ensemble(0.45, 1.8, wet)",
+   "without": "(_, _)",
+   "key": 60,
+   "velocity": 0.3,
+   "side": true,
+   "ms": [
+    600,
+    900
+   ],
+   "hz": [
+    250,
+    354
+   ],
+   "dB": [
+    -8.6,
+    -2.6
+   ]
+  }
+ ]
+}

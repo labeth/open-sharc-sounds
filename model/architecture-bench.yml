@@ -1,0 +1,34 @@
+schemaVersion: 3
+architecture:
+  interfaces:
+  - id: IF-SND-BENCH-CLI
+    name: sound-bench command line
+    protocol: 'CLI: nam | lstm | conv | synth | ddr2 | patch | fx | model FILE [--block N] [--json], train-nam, train-di,
+      esr, export-di, nam-render, nam-ref-input, wload, lightamp'
+    owner: FU-SND-BENCH
+  - id: IF-SND-BENCH-CALL-ABI
+    name: Bench kernel call stub
+    protocol: 'Kernel call through the bench stub with the sharc-cc ABI (arguments in R4, R8, R12, then the stack;
+      result in R0), timed between the cycle marks __t_mark0 and __t_mark1 on the simulated ADSP-21469'
+    owner: FU-SND-BENCH
+  - id: IF-SND-BENCH-TRAINING-SET
+    name: Training material export
+    protocol: 'Directory of mono 32-bit float WAV pairs (train, val, pluck) at 48 kHz and init.nam (NAM 0.5.4), read
+      by gpu/train_nam_gpu.py'
+    owner: FU-SND-BENCH
+  - id: IF-SND-LINT-RATCHET
+    name: Lint ratchet
+    protocol: 'CLI scripts/lint-ratchet.py [--update | --init LINT|all | --allow-flags DIR] over lint-ratchet.toml
+      (per-crate clippy finding counts)'
+    owner: FU-SND-POLICY
+  dataObjects:
+  - id: DO-SND-BENCH-COMMAND
+    name: Bench command (subcommand, block sizes, --json)
+  - id: DO-SND-BENCH-TRAINING-SET
+    name: Training material (generated DI and amp output as float WAV pairs, initial model)
+  - id: DO-SND-BENCH-ESR
+    name: Held-out ESR of a model (DI set and pluck sequence)
+  - id: DO-SND-LINT-BASELINE
+    name: Lint ratchet baseline (lint-ratchet.toml counts per lint and crate)
+  - id: DO-SND-LINT-FINDINGS
+    name: Clippy findings of the ratcheted lints, counted per crate

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.fmbell","presets":[
+  {"name": "Church Bell", "params": {"Ratio": 1.4, "Metal": 7, "Ring": 10, "Damp": 6000, "Beat": 1.2, "Level": -2}},
+  {"name": "Glass Bell", "params": {"Ratio": 7, "Metal": 3, "Ring": 4, "Beat": 0.3}},
+  {"name": "Small Gong", "params": {"Ratio": 1.73, "Metal": 9, "Ring": 8, "Damp": 5000, "Beat": 2.1, "Level": -1.5}},
+  {"name": "Tine Drop", "params": {"Ratio": 4, "Metal": 2.5, "Ring": 2, "Damp": 300, "Beat": 0, "Level": 2}}
+]}

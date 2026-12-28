@@ -1,0 +1,80 @@
+schemaVersion: 3
+# Terms of the requirements of the help with programming (requirements-workshop.yml).
+catalog:
+  events:
+  - id: EVT-WSH-FIRST
+    name: the user chooses a first sound on the Create page
+    definition: 'The user presses one of the two beginnings or one of the small sounds to look into.'
+  - id: EVT-WSH-INSTRUMENT
+    name: the user opens the picture of an instrument
+    definition: 'A program that is played with keys is shown as a picture.'
+  - id: EVT-WSH-SHOWS
+    name: the user chooses what the bench shows
+    definition: 'The choice stands above the bench; on a narrow screen it is picture, sound or code.'
+  - id: EVT-WSH-WORD
+    name: the user presses a word for a change of the sound
+    definition: 'A word such as darker, longer or an echo, with a place in the picture.'
+  - id: EVT-WSH-TRIAL
+    name: the user asks to hear a change
+    definition: 'Hear it, beside a change that is offered, or a part that is switched off.'
+  - id: EVT-WSH-NUMBER
+    name: the user chooses a part with a number in it
+    definition: 'A part whose code has a number of its own is chosen in the picture.'
+  - id: EVT-WSH-BROKEN
+    name: the compiler refuses the open program
+    definition: 'The compiler refuses the text that the user has written.'
+  - id: EVT-WSH-MOVE
+    name: the user presses a button under a part
+    definition: 'The buttons under a chosen part of the picture.'
+  - id: EVT-WSH-TIPPED
+    name: a change in the picture moves the loudness of the whole sound
+    definition: 'The loudest moments of the same phrase, before and after a change that was taken or a part that was removed.'
+  - id: EVT-WSH-COURSE
+    name: the user opens a course on the Create page
+    definition: 'One of three: a fuzz, an echo, a voice for the keys.'
+  - id: EVT-WSH-PICTURE
+    name: the user changes the program in the picture
+    definition: 'Any press in the picture or beside it that writes code.'
+  - id: EVT-WSH-WIRE
+    name: the user presses the wire behind a part
+    definition: 'A wire that carries a sound; one that carries a number shows it.'
+  - id: EVT-WSH-BORROW
+    name: 'the user takes a part of a sound of the library'
+    definition: 'The press "Take it" on a part of the shelf.'
+  - id: EVT-WSH-SHELF
+    name: 'the user opens the shelf'
+    definition: 'The press "Borrow a part from another sound".'
+  - id: EVT-WSH-SHELF-HEAR
+    name: 'the user presses "Hear it" on a part of the shelf'
+    definition: 'Also a press on "Darker" or "Brighter" while a part of the shelf is heard.'
+  - id: EVT-WSH-MOVED
+    name: 'the user lets something move a number'
+    definition: 'The press "Take it" for one of the things that can move a slider.'
+  - id: EVT-WSH-STILLED
+    name: 'the user stops what moves a number'
+    definition: 'The press "Stop moving this".'
+  - id: EVT-WSH-CUT
+    name: 'the measured peak of the whole sound is above full scale'
+    definition: 'More than 0.1 dB above the highest value that can come out, in the phrase that is played through the sound.'
+  - id: EVT-WSH-WORDS
+    name: 'a part keeps a slider that was a knob in another sound'
+    definition: 'A borrowed part, or one that was made of borrowed parts.'
+  - id: EVT-WSH-SHAPE
+    name: 'the user puts another shape around a part'
+    definition: '"Side by side" or "Around again", under "More ways to build".'
+  - id: EVT-WSH-BIG
+    name: 'the parts of the open sound need more than the unit has for one sound'
+    definition: 'The sum of the sizes that were measured of its parts, each as often as it runs, is above a limit of limits.toml.'
+  - id: EVT-WSH-ENDLESS
+    name: 'the open sound goes on without an end'
+    definition: 'After one and a half seconds of playing it is as loud in the ninth second as in the fourth.'
+  - id: EVT-WSH-ONE
+    name: 'the user makes one part of some neighbours'
+    definition: 'The press "Make it one part", after the choice of the parts and of a name.'
+  - id: EVT-WSH-PART
+    name: the user chooses a part of the picture
+    definition: 'A box of the picture is pressed, or the cursor of the code goes into it.'
+  states:
+  - id: CST-WSH-LOOP
+    name: a loop that the studio has written runs
+    definition: 'The sound plays, and what comes out of a part goes in again through “Way back”.'

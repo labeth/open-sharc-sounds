@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.g412forward","presets":[
+  {"name": "Riff Under the Vocal", "params": {"Mic": 0, "Position": 6, "Distance": 3, "Angle": 30}},
+  {"name": "Cutting Solo", "params": {"Mic": 2, "Position": 1, "Distance": 6, "Low Cut": 130, "Level": 2.5}},
+  {"name": "Dark Double", "params": {"Mic": 1, "Position": 6, "Distance": 6, "Level": -1.5}}
+]}

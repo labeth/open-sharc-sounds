@@ -1,0 +1,8 @@
+{"v":1,"module":"org.openhelix.reverb.shimmer","presets":[
+{"name": "Octave Glow", "params": {"Shimmer": 50}},
+{"name": "Octave and Fifth", "params": {"Interval A": 12, "Interval B": 7}},
+{"name": "Up and Down", "params": {"Interval A": 12, "Interval B": -12}},
+{"name": "Slow Sunrise", "params": {"Shimmer": 80, "Decay": 14, "Pre Delay": 120, "Mix": 40}},
+{"name": "Suspended", "params": {"Interval A": 5, "Interval B": 7, "Decay": 9, "High Cut": 4}},
+{"name": "Hint of Air", "params": {"Shimmer": 20, "Decay": 3.5, "Mix": 25}}
+]}

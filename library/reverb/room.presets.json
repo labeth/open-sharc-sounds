@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.reverb.room","presets":[
+{"name": "Small Booth", "params": {"Size": 35, "Decay": 0.25, "Damp": 70}},
+{"name": "Wooden Room", "params": {"Size": 80, "Decay": 0.5, "High Cut": 5}},
+{"name": "Big Live Room", "params": {"Size": 145, "Decay": 1.3, "Damp": 30, "Early": 80}},
+{"name": "Behind the Amp", "params": {"Decay": 0.4, "Early": 100, "Mix": 22, "Pre Delay": 0}},
+{"name": "Dark Cellar", "params": {"Decay": 1.1, "Damp": 85, "High Cut": 3, "Size": 110}}
+]}

@@ -1,0 +1,745 @@
+schemaVersion: 3
+behavior:
+  relationships:
+  - type: implements
+    from: FU-SND-PACK
+    to: IF-SND-PATCH-FILE
+  - type: depends_on
+    from: FU-SND-CONV
+    to: IF-SND-PATCH-FILE
+    description: writes the factory patches
+  - type: depends_on
+    from: FU-SND-CONV
+    to: IF-REF-RIFF-WAVE
+    description: reads impulse response WAV files
+  - type: depends_on
+    from: FU-SND-CONV
+    to: IF-REF-RTNEURAL-FORMAT
+    description: reads RTNeural and AIDA-X models
+  - type: reads
+    from: FU-SND-CONV
+    to: DO-SND-IR-WAV
+  - type: reads
+    from: FU-SND-CONV
+    to: DO-SND-RTNEURAL-MODEL
+  - type: writes
+    from: FU-SND-CONV
+    to: DO-SND-CONTENT-ITEM
+  - type: writes
+    from: FU-SND-CONV
+    to: DO-SND-PATCH
+  - type: writes
+    from: FU-SND-CONV
+    to: DO-SND-ATTRIBUTION
+  - type: reads
+    from: FU-SND-PACK
+    to: DO-SND-CONTENT-ITEM
+  events:
+  - id: EVT-SND-CONV-LICENCE-GIVEN
+    name: Licence given
+    description: The user gives --licence or --licence-text with a valid record.
+    requirements:
+    - REQ-SND-031
+    - REQ-SND-303
+  - id: EVT-SND-CONV-PERSONAL-USE
+    name: Personal use chosen
+    description: The user gives --personal-use.
+    requirements:
+    - REQ-SND-303
+  - id: EVT-SND-CONV-NO-LICENCE
+    name: No valid licence
+    description: The user gives neither a licence nor --personal-use, or an invalid SPDX expression.
+    requirements:
+    - REQ-SND-031
+  - id: EVT-SND-CONV-IMPORT-ACCEPTED
+    name: Import licence accepted
+    description: soundconv import gets a listed SPDX licence, an author and a source URL.
+    requirements:
+    - REQ-SND-033
+  - id: EVT-SND-CONV-IMPORT-REFUSED
+    name: Import refused
+    description: soundconv import gets a refused option or licence, or no author or source URL.
+    requirements:
+    - REQ-SND-033
+  - id: EVT-SND-CONV-INPUT-CONVERTED
+    name: Input converted
+    description: The input file reads, converts and passes the runtime checks.
+    requirements:
+    - REQ-SND-320
+    - REQ-SND-321
+    - REQ-SND-323
+    - REQ-SND-324
+  - id: EVT-SND-CONV-INPUT-REJECTED
+    name: Input rejected
+    description: The input file does not read or convert, or needs an unsupported activation.
+    requirements:
+    - REQ-SND-322
+    - REQ-SND-332
+  - id: EVT-SND-CONV-ITEM-WRITTEN
+    name: Item written
+    description: The container is written to the output path.
+    requirements:
+    - REQ-SND-030
+  - id: EVT-SND-PACK-START
+    name: Pack started
+    description: soundconv pack starts a normal pack.
+    requirements:
+    - REQ-SND-308
+  - id: EVT-SND-PACK-START-PERSONAL
+    name: Personal pack started
+    description: soundconv pack --personal-use starts a personal pack.
+    requirements:
+    - REQ-SND-308
+  - id: EVT-SND-PACK-ITEM-REDIST
+    name: Redistributable item added
+    description: A redistributable item is offered to the pack.
+    requirements:
+    - REQ-SND-308
+  - id: EVT-SND-PACK-ITEM-NFR
+    name: Not-for-redistribution item added
+    description: A not-for-redistribution item is offered to the pack.
+    requirements:
+    - REQ-SND-303
+    - REQ-SND-308
+  - id: EVT-SND-PACK-ITEM-DUP
+    name: Duplicate item added
+    description: An item whose SHA-256 is already in the pack is offered.
+    requirements:
+    - REQ-SND-308
+  - id: EVT-SND-PACK-BUILD-REQ
+    name: Pack build requested
+    description: All items are given; the pack is to be written.
+    requirements:
+    - REQ-SND-308
+  - id: EVT-SND-PACK-CONTAINER-VALID
+    name: Container checks passed
+    description: Magic, version, bounds, placement and CRC-32 checks pass.
+    requirements:
+    - REQ-SND-301
+    - REQ-SND-302
+  - id: EVT-SND-PACK-CHECK-FAILED
+    name: Check failed
+    description: A container, manifest, item or flag check fails.
+    requirements:
+    - REQ-SND-315
+  - id: EVT-SND-PACK-MANIFEST-VALID
+    name: Manifest read
+    description: Header and manifest read and the item count matches.
+    requirements:
+    - REQ-SND-307
+  - id: EVT-SND-PACK-ITEM-VALID
+    name: Item verified
+    description: One item passes its checks against its manifest entry.
+    requirements:
+    - REQ-SND-307
+  - id: EVT-SND-PACK-FLAG-AGREES
+    name: Pack flag agrees
+    description: The pack's not-for-redistribution flag is set exactly when an item is not redistributable.
+    requirements:
+    - REQ-SND-307
+  machines:
+  - id: SM-SND-CONV-ITEM
+    name: Content item conversion
+    description: 'One soundconv model, ir or import command (crates/soundconv/src/cli.rs): the licence record is checked
+      first, then the input is read and converted, then the item is written; every refusal ends the command with an error
+      and writes nothing.'
+    owner: FU-SND-CONV
+    initial: STATE-SND-CONV-REQUESTED
+    variables:
+    - name: licensed
+      type: Boolean
+      initial: false
+    - name: personal
+      type: Boolean
+      initial: false
+    - name: redistributable
+      type: Boolean
+      initial: true
+    - name: imported
+      type: Boolean
+      initial: false
+    - name: written
+      type: Boolean
+      initial: false
+    states:
+    - id: STATE-SND-CONV-REQUESTED
+      name: Requested
+      description: The command and its options are parsed; nothing is read yet.
+      requirements:
+      - REQ-SND-030
+    - id: STATE-SND-CONV-LICENSED
+      name: Licence accepted
+      description: The licence record passes the acceptance rule (or the strict import rule).
+      requirements:
+      - REQ-SND-031
+      - REQ-SND-303
+    - id: STATE-SND-CONV-CONVERTED
+      name: Converted
+      description: The input is read and converted, and passes the runtime checks.
+      requirements:
+      - REQ-SND-320
+      - REQ-SND-321
+      - REQ-SND-323
+      - REQ-SND-324
+    - id: STATE-SND-CONV-WRITTEN
+      name: Written
+      description: The item container is written with its licence record and metadata.
+      final: true
+      requirements:
+      - REQ-SND-030
+      - REQ-SND-326
+    - id: STATE-SND-CONV-REFUSED
+      name: Refused
+      description: The command ended with an error that names the reason; no item is written.
+      final: true
+      requirements:
+      - REQ-SND-031
+      - REQ-SND-033
+      - REQ-SND-322
+      - REQ-SND-332
+    transitions:
+    - id: TR-SND-CONV-LICENCE
+      from: STATE-SND-CONV-REQUESTED
+      to: STATE-SND-CONV-LICENSED
+      'on': EVT-SND-CONV-LICENCE-GIVEN
+      effect: licensed := true
+      description: --licence or --licence-text gives a licence that passes the acceptance rule.
+      requirements:
+      - REQ-SND-031
+      - REQ-SND-303
+    - id: TR-SND-CONV-PERSONAL
+      from: STATE-SND-CONV-REQUESTED
+      to: STATE-SND-CONV-LICENSED
+      'on': EVT-SND-CONV-PERSONAL-USE
+      effect: personal := true; redistributable := false
+      description: '--personal-use: no licence needed; the item is marked not for redistribution.'
+      requirements:
+      - REQ-SND-303
+    - id: TR-SND-CONV-NO-LICENCE
+      from: STATE-SND-CONV-REQUESTED
+      to: STATE-SND-CONV-REFUSED
+      'on': EVT-SND-CONV-NO-LICENCE
+      description: 'No licence and no --personal-use, or an invalid SPDX expression: refused with the options that supply
+        one.'
+      requirements:
+      - REQ-SND-031
+    - id: TR-SND-CONV-IMPORT
+      from: STATE-SND-CONV-REQUESTED
+      to: STATE-SND-CONV-LICENSED
+      'on': EVT-SND-CONV-IMPORT-ACCEPTED
+      effect: licensed := true; imported := true
+      description: 'import: an SPDX licence of the import list, author and source URL; the source sha256 is recorded.'
+      requirements:
+      - REQ-SND-033
+    - id: TR-SND-CONV-IMPORT-REFUSED
+      from: STATE-SND-CONV-REQUESTED
+      to: STATE-SND-CONV-REFUSED
+      'on': EVT-SND-CONV-IMPORT-REFUSED
+      description: 'import: refused for a missing or unlisted licence, an exception, free-text terms, personal use, or a
+        missing author or source URL.'
+      requirements:
+      - REQ-SND-033
+    - id: TR-SND-CONV-CONVERT
+      from: STATE-SND-CONV-LICENSED
+      to: STATE-SND-CONV-CONVERTED
+      'on': EVT-SND-CONV-INPUT-CONVERTED
+      description: The input reads and converts, and its activations are implemented (or allowed).
+      requirements:
+      - REQ-SND-320
+      - REQ-SND-321
+      - REQ-SND-323
+      - REQ-SND-324
+    - id: TR-SND-CONV-REJECT
+      from: STATE-SND-CONV-LICENSED
+      to: STATE-SND-CONV-REFUSED
+      'on': EVT-SND-CONV-INPUT-REJECTED
+      description: The input is unreadable, of an unsupported format or architecture, or needs an unsupported activation.
+      requirements:
+      - REQ-SND-322
+      - REQ-SND-332
+    - id: TR-SND-CONV-WRITE
+      from: STATE-SND-CONV-CONVERTED
+      to: STATE-SND-CONV-WRITTEN
+      'on': EVT-SND-CONV-ITEM-WRITTEN
+      effect: written := true
+      description: The container is written with licence record and source metadata.
+      requirements:
+      - REQ-SND-030
+      - REQ-SND-326
+    invariants:
+    - id: INV-SND-CONV-WRITTEN-LICENSED
+      requirements:
+      - REQ-SND-031
+      - REQ-SND-303
+      expr: written implies (licensed or personal)
+      description: An item is written only with a licence or as personal use, never with a default.
+    - id: INV-SND-CONV-PERSONAL-NOT-REDIST
+      requirements:
+      - REQ-SND-303
+      expr: personal implies not redistributable
+      description: Personal-use content is never marked redistributable.
+    - id: INV-SND-CONV-IMPORT-LICENSED
+      requirements:
+      - REQ-SND-033
+      expr: imported implies (licensed and not personal)
+      description: Imported third-party content always carries a licence and is never personal use.
+    - id: INV-SND-CONV-REFUSED-NOTHING-WRITTEN
+      requirements:
+      - REQ-SND-332
+      expr: in_state(STATE-SND-CONV-REFUSED) implies not written
+      description: A refused command writes no item.
+  - id: SM-SND-PACK-BUILD
+    name: Pack building
+    description: 'soundconv pack with soundpack::pack::PackBuilder: the pack is started normal or personal, items are added
+      one by one (each parsed and checked first), then the pack is built.'
+    owner: FU-SND-PACK
+    initial: STATE-SND-PACK-BUILD-NEW
+    variables:
+    - name: personalPack
+      type: Boolean
+      initial: false
+    - name: items
+      type: Integer
+      initial: 0
+    - name: nfr
+      type: Boolean
+      initial: false
+    states:
+    - id: STATE-SND-PACK-BUILD-NEW
+      name: New
+      description: The pack command is parsed; no builder exists yet.
+      requirements:
+      - REQ-SND-308
+    - id: STATE-SND-PACK-BUILD-OPEN
+      name: Collecting items
+      description: The builder holds the pack header and the items added so far.
+      requirements:
+      - REQ-SND-308
+    - id: STATE-SND-PACK-BUILD-BUILT
+      name: Built
+      description: 'The pack is written: header, manifest and items in manifest order.'
+      final: true
+      requirements:
+      - REQ-SND-308
+    - id: STATE-SND-PACK-BUILD-REFUSED
+      name: Refused
+      description: The pack command ended with an error that names the item and the reason.
+      final: true
+      requirements:
+      - REQ-SND-308
+      - REQ-SND-332
+    transitions:
+    - id: TR-SND-PACK-BUILD-START
+      from: STATE-SND-PACK-BUILD-NEW
+      to: STATE-SND-PACK-BUILD-OPEN
+      'on': EVT-SND-PACK-START
+      description: A normal pack is started.
+      requirements:
+      - REQ-SND-308
+    - id: TR-SND-PACK-BUILD-START-PERSONAL
+      from: STATE-SND-PACK-BUILD-NEW
+      to: STATE-SND-PACK-BUILD-OPEN
+      'on': EVT-SND-PACK-START-PERSONAL
+      effect: personalPack := true
+      description: '--personal-use: a personal pack is started.'
+      requirements:
+      - REQ-SND-308
+    - id: TR-SND-PACK-BUILD-ADD-REDIST
+      from: STATE-SND-PACK-BUILD-OPEN
+      to: STATE-SND-PACK-BUILD-OPEN
+      'on': EVT-SND-PACK-ITEM-REDIST
+      guard: items < 1024
+      effect: items := items + 1
+      description: A redistributable item is added.
+      requirements:
+      - REQ-SND-308
+    - id: TR-SND-PACK-BUILD-FULL-REDIST
+      from: STATE-SND-PACK-BUILD-OPEN
+      to: STATE-SND-PACK-BUILD-REFUSED
+      'on': EVT-SND-PACK-ITEM-REDIST
+      guard: items >= 1024
+      description: A 1025th item is refused.
+      requirements:
+      - REQ-SND-308
+    - id: TR-SND-PACK-BUILD-ADD-NFR
+      from: STATE-SND-PACK-BUILD-OPEN
+      to: STATE-SND-PACK-BUILD-OPEN
+      'on': EVT-SND-PACK-ITEM-NFR
+      guard: personalPack and items < 1024
+      effect: items := items + 1; nfr := true
+      description: A not-for-redistribution item goes into a personal pack, which is then marked not for redistribution.
+      requirements:
+      - REQ-SND-303
+      - REQ-SND-308
+    - id: TR-SND-PACK-BUILD-REFUSE-NFR
+      from: STATE-SND-PACK-BUILD-OPEN
+      to: STATE-SND-PACK-BUILD-REFUSED
+      'on': EVT-SND-PACK-ITEM-NFR
+      guard: not personalPack
+      description: A not-for-redistribution item is refused in a normal pack.
+      requirements:
+      - REQ-SND-303
+      - REQ-SND-308
+    - id: TR-SND-PACK-BUILD-FULL-NFR
+      from: STATE-SND-PACK-BUILD-OPEN
+      to: STATE-SND-PACK-BUILD-REFUSED
+      'on': EVT-SND-PACK-ITEM-NFR
+      guard: personalPack and items >= 1024
+      description: A 1025th item is refused.
+      requirements:
+      - REQ-SND-308
+    - id: TR-SND-PACK-BUILD-REFUSE-DUP
+      from: STATE-SND-PACK-BUILD-OPEN
+      to: STATE-SND-PACK-BUILD-REFUSED
+      'on': EVT-SND-PACK-ITEM-DUP
+      description: An item with the SHA-256 of an item already added is refused.
+      requirements:
+      - REQ-SND-308
+    - id: TR-SND-PACK-BUILD-BUILD
+      from: STATE-SND-PACK-BUILD-OPEN
+      to: STATE-SND-PACK-BUILD-BUILT
+      'on': EVT-SND-PACK-BUILD-REQ
+      guard: items > 0
+      description: The pack is built from the items added.
+      requirements:
+      - REQ-SND-308
+    - id: TR-SND-PACK-BUILD-REFUSE-EMPTY
+      from: STATE-SND-PACK-BUILD-OPEN
+      to: STATE-SND-PACK-BUILD-REFUSED
+      'on': EVT-SND-PACK-BUILD-REQ
+      guard: items == 0
+      description: A pack without items is refused.
+      requirements:
+      - REQ-SND-308
+    invariants:
+    - id: INV-SND-PACK-NFR-PERSONAL
+      requirements:
+      - REQ-SND-303
+      - REQ-SND-308
+      expr: nfr implies personalPack
+      description: Only a pack built as personal holds not-for-redistribution items.
+    - id: INV-SND-PACK-ITEM-LIMIT
+      requirements:
+      - REQ-SND-308
+      expr: items <= 1024
+      description: A pack holds at most 1024 items.
+    - id: INV-SND-PACK-BUILT-NOT-EMPTY
+      requirements:
+      - REQ-SND-308
+      expr: in_state(STATE-SND-PACK-BUILD-BUILT) implies items > 0
+      description: A built pack holds at least one item.
+  - id: SM-SND-PACK-LOAD
+    name: Pack loading
+    description: 'soundpack::pack::Pack::parse as the host firmware and soundconv use it: the container checks come first,
+      then the header and manifest, then every item, then the pack''s redistribution flag; any failed check rejects the
+      whole pack.'
+    owner: FU-SND-PACK
+    initial: STATE-SND-PACK-LOAD-RECEIVED
+    variables:
+    - name: containerOk
+      type: Boolean
+      initial: false
+    - name: manifestOk
+      type: Boolean
+      initial: false
+    - name: flagOk
+      type: Boolean
+      initial: false
+    - name: verified
+      type: Integer
+      initial: 0
+    states:
+    - id: STATE-SND-PACK-LOAD-RECEIVED
+      name: Received
+      description: The bytes are in memory; no field is used yet.
+      requirements:
+      - REQ-SND-301
+    - id: STATE-SND-PACK-LOAD-CONTAINER-VALID
+      name: Container valid
+      description: Magic, version, bounds, placement and every CRC-32 checked.
+      requirements:
+      - REQ-SND-301
+      - REQ-SND-302
+    - id: STATE-SND-PACK-LOAD-ITEMS
+      name: Verifying items
+      description: Header and manifest read and the item count matches; items are verified in manifest order.
+      requirements:
+      - REQ-SND-307
+    - id: STATE-SND-PACK-LOAD-ACCEPTED
+      name: Accepted
+      description: Every check passed; the items may be used.
+      final: true
+      requirements:
+      - REQ-SND-307
+    - id: STATE-SND-PACK-LOAD-REJECTED
+      name: Rejected
+      description: A check failed; the error names it and nothing of the pack is used.
+      final: true
+      requirements:
+      - REQ-SND-307
+      - REQ-SND-315
+    transitions:
+    - id: TR-SND-PACK-LOAD-CONTAINER-OK
+      from: STATE-SND-PACK-LOAD-RECEIVED
+      to: STATE-SND-PACK-LOAD-CONTAINER-VALID
+      'on': EVT-SND-PACK-CONTAINER-VALID
+      effect: containerOk := true
+      description: The container checks pass.
+      requirements:
+      - REQ-SND-301
+      - REQ-SND-302
+    - id: TR-SND-PACK-LOAD-CONTAINER-BAD
+      from: STATE-SND-PACK-LOAD-RECEIVED
+      to: STATE-SND-PACK-LOAD-REJECTED
+      'on': EVT-SND-PACK-CHECK-FAILED
+      description: A container check fails.
+      requirements:
+      - REQ-SND-301
+      - REQ-SND-315
+    - id: TR-SND-PACK-LOAD-MANIFEST-OK
+      from: STATE-SND-PACK-LOAD-CONTAINER-VALID
+      to: STATE-SND-PACK-LOAD-ITEMS
+      'on': EVT-SND-PACK-MANIFEST-VALID
+      effect: manifestOk := true
+      description: Header and manifest read; the item count equals the entry count.
+      requirements:
+      - REQ-SND-307
+    - id: TR-SND-PACK-LOAD-MANIFEST-BAD
+      from: STATE-SND-PACK-LOAD-CONTAINER-VALID
+      to: STATE-SND-PACK-LOAD-REJECTED
+      'on': EVT-SND-PACK-CHECK-FAILED
+      description: A required chunk is missing or the manifest does not match the items.
+      requirements:
+      - REQ-SND-307
+      - REQ-SND-315
+    - id: TR-SND-PACK-LOAD-ITEM-OK
+      from: STATE-SND-PACK-LOAD-ITEMS
+      to: STATE-SND-PACK-LOAD-ITEMS
+      'on': EVT-SND-PACK-ITEM-VALID
+      effect: verified := verified + 1
+      description: An item's size, SHA-256, kind, own container, licence rule and redistributable flag are checked.
+      requirements:
+      - REQ-SND-307
+    - id: TR-SND-PACK-LOAD-ITEMS-BAD
+      from: STATE-SND-PACK-LOAD-ITEMS
+      to: STATE-SND-PACK-LOAD-REJECTED
+      'on': EVT-SND-PACK-CHECK-FAILED
+      description: An item check or the pack's flag check fails.
+      requirements:
+      - REQ-SND-307
+      - REQ-SND-315
+    - id: TR-SND-PACK-LOAD-FLAG-OK
+      from: STATE-SND-PACK-LOAD-ITEMS
+      to: STATE-SND-PACK-LOAD-ACCEPTED
+      'on': EVT-SND-PACK-FLAG-AGREES
+      effect: flagOk := true
+      description: The pack's not-for-redistribution flag agrees with its items.
+      requirements:
+      - REQ-SND-307
+    invariants:
+    - id: INV-SND-PACK-LOAD-ACCEPTED-CHECKED
+      requirements:
+      - REQ-SND-301
+      - REQ-SND-307
+      expr: in_state(STATE-SND-PACK-LOAD-ACCEPTED) implies (containerOk and manifestOk and flagOk)
+      description: A pack is accepted only after the container, manifest and flag checks passed.
+    - id: INV-SND-PACK-LOAD-CONTAINER-FIRST
+      requirements:
+      - REQ-SND-301
+      expr: manifestOk implies containerOk
+      description: No field of the pack is read before the container checks passed.
+    - id: INV-SND-PACK-LOAD-ITEMS-AFTER-MANIFEST
+      requirements:
+      - REQ-SND-307
+      expr: verified > 0 implies manifestOk
+      description: Items are verified only against a manifest that was read.
+  flows:
+  - id: FLOW-SND-PACK-LOAD
+    title: A pack is loaded and verified
+    kind: data
+    direction: inbound
+    frequency: on-demand
+    sourceRef: ACT-MUSICIAN
+    destinationRef: FU-SND-PACK
+    description: A pack copied to the unit, or given to soundconv info or pack, is verified completely before any item is
+      used (SM-SND-PACK-LOAD).
+    entry:
+    - load-container
+    exits:
+    - accept-pack
+    - reject-pack
+    steps:
+    - id: load-container
+      kind: system_action
+      ref: FU-SND-PACK
+      interfaceRef: IF-SND-PACK
+      action: Check magic, version, bounds, chunk placement and every CRC-32 of the pack container.
+      dataIn:
+      - DO-SND-PACK
+      next:
+      - read-manifest
+      onError:
+      - reject-pack
+    - id: read-manifest
+      kind: system_action
+      ref: FU-SND-PACK
+      interfaceRef: IF-SND-PACK
+      action: Read the header and the manifest and match the item count.
+      dataIn:
+      - DO-SND-PACK
+      next:
+      - verify-items
+      onError:
+      - reject-pack
+    - id: verify-items
+      kind: system_action
+      ref: FU-SND-PACK
+      interfaceRef: IF-SND-PACK
+      action: Check each item's size, SHA-256, kind, own container, licence rule and redistributable flag.
+      dataIn:
+      - DO-SND-CONTENT-ITEM
+      - DO-SND-LICENCE
+      next:
+      - accept-pack
+      onError:
+      - reject-pack
+    - id: accept-pack
+      kind: system_action
+      ref: FU-SND-PACK
+      interfaceRef: IF-SND-PACK
+      action: Check the pack flag against the items and hand the verified items out.
+      dataOut:
+      - DO-SND-CONTENT-ITEM
+    - id: reject-pack
+      kind: system_action
+      ref: FU-SND-PACK
+      action: Reject the pack with an error naming the failed check.
+  - id: FLOW-SND-CONV-IMPORT
+    title: Strict import of third-party content
+    kind: data
+    direction: inbound
+    frequency: on-demand
+    sourceRef: ACT-MUSICIAN
+    destinationRef: FU-SND-CONV
+    description: soundconv import accepts third-party content only under a listed free SPDX licence with author and source
+      URL, records the source sha256 and, with --bundle, the attribution row of the user's own pack (SM-SND-CONV-ITEM).
+    entry:
+    - give-import
+    exits:
+    - write-item
+    - refuse-import
+    steps:
+    - id: give-import
+      kind: user_action
+      ref: FU-SND-CONV
+      sourceRef: ACT-MUSICIAN
+      destinationRef: FU-SND-CONV
+      interfaceRef: IF-SND-CONV-CLI
+      action: Name the file, its SPDX licence, author and source URL.
+      dataIn:
+      - DO-SND-LICENCE
+      next:
+      - check-import
+    - id: check-import
+      kind: system_action
+      ref: FU-SND-CONV
+      action: Refuse unlisted licences, exceptions, free-text terms, personal use and a missing author or source URL; hash
+        the source.
+      next:
+      - convert-wav
+      - convert-json
+      onError:
+      - refuse-import
+    - id: convert-wav
+      kind: system_action
+      ref: FU-SND-CONV
+      interfaceRef: IF-REF-RIFF-WAVE
+      action: Read and convert a WAV impulse response.
+      dataIn:
+      - DO-SND-IR-WAV
+      next:
+      - write-item
+      onError:
+      - refuse-import
+    - id: convert-json
+      kind: system_action
+      ref: FU-SND-CONV
+      interfaceRef: IF-REF-RTNEURAL-FORMAT
+      action: Read and convert a NAM or RTNeural model.
+      dataIn:
+      - DO-SND-RTNEURAL-MODEL
+      next:
+      - write-item
+      onError:
+      - refuse-import
+    - id: write-item
+      kind: system_action
+      ref: FU-SND-CONV
+      interfaceRef: IF-SND-PACK
+      action: Write the item with its licence record and the source sha256; with --bundle append the attribution row.
+      dataOut:
+      - DO-SND-CONTENT-ITEM
+      - DO-SND-LICENCE
+      - DO-SND-ATTRIBUTION
+    - id: refuse-import
+      kind: system_action
+      ref: FU-SND-CONV
+      action: Refuse the import with the reason.
+  - id: FLOW-SND-CONV-FACTORY
+    title: Factory content from our own generators
+    kind: data
+    direction: internal
+    frequency: on-demand
+    sourceRef: ACT-MAINTAINER
+    destinationRef: FU-SND-PACK
+    description: soundconv content builds the factory content from the sound-ref generators and the self-trained models
+      through the conversion path of user content, writes the factory patches against the pinned firmware block table and
+      packs everything into factory.ohp.
+    entry:
+    - generate
+    exits:
+    - pack-factory
+    steps:
+    - id: generate
+      kind: system_action
+      ref: FU-SND-CONV
+      interfaceRef: IF-SND-BLOCK-API
+      action: Generate the cab IRs, drum kits, wavetable sets and preset banks with sound-ref.
+      dataOut:
+      - DO-SND-BLOCK-IO
+      next:
+      - convert-items
+    - id: convert-items
+      kind: system_action
+      ref: FU-SND-CONV
+      interfaceRef: IF-SND-CONV-CLI
+      action: Convert each generated IR and self-trained model with our licence as user content is converted.
+      dataIn:
+      - DO-SND-BLOCK-IO
+      - DO-SND-NAM-MODEL
+      dataOut:
+      - DO-SND-CONTENT-ITEM
+      next:
+      - write-patches
+    - id: write-patches
+      kind: system_action
+      ref: FU-SND-CONV
+      interfaceRef: IF-SND-PATCH-FILE
+      action: Write the factory patches with host block types and parameters from the pinned firmware table, referring to
+        the items by library item identity.
+      dataIn:
+      - DO-SND-FW-FIXTURE
+      dataOut:
+      - DO-SND-PATCH
+      next:
+      - pack-factory
+    - id: pack-factory
+      kind: system_action
+      ref: FU-SND-PACK
+      interfaceRef: IF-SND-PACK
+      action: Pack every item and patch into factory.ohp.
+      dataIn:
+      - DO-SND-CONTENT-ITEM
+      - DO-SND-PATCH
+      dataOut:
+      - DO-SND-PACK

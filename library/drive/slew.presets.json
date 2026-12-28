@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.drive.slew","presets":[
+  {"name": "Alternative Rock", "params": {"Distortion": 6, "Filter": 4}},
+  {"name": "Fuzz Edge", "params": {"Distortion": 10, "Filter": 5.5}},
+  {"name": "Low Gain Drive", "params": {"Distortion": 2, "Filter": 3, "Diodes": 1, "Level": 3}},
+  {"name": "Dark Lead", "params": {"Distortion": 8, "Filter": 7.5}},
+  {"name": "Open Roar", "params": {"Distortion": 7, "Diodes": 1, "Filter": 1}}
+]}

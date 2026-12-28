@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.cheap","presets":[
+  {"name": "Slide Grit", "params": {"Volume": 8.5, "Tone": 5, "Transformer": 4, "Level": -1}},
+  {"name": "Total Mush", "params": {"Volume": 10, "Sag": 10, "Transformer": 10}},
+  {"name": "Garage Rhythm", "params": {"Volume": 5, "Tone": 8}},
+  {"name": "Old Radio Blues", "params": {"Volume": 6, "Tone": 3}}
+]}

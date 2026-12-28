@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.delay.hold_delay","presets":[
+{"name": "Bar Catcher", "params": {"Sync": 15}},
+{"name": "Short Stutter", "params": {"Time": 125, "Feedback": 0, "Mix": 50}},
+{"name": "Layer Bed", "params": {"Overdub": 1, "Time": 1900, "Feedback": 60}},
+{"name": "Quarter Freeze", "params": {"Sync": 9, "Feedback": 20}}
+]}

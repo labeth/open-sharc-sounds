@@ -1,0 +1,47 @@
+schemaVersion: 3
+# Events and states of the time, modulation, pitch, filter and utility effects, used by requirements-fx.yml.
+catalog:
+  events:
+  - id: EVT-FX-NOTE-LENGTH
+    name: the player chooses a note length for an effect
+    definition: A control of the effect that names note lengths is moved.
+  - id: EVT-FX-PLAYING-STOPS
+    name: the playing stops
+    definition: The input of the effect becomes silent.
+  - id: EVT-FX-INPUT-ENDS
+    name: the input of an effect ends
+    definition: The input of a delay, a reverb or another effect with a tail becomes zero and stays so.
+  - id: EVT-FX-CONTROL-MOVES
+    name: the user moves a control of an effect
+    definition: A knob moves over any part of its range, ramped over 20 ms by the engine, or a switch or a menu changes at once.
+  - id: EVT-FX-CHORD-AGAIN
+    name: a chord follows one that has died away
+    definition: Notes begin after the input of a shifter for chords was silent until no partial of the last ones was above -88 dBFS.
+  - id: EVT-FX-RECORD
+    name: an effect moves from its record
+    definition: The sound of an effect at one setting differs by more than -50 dB of itself from the sound whose sums the record holds.
+  - id: EVT-FX-ROOM-SHORTENED
+    name: Length shortens a recorded room
+    definition: The control Length of the recorded room asks for less time than the response of the room has.
+  states:
+  - id: STATE-FX-KNOBS-AT-ENDS
+    name: knobs of an effect stand at their ends
+    definition: One or more controls are at the smallest or the largest value.
+  - id: STATE-FX-FED-HOLD
+    name: the player feeds a held sound
+    definition: The effect holds its sound while the input goes on.
+  - id: STATE-FX-FLANGER-RUNS
+    name: the sweep of a flanger runs
+    definition: The rate of the flanger is over zero.
+  - id: CST-FX-SYNC
+    name: Sync selects a rate
+    definition: The menu Sync of a modulation stands on a division of the beat and not on Off.
+  - id: CST-FX-TIME-MOVES
+    name: the time of an effect moves
+    definition: The user turns Time, Reach, Pre Delay or Length, or the song tempo changes while Sync is on.
+  - id: CST-FX-HOLD
+    name: hold is on
+    definition: The switch Hold of the hold delay or Freeze of the freeze reverb is on.
+  - id: CST-FX-DRY
+    name: the effect is mixed out
+    definition: The control Mix of an effect stands on 0 % and its control Level on 0 dB.

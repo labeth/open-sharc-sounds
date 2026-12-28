@@ -1,0 +1,84 @@
+schemaVersion: 3
+module:
+  path: github.com/labeth/open-helixlt-sounds/model@v0
+  version: v0.1.0
+  modelId: helixlt-sounds
+  title: open-helixlt-sounds engineering model
+  introduction: 'The sounds for open Helix LT firmware. Every sound is a module made in Faust or C that a user adds to
+    a unit or removes from it over USB: the module compiler soundc, the file formats with licence metadata and measured
+    DSP cost, a library of our own sounds, guitar to MIDI, and Sound Studio, the web page and native program that makes
+    and manages them. No third-party content is bundled. GPL-3.0-or-later.'
+  kind: system
+documents:
+  catalog: [catalog.yml, catalog-*.yml]
+  requirements: [requirements.yml, requirements-*.yml]
+  architecture: [architecture.yml, architecture-*.yml]
+  behavior: [behavior.yml, behavior-*.yml]
+  assurance: [assurance.yml]
+  compliance: [compliance.yml]
+  views: [views.yml]
+  decisions: [decisions.yml]
+dependencies:
+- alias: sim
+  path: github.com/labeth/open-helixlt-sim/model@v0
+  version: v0.1.0
+  publications:
+  - public
+- alias: tc
+  path: github.com/labeth/open-sharc-toolchain/model@v0
+  version: v0.1.0
+  publications:
+  - public
+- alias: sdk
+  path: github.com/labeth/open-helixlt-sdk/model@v0
+  version: v0.1.0
+  publications:
+  - public
+lifecycle:
+  tier: product
+  bundles:
+  - foundation
+  - security
+  tierDecision: ADR-SND-MODEL-TIER
+requirementLinks: strict
+publications:
+# Units and interfaces that the firmware and family models use. Capabilities are not published: a published one needs
+# each of its requirements listed here (contract.realizer_unpublished), and no other model refers to them.
+- id: public
+  architecture:
+  - FG-SND-RUNTIME
+  - FG-SND-CONTENT
+  - FG-SND-MODULES
+  - FU-SND-REF
+  - FU-SND-DSP
+  - FU-SND-BENCH
+  - FU-SND-PACK
+  - FU-SND-CONV
+  - FU-SND-SOUNDC
+  - FU-SND-LIBRARY
+  - FU-SND-GUITAR-MIDI
+  - FU-SND-STUDIO
+  - IF-SND-BLOCK-API
+  - IF-SND-MODULE-FILE
+  - IF-SND-MODULE-ABI
+  - IF-SND-BUILD-API
+  - IF-SND-MODULE-UI
+  - IF-SND-MODULE-PRESETS
+  - IF-SND-PACK
+  - IF-SND-EDITOR-PROTOCOL
+  - IF-SND-BENCH-REPORT
+  - FU-SND-POLICY
+inferenceHints:
+  exclude:
+  - target/**
+  - studio/node_modules/**
+health:
+  exclude:
+  - target/**
+  - fuzz/target/**
+  - studio/node_modules/**
+  - studio/dist/**
+  baseline:
+    file: health-baseline.json
+    decision: ADR-SND-HEALTH-BASELINE
+  policyDecision: ADR-SND-POAM-LOCATED

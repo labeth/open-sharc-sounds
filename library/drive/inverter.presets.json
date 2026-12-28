@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.inverter","presets":[
+  {"name": "Garage Crunch", "params": {"Drive": 7.5, "Tone": 6.5, "Supply": 6}},
+  {"name": "Fuzzy Bloom", "params": {"Drive": 10, "Tone": 3, "Supply": 0}},
+  {"name": "Dying Battery", "params": {"Drive": 1.5, "Supply": 0, "Tone": 1.5}},
+  {"name": "Clean Grit", "params": {"Drive": 0.5, "Tone": 6, "Supply": 9}}
+]}

@@ -1,0 +1,179 @@
+schemaVersion: 3
+requirements:
+- id: REQ-SND-400
+  title: Simulated DSP started as on the unit
+  text: When the bench loads a DSP image, the sound layer shall bring the simulated DSP to the start-up state of the
+    unit, a 450 MHz core clock with a powered-up DDR2 controller, before it measures a block on that image.
+  status: approved
+  realizes:
+  - CAP-SND-BUDGET
+  category: functional
+  appliesTo:
+  - FU-SND-BENCH
+  verificationMethods:
+  - analysis
+  - test
+  verificationCriteria: 'Quint model of SM-SND-BENCH-START (engquint): INV-SND-BENCH-START-READY-CLOCKED and INV-SND-BENCH-START-DDR2-AFTER-PLL;
+    every bench test loads its image through sim::Dsp::new.'
+  notes: docs/budgets.md (Assumptions) documents the PLL setting and the DDR2 power-up.
+- id: REQ-SND-401
+  title: Steady-state cycles without the call stub
+  text: The sound layer shall report the cycles per block of a block as the maximum over the measured blocks after
+    the first, counted between the call stub's two cycle marks less the stub's own overhead.
+  status: approved
+  realizes:
+  - CAP-SND-BUDGET
+  category: functional
+  appliesTo:
+  - FU-SND-BENCH
+  verificationMethods:
+  - analysis
+  - test
+  verificationCriteria: 'Quint model of SM-SND-BENCH-CALL: INV-SND-BENCH-CALL-MARK-ORDER and INV-SND-BENCH-CALL-COUNT-NEEDS-MARKS;
+    the harness smoke tests (tests/smoke.rs) bound the cycles of a known loop.'
+  notes: docs/budgets.md ("The first block is excluded because it includes cold-start effects"); the stub overhead
+    is described in crates/sound-bench/src/sim.rs.
+- id: REQ-SND-402
+  title: A failed kernel call gives no budget
+  text: If a kernel call fails in the simulator, then the sound layer shall report the failure with the kernel's
+    name and give no cycle count for the call.
+  status: approved
+  realizes:
+  - CAP-SND-BUDGET
+  category: functional
+  appliesTo:
+  - FU-SND-BENCH
+  verificationMethods:
+  - analysis
+  verificationCriteria: 'Quint model of SM-SND-BENCH-CALL: INV-SND-BENCH-CALL-NO-COUNT-ON-FAIL.'
+- id: REQ-SND-403
+  title: Share of one DSP
+  text: The sound layer shall report for each budget its share of one DSP at 48 kHz from the cycles per sample times
+    48000 over the core clock, with the number of instances that fit in one DSP.
+  status: approved
+  realizes:
+  - CAP-SND-BUDGET
+  category: functional
+  appliesTo:
+  - FU-SND-BENCH
+  verificationMethods:
+  - inspection
+  verificationCriteria: Inspection of Budget::finish and Budget::instances against the formula in docs/budgets.md.
+  notes: docs/budgets.md ("% DSP = cycles per sample x 48000 / 450e6. x = instances that fit if nothing else ran").
+- id: REQ-SND-404
+  title: JSON budget report
+  text: When the developer asks for a JSON report, the sound layer shall write each budget as one JSON object with
+    its name, block size, cycles per block, cycles per sample, share of one DSP, memory, code size and relative error.
+  status: approved
+  realizes:
+  - CAP-SND-BUDGET
+  category: functional
+  appliesTo:
+  - FU-SND-BENCH
+  - FLOW-SND-BENCH-MEASURE
+  verificationMethods:
+  - inspection
+  verificationCriteria: Inspection of Budget::to_json and the --json output of sound-bench.
+  notes: docs/budgets.md (Reproduce, --json).
+- id: REQ-SND-405
+  title: No measurement without DDR2
+  text: If the simulated DDR2 controller stays busy after its power-up wait, then the sound layer shall report the
+    start-up as failed without measuring a block on that image.
+  status: approved
+  realizes:
+  - CAP-SND-BUDGET
+  category: functional
+  appliesTo:
+  - FU-SND-BENCH
+  verificationMethods:
+  - analysis
+  verificationCriteria: 'Quint model of SM-SND-BENCH-START: INV-SND-BENCH-START-POLL-BOUND and INV-SND-BENCH-START-FAIL-AFTER-WAIT.'
+- id: REQ-SND-410
+  title: NAM test models trained on our own material
+  text: When the developer trains a NAM test model, the sound layer shall train it as a NAM 0.5.4 model file only on
+    generated DI performances with the output of the sound layer's own amp models.
+  status: approved
+  realizes:
+  - CAP-SND-PROVENANCE
+  category: functional
+  appliesTo:
+  - FU-SND-BENCH
+  - FLOW-SND-BENCH-TRAIN
+  verificationMethods:
+  - inspection
+  verificationCriteria: Inspection of the train-nam, train-di and export-di commands and of gpu/train_nam_gpu.py;
+    crates/sound-bench/models/README.md records the provenance of every model.
+  notes: crates/sound-bench/models/README.md and docs/nam-models.md document the training material.
+- id: REQ-SND-411
+  title: Held-out accuracy of a model
+  text: When the developer measures the accuracy of a model, the sound layer shall report its held-out ESR on the 12 s
+    generated DI set as well as on the pluck sequence.
+  status: approved
+  realizes:
+  - CAP-SND-BUDGET
+  category: functional
+  appliesTo:
+  - FU-SND-BENCH
+  - FLOW-SND-BENCH-TRAIN
+  verificationMethods:
+  - inspection
+  verificationCriteria: Inspection of sound-bench esr against docs/nam-models.md (DI set seed 2, pluck held-out).
+- id: REQ-SND-420
+  title: Lint counts may not rise
+  text: If a ratcheted lint count rises above its baseline, then the sound layer shall fail the lint check with a
+    message that names the lint, the crate, the count with its baseline.
+  status: approved
+  derived: true
+  derivedRationale: Derived from the repository's static-analysis policy (docs/static-analysis.md, The ratchet), which
+    no capability of the sound layer states; it keeps lint findings from growing while main is not yet clean.
+  category: constraint
+  appliesTo:
+  - FU-SND-POLICY
+  - FLOW-SND-LINT-RATCHET
+  verificationMethods:
+  - inspection
+  verificationCriteria: scripts/lint.sh runs the ratchet in CI (docs/static-analysis.md, The ratchet).
+- id: REQ-SND-421
+  title: Lint baselines only shrink
+  text: When the maintainer updates the lint ratchet, the sound layer shall lower each baseline to the current count
+    without ever raising one.
+  status: approved
+  derived: true
+  derivedRationale: Derived from the repository's static-analysis policy (docs/static-analysis.md, The ratchet), which
+    no capability of the sound layer states; the baselines may only shrink.
+  category: constraint
+  appliesTo:
+  - FU-SND-POLICY
+  - FLOW-SND-LINT-RATCHET
+  verificationMethods:
+  - inspection
+  verificationCriteria: Inspection of scripts/lint-ratchet.py --update (docs/static-analysis.md, The ratchet).
+- id: REQ-SND-077
+  title: No test is skipped without a word
+  text: If a tool that a test of the sound library needs is missing, then the sound library shall name the test with the missing tool at the end of the run.
+  status: approved
+  notes: 'The test of the cabinet on the engine image was skipped in CI. With TESTS_REQUIRE_TOOLS=1, which scripts/library-tests.sh sets, such a test fails. AI approved: claude-opus-5-6 2026-12-23'
+  derived: true
+  derivedRationale: Derived from ADR-SND-CI-LIBRARY; a test that is skipped unnoticed looks like one that passed.
+  category: constraint
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: library/test/test_needs.py, on a small suite with a test and a class that need tools, with and
+    without TESTS_REQUIRE_TOOLS.
+- id: REQ-SND-424
+  title: A change is tested on every sound it can affect
+  text: When a change is tested, the sound library shall test every sound that includes a changed file.
+  status: approved
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  derived: true
+  derivedRationale: Derived from ADR-SND-CI-LIBRARY; testing every sound takes too long for each change, and a sound that
+    is left out by mistake would only fail in the weekly run.
+  category: constraint
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: library/test/test_changed.py, on a small library with shared files, includes through other files,
+    deleted and renamed files, changed tests, and a changed builder, which is tried on one sound of each group.

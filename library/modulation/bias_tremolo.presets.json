@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.bias_tremolo","presets":[
+{"name": "Slow Sway", "params": {"Speed": 2.5, "Depth": 55}},
+{"name": "Surf Pulse", "params": {"Speed": 6.5, "Depth": 80, "Level": 1.4}},
+{"name": "Broken Amp", "params": {"Grit": 100, "Depth": 95, "Speed": 5, "Level": 0.7}},
+{"name": "Eighth Pulse", "params": {"Sync": 6, "Depth": 70}}
+]}

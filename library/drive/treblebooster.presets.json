@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.treblebooster","presets":[
+  {"name": "Classic Treble", "params": {"Boost": 6, "Range": 0}},
+  {"name": "Amp Pusher", "params": {"Boost": 8, "Range": 3, "Level": 10}},
+  {"name": "Full Range", "params": {"Boost": 5, "Range": 10}},
+  {"name": "Hot Germanium", "params": {"Boost": 9, "Range": 4, "Heat": 10}}
+]}

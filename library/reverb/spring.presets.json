@@ -1,0 +1,8 @@
+{"v":1,"module":"org.openhelix.reverb.spring","presets":[
+{"name": "Combo Amp", "params": {"Decay": 1.8, "Drip": 55}},
+{"name": "Surf Night", "params": {"Dwell": 70, "Drip": 85, "Splash": 60, "Mix": 29, "Tone": 4, "Level": -2.5}},
+{"name": "Loose Tank", "params": {"Tension": 5, "Decay": 3.6, "Wobble": 80, "Mix": 25}},
+{"name": "Tight Pan", "params": {"Tension": 95, "Decay": 1.1, "Drip": 30, "Splash": 0}},
+{"name": "Crash Box", "params": {"Dwell": 100, "Splash": 100, "Mix": 18}},
+{"name": "Dark Coil", "params": {"Tone": 2, "Decay": 3, "Splash": 0}}
+]}

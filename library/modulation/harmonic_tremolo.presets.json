@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.harmonic_tremolo","presets":[
+{"name": "Brown Swim", "params": {"Speed": 3, "Depth": 90}},
+{"name": "Slow Tide", "params": {"Speed": 0.8, "Depth": 100, "Level": 1.0}},
+{"name": "Stereo Swirl", "params": {"Spread": 100, "Speed": 2}},
+{"name": "Fast Shimmer", "params": {"Speed": 7, "Split": 1200, "Depth": 70}}
+]}

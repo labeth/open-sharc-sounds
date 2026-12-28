@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.touch","presets":[
+  {"name": "Explosive Rhythm", "params": {"Gain": 5, "Bass": 8, "Middle": 2, "Treble": 9, "Presence": 8, "Master": 10, "Level": -1.5}},
+  {"name": "Rolled Back", "params": {"Gain": 3}},
+  {"name": "Harmonic Lead", "params": {"Gain": 9, "Presence": 4, "Middle": 8}},
+  {"name": "Cold Edge", "params": {"Gain": 6, "Bias": 9}}
+]}

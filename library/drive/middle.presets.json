@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.drive.middle","presets":[
+  {"name": "Blues Edge", "params": {"Drive": 3, "Tone": 8, "Low End": 6}},
+  {"name": "Amp Tightener", "params": {"Drive": 0.5, "Tone": 6.5, "Level": 8}},
+  {"name": "Singing Lead", "params": {"Drive": 8.5, "Tone": 5, "Low End": 3}},
+  {"name": "Full Range", "params": {"Drive": 5, "Tone": 4.5, "Low End": 9}},
+  {"name": "Dark Jazz Push", "params": {"Drive": 3, "Tone": 2}}
+]}

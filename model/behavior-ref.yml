@@ -1,0 +1,375 @@
+schemaVersion: 3
+# Behaviour of the reference blocks (FU-SND-REF, crates/sound-ref): the stateful blocks as machines,
+# the factory content, training and model rendering flows.
+behavior:
+  relationships:
+  - type: implements
+    from: FU-SND-REF
+    to: IF-SND-REF-FACTORY-CONTENT
+  - type: implements
+    from: FU-SND-REF
+    to: IF-SND-REF-TRAINING
+  - type: depends_on
+    from: FU-SND-CONV
+    to: IF-SND-REF-FACTORY-CONTENT
+    description: soundconv content writes the generated factory content as containers
+  - type: depends_on
+    from: FU-SND-BENCH
+    to: IF-SND-REF-TRAINING
+    description: sound-bench train-nam trains the factory NAM models
+  - type: writes
+    from: FU-SND-REF
+    to: DO-SND-REF-CAB-IR
+  - type: writes
+    from: FU-SND-REF
+    to: DO-SND-REF-DRUM-KIT
+  - type: writes
+    from: FU-SND-REF
+    to: DO-SND-REF-WAVETABLE-SET
+  - type: writes
+    from: FU-SND-REF
+    to: DO-SND-REF-SYNTH-PRESET
+  - type: writes
+    from: FU-SND-REF
+    to: DO-SND-REF-DI-PERFORMANCE
+  events:
+  - id: EVT-SND-REF-GATE-ON
+    name: Gate on
+    description: The gate input of a voice envelope rises to 0.5 or above (a one-shot ADSR starts with its gate on).
+    requirements: [REQ-SND-120]
+  - id: EVT-SND-REF-ENV-PEAK
+    name: Envelope peak
+    description: The value of an envelope in its attack segment reaches 1.0.
+    requirements: [REQ-SND-121]
+  - id: EVT-SND-REF-GATE-OFF
+    name: Gate off
+    description: The gate input of a voice envelope falls below 0.5, or a one-shot ADSR's gate length ends.
+    requirements: [REQ-SND-122]
+  - id: EVT-SND-REF-NGATE-RISE
+    name: Envelope above open threshold
+    description: The noise gate's envelope follower exceeds the open threshold (0.02 linear in fx::Gate).
+    requirements: [REQ-SND-123]
+  - id: EVT-SND-REF-NGATE-FALL
+    name: Envelope below close threshold
+    description: The noise gate's envelope follower falls below the close threshold (0.01 linear in fx::Gate),
+      lower than the open threshold.
+    requirements: [REQ-SND-124]
+  - id: EVT-SND-REF-DRUM-HIT
+    name: Drum hit
+    description: The drums block triggers a voice other than the clap (trigger of drums.c).
+    requirements: [REQ-SND-125]
+  - id: EVT-SND-REF-CLAP-HIT
+    name: Clap hit
+    description: The drums block triggers the clap voice (trigger of drums.c).
+    requirements: [REQ-SND-125, REQ-SND-127]
+  - id: EVT-SND-REF-DRUM-BLOCK
+    name: Drum block rendered
+    description: render of drums.c renders one engine block of 32 samples of a sounding voice.
+    requirements: [REQ-SND-103]
+  - id: EVT-SND-REF-DRUM-DECAYED
+    name: Drum voice decayed
+    description: After a rendered block the voice's main envelope is below the end level 3e-5.
+    requirements: [REQ-SND-126]
+  machines:
+  - id: SM-SND-REF-ENVELOPE
+    name: Voice envelope
+    description: The ADSR envelope of the reference blocks (synth::VEnv per sample, synth::BEnv per block, fx::Adsr
+      as a one-shot whose gate goes on at construction and off after its gate length). Stage 0 attack towards
+      1.2 (stops at 1.0), stage 1 decay towards the sustain level and holding it, stage 2 release towards 0.
+    owner: FU-SND-REF
+    initial: STATE-SND-REF-ENV-RELEASE
+    variables:
+    - name: gate
+      type: Boolean
+      initial: false
+    - name: peaked
+      type: Boolean
+      initial: false
+    states:
+    - id: STATE-SND-REF-ENV-RELEASE
+      name: Release
+      description: Stage 2 (a new voice envelope starts here at value 0); the value moves towards 0.
+      requirements: [REQ-SND-122]
+    - id: STATE-SND-REF-ENV-ATTACK
+      name: Attack
+      description: Stage 0; the value moves towards the overshoot target 1.2.
+      requirements: [REQ-SND-120]
+    - id: STATE-SND-REF-ENV-DECAY
+      name: Decay and sustain
+      description: Stage 1; the value moves towards the sustain level and holds it while the gate is on.
+      requirements: [REQ-SND-121]
+    transitions:
+    - id: TR-SND-REF-ENV-ATTACK
+      from: STATE-SND-REF-ENV-RELEASE
+      to: STATE-SND-REF-ENV-ATTACK
+      on: EVT-SND-REF-GATE-ON
+      effect: 'gate := true; peaked := false'
+      description: Gate on while releasing restarts the attack from the current value.
+      requirements: [REQ-SND-120]
+    - id: TR-SND-REF-ENV-PEAK
+      from: STATE-SND-REF-ENV-ATTACK
+      to: STATE-SND-REF-ENV-DECAY
+      on: EVT-SND-REF-ENV-PEAK
+      effect: peaked := true
+      description: The attack reaches 1.0; the value is clamped to 1.0 and the decay starts.
+      requirements: [REQ-SND-121]
+    - id: TR-SND-REF-ENV-RELEASE-ATTACK
+      from: STATE-SND-REF-ENV-ATTACK
+      to: STATE-SND-REF-ENV-RELEASE
+      on: EVT-SND-REF-GATE-OFF
+      effect: gate := false
+      description: Gate off during the attack releases from the current value.
+      requirements: [REQ-SND-122]
+    - id: TR-SND-REF-ENV-RELEASE-DECAY
+      from: STATE-SND-REF-ENV-DECAY
+      to: STATE-SND-REF-ENV-RELEASE
+      on: EVT-SND-REF-GATE-OFF
+      effect: gate := false
+      description: Gate off during decay or sustain releases from the current value.
+      requirements: [REQ-SND-122]
+    invariants:
+    - id: INV-SND-REF-ENV-RELEASE-IFF-GATE-OFF
+      requirements: [REQ-SND-120, REQ-SND-122]
+      expr: gate == (not in_state(STATE-SND-REF-ENV-RELEASE))
+      description: The envelope releases exactly while its gate is off; a gate that is on keeps it in attack or
+        decay.
+    - id: INV-SND-REF-ENV-DECAY-AFTER-PEAK
+      requirements: [REQ-SND-121]
+      expr: in_state(STATE-SND-REF-ENV-DECAY) implies peaked
+      description: The decay segment starts only after the attack reached full level.
+  - id: SM-SND-REF-NOISE-GATE
+    name: Noise gate
+    description: The noise gate of fx::Gate (used by the reference amps) with hysteresis; the gain moves towards
+      the target of the state with coefficient k.
+    owner: FU-SND-REF
+    initial: STATE-SND-REF-NGATE-CLOSED
+    variables:
+    - name: target
+      type: Integer
+      initial: 0
+    states:
+    - id: STATE-SND-REF-NGATE-CLOSED
+      name: Closed
+      description: The gain moves towards 0.
+      requirements: [REQ-SND-124]
+    - id: STATE-SND-REF-NGATE-OPEN
+      name: Open
+      description: The gain moves towards 1.
+      requirements: [REQ-SND-123]
+    transitions:
+    - id: TR-SND-REF-NGATE-OPEN
+      from: STATE-SND-REF-NGATE-CLOSED
+      to: STATE-SND-REF-NGATE-OPEN
+      on: EVT-SND-REF-NGATE-RISE
+      effect: target := 1
+      requirements: [REQ-SND-123]
+    - id: TR-SND-REF-NGATE-CLOSE
+      from: STATE-SND-REF-NGATE-OPEN
+      to: STATE-SND-REF-NGATE-CLOSED
+      on: EVT-SND-REF-NGATE-FALL
+      effect: target := 0
+      requirements: [REQ-SND-124]
+    invariants:
+    - id: INV-SND-REF-NGATE-TARGET
+      requirements: [REQ-SND-123, REQ-SND-124]
+      expr: (in_state(STATE-SND-REF-NGATE-OPEN) implies target == 1) and (in_state(STATE-SND-REF-NGATE-CLOSED) implies
+        target == 0)
+      description: The gain target is 1 exactly while the gate is open and 0 while it is closed.
+  - id: SM-SND-REF-DRUM-VOICE
+    name: Drum voice
+    description: One voice of the drums block mirror (fwdrums::Drums, trigger and render of drums.c). A voice's
+      kind is fixed by its index; the first hit from idle stands for either kind (the clap or another voice), and
+      a retrigger keeps the kind.
+    owner: FU-SND-REF
+    initial: STATE-SND-REF-DRUM-IDLE
+    variables:
+    - name: t
+      type: Integer
+      initial: 0
+    - name: clap
+      type: Boolean
+      initial: false
+    states:
+    - id: STATE-SND-REF-DRUM-IDLE
+      name: Idle
+      description: The voice is inactive and renders silence.
+      requirements: [REQ-SND-126]
+    - id: STATE-SND-REF-DRUM-SOUNDING
+      name: Sounding
+      description: The voice is active; t counts the samples since the hit.
+      requirements: [REQ-SND-125, REQ-SND-127]
+    transitions:
+    - id: TR-SND-REF-DRUM-HIT
+      from: STATE-SND-REF-DRUM-IDLE
+      to: STATE-SND-REF-DRUM-SOUNDING
+      on: EVT-SND-REF-DRUM-HIT
+      effect: 't := 0; clap := false'
+      requirements: [REQ-SND-125]
+    - id: TR-SND-REF-DRUM-CLAP-HIT
+      from: STATE-SND-REF-DRUM-IDLE
+      to: STATE-SND-REF-DRUM-SOUNDING
+      on: EVT-SND-REF-CLAP-HIT
+      effect: 't := 0; clap := true'
+      requirements: [REQ-SND-125]
+    - id: TR-SND-REF-DRUM-RETRIGGER
+      from: STATE-SND-REF-DRUM-SOUNDING
+      to: STATE-SND-REF-DRUM-SOUNDING
+      on: EVT-SND-REF-DRUM-HIT
+      guard: not clap
+      effect: t := 0
+      requirements: [REQ-SND-125]
+    - id: TR-SND-REF-DRUM-CLAP-RETRIGGER
+      from: STATE-SND-REF-DRUM-SOUNDING
+      to: STATE-SND-REF-DRUM-SOUNDING
+      on: EVT-SND-REF-CLAP-HIT
+      guard: clap
+      effect: t := 0
+      requirements: [REQ-SND-125]
+    - id: TR-SND-REF-DRUM-BLOCK
+      from: STATE-SND-REF-DRUM-SOUNDING
+      to: STATE-SND-REF-DRUM-SOUNDING
+      on: EVT-SND-REF-DRUM-BLOCK
+      effect: t := t + 32
+      requirements: [REQ-SND-103]
+    - id: TR-SND-REF-DRUM-END
+      from: STATE-SND-REF-DRUM-SOUNDING
+      to: STATE-SND-REF-DRUM-IDLE
+      on: EVT-SND-REF-DRUM-DECAYED
+      guard: (not clap) or t >= 1296
+      requirements: [REQ-SND-126, REQ-SND-127]
+    invariants:
+    - id: INV-SND-REF-DRUM-CLAP-BURSTS
+      requirements: [REQ-SND-127]
+      expr: (in_state(STATE-SND-REF-DRUM-IDLE) and clap) implies t >= 1296
+      description: A clap voice never ends before its three bursts (1296 samples) have played.
+    - id: INV-SND-REF-DRUM-TIME
+      requirements: [REQ-SND-125]
+      expr: t >= 0
+      description: The sample count since the hit restarts at 0 and only grows.
+  flows:
+  - id: FLOW-SND-REF-FACTORY-CONTENT
+    title: Factory content generated by the reference blocks
+    kind: data
+    direction: internal
+    frequency: on-demand
+    sourceRef: FU-SND-REF
+    destinationRef: FU-SND-CONV
+    description: The reference blocks generate the factory cabinet IRs, the drum kits (rendered by the mirror of
+      the engine's drums block), the wavetable sets and the synth presets; soundconv content writes them as containers
+      into factory.ohp with licence GPL-3.0-or-later. Nothing is captured or bundled.
+    entry:
+    - ref-generate-content
+    exits:
+    - ref-write-containers
+    steps:
+    - id: ref-generate-content
+      kind: system_action
+      ref: FU-SND-REF
+      interfaceRef: IF-SND-REF-FACTORY-CONTENT
+      action: Generate the cab IRs, render the kit one-shots, build the wavetable sets and the synth preset values.
+      dataOut:
+      - DO-SND-REF-CAB-IR
+      - DO-SND-REF-DRUM-KIT
+      - DO-SND-REF-WAVETABLE-SET
+      - DO-SND-REF-SYNTH-PRESET
+      next:
+      - ref-write-containers
+    - id: ref-write-containers
+      kind: system_action
+      ref: FU-SND-CONV
+      interfaceRef: IF-SND-CONV-CLI
+      action: soundconv content writes them as IR, kit, wavetable and preset-bank containers with their licence.
+      dataIn:
+      - DO-SND-REF-CAB-IR
+      - DO-SND-REF-DRUM-KIT
+      - DO-SND-REF-WAVETABLE-SET
+      - DO-SND-REF-SYNTH-PRESET
+      dataOut:
+      - DO-SND-PACK
+      - DO-SND-LICENCE
+  - id: FLOW-SND-REF-NAM-TRAINING
+    title: A factory NAM model trained on generated material
+    kind: data
+    direction: internal
+    frequency: on-demand
+    sourceRef: ACT-SOUND-DEVELOPER
+    destinationRef: FU-SND-REF
+    description: sound-bench train-nam generates a DI performance, renders it through a reference amp, fits a WaveNet
+      to it with exact gradients and Adam and writes the model as a NAM file (docs/budgets.md, Training material).
+    entry:
+    - ref-generate-di
+    exits:
+    - ref-write-model
+    steps:
+    - id: ref-generate-di
+      kind: system_action
+      ref: FU-SND-REF
+      interfaceRef: IF-SND-REF-TRAINING
+      action: Generate the DI performance (six sections over the instrument's range and pickups).
+      dataOut:
+      - DO-SND-REF-DI-PERFORMANCE
+      next:
+      - ref-render-target
+    - id: ref-render-target
+      kind: system_action
+      ref: FU-SND-REF
+      interfaceRef: IF-SND-BLOCK-API
+      action: Render the DI through the reference amp's blocks into the training target.
+      dataIn:
+      - DO-SND-REF-DI-PERFORMANCE
+      dataOut:
+      - DO-SND-BLOCK-IO
+      next:
+      - ref-fit-model
+    - id: ref-fit-model
+      kind: system_action
+      ref: FU-SND-REF
+      interfaceRef: IF-SND-REF-TRAINING
+      action: Fit the WaveNet weights on segments with their receptive-field prefix (exact gradient, Adam).
+      dataIn:
+      - DO-SND-REF-DI-PERFORMANCE
+      - DO-SND-BLOCK-IO
+      dataOut:
+      - DO-SND-NAM-MODEL
+      next:
+      - ref-write-model
+    - id: ref-write-model
+      kind: system_action
+      ref: FU-SND-REF
+      interfaceRef: IF-REF-NAM-FORMAT
+      action: Write the model as NAM JSON (version 0.5 layout).
+      dataOut:
+      - DO-SND-NAM-MODEL
+  - id: FLOW-SND-REF-NAM-RENDER
+    title: A NAM model file rendered by the reference
+    kind: data
+    direction: internal
+    frequency: on-demand
+    sourceRef: ACT-SOUND-DEVELOPER
+    destinationRef: FU-SND-REF
+    description: The reference reads a NAM model file (WaveNet, LSTM or Linear) as the public format describes it,
+      warms its histories and renders samples, exactly or with the DSP's activations.
+    entry:
+    - ref-read-model
+    exits:
+    - ref-run-model
+    steps:
+    - id: ref-read-model
+      kind: system_action
+      ref: FU-SND-REF
+      interfaceRef: IF-REF-NAM-FORMAT
+      action: Parse the NAM JSON and build the model from its flat weights, refusing a configuration or weight count
+        that does not match.
+      dataIn:
+      - DO-SND-NAM-MODEL
+      next:
+      - ref-run-model
+    - id: ref-run-model
+      kind: system_action
+      ref: FU-SND-REF
+      interfaceRef: IF-SND-BLOCK-API
+      action: Run the model sample by sample from its warmed state.
+      dataIn:
+      - DO-SND-BLOCK-IO
+      dataOut:
+      - DO-SND-BLOCK-IO

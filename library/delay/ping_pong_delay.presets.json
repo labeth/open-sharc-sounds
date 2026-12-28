@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.delay.ping_pong_delay","presets":[
+{"name": "Eighth Bounce", "params": {"Sync": 6}},
+{"name": "Dotted Bounce", "params": {"Sync": 8, "Feedback": 55, "High Cut": 4}},
+{"name": "Swing Bounce", "params": {"Time": 260, "Swing": 33}},
+{"name": "Wide Slap", "params": {"Time": 90, "Feedback": 15, "Mix": 35}},
+{"name": "Slow Tennis", "params": {"Time": 700, "Feedback": 60, "High Cut": 3}}
+]}

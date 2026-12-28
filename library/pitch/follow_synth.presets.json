@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.pitch.follow_synth","presets":[
+{"name": "Pocket Bass", "params": {"Octave": -1, "Filter": 300, "Touch": 3}},
+{"name": "Square Lead", "params": {"Octave": 0, "Wave": 100, "Filter": 1500, "Glide": 40, "Resonance": 20}},
+{"name": "Sub Layer", "params": {"Octave": -2, "Filter": 200, "Touch": 1, "Mix": 50, "Level": 3.0}},
+{"name": "Squelch", "params": {"Resonance": 90, "Filter": 220, "Touch": 5, "Level": -1.2}}
+]}

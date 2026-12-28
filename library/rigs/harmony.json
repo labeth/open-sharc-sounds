@@ -1,0 +1,98 @@
+{
+ "name": "Two Guitars",
+ "about": "Your solo with a second guitar that plays along in the key of A minor.",
+ "tempo": 126,
+ "plays": "line",
+ "chain": [
+  {
+   "sound": "pitch/scale_harmony",
+   "set": {
+    "Key": "A",
+    "Scale": "Minor",
+    "Voice 1": "3rd up",
+    "Level 1": 75
+   }
+  },
+  {
+   "sound": "amp/barking",
+   "set": {
+    "Gain": 6
+   }
+  },
+  {
+   "sound": "cab/g412lead",
+   "set": {
+    "Level": 5.0
+   }
+  },
+  {
+   "sound": "delay/digital_delay",
+   "set": {
+    "Sync": "1/4",
+    "Feedback": 22,
+    "Mix": 16
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Harmony",
+   "about": "One note at a time becomes two.",
+   "louder": 3
+  },
+  {
+   "name": "Alone",
+   "about": "The same sound without the second voice.",
+   "louder": 3,
+   "off": [
+    "pitch/scale_harmony"
+   ],
+   "set": {
+    "cab/g412lead": {
+     "Level": 6.5
+    }
+   }
+  },
+  {
+   "name": "Rhythm",
+   "about": "Chords; the second voice is off because it follows single notes only.",
+   "plays": "chords",
+   "off": [
+    "pitch/scale_harmony",
+    "delay/digital_delay"
+   ],
+   "set": {
+    "cab/g412lead": {
+     "Level": 0.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "pitch/scale_harmony",
+   "about": "The second guitar."
+  },
+  {
+   "do": "block",
+   "sound": "delay/digital_delay",
+   "about": "The echo."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "pitch/scale_harmony",
+  "control": "Level 1",
+  "heel": 0,
+  "toe": 100,
+  "about": "Fades the second guitar in."
+ }
+}

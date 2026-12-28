@@ -1,0 +1,8 @@
+{"v":1,"module":"org.openhelix.synth.twin","presets":[
+  {"name": "Warm Chords", "params": {"Cutoff": 700, "Filter Env": 24, "Attack": 12, "Sustain": 7, "Release": 600}},
+  {"name": "Brass Stab", "params": {"Cutoff": 350, "Resonance": 1.5, "Filter Env": 48, "Detune": 11, "F Decay": 350, "F Sustain": 5, "Attack": 18, "Sub": 0}},
+  {"name": "Soft Pad", "params": {"Cutoff": 500, "Filter Env": 18, "Attack": 700, "Release": 2500, "Sustain": 9, "Detune": 14, "F Sustain": 7, "Level": -2}},
+  {"name": "Hollow Keys", "params": {"Wave 1": 1, "Wave 2": 1, "Width": 50, "Interval": 12, "Mix": 3, "Decay": 1500, "Sustain": 2, "Cutoff": 1200, "Detune": 3, "Level": -1.5}},
+  {"name": "Reso Bass", "params": {"Cutoff": 180, "Resonance": 6, "Filter Env": 40, "F Decay": 280, "F Sustain": 0, "Sub": 6, "Release": 120, "Level": -2}},
+  {"name": "Fifth Lead", "params": {"Interval": 7, "Detune": 0, "Cutoff": 2500, "Mix": 4, "Sustain": 9, "Sub": 0, "Key Track": 80, "Level": -3.5}}
+]}

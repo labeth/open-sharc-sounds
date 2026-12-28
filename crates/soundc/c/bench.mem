@@ -1,0 +1,22 @@
+# Memory of a module under measurement (ADSP-21469 data sheet rev B table 3). The module's code
+# goes to block 0, its data and the audio buffers to block 2, its state to block 3, as in the
+# engine; the run-time library and the call stub are linked here into block 1.
+memory BLOCK0 internal base 0x80000 normal 0x92000 .. 0x9DFFF
+memory BLOCK1 internal base 0xA0000 normal 0xB2000 .. 0xBDFFF
+memory BLOCK2 internal base 0xC0000 normal 0xC0000 .. 0xC7FFF
+memory BLOCK3 internal base 0xE0000 normal 0xE0000 .. 0xE7FFF
+
+region IVT    BLOCK0 pm48 0x8C000 .. 0x8C0FF
+region CODE   BLOCK1 pm48 0xAC000 .. 0xB1FFF
+region DATA   BLOCK1 nw32 0xBB000 .. 0xBDFFF
+region PMDATA BLOCK2 nw32 0xC6000 .. 0xC7FFF
+region STACK  BLOCK3 nw32 0xE7800 .. 0xE7FFF
+
+place .ivt IVT
+place .text .text.* CODE
+place .data .data.* .rodata .rodata.* .bss .bss.* DATA
+place .pmdata .pmdata.* PMDATA
+
+symbol __stack_start = start STACK
+symbol __stack_end = end STACK
+entry _start

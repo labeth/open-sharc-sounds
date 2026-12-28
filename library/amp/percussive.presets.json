@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.percussive","presets":[
+  {"name": "Eight String Chug", "params": {"Gain": 4.5, "Bass": 2.5, "Tight": 10, "Gate": -52, "Presence": 7, "Level": 1}},
+  {"name": "Dry Grind", "params": {"Gain": 3.5, "Grind": 10, "Treble": 4, "Bass": 7, "Presence": 2}},
+  {"name": "Open Chords", "params": {"Gain": 2, "Tight": 2, "Grind": 3, "Middle": 8, "Gate": -80}},
+  {"name": "Fast Lead", "params": {"Gain": 7.5, "Tight": 4, "Grind": 3, "Gate": -75}}
+]}

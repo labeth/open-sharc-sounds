@@ -1,0 +1,8 @@
+{"v":1,"module":"org.openhelix.pitch.chord_shifter","presets":[
+{"name": "Half Step Down", "params": {"Shift 1": -1}},
+{"name": "Whole Step Down", "params": {"Shift 1": -2}},
+{"name": "Baritone", "params": {"Shift 1": -5, "Bright": 2}},
+{"name": "Octave Above", "params": {"Shift 1": 12, "Level 1": 60, "Direct": 70, "Level": 0.7}},
+{"name": "Twelve Strings", "params": {"Shift 1": 12, "Fine 1": 6, "Level 1": 45, "Shift 2": 0, "Fine 2": -8, "Level 2": 45, "Direct": 70, "Spread": 60, "Level": -0.6}},
+{"name": "Octaves Around", "params": {"Shift 1": -12, "Level 1": 55, "Shift 2": 12, "Level 2": 45, "Direct": 65, "Level": 0.0}}
+]}

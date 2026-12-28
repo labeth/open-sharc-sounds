@@ -1,0 +1,75 @@
+schemaVersion: 3
+catalog:
+  dataTerms:
+  - id: TERM-PACK-CONTAINER
+    name: content container
+    definition: 'A file in the soundpack chunked container of docs/formats.md section 2: a model, impulse response, pack,
+      drum kit, wavetable set or block preset bank.'
+  - id: TERM-PACK-ITEM-ID
+    name: library item identity
+    definition: The first 16 bytes of an item's SHA-256, by which presets and patches refer to models and impulse responses
+      (docs/formats.md section 6).
+  events:
+  - id: EVT-PACK-FIGURE
+    name: a control has a figure that cannot be calculated with
+    definition: 'Its range, its default or its step is not finite, is above 8 000 000, or is too small to calculate with in 32-bit floats.'
+  - id: EVT-PACK-TEXTS-LONG
+    name: the texts of a sound are above a limit
+    definition: 'It has more than 24 KiB of user interface, more than 24 KiB of ready-made settings, or more than 128 of them.'
+  - id: EVT-PACK-VERSION-LARGE
+    name: one of the three numbers of a sound's version is above 65535
+    definition: 'Each of the three numbers of a version has 16 bits.'
+  - id: EVT-PACK-PART-TWICE
+    name: a file holds a part twice
+    definition: 'A part of a sound, a model or an impulse response comes twice. The two DSP images of a whole-unit sound are not the same part.'
+  - id: EVT-PACK-TABLE-DIFFERS
+    name: the parameters of a sound differ from the table in its DSP image
+    definition: 'Their number is another one, or one of them has another lowest, highest or default value or another flag, other than the mark for smoothing.'
+  - id: EVT-PACK-LOAD-CONTAINER
+    name: a reader loads a content container
+    definition: The unit's host firmware or a soundpack tool parses a content container.
+  - id: EVT-PACK-LOAD-PACK
+    name: a reader loads a pack
+    definition: The unit's host firmware or a soundpack tool parses a pack container.
+  - id: EVT-PACK-LICENCE-CHECK
+    name: the licence record of an item is checked
+    definition: A writer builds an item from a licence record, or a reader reads an item's LICN chunk.
+  - id: EVT-PACK-BUILD
+    name: the user builds a pack
+    definition: The user runs soundconv pack, or a tool adds items to a pack builder.
+  - id: EVT-CONV-NAM
+    name: the user converts a NAM model
+    definition: The user runs soundconv model or import on a .nam file.
+  - id: EVT-CONV-RTNEURAL
+    name: the user converts an RTNeural model
+    definition: The user runs soundconv model or import on an RTNeural or AIDA-X JSON model.
+  - id: EVT-CONV-IR
+    name: the user converts an impulse response
+    definition: The user runs soundconv ir or import on a WAV file.
+  - id: EVT-CONV-QUANTISE
+    name: the user asks for quantised weights
+    definition: The user gives soundconv model the option --quantize q15 or --quantize q7.
+  - id: EVT-CONV-NO-KERNEL
+    name: the user converts a model that has no DSP kernel yet
+    definition: The user converts a GRU model or a gated WaveNet model, which run in the reference implementation only.
+  - id: EVT-CONV-BUDGET
+    name: the user asks for a model budget
+    definition: The user runs soundconv budget, or soundconv model reports the budget of the model it wrote.
+  - id: EVT-CONV-INFO
+    name: the user inspects a content file
+    definition: The user runs soundconv info on a content container or a patch file.
+  - id: EVT-CONV-FACTORY
+    name: the maintainer builds the factory content
+    definition: The maintainer runs soundconv content.
+  conditions:
+  - id: CND-PACK-CHECK-FAIL
+    name: a container check fails
+    definition: A magic, version, bound, placement, CRC-32, SHA-256, field range or licence check of a content container
+      fails.
+  - id: CND-CONV-UNSUPPORTED
+    name: a model needs an unsupported activation
+    definition: A WaveNet layer array of the model uses an activation code the runtime does not implement (codes 7 to 9).
+  - id: CND-CONV-FAILS
+    name: a soundconv command fails
+    definition: A soundconv command meets an unknown command or option, a missing or invalid value, an unreadable input
+      or a refused item.

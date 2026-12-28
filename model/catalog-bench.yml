@@ -1,0 +1,43 @@
+schemaVersion: 3
+catalog:
+  events:
+  - id: EVT-LIB-CHANGE-TESTED
+    name: a change is tested
+    definition: scripts/library-tests.sh runs with the commit that the change started from.
+  - id: EVT-BENCH-RUN
+    name: the developer runs the bench
+    definition: The sound developer runs a sound-bench measurement command (nam, lstm, conv, synth, ddr2, patch, fx
+      or model).
+  - id: EVT-BENCH-LOAD
+    name: the bench loads a DSP image
+    definition: sound-bench loads a linked kernel image into the simulated ADSP-21469 (sim::Dsp::new).
+  - id: EVT-BENCH-JSON
+    name: the developer asks for a JSON report
+    definition: The sound developer runs a bench measurement command with --json.
+  - id: EVT-BENCH-TRAIN
+    name: the developer trains a NAM test model
+    definition: The sound developer trains a WaveNet test or factory model with sound-bench train-nam or train-di,
+      or with the GPU trainer on the material sound-bench export-di writes.
+  - id: EVT-BENCH-ESR
+    name: the developer measures the accuracy of a model
+    definition: The sound developer runs sound-bench esr on a trained model.
+  - id: EVT-LINT-RATCHET-UPDATE
+    name: the maintainer updates the lint ratchet
+    definition: The maintainer runs scripts/lint-ratchet.py --update.
+  conditions:
+  - id: CND-LIB-TOOL-MISSING
+    name: a tool that a test of the sound library needs is missing
+    definition: An environment variable that library/test/needs.py names for the test is empty or absent.
+  - id: CND-BENCH-CALL-FAILS
+    name: a kernel call fails in the simulator
+    definition: During a bench call the simulator halts (undefined opcode, unbacked memory, a PGR loop rule with
+      undefined behaviour), the call exceeds its cycle budget, or the core reaches the stub's IDLE without passing
+      both cycle marks.
+  - id: CND-BENCH-DDR2-BUSY
+    name: the simulated DDR2 controller stays busy after its power-up wait
+    definition: The DDR2 controller has reported no ready after 50 polls with a delay of 4000 core loop iterations
+      after each.
+  - id: CND-LINT-COUNT-RISES
+    name: a ratcheted lint count rises above its baseline
+    definition: For a lint listed in lint-ratchet.toml, the number of clippy findings in a crate is higher than the
+      crate's recorded count, or a crate without a recorded count has findings.

@@ -1,0 +1,122 @@
+{
+ "name": "Wah Lead",
+ "about": "A solo that talks under your foot.",
+ "tempo": 112,
+ "plays": "line",
+ "chain": [
+  {
+   "sound": "filter/pedal_wah"
+  },
+  {
+   "sound": "drive/middle",
+   "set": {
+    "Drive": 3.5
+   }
+  },
+  {
+   "sound": "amp/vocal",
+   "set": {
+    "Gain": 4,
+    "Master": 3
+   }
+  },
+  {
+   "sound": "cab/g412lead",
+   "set": {
+    "Level": 4.5
+   }
+  },
+  {
+   "sound": "delay/digital_delay",
+   "set": {
+    "Sync": "1/4",
+    "Feedback": 26,
+    "Mix": 18
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Wah",
+   "about": "The pedal shapes every note.",
+   "louder": 3
+  },
+  {
+   "name": "Lead",
+   "about": "The same without the wah.",
+   "louder": 3,
+   "off": [
+    "filter/pedal_wah"
+   ],
+   "set": {
+    "cab/g412lead": {
+     "Level": 8.0
+    }
+   }
+  },
+  {
+   "name": "Rhythm",
+   "about": "Chords with less gain.",
+   "plays": "chords",
+   "off": [
+    "filter/pedal_wah",
+    "drive/middle",
+    "delay/digital_delay"
+   ],
+   "set": {
+    "amp/vocal": {
+     "Gain": 1.5
+    },
+    "cab/g412lead": {
+     "Level": 6.5
+    }
+   }
+  },
+  {
+   "name": "Scratch",
+   "about": "Muted strings and wah.",
+   "plays": "chords",
+   "off": [
+    "drive/middle",
+    "delay/digital_delay"
+   ],
+   "set": {
+    "amp/vocal": {
+     "Gain": 1.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "filter/pedal_wah",
+   "about": "The wah."
+  },
+  {
+   "do": "block",
+   "sound": "drive/middle",
+   "about": "Longer notes."
+  },
+  {
+   "do": "block",
+   "sound": "delay/digital_delay",
+   "about": "The echo."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "filter/pedal_wah",
+  "control": "Pedal",
+  "heel": 0,
+  "toe": 100,
+  "about": "The wah."
+ }
+}

@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.reverb.hall","presets":[
+{"name": "Recital", "params": {"Size": 70, "Decay": 1.6, "Mix": 22}},
+{"name": "Large Hall", "params": {"Size": 140, "Decay": 3.6, "Pre Delay": 40}},
+{"name": "Lead Behind", "params": {"Decay": 2.8, "Pre Delay": 90, "Mix": 22, "High Cut": 5}},
+{"name": "Moving Hall", "params": {"Mod": 100, "Decay": 4.5, "Mix": 32}},
+{"name": "Warm Distance", "params": {"Damp": 80, "Early": 10, "Mix": 36, "High Cut": 4}}
+]}

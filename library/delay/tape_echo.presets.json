@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.delay.tape_echo","presets":[
+{"name": "Fresh Tape", "params": {"Age": 10, "Wow Flutter": 12, "Drive": 20}},
+{"name": "Worn Loop", "params": {"Age": 80, "Wow Flutter": 65, "Drive": 60, "Feedback": 55}},
+{"name": "Rockabilly", "params": {"Time": 125, "Feedback": 18, "Mix": 40, "Bump": 1}},
+{"name": "Endless Dub", "params": {"Time": 480, "Feedback": 90, "Age": 60, "Drive": 70, "Bump": 1.5, "Mix": 35}},
+{"name": "Dotted Haze", "params": {"Sync": 8, "Age": 65, "Feedback": 55}}
+]}

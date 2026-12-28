@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.delay.grain_cloud","presets":[
+{"name": "Haze", "params": {"Reach": 700, "Mix": 45}},
+{"name": "Glitter", "params": {"Octaves": 80, "Grain": 70, "Tone": 10}},
+{"name": "Standing Cloud", "params": {"Mix": 60, "Feedback": 85, "Grain": 300, "Scatter": 4}},
+{"name": "Old Film", "params": {"Grain": 40, "Scatter": 40, "Reach": 120}},
+{"name": "Slow Swarm", "params": {"Grain": 300, "Feedback": 70, "Octaves": 10, "Reach": 1000}}
+]}

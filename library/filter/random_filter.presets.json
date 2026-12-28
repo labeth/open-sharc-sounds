@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.filter.random_filter","presets":[
+{"name": "Bubbles", "params": {"Speed": 7, "Level": 0.3}},
+{"name": "Sixteenth Dice", "params": {"Sync": 3, "Glide": 2}},
+{"name": "Slow Dice", "params": {"Speed": 1, "Glide": 250, "Stereo": 1, "Resonance": 45}},
+{"name": "Low Mumble", "params": {"Type": 0, "Center": 400, "Range": 4, "Level": 1.7}},
+{"name": "Wide Sparks", "params": {"Type": 2, "Stereo": 1, "Speed": 10, "Center": 1500, "Mix": 70}}
+]}

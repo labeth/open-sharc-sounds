@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.filter.filter_bank","presets":[
+{"name": "Climbing Band", "params": {"Pattern": 0, "Depth": 100, "Level": 2.6}},
+{"name": "Pair Pulse", "params": {"Pattern": 1, "Sync": 6}},
+{"name": "Half and Half", "params": {"Pattern": 2, "Sync": 9, "Soft": 60, "Level": -4.8}},
+{"name": "Random Lights", "params": {"Pattern": 4, "Speed": 9, "Soft": 80, "Level": -3}},
+{"name": "Checker Pad", "params": {"Pattern": 3, "Speed": 1.5, "Soft": 350, "Depth": 70, "Level": -4}}
+]}

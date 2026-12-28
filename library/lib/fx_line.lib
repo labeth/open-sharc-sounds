@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ENGMODEL-OWNER-UNIT: FU-SND-LIBRARY
+// TRLC-LINKS: REQ-SND-830, REQ-SND-831, REQ-SND-832
+// Delay lines, allpasses, echo loops and what delays share.
+//
+// Lines of 4096 words or more are placed in external memory, where each scattered read costs about
+// 20 cycles more: long lines have few taps, and everything modulated or diffused is kept short.
+
+declare name "fx_line.lib";
+declare author "open-helixlt contributors";
+declare license "GPL-3.0-or-later";
+declare version "1.0.0";
+
+import("fx_tone.lib");
+
+// n = line length limit in samples (d <= n - 4; a power of two uses its memory best).
+dli(n, d, x) = x @ int(clamp(0, n - 1, d));                    // whole samples
+// The nearest whole number of samples. The unit divides a little beside the true value: a time meant as 24000 may
+// come out a hair below it, and cut off it would be a sample short. Halves are common too (half of an odd time) and
+// go up for certain.
+whole(d) = int(d + 0.53);
+// The whole samples of a line of n at a size in percent. That gives hundredths, so half a hundredth more keeps
+// each one off the border, and the line has the length that it has by exact numbers.
+sized(n, sz) = int(n * sz + 0.005);
+// A length between two samples, in steps of 1/256: what the unit divides beside is gone, before a loop adds it up.
+fine(d) = float(int(256.0 * d + 0.53)) * (1.0 / 256.0);
+// `smoms` for a pitch with a time that a control sets: the speed too is taken in steps, for a slide stops a hair short
+// of its goal, and where depends on the last digit of its speed. That is 1 - pole(ms) by the first terms of its series
+// (2 ms and more), for 1 less a number near 1 has few digits left.
+slid(ms, x) = loop ~ _ with { loop(y) = select2(first, y + (x - y) * speed, x);
+  part = 1000.0 / (ms * FS); speed = float(int(1048576.0 * part * (1.0 - 0.5 * part) + 0.53)) * (1.0 / 1048576.0); };
+// Linear interpolation: 2 neighbouring reads.
+dll(n, d, x) = a + f * (b - a)
+with { c = clamp(0.0, n - 2.0, d); i = int(c); f = c - float(i); a = x @ i; b = x @ (i + 1); };
+// The same for a delay that sways by s around d, up to 256 samples: the sway keeps its fine steps, for a number as large as
+// a long delay has only steps of 1/256 sample, and the sway would hiss.
+dllsway(n, d, s, x) = a + f * (b - a)
+with { c = clamp(256.0, n - 258.0, d); r = c - float(int(c)) + s; j = int(r + 256.0) - 256; f = r - float(j);
+  i = max(0, min(n - 2, int(c) + j)); a = x @ i; b = x @ (i + 1); };
+// Cubic (Hermite) interpolation: 4 neighbouring reads, delay at least 1 sample.
+dlc(n, d, x) = ((c3 * f + c2) * f + c1) * f + b
+with { c = clamp(1.0, n - 4.0, d); i = int(c); f = c - float(i);
+  a = x @ (i - 1); b = x @ i; e = x @ (i + 1); h = x @ (i + 2);
+  c1 = 0.5 * (e - a); c2 = a - 2.5 * b + 2.0 * e - 0.5 * h; c3 = 0.5 * (h - a) + 1.5 * (b - e); };
+// Linear interpolation with a single read, for a delay that moves by less than a sample per sample:
+// the second sample is the one that was read a moment ago. Where the delay has just become a whole
+// sample shorter, that one is missing, and the middle of its neighbours stands in.
+dls(n, d, x) = a + f * (b - a)
+with { c = clamp(0.0, n - 2.0, d); i = int(c); f = c - float(i);
+  a = x @ i; b = select2(i < i', a', 0.5 * (a + a')); };
+// The same for several heads that glide together and add up their errors: where the delay has just become a
+// sample longer, by no more than half a sample per sample, it takes the one that was read before.
+dlg(n, d, x) = a + f * (b - a)
+with { c = clamp(0.0, n - 2.0, d); i = int(c); f = c - float(i);
+  a = x @ i; b = select2(i < i', select2(i > i', a', a''), 0.5 * (a + a')); };
+// Change of delay time without pitch change or click: the line is heard at two places and cross-fades from
+// the old time to the new one, again and again while the time is being turned, so that it is never silent.
+// `hop` is the state (last time, next time, share of the next one) to share among lines, `hopped` the two reads.
+// The hops follow each other whether the time moves or not: at rest both reads are the same.
+hop = hopin(30);
+hopin(ms, d) = last, next, t * t * (3.0 - 2.0 * t)
+with { n = whole(0.001 * ms * FS); goal = whole(d);
+  k = \(p).(select2(p >= n - 1, p + 1, 0)) ~ _; there = first | (k == 0); t = float(k) * (1.0 / float(n));
+  next = \(p).(select2(there, p, goal)) ~ _;
+  last = \(p).(select2(there, p, select2(first, next', goal))) ~ _; };
+hopped(n, st, x) = st, x : \(a, b, w, v).(\(p, q).(p + w * (q - p))(dli(n, a, v), dli(n, b, v)));
+
+// A value that must not change while it is heard, and the gain to hear it with: it fades out, changes and fades
+// in, 8 ms each.
+quietly(goal) = step ~ (_, _)
+with { step(v, g) = select2(first | (g <= 0.0), v, goal), select2(first, clamp(0.0, 1.0, g + select2(v == goal, -1.0, 1.0) / (0.008 * FS)), 1.0); };
+// For many lines at once: a value, and the gain of the lines that are read by it. Every 100 ms the gain goes to 0
+// and back within 16 ms, if the value has moved, and takes the new one there.
+dips(goal) = step ~ (_, _) : \(v, m).(v, select2(m, 1.0, min(1.0, float(min(k, n - k)) * (1.0 / 384.0))))
+with { n = 4800; k = \(p).(select2(p >= n - 1, p + 1, 0)) ~ _;
+  step(v, m) = select2(first | ((k == 0) & m), v, goal), select2(k == n / 2, m, v != goal); };
+
+// Schroeder allpass, delay d >= 1 samples (constant, or slowly moving with `apm`).
+apd(n, d, g, x) = x : (+ <: dli(n, d - 1), *(g)) ~ *(0.0 - g) : mem, _ : +;
+apm(n, d, g, x) = x : (+ <: dls(n, d - 1.0), *(g)) ~ *(0.0 - g) : mem, _ : +;
+// The same with something inside its line, for an allpass in an allpass.
+apn(n, d, g, inner, x) = x : (+ <: (dli(n, d - 1) : inner), *(g)) ~ *(0.0 - g) : mem, _ : +;
+
+LINE = 97000;                               // 2 s of delay time and room for modulation
+MAXMS = 2000.0;
+timeK(n, d) = hslider("[%n]Time[style:knob][unit:ms][scale:log][tooltip:Time between repeats]", d, 20, 2000, 1);
+fbackK(n, d) = hslider("[%n]Feedback[style:knob][unit:%][tooltip:Number of repeats]", d, 0, 95, 1) * 0.01;
+lowcutK(n, d) = hslider("[%n]Low Cut[style:knob][unit:Hz][scale:log][tooltip:Takes bass out of the repeats]", d, 20, 1000, 1);
+highcutK(n, d) = hslider("[%n]High Cut[style:knob][unit:kHz][scale:log][tooltip:Takes treble out of the repeats]", d, 0.5, 16, 0.1) * 1000.0;
+// One echo loop: `rd` reads the line, `f` colours every pass, the limiter bounds the loop.
+echo(rd, f, fb, x) = loop ~ _ with { loop(y) = bound2(x + fb * y) : rd : f; };
+// Delay time of a synced knob, in whole samples: a line that comes to rest between two loses treble.
+timeS(k, ms) = float(whole(ms2s(syncMs(k, ms, MAXMS))));
+
+// Delay time that glides like a motor changing speed: at most an octave up or half speed down. It slows down as it comes
+// near, but not below 1/64 sample per sample, and stops at its goal: a mere share of what is left is less than the last
+// digit of a long time, which would stop 15 samples short of 2 s, between two samples.
+motor(ms, x) = loop ~ _
+  with { loop(y) = select2(first | arrives(x - y), y + pull(1.0 - pole(ms), x - y), x); };
+SLOWEST = 1.0 / 64.0;
+arrives(way) = abs(way) <= SLOWEST;
+pull(c, way) = select2(abs(way) * c < SLOWEST, clamp(-1.0, 0.5, way * c), select2(way < 0.0, SLOWEST, 0.0 - SLOWEST));
+// The same for several heads, whose starts and stops would add up to a click: the speed changes over 3 ms.
+motors(ms, x) = loop ~ (_, _) : _, !
+  with { soft = 1.0 - pole(3.0);
+    loop(y, v) = select2(there, y + w, x), select2(there, w, 0.0)
+    with { way = x - y; there = first | arrives(way); least = select2(way < 0.0, SLOWEST, 0.0 - SLOWEST);
+      w = v + soft * (clamp(-1.0, 0.5, way * (1.0 - pole(ms)) + least) - v); }; };
+// Colour of one pass, and the clean loop most digital delays are made of.
+colour(hc, lc) = lp1(hc) : hp1(lc);
+cleanecho(d, f, fb) = echo(hopped(LINE, hop(d)), f, smo(fb));
+// A recording stage: valve or tape bend at a level set by drive 0..1, gain made up again.
+record(drive) = *(smo(g)) : satb(0.08) : *(smo(1.0 / g)) with { g = 0.8 + 2.4 * drive; };
+
+// Two readers of a line that take turns, each for two halves of a piece, so that they overlap: samples since the
+// younger one began, its way through this half 0..1, and the lengths of this half and of the one before, in which
+// the older reader began. Whole samples are counted: with a phase that runs in fractions the rounding would add
+// up and shift the readers. A new length is taken at the next turn, where the one is silent and the other loud.
+turns(half) = step ~ (_, _, _, _) : \(c, v, h, q).(float(c), v * float(c), float(h), float(q))
+with { goal = max(1, whole(half)); per = 1.0 / float(goal);
+  step(c, v, h, q) = select2(over, c + 1, 0), select2(over, v, per), select2(over, h, goal), select2(over, q, select2(first, h, goal))
+  with { over = first | (c >= h - 1); }; };
+// Grains of the line at ratio r, behind `base`: r = 2 octave up, 0.5 octave down, -1 backwards. One that is slower than
+// the input falls back from `base`; a faster one begins far enough back to end there.
+// (The rotating-head principle; M. Puckette, "The Theory and Technique of Electronic Music",
+// 2007, section 7.9.)
+grainrd(n, base, half, r, x) = turns(half) : \(c, t, h, q).(mix(at(c + q, max(0.0, q - c)), at(c, 2.0 * h - c), t * t * (3.0 - 2.0 * t)))
+with { drift = 1.0 - r; at(age, left) = dll(n, base + abs(drift) * select2(drift < 0.0, age, left), x); };
+hann(ph) = t * t * (3.0 - 2.0 * t) with { t = 1.0 - abs(2.0 * ph - 1.0); };
+
+// Gain of a pass of d samples for a decay of 60 dB in t seconds.
+g60(d, t) = exp(-6.9077553 * d / (FS * t));
+// Resonator tuned to f Hz with a decay of t seconds and damping corner hc: a string without a pick.
+// The line has room for n samples; it is shortened by the delay of the loop's low-pass and of the loop itself.
+resonator(n, f, t, hc, x) = x : (+ : dll(n, smoms(20, fine(FS / f - 1.0 - (1.0 - c) / c))) : lp1c(c))
+  ~ *(lag(g60(FS / f, t))) with { c = lpc(hc); };

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.delay.dual_delay","presets":[
+{"name": "Three Against Four", "params": {"Right": 5, "Sync": 9}},
+{"name": "Triplet Web", "params": {"Right": 4, "Sync": 12, "Cross": 60, "Feedback": 50}},
+{"name": "Golden Drift", "params": {"Right": 7, "Time": 610, "Feedback": 55, "High Cut": 4}},
+{"name": "Quarter and Eighth", "params": {"Right": 3, "Sync": 9, "Cross": 0}}
+]}

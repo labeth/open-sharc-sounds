@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.four_stage_phaser","presets":[
+{"name": "Lazy Sunday", "params": {"Speed": 0.2}},
+{"name": "Spin Fast", "params": {"Speed": 5, "Depth": 60}},
+{"name": "Sharp", "params": {"Resonant": 1, "Speed": 0.35}},
+{"name": "Quarter Wave", "params": {"Sync": 9, "Depth": 70}}
+]}

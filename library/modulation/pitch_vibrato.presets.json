@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.pitch_vibrato","presets":[
+{"name": "Singer", "params": {"Rise": 700, "Depth": 28}},
+{"name": "Shiver", "params": {"Speed": 8.5, "Depth": 15}},
+{"name": "Tape Lean", "params": {"Speed": 1.2, "Depth": 18, "Tone": 6}},
+{"name": "Deep Wave", "params": {"Speed": 3, "Depth": 70, "Shape": 60}}
+]}

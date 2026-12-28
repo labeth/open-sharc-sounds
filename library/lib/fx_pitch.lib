@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ENGMODEL-OWNER-UNIT: FU-SND-LIBRARY
+// TRLC-LINKS: REQ-SND-835, REQ-SND-836
+// Pitch shifting and pitch tracking of the input.
+
+declare name "fx_pitch.lib";
+declare author "open-helixlt contributors";
+declare license "GPL-3.0-or-later";
+declare version "1.0.0";
+
+import("fx_line.lib");
+
+// Which splices a shifter makes; the last control of the second page in every one of them.
+trackK = nentry("[29]Tracking[style:menu{'Notes':0;'Chords':1}][tooltip:Chords sound smoother but come a little later]", 1, 0, 1, 1) : int;
+
+// Splice distance for the pitch shifters: of 128 lags between 10 and 20.5 ms the one at which the
+// recent signal is most like itself (leaky correlators on a low-passed copy). At that distance a
+// jump of the read head joins like to like. With m = 1 both range and spacing double: a chord
+// repeats itself only after a longer time, at the price of more delay. After the
+// synchronised overlap-add idea of S. Roucos, A. Wilgus, ICASSP 1985.
+// The low-passed copy moves slowly, so 8 correlators take turns over 16 lags each;
+// `splicelagn` does with fewer where a rough choice is enough.
+splicelag = splicelagn(8);
+// The best lag lies between those tried: a parabola through its likeness and its neighbours' finds it.
+splicelagn(n, m, x) = par(g, n, (corr(g) : near, g)) : best(n) : latest
+with {
+  TURNS = 128 / n; y = x : hp1(60) : lp2(1500);
+  turn = (+(1) : &(TURNS - 1)) ~ _ : max(0) : min(TURNS - 1);    // the bounds tell Faust the range
+  a = 1.0 - exp(-1000.0 * TURNS / ((12.0 + 13.0 * m) * FS));
+  wide = 1 + max(0, min(1, m));
+  corr(g) = loop ~ _ with {
+    loop(last) = old + a * (y * (y @ ((480 + 4 * (TURNS * g + turn)) * wide)) - old)
+    with { old = rwtable(TURNS, 0.0, turn', last, turn); };
+  };
+  near(v) = v, v', v'';                                         // the middle one is judged
+  best(1) = bus(4);
+  best(k) = best(k / 2), best(k / 2) : likelier;
+  likelier(c1, v1, a1, i1, c2, v2, a2, i2) = either(c1, c2), max(v1, v2), either(a1, a2), either(i1, i2)
+  with { either(p, q) = select2(v2 > v1, p, q); };
+  // the best of the turns so far, handed on when the round is complete
+  latest(c, v, a, g) = leader ~ (_, _) : !, hold(turn == TURNS - 1) : *(4.0 * wide) : +(480.0 * wide)
+  with { leader(v0, i0) = select2(turn == 0, max(v0, v), v), select2((turn == 0) | (v > v0), i0, place);
+    // the likeness judged is that of one turn ago: at turn 0 that is the last lag of the group
+    place = float(TURNS * g + ((turn - 1) & (TURNS - 1))) + inner * between;
+    // in steps of 1/64 of the spacing: the unit rounds a division differently, and the head would add that up
+    between = float(int(64.0 * clamp(-0.5, 0.5, 0.5 * (c - a) / max(1.0e-12, 2.0 * v - a - c)) + 64.53) - 64) * (1.0 / 64.0);
+    inner = float(turn > 1); };                               // the ends of a round have one neighbour
+};
+// Pitch shift by ratio r (0.25..4) with one moving read head on a short line. When the head nears
+// the end of its range it jumps by the splice distance lg, cross-faded. Delay 1 to 22 ms (42 ms
+// with the long splice distance). The state is the delay d of the head, the distance j of the head
+// it has left, and the fade f from that one with its step.
+// `pshiftby` takes the interpolation of the head: cubic, or linear where treble does not matter.
+pshift = pshiftby(dlc);
+pshiftby(read, lg, r, x) = step ~ (_, _, _, _) : (!, !, !, !, _)
+with {
+  drift = 1.0 - r; speed = abs(drift);                       // samples per sample
+  fadelen = 250.0;                                           // longest fade, samples
+  margin = 6.0;                                              // for the interpolation
+  tooclose(d) = d < margin + fadelen * speed;                // before the head overtakes the input
+  toofar(d) = d > lg + margin + fadelen * speed;             // a jump back must leave the same room
+  jump = select2(drift > 0.0, lg, 0.0 - lg);
+  // 5 ms, sooner when the new head would use up the splice distance within the fade
+  fadestep = max(1.0 / fadelen, 2.2 * speed / lg);
+  step(d, j, f, inc) = dn, jn, fn, incn, out
+  with {
+    go = (f <= 0.0) & select2(drift > 0.0, tooclose(d) & (drift < 0.0), toofar(d));
+    dn = clamp(2.0, HEADMAX, d + drift + select2(go, 0.0, jump));
+    jn = select2(go, j, 0.0 - jump);
+    fn = select2(go, max(0.0, f - inc), 1.0);
+    incn = select2(go, inc, fadestep);
+    w = fn * fn * (3.0 - 2.0 * fn);
+    out = read(2 * HEADMAX, dn, x) * (1.0 - w) + dll(2 * HEADMAX, max(2.0, dn + jn), x) * w;
+  };
+};
+HEADMAX = 4000;                                              // furthest place of a head, samples
+// The frequency of a period that `track` found, in steps of 1/1024 Hz: a phase would add up what the unit divides
+// beside. The period is half of a whole number, so the quotient is tried and then set right in whole numbers.
+pitchof(per) = float(near + (rest >= halves) - (rest < 0)) * (1.0 / 1024.0)
+with { halves = max(40, int(2.0 * per + 0.5)); near = int(ALL / float(halves)); rest = int(ALL) - near * halves; };
+ALL = 98304000.0;                                            // 1024 times the 96000 half samples of a second
+// Period of a single note in samples (0 until one was found) and its phase edges: low-pass, peak
+// follower, trigger with hysteresis. Two periods in a row must agree within 7 %, and lie between
+// 36 Hz and 1700 Hz.
+track(x) = per, edge
+with {
+  y = x : hp1(35) : lp2(480) : lp2(700);
+  e = env(0.2, 30, y);
+  floor0 = 0.0004;                                           // -68 dBFS: hiss does not trigger
+  rises = float(y > 0.55 * e + floor0); falls = float(y > 0.0 - 0.25 * e);
+  s = loop ~ _ with { loop(q) = select2(q > 0.5, rises, falls); };
+  edge = s > s';
+  longest = 1350.0; shortest = 28.0;
+  cnt = loop ~ _ with { loop(c) = select2(edge', min(4.0 * longest, c + 1.0), 1.0); };
+  p = hold(edge, cnt); prv = hold(edge, p');
+  ok = edge & (abs(p - prv) < 0.07 * p) & (p > shortest) & (p < longest);
+  per = hold(ok, 0.5 * (p + prv));
+};

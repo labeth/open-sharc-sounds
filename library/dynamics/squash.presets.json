@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.dynamics.squash","presets":[
+  {"name": "Chicken Picking", "params": {"Sustain": 6, "Attack": 9, "Tone": 9}},
+  {"name": "Endless Sustain", "params": {"Sustain": 9, "Attack": 2}},
+  {"name": "Transparent Blend", "params": {"Sustain": 6, "Mix": 50}}
+]}

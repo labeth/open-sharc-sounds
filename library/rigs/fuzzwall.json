@@ -1,0 +1,105 @@
+{
+ "name": "Wall of Fuzz",
+ "about": "Huge chords that fill the whole room.",
+ "tempo": 92,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "drive/sustain",
+   "set": {
+    "Sustain": 7,
+    "Tone": 4.5
+   }
+  },
+  {
+   "sound": "amp/loudclean",
+   "set": {
+    "Gain": 3.5
+   }
+  },
+  {
+   "sound": "cab/g412over",
+   "set": {
+    "Level": -7.0
+   }
+  },
+  {
+   "sound": "modulation/tape_flanger",
+   "set": {
+    "Mix": 40
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Wall",
+   "about": "Thick, held chords.",
+   "off": [
+    "modulation/tape_flanger"
+   ]
+  },
+  {
+   "name": "Jet",
+   "about": "The same with a slow sweep.",
+   "set": {
+    "cab/g412over": {
+     "Level": -7.5
+    }
+   }
+  },
+  {
+   "name": "Clean",
+   "about": "For the quiet verse before it.",
+   "off": [
+    "drive/sustain",
+    "modulation/tape_flanger"
+   ],
+   "set": {
+    "cab/g412over": {
+     "Level": -0.5
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "The middle comes forward, and it is louder.",
+   "plays": "line",
+   "louder": 3,
+   "off": [
+    "modulation/tape_flanger"
+   ],
+   "set": {
+    "drive/sustain": {
+     "Voicing": "Mid Fill",
+     "Tone": 5.5
+    },
+    "cab/g412over": {
+     "Level": -4.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/sustain",
+   "about": "The fuzz."
+  },
+  {
+   "do": "block",
+   "sound": "modulation/tape_flanger",
+   "about": "The sweep."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "drive/sustain",
+  "control": "Tone",
+  "heel": 2,
+  "toe": 8,
+  "about": "From dark to cutting."
+ }
+}

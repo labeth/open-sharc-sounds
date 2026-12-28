@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.filter.vowel_filter","presets":[
+{"name": "Yah Yah", "params": {"Touch": 70, "Vowel": 20}},
+{"name": "Slow Talk", "params": {"Touch": 0, "Move": 90, "Speed": 0.5}},
+{"name": "Eighth Chatter", "params": {"Touch": 0, "Move": 100, "Sync": 6, "Clarity": 80}},
+{"name": "Held Ah", "params": {"Vowel": 50, "Touch": 0}}
+]}

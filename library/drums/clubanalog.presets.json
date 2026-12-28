@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drums.clubanalog","presets":[
+  {"name": "Four Floor", "params": {"Kick Decay": 6, "Kick Click": 6, "Clap Level": 0}},
+  {"name": "Warehouse", "params": {"Kick Tune": -2, "Kick Decay": 7, "Hat Decay": 7, "Ride Level": -2}},
+  {"name": "Tight House", "params": {"Kick Decay": 3.5, "Hat Decay": 4, "Snare Decay": 3}}
+]}

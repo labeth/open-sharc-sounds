@@ -1,0 +1,32 @@
+[package]
+name = "sound-bench"
+description = "Runs the sound-dsp kernels in the simulated ADSP-21469, checks them against sound-ref, reports cycles and memory"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+sound-ref = { path = "../sound-ref" }
+sound-dsp = { path = "../sound-dsp" }
+sharc = { path = "../../../open-helixlt-sim/crates/sharc", default-features = false }
+adsp2146x = { path = "../../../open-helixlt-sim/crates/adsp2146x" }
+sim-core = { path = "../../../open-helixlt-sim/crates/sim-core" }
+sharc-as = { path = "../../../open-sharc-toolchain/crates/sharc-as" }
+sharc-ld = { path = "../../../open-sharc-toolchain/crates/sharc-ld" }
+sharc-obj = { path = "../../../open-sharc-toolchain/crates/sharc-obj" }
+sharc-cc = { path = "../../../open-sharc-toolchain/crates/sharc-cc", optional = true }
+libsharc-rt = { path = "../../../open-sharc-toolchain/crates/libsharc-rt" }
+
+[dev-dependencies]
+# the shared RECIPS seed model, to cross-check sound_ref::act::recips_seed (tests/recips_table.rs)
+sharc-isa = { path = "../../../open-sharc-toolchain/crates/sharc-isa" }
+
+[features]
+default = ["jit"]
+# the simulator's translation to machine code (not in WebAssembly)
+jit = ["sharc/jit"]
+# C kernels through sharc-cc (off while the compiler crate does not build on toolchain main)
+cc = ["dep:sharc-cc"]
+
+[lints]
+workspace = true

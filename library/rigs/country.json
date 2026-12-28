@@ -1,0 +1,108 @@
+{
+ "name": "Country Snap",
+ "about": "Bright and quick, with a short echo behind every note.",
+ "tempo": 132,
+ "plays": "line",
+ "chain": [
+  {
+   "sound": "dynamics/fet"
+  },
+  {
+   "sound": "drive/cleanboost",
+   "set": {
+    "Boost": 12
+   }
+  },
+  {
+   "sound": "amp/cleanlarge",
+   "set": {
+    "Bass": 3,
+    "Treble": 6.5,
+    "Bright": 1
+   }
+  },
+  {
+   "sound": "cab/g410open",
+   "set": {
+    "Low Cut": 90,
+    "Level": -6.5
+   }
+  },
+  {
+   "sound": "delay/tape_echo",
+   "set": {
+    "Time": 110,
+    "Feedback": 8,
+    "Mix": 22,
+    "Wow Flutter": 10
+   }
+  },
+  {
+   "sound": "reverb/spring",
+   "set": {
+    "Mix": 14
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Picking",
+   "about": "Single notes that snap and stay even.",
+   "off": [
+    "drive/cleanboost"
+   ]
+  },
+  {
+   "name": "Chords",
+   "about": "Open chords without the short echo.",
+   "plays": "chords",
+   "off": [
+    "drive/cleanboost",
+    "delay/tape_echo"
+   ],
+   "set": {
+    "cab/g410open": {
+     "Level": -3.5
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "Pushed and louder.",
+   "louder": 3,
+   "set": {
+    "cab/g410open": {
+     "Level": -13.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "dynamics/fet",
+   "about": "Makes soft and hard notes equally loud."
+  },
+  {
+   "do": "block",
+   "sound": "drive/cleanboost",
+   "about": "Pushes the amplifier."
+  },
+  {
+   "do": "block",
+   "sound": "delay/tape_echo",
+   "about": "The short echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "delay/tape_echo",
+  "control": "Mix",
+  "heel": 0,
+  "toe": 45,
+  "about": "How much of the short echo is heard."
+ }
+}

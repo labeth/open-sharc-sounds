@@ -1,0 +1,112 @@
+{
+ "name": "Slide Lead",
+ "about": "Long, even notes for a glass or steel slide.",
+ "tempo": 80,
+ "plays": "line",
+ "chain": [
+  {
+   "sound": "dynamics/squash",
+   "set": {
+    "Sustain": 7
+   }
+  },
+  {
+   "sound": "drive/middle",
+   "set": {
+    "Drive": 4,
+    "Tone": 4.5
+   }
+  },
+  {
+   "sound": "amp/touch",
+   "set": {
+    "Gain": 3.5
+   }
+  },
+  {
+   "sound": "cab/g412woody",
+   "set": {
+    "Level": 3.0
+   }
+  },
+  {
+   "sound": "delay/tape_echo",
+   "set": {
+    "Feedback": 20,
+    "Mix": 18,
+    "Sync": "1/8"
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Lead",
+   "about": "Notes that hold as long as you want.",
+   "louder": 3
+  },
+  {
+   "name": "Rhythm",
+   "about": "Chords with an edge.",
+   "plays": "chords",
+   "off": [
+    "drive/middle",
+    "delay/tape_echo"
+   ],
+   "set": {
+    "amp/touch": {
+     "Gain": 3
+    },
+    "cab/g412woody": {
+     "Level": -4.5
+    }
+   }
+  },
+  {
+   "name": "Clean",
+   "about": "Quiet and even.",
+   "off": [
+    "drive/middle"
+   ],
+   "set": {
+    "amp/touch": {
+     "Gain": 1.5
+    },
+    "cab/g412woody": {
+     "Level": 0.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "dynamics/squash",
+   "about": "Holds the notes."
+  },
+  {
+   "do": "block",
+   "sound": "drive/middle",
+   "about": "Rougher and longer."
+  },
+  {
+   "do": "block",
+   "sound": "delay/tape_echo",
+   "about": "The echo."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "amp/touch",
+  "control": "Gain",
+  "heel": 1,
+  "toe": 7,
+  "about": "How rough the notes are."
+ }
+}

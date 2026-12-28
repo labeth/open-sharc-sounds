@@ -1,0 +1,100 @@
+{
+ "name": "Guitar Organ",
+ "about": "Chords that sound like an organ through a turning speaker.",
+ "tempo": 84,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "pitch/chord_shifter",
+   "set": {
+    "Shift 1": 12,
+    "Level 1": 60,
+    "Shift 2": -12,
+    "Level 2": 55,
+    "Direct": 45
+   }
+  },
+  {
+   "sound": "dynamics/opto",
+   "set": {
+    "Reduction": 7
+   }
+  },
+  {
+   "sound": "amp/loudclean",
+   "set": {
+    "Gain": 4,
+    "Level": -8.5
+   }
+  },
+  {
+   "sound": "modulation/rotary_speaker",
+   "set": {
+    "Rotor": "Slow",
+    "Drive": 35
+   }
+  },
+  {
+   "sound": "reverb/room",
+   "set": {
+    "Decay": 1.2,
+    "Mix": 20
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Slow",
+   "about": "The speaker turns slowly."
+  },
+  {
+   "name": "Fast",
+   "about": "The speaker speeds up.",
+   "set": {
+    "modulation/rotary_speaker": {
+     "Rotor": "Fast"
+    }
+   }
+  },
+  {
+   "name": "Guitar",
+   "about": "Your guitar through the same speaker.",
+   "off": [
+    "pitch/chord_shifter"
+   ],
+   "set": {
+    "amp/loudclean": {
+     "Level": -8.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "pitch/chord_shifter",
+   "about": "The organ's octaves."
+  },
+  {
+   "do": "block",
+   "sound": "modulation/rotary_speaker",
+   "about": "The turning speaker."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/room",
+   "about": "The room."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "pitch/chord_shifter",
+  "control": "Level 1",
+  "heel": 0,
+  "toe": 100,
+  "about": "Pulls out the high pipes."
+ }
+}

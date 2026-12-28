@@ -1,0 +1,105 @@
+schemaVersion: 3
+catalog:
+  systems:
+  - id: SYS-MODULE
+    name: module
+    definition: A loaded sound module while the engine of the unit runs it.
+    aliases:
+    - the module
+  events:
+  - id: EVT-SND-MEMORY-BESIDE-STATE
+    name: a sound asks for internal memory beside its state
+    definition: A sound calls mem_alloc with MEM_INT for one word or more, in its init or later.
+  - id: EVT-CORE-NOTE-AFTER-ALL-OFF
+    name: a note begins after all notes were turned off
+    definition: A note-on is the first one after the event that turns all notes off.
+  - id: EVT-CORE-BUILD
+    name: a sound is built
+    definition: The user or a tool runs soundc on a source.
+  - id: EVT-CORE-NOTE
+    name: an instrument module receives a note
+    definition: The engine delivers EV_NOTE_ON to a node of a module with voices.
+  - id: EVT-CORE-STRIKE
+    name: a note strikes a control with a MIDI key
+    definition: The engine delivers EV_NOTE_ON with the number a control names as its key.
+  - id: EVT-CORE-CONTROLLER
+    name: a module receives a controller that a control names
+    definition: The engine delivers EV_CONTROL with the number a control names.
+  - id: EVT-CORE-RESET
+    name: a module is reset
+    definition: The engine calls the reset function of the module's block class.
+  - id: EVT-CORE-RENDER
+    name: the user renders a sound
+    definition: The user runs soundc render on a source or a module file.
+  - id: EVT-CORE-EVENT
+    name: a C module sends an event
+    definition: The process function of a C module calls mod_emit_event.
+  - id: EVT-CORE-COMMAND
+    name: the user runs soundc
+    definition: The user runs the soundc program on a computer.
+  - id: EVT-CORE-MEASURE-ITEM
+    name: the module compiler measures a sound module that plays an item of the library
+    definition: soundc build or bench measures a module with a control that takes a neural model or an impulse response.
+  conditions:
+  - id: CND-CORE-WHILE-CIRCULAR
+    name: the code of a sound module can access memory with an offset from an index register while that is circular
+    definition: The offset is a modifier of the access, so the address may lie behind the ring buffer. The register is circular from where it gets its length to where that is 0 again.
+  - id: CND-CORE-EVENTS-UNDECLARED
+    name: a sound module has an event function without a declaration of events
+    definition: The event entry of module_class is a function, and the source declares neither events nor a note control.
+  - id: CND-CORE-IDLE-DEAR
+    name: a call of the idle work of a sound module takes more cycles than the listed figure
+    definition: The longest call of the entry idle of module_class that soundc measures takes more cycles than idle_cycles of abi/limits.toml.
+  - id: CND-CORE-RESPONSE-DEAR
+    name: a sound module with the longest impulse responses it plays takes more cycles than without a response plus the listed cycles of each response
+    definition: The longest block that soundc measures with a response in every control that takes one is longer than the longest without any, plus the figure "ir" of abi/limits.toml for each of these controls.
+  - id: CND-METER-FIRST
+    name: a meter comes before a control of the same top-level group
+    definition: In the order of the source, a bargraph of a top-level group stands before a visible control of that group.
+  - id: CND-CORE-CHECK-FAILS
+    name: a check of a sound module fails
+    definition: A container check, a rule of the DSP image or a rule of the module's own chunks does not hold.
+  - id: CND-CORE-UNKNOWN-IMPORT
+    name: a module calls an unlisted function
+    definition: An undefined symbol of the module's object is not in crates/soundpack/abi/imports.txt.
+  - id: CND-CORE-FAULT
+    name: a source has a fault
+    definition: Faust, the C compiler, the assembler or a check of soundc reports an error.
+  - id: CND-CORE-NOT-FINITE
+    name: the measurement finds a non-finite number
+    definition: A sample of the module's output is an infinity or a NaN.
+  - id: CND-CORE-OVER-LIMIT
+    name: a sound exceeds a limit of its size
+    definition: The cycles, the instructions or the internal state of the module are over the limits of docs/sound-modules.md section 6.
+  - id: CND-CORE-LICENCE
+    name: a sound uses a library function under an incompatible licence
+    definition: A library function is under the GPL or the AGPL and the licence of the sound is not compatible with it.
+  - id: CND-CORE-ORDER
+    name: the order prefixes of a group of controls have different lengths
+    definition: The labels of the controls and groups that lie in one group start with numbers in brackets that do not all have the same number of digits.
+  - id: CND-CORE-UI
+    name: an item of a UI tree fails its checks
+    definition: An item has no widget or label, or names a parameter or meter that the module does not have.
+  - id: CND-CORE-UNMEASURED
+    name: a module without a cycle count is unmarked
+    definition: The cycles in the header are 0 and the experimental flag is not set.
+  features:
+  - id: FEAT-CORE-IR-SAMPLES
+    name: a sound module declares helix_ir_samples
+    definition: The source has a declare helix_ir_samples with the most samples of an impulse response that the module plays.
+  - id: FEAT-CORE-SOURCE
+    name: a module carries its source
+    definition: The module has an SRCF chunk (soundc build without --no-source).
+  - id: FEAT-CORE-LARGE
+    name: a sound declares the size large
+    definition: The source has declare helix_size "large".
+  - id: FEAT-CORE-UNIT
+    name: a sound declares the size unit
+    definition: The source has declare helix_size "unit".
+  states:
+  - id: STT-CORE-EFFECT
+    name: an instrument plays with an effect of its own
+    definition: The source of the instrument defines effect.
+  - id: STT-CORE-PLAYS
+    name: a module plays
+    definition: The engine calls the process function of the module in every block.

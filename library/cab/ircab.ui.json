@@ -1,0 +1,8 @@
+{"ui": [{"type": "vgroup", "label": "ircab", "items": [
+  {"type": "nentry", "label": "Response", "meta": [{"resource": "ir"}, {"tooltip": "The impulse response to play, from your library"}], "init": 0, "min": 0, "max": 65535, "step": 1},
+  {"type": "hslider", "label": "Low Cut", "meta": [{"style": "knob"}, {"unit": "Hz"}, {"scale": "log"}, {"tooltip": "Second order high-pass"}], "init": 20, "min": 20, "max": 500, "step": 1},
+  {"type": "hslider", "label": "High Cut", "meta": [{"style": "knob"}, {"unit": "Hz"}, {"scale": "log"}, {"tooltip": "Second order low-pass"}], "init": 18000, "min": 2000, "max": 18000, "step": 10},
+  {"type": "hslider", "label": "Level", "meta": [{"style": "knob"}, {"unit": "dB"}, {"tooltip": "Output level; does not change the sound"}], "init": 0, "min": -24, "max": 12, "step": 0.5},
+  {"type": "hslider", "label": "Mix", "meta": [{"style": "knob"}, {"unit": "%"}, {"tooltip": "Below 100 the direct signal is mixed in"}], "init": 100, "min": 0, "max": 100, "step": 1},
+  {"type": "hslider", "label": "Length", "meta": [{"style": "knob"}, {"unit": "ms"}, {"tooltip": "Plays only the start of the response: short is dry and close"}], "init": 40, "min": 3, "max": 40, "step": 0.5}
+]}]}

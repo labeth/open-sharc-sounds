@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.bucket_chorus","presets":[
+{"name": "Eighties Clean", "params": {"Speed": 0.7, "Depth": 55, "Tone": 75}},
+{"name": "Seasick", "params": {"Speed": 3.2, "Depth": 100, "Mix": 60}},
+{"name": "Warm Mono", "params": {"Width": 0, "Depth": 40, "Tone": 35, "Drive": 50}},
+{"name": "Soft Focus", "params": {"Speed": 0.3, "Depth": 70, "Tone": 45, "Mix": 40}}
+]}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.rawsmall","presets":[
+  {"name": "Bedroom Blues", "params": {"Volume": 5}},
+  {"name": "Full Up", "params": {"Volume": 10, "Tone": 5}},
+  {"name": "Clean Snap", "params": {"Volume": 2, "Tone": 8, "Feedback": 9}},
+  {"name": "No Feedback", "params": {"Volume": 8, "Feedback": 0, "Level": -1}}
+]}

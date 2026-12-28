@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.g115field","presets":[
+  {"name": "Baritone Twang", "params": {"Mic": 0, "Position": 0, "Distance": 3, "Low Cut": 100}},
+  {"name": "Smoky Ribbon", "params": {"Mic": 1, "Position": 6, "Distance": 10, "Level": 2}},
+  {"name": "Swamp Tremolo", "params": {"Mic": 2, "Position": 4, "Distance": 45, "Level": 6.5}}
+]}

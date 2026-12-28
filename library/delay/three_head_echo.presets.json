@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.delay.three_head_echo","presets":[
+{"name": "Gallop", "params": {"Heads": 3, "Time": 140}},
+{"name": "Swing Three", "params": {"Heads": 5, "Time": 190}},
+{"name": "All Heads", "params": {"Heads": 7, "Feedback": 50, "Time": 120}},
+{"name": "Single Slow", "params": {"Heads": 4, "Time": 200, "Feedback": 45}},
+{"name": "Dub Machine", "params": {"Heads": 6, "Time": 230, "Feedback": 85, "Drive": 70, "Tone": 2.5}}
+]}

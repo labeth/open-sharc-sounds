@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.modulation.bit_crusher","presets":[
+{"name": "Old Sampler", "params": {"Bits": 12, "Rate": 22, "Smooth": 60}},
+{"name": "Game Console", "params": {"Bits": 4, "Rate": 8, "Mix": 70}},
+{"name": "Radio Tones", "params": {"Rate": 3, "Sweep": 1.5, "Speed": 0.3, "Bits": 10}},
+{"name": "Grit Only", "params": {"Bits": 5, "Rate": 48, "Mix": 50}},
+{"name": "Broken Clock", "params": {"Rate": 2, "Sweep": 3, "Sync": 9, "Bits": 8}}
+]}

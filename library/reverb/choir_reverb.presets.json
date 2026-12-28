@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.reverb.choir_reverb","presets":[
+{"name": "Slow Monks", "params": {"Vowel": 20, "Rate": 0.06, "Decay": 8}},
+{"name": "Open Ah", "params": {"Move": 0, "Vowel": 50}},
+{"name": "Talking Room", "params": {"Rate": 1.5, "Move": 100, "Decay": 3}},
+{"name": "Bright Voices", "params": {"Vowel": 85, "Move": 30, "Decay": 6, "Mix": 33}}
+]}

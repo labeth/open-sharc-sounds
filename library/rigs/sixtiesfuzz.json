@@ -1,0 +1,118 @@
+{
+ "name": "Sixties Fuzz",
+ "about": "Woolly fuzz that swirls, with a wah in front.",
+ "tempo": 108,
+ "plays": "line",
+ "chain": [
+  {
+   "sound": "filter/pedal_wah"
+  },
+  {
+   "sound": "drive/roundfuzz",
+   "set": {
+    "Fuzz": 9.5
+   }
+  },
+  {
+   "sound": "amp/loudclean"
+  },
+  {
+   "sound": "cab/g412woody",
+   "set": {
+    "Level": -0.5
+   }
+  },
+  {
+   "sound": "modulation/four_stage_phaser",
+   "set": {
+    "Speed": 0.4,
+    "Mix": 50
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Fuzz",
+   "about": "Thick single notes.",
+   "louder": 2,
+   "off": [
+    "filter/pedal_wah",
+    "modulation/four_stage_phaser"
+   ]
+  },
+  {
+   "name": "Swirl",
+   "about": "The same with a slow swirl.",
+   "louder": 2,
+   "off": [
+    "filter/pedal_wah"
+   ],
+   "set": {
+    "cab/g412woody": {
+     "Level": -1.0
+    }
+   }
+  },
+  {
+   "name": "Wah",
+   "about": "Fuzz that you shape with the pedal.",
+   "louder": 2,
+   "off": [
+    "modulation/four_stage_phaser"
+   ],
+   "set": {
+    "cab/g412woody": {
+     "Level": -2.5
+    },
+    "drive/roundfuzz": {
+     "Fuzz": 8
+    }
+   }
+  },
+  {
+   "name": "Clean",
+   "about": "The amplifier alone, with the swirl.",
+   "plays": "chords",
+   "off": [
+    "filter/pedal_wah",
+    "drive/roundfuzz"
+   ],
+   "set": {
+    "cab/g412woody": {
+     "Level": 0.0
+    },
+    "amp/loudclean": {
+     "Gain": 2.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "filter/pedal_wah",
+   "about": "The wah."
+  },
+  {
+   "do": "block",
+   "sound": "drive/roundfuzz",
+   "about": "The fuzz."
+  },
+  {
+   "do": "block",
+   "sound": "modulation/four_stage_phaser",
+   "about": "The swirl."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "filter/pedal_wah",
+  "control": "Pedal",
+  "heel": 0,
+  "toe": 100,
+  "about": "The wah."
+ }
+}

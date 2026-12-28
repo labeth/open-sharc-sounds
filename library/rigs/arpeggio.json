@@ -1,0 +1,123 @@
+{
+ "name": "Chiming Arpeggios",
+ "about": "Ringing chords whose notes dance on in the echo.",
+ "tempo": 112,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "dynamics/opto",
+   "set": {
+    "Reduction": 8
+   }
+  },
+  {
+   "sound": "amp/chime",
+   "set": {
+    "Gain": 3.2,
+    "Treble": 6.5,
+    "Cut": 3
+   }
+  },
+  {
+   "sound": "cab/g212alnico",
+   "set": {
+    "Level": -3.5
+   }
+  },
+  {
+   "sound": "delay/rhythm_taps",
+   "set": {
+    "Pattern": "Dotted",
+    "Sync": "1/2",
+    "Feedback": 22,
+    "Mix": 28
+   }
+  },
+  {
+   "sound": "reverb/plate",
+   "set": {
+    "Mix": 17
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Arpeggio",
+   "about": "One note at a time; the echo fills the gaps.",
+   "plays": "line"
+  },
+  {
+   "name": "Strum",
+   "about": "Full chords with less echo.",
+   "set": {
+    "delay/rhythm_taps": {
+     "Mix": 12
+    },
+    "cab/g212alnico": {
+     "Level": -4.5
+    }
+   }
+  },
+  {
+   "name": "Drive",
+   "about": "The amplifier starts to break up.",
+   "set": {
+    "amp/chime": {
+     "Gain": 9
+    },
+    "delay/rhythm_taps": {
+     "Mix": 16
+    },
+    "cab/g212alnico": {
+     "Level": -1.5
+    }
+   }
+  },
+  {
+   "name": "Lead",
+   "about": "A louder single line.",
+   "plays": "line",
+   "louder": 3,
+   "set": {
+    "amp/chime": {
+     "Gain": 8
+    },
+    "cab/g212alnico": {
+     "Level": 1.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "dynamics/opto",
+   "about": "Lets the notes ring evenly."
+  },
+  {
+   "do": "block",
+   "sound": "delay/rhythm_taps",
+   "about": "The dancing echo."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/plate",
+   "about": "The space behind it."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "delay/rhythm_taps",
+  "control": "Mix",
+  "heel": 0,
+  "toe": 50,
+  "about": "How much echo is heard."
+ }
+}

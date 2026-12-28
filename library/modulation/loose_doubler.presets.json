@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.modulation.loose_doubler","presets":[
+{"name": "Two Friends", "params": {"Loose": 15, "Tuning": 4}},
+{"name": "Garage Band", "params": {"Loose": 45, "Tuning": 14}},
+{"name": "Tight Stack", "params": {"Loose": 8, "Tuning": 3, "Mix": 50}},
+{"name": "Only the Others", "params": {"Mix": 100, "Loose": 30, "Level": -3.5}},
+{"name": "Warm Middle", "params": {"Spread": 20, "Tone": 3.5, "Loose": 20, "Level": 1.1}}
+]}

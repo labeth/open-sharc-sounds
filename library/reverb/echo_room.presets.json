@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.reverb.echo_room","presets":[
+{"name": "Dub Chamber", "params": {"Feedback": 75, "Space": 55, "Time": 420, "Tone": 2.8}},
+{"name": "Slap Room", "params": {"Time": 120, "Feedback": 15, "Space": 50, "Decay": 1.2}},
+{"name": "Lonesome", "params": {"Time": 480, "Space": 60, "Decay": 4}},
+{"name": "Eighth Wash", "params": {"Sync": 6, "Feedback": 55, "Space": 70}}
+]}

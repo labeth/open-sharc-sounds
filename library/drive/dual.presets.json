@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.dual","presets":[
+  {"name": "Stacked Lead", "params": {"Drive A": 6, "Drive B": 6}},
+  {"name": "Boosted Crunch", "params": {"Drive A": 1, "Drive B": 6, "Tone B": 6}},
+  {"name": "Crunch Boosted", "params": {"Drive A": 2, "Drive B": 5, "Order": 1}},
+  {"name": "Thick Sustain", "params": {"Drive A": 8, "Tone A": 4, "Drive B": 8, "Tone B": 4.5}}
+]}

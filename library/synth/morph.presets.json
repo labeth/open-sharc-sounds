@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.synth.morph","presets":[
+  {"name": "Slow Scan", "params": {"LFO Scan": 5, "LFO Rate": 0.12, "Attack": 300, "Sustain": 9, "Release": 1500, "Env Scan": 0, "Level": -1.5}},
+  {"name": "Digital Pluck", "params": {"Position": 1, "Env Scan": 8, "Scan Decay": 250, "Decay": 900, "Sustain": 0, "Level": 5.5}},
+  {"name": "Talking Bass", "params": {"Position": 2, "Env Scan": 5, "Scan Decay": 500, "Width": 8, "LFO Scan": 2, "LFO Rate": 3}},
+  {"name": "Thin Reed", "params": {"Position": 5, "Width": 1, "Second": 0, "Env Scan": 0, "Sustain": 8}},
+  {"name": "Falling Glass", "params": {"Position": 9, "Env Scan": -6, "Scan Decay": 3000, "Second": 8, "Detune": 12, "Release": 2500, "Level": -2}}
+]}

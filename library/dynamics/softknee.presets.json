@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.dynamics.softknee","presets":[
+  {"name": "Even Rhythm", "params": {"Threshold": -36, "Ratio": 4, "Attack": 5}},
+  {"name": "Pick Snap", "params": {"Attack": 35, "Ratio": 5, "Release": 90}},
+  {"name": "Parallel Weight", "params": {"Threshold": -42, "Ratio": 10, "Attack": 2, "Mix": 45}},
+  {"name": "Bass Control", "params": {"Threshold": -34, "Ratio": 4.5, "Attack": 20, "SC Low Cut": 40}},
+  {"name": "Gentle Touch", "params": {"Ratio": 2, "Knee": 16}}
+]}

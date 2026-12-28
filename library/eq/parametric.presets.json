@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.eq.parametric","presets":[
+  {"name": "Fit the Mix", "params": {"Low Cut": 90, "Mid 2 Gain": 2.5, "Mid 2 Freq": 2000, "High Cut": 9000}},
+  {"name": "Scoop", "params": {"Low Gain": 3, "Mid 1 Gain": -6, "Mid 1 Freq": 550, "High Gain": 3}},
+  {"name": "Lead Lift", "params": {"Mid 2 Gain": 5, "Mid 2 Freq": 1200, "Mid 2 Q": 0.7, "Level": 2}},
+  {"name": "Mud Cut", "params": {"Mid 1 Gain": -5, "Mid 1 Freq": 250, "Mid 1 Q": 1.5}}
+]}

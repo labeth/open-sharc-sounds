@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.phasebend","presets":[
+  {"name": "Digital Keys", "params": {"Bend": 8, "Bend Decay": 600, "Bend Hold": 1, "Decay": 1800, "Sustain": 0, "Detune": 3, "Level": 3.5}},
+  {"name": "Hollow Pad", "params": {"Shape": 1, "Bend": 5, "Attack": 400, "Sustain": 9, "Release": 1400, "Bend Hold": 7, "Detune": 12, "Level": -3.5}},
+  {"name": "Resonant Sweep", "params": {"Shape": 2, "Bend": 9, "Bend Decay": 2500, "Bend Hold": 0, "Sustain": 8, "Level": 5}},
+  {"name": "Nasal Lead", "params": {"Shape": 2, "Bend": 5, "Bend Hold": 10, "Sustain": 10, "Detune": 5, "Level": 2}}
+]}

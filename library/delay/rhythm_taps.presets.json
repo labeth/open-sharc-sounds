@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.delay.rhythm_taps","presets":[
+{"name": "Tresillo Bar", "params": {"Pattern": 3, "Sync": 12}},
+{"name": "Even Fade", "params": {"Pattern": 0, "Shape": -90}},
+{"name": "Rush In", "params": {"Pattern": 4, "Shape": 80, "Feedback": 0, "Mix": 40}},
+{"name": "Slowing Ball", "params": {"Pattern": 5, "Time": 1400, "Shape": -60}},
+{"name": "Swing Halo", "params": {"Pattern": 1, "Feedback": 55, "High Cut": 3, "Mix": 23}}
+]}

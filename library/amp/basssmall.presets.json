@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.basssmall","presets":[
+  {"name": "Session Thump", "params": {"Volume": 4.5}},
+  {"name": "Soul Push", "params": {"Volume": 7.5, "Sag": 8}},
+  {"name": "Flatwound", "params": {"Volume": 4, "Treble": 2.5, "Bass": 6.5, "Level": -1}},
+  {"name": "Clear Fingers", "params": {"Volume": 3.5, "Treble": 6.5}}
+]}

@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.filter.chord_resonator","presets":[
+{"name": "Open Fifths", "params": {"Chord": 0, "Decay": 3.5}},
+{"name": "Minor Cloud", "params": {"Chord": 2, "Decay": 8, "Mix": 55}},
+{"name": "Drum Harmony", "params": {"Chord": 1, "Decay": 0.7, "Mix": 70, "Damp": 10}},
+{"name": "Dark Drone", "params": {"Chord": 6, "Decay": 11, "Damp": 74, "Root": 0, "Level": 0.3}},
+{"name": "Suspended Glass", "params": {"Chord": 3, "Damp": 5, "Decay": 5, "Root": 12}}
+]}

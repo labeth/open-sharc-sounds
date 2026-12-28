@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drums.lofi","presets":[
+  {"name": "Dust", "params": {"Hat Tone": 0, "Snare Snap": 7, "Kick Tune": -2}},
+  {"name": "Tape Loop", "params": {"Kick Decay": 7, "Snare Decay": 4, "Hat Level": -5}},
+  {"name": "Broken Toy", "params": {"Kick Click": 9, "Snare Snap": 9, "Kick Tune": 5, "Snare Tune": 5}}
+]}

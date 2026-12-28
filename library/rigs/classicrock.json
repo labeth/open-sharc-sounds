@@ -1,0 +1,86 @@
+{
+ "name": "Classic Rock",
+ "about": "Crunchy chords from a loud stack.",
+ "tempo": 118,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "drive/treblebooster",
+   "set": {
+    "Boost": 8,
+    "Range": 8
+   }
+  },
+  {
+   "sound": "amp/rawlarge",
+   "set": {
+    "Gain": 5.5
+   }
+  },
+  {
+   "sound": "cab/g412woody"
+  },
+  {
+   "sound": "reverb/room",
+   "set": {
+    "Decay": 0.7,
+    "Mix": 14
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Crunch",
+   "about": "Open chords with a rough edge.",
+   "off": [
+    "drive/treblebooster"
+   ]
+  },
+  {
+   "name": "Clean",
+   "about": "The same amplifier turned down.",
+   "off": [
+    "drive/treblebooster"
+   ],
+   "set": {
+    "amp/rawlarge": {
+     "Gain": 2.5
+    }
+   }
+  },
+  {
+   "name": "Lead",
+   "about": "Boosted and louder.",
+   "plays": "line",
+   "louder": 3,
+   "set": {
+    "cab/g412woody": {
+     "Level": 5.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/treblebooster",
+   "about": "More bite and longer notes."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/room",
+   "about": "The room."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "amp/rawlarge",
+  "control": "Gain",
+  "heel": 2,
+  "toe": 8,
+  "about": "From clean to crunch, as with the knob on the guitar."
+ }
+}

@@ -1,0 +1,214 @@
+schemaVersion: 3
+requirements:
+- id: REQ-SND-200
+  title: SHARC effect and instrument blocks
+  text: The sound layer shall provide SHARC kernels of the filter, modulation, delay, reverb, dynamics, amp-stage,
+    oscillator, envelope and drum voice blocks with the block process interface, each bit-exact or within 2e-7 relative
+    error of its reference block.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  verificationMethods:
+  - test
+  verificationCriteria: sound-bench runs every block kernel in the simulator against its sound-ref block (docs/budgets.md,
+    Effect and instrument blocks, Ported open-source blocks, Light amp).
+  notes: Documented in docs/budgets.md (Effect and instrument blocks) and crates/sound-dsp/src/blocks.rs.
+- id: REQ-SND-201
+  title: SHARC voice banks
+  text: The sound layer shall provide SHARC voice banks for virtual-analog, FM, wavetable and sample-player synthesis,
+    each bit-exact or within 2e-7 of its reference bank.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  verificationMethods:
+  - test
+  verificationCriteria: sound-bench voice bank tests against sound_ref::synth and sound_ref::fx::Sampler, including
+    many loop passes of the sampler (docs/budgets.md, Voice banks).
+- id: REQ-SND-202
+  title: Firmware drum kernels as drop-ins
+  text: The sound layer shall provide drop-in SHARC replacements for the firmware drum kernels with the same names,
+    argument blocks and per-sample floating-point operation order, so that their output is bit-identical.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  verificationMethods:
+  - test
+  verificationCriteria: sound-bench tests/drm.rs compares every kernel bit for bit with tests/data/drm_kern_reference.s, the firmware's file before its sounds became modules,
+    on random arguments, for n = 0..64 and in place (docs/budgets.md, Firmware drum kernels).
+- id: REQ-SND-203
+  title: Firmware engine block kernels
+  text: The sound layer shall provide SHARC kernels that run the firmware engine's own octaver and envelope filter
+    state structs, bit-exact or within 6e-7 of the firmware C semantics.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  verificationMethods:
+  - test
+  verificationCriteria: sound-bench compares fwoct and fwenv with sound_ref::fw (docs/budgets.md, Firmware engine
+    blocks on SHARC kernels).
+- id: REQ-SND-204
+  title: Same-DAG rule
+  text: The sound layer shall emit and write SHARC kernels in which no DAG register is the data of an access through
+    its own DAG.
+  status: approved
+  realizes:
+  - CAP-SND-EXACT
+  category: constraint
+  appliesTo:
+  - FU-SND-DSP
+  verificationMethods:
+  - test
+  - inspection
+  verificationCriteria: Every kernel the firmware vendors and every hand-written block assembles with sharc-as --strict-dag
+    (PGR 6-15, 9-13, 9-56; crates/sound-dsp/README.md, Same-DAG rule).
+- id: REQ-SND-205
+  title: Model weights loaded at run time
+  text: When the firmware loads model weights at run time, the sound layer shall lay out the NAM WaveNet, LSTM or
+    GRU weights on the DSP by the load map of the model's architecture, so that the instance runs bit for bit like
+    the host-built instance.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  - SM-SND-DSP-INSTANCE
+  verificationMethods:
+  - test
+  verificationCriteria: sound-bench tests/wload.rs and tests/nam_render.rs load relocatable images with _wl_reloc and
+    _wl_load and compare bit for bit with host-built instances; the load map is checked against the builders on random
+    weights (docs/budgets.md, NAM / LSTM / GRU weights loaded at run time).
+- id: REQ-SND-206
+  title: Cab IR loaded at run time
+  text: When the firmware loads a cab IR at run time, the sound layer shall build the partition spectra on the DSP
+    through the convolver's own pack, FFT and split, filling the whole reserved context.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  - CAP-SND-USER-CONTENT
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  - SM-SND-DSP-INSTANCE
+  verificationMethods:
+  - test
+  verificationCriteria: sound-bench tests/conv.rs ir_loaded_at_run_time compares the spectra built by _cv_load with
+    the host-built ones (docs/budgets.md, Cab IR loaded at run time).
+- id: REQ-SND-207
+  title: Several kernel instances in one image
+  text: The sound layer shall let several instances of a generated kernel run in one DSP image, either under renamed
+    symbols or as shared code whose run entry takes the instance context.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  verificationMethods:
+  - test
+  verificationCriteria: Two LSTM instances link into one image in sound-bench tests/lstm.rs; shared-code images run
+    from run-time instances in tests/wload.rs (docs/budgets.md, Effect and instrument blocks; State and instances).
+- id: REQ-SND-208
+  title: DDR2 streaming by EP DMA
+  text: The sound layer shall stream FDN delay lines, sampler windows and wavetable frames that do not fit in internal
+    memory between DDR2 and internal buffers by EP DMA once per block.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  - SM-SND-DSP-STREAM
+  verificationMethods:
+  - test
+  verificationCriteria: sound-bench streams the FDN, sampler and wavetable bank from DDR2 and compares with the internal
+    memory forms (docs/budgets.md, EP DMA block streaming, Overlapped streaming).
+- id: REQ-SND-209
+  title: Kernel buffer apart from the transfer
+  text: While a block transfer is in flight, the sound layer shall process the block only in a buffer that the transfer
+    neither reads nor writes.
+  status: approved
+  realizes:
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  - SM-SND-DSP-STREAM
+  verificationMethods:
+  - test
+  - analysis
+  verificationCriteria: 'Quint: INV-SND-DSP-STREAM-SEPARATE (engquint); sound-bench: the overlapped drivers give the
+    same output as the waited ones (docs/budgets.md, Overlapped streaming).'
+- id: REQ-SND-210
+  title: GRU amp models
+  text: The sound layer shall run single-layer GRU amp models in the Keras or AIDA-X weight layout on the SHARC within
+    the error bound stated for the block.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  verificationMethods:
+  - test
+  verificationCriteria: sound-bench GRU tests against sound_ref::nam::Gru (docs/budgets.md, GRU rows).
+- id: REQ-SND-212
+  title: Generated kernels as exact assembly source
+  text: The sound layer shall emit every generated SHARC kernel as assembly source for the open SHARC toolchain's
+    assembler, with every constant written as its exact IEEE-754 bit pattern.
+  status: approved
+  realizes:
+  - CAP-SND-EXACT
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  verificationMethods:
+  - test
+  verificationCriteria: Every generated kernel assembles with sharc-as in sound-bench and matches its reference
+    bit for bit or within its bound.
+- id: REQ-SND-213
+  title: Zero-latency FIR for short cab IRs
+  text: The sound layer shall convolve short cab IRs with zero latency through a direct-form SIMD FIR kernel on the
+    SHARC core.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  verificationMethods:
+  - test
+  verificationCriteria: sound-bench tests/conv.rs fir_direct_kernel against direct convolution (docs/budgets.md, IR
+    1024 direct FIR on the core).
+- id: REQ-SND-214
+  title: Loading never writes the active instance
+  text: While an instance is active, the sound layer shall write a new model or IR only into another instance, which
+    the firmware switches in at a block boundary.
+  status: approved
+  realizes:
+  - CAP-SND-RUNTIME
+  category: functional
+  appliesTo:
+  - FU-SND-DSP
+  - SM-SND-DSP-INSTANCE
+  verificationMethods:
+  - analysis
+  verificationCriteria: 'Quint: INV-SND-DSP-INST-NO-LOAD-WHILE-ACTIVE (engquint); _wl_load and _cv_load write only
+    the context they are given (docs/budgets.md: load into a second context and swap the pointer at a block boundary).'

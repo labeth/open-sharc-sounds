@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.b410","presets":[
+  {"name": "Slap Horn", "params": {"Mic": 5, "Position": 1, "Distance": 20, "Horn": 8, "Level": -3}},
+  {"name": "No Horn, Old School", "params": {"Mic": 3, "Position": 6, "Distance": 6, "Horn": 0, "Level": -1}},
+  {"name": "Pick Attack", "params": {"Mic": 0, "Position": 0, "Distance": 5, "Low Cut": 60, "Horn": 5}}
+]}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.smoothlead","presets":[
+  {"name": "Endless Lead", "params": {"Gain": 8.5, "OD Level": 9, "Treble": 4, "Level": -1.5}},
+  {"name": "Fusion Clean", "params": {"Gain": 2, "OD Level": 1, "Treble": 6, "Level": 7.5}},
+  {"name": "Vocal Mids", "params": {"Gain": 6, "Middle": 10, "Treble": 2.5, "Bass": 2, "Level": -1}},
+  {"name": "Dynamic Edge", "params": {"Gain": 4, "OD Level": 3, "Sag": 6, "Level": 2.5}}
+]}

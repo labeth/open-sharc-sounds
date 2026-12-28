@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.cab.fullrange","presets":[
+  {"name": "Warm Ribbon", "params": {"Mic": 1, "Distance": 20, "Level": 3}},
+  {"name": "Airy Acoustic", "params": {"Mic": 2, "Position": 0, "Distance": 30, "Low Cut": 60, "Level": 3.5}},
+  {"name": "Near Voice", "params": {"Mic": 4, "Position": 5, "Distance": 2, "Level": -2}},
+  {"name": "Small Speaker Check", "params": {"Mic": 5, "Low Cut": 180, "High Cut": 6000, "Level": 2}}
+]}

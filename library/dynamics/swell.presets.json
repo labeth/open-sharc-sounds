@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.dynamics.swell","presets":[
+  {"name": "Violin", "params": {"Rise": 350}},
+  {"name": "Pad", "params": {"Rise": 1500, "Curve": 7}},
+  {"name": "Soft Attack", "params": {"Rise": 60, "Curve": 2}},
+  {"name": "Slow Bloom", "params": {"Rise": 2800, "Curve": 4}}
+]}

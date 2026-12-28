@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.drive.sustain","presets":[
+  {"name": "Wall of Sound", "params": {"Sustain": 8, "Tone": 4.5}},
+  {"name": "Dense Lead", "params": {"Sustain": 9, "Tone": 5.5, "Voicing": 1}},
+  {"name": "Bass Voicing", "params": {"Sustain": 5, "Tone": 3, "Voicing": 2, "Low End": 10}},
+  {"name": "Wall of Fuzz", "params": {"Sustain": 8, "Tone": 4, "Voicing": 3}},
+  {"name": "Cuts the Mix", "params": {"Sustain": 7, "Tone": 5, "Voicing": 4}}
+]}

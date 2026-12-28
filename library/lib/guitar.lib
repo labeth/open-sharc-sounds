@@ -1,0 +1,350 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ENGMODEL-OWNER-UNIT: FU-SND-LIBRARY
+// TRLC-LINKS: REQ-SND-805, REQ-SND-806, REQ-SND-809, REQ-SND-810, REQ-SND-811
+// Building blocks of the guitar and bass library: filters, oversampling, antialiased
+// waveshapers, valve stages, tone networks, power amplifiers, transformers, loudspeakers,
+// detectors. Own code after published methods:
+//   ADAA        J. Parker, V. Zavalishin, E. Le Bivic, "Reducing the aliasing of nonlinear
+//               waveshaping using continuous-time convolution", DAFx-16; S. Bilbao et al.,
+//               "Antiderivative antialiasing for memoryless nonlinearities", IEEE SPL 24, 2017
+//   half band   R. Valenzuela, A. Constantinides, "Digital signal processing schemes for
+//               efficient interpolation and decimation", IEE Proc. G 130, 1983
+//   filters     V. Zavalishin, "The art of VA filter design", rev. 2.1.2, 2018; A. Simper,
+//               "Linear trapezoidal state variable filter", 2013; R. Bristow-Johnson, "Audio EQ
+//               cookbook"
+//   tone stack  D. T. Yeh, J. O. Smith, tone stack discretization, DAFx-06 (transfer function)
+//   valves      J. Pakarinen, D. T. Yeh, "A review of digital techniques for modeling vacuum-tube
+//               guitar amplifiers", CMJ 33(2), 2009; N. Koren, Glass Audio 8(5), 1996 (curves)
+//   speakers    N. H. Fletcher, T. D. Rossing, "The physics of musical instruments", ch. 10
+//               (cone modes, beaming, open and closed boxes)
+//
+// Signals are in volts at the instrument: 1.0 is full scale, a guitar peaks at about 0.35.
+// Functions ending in X work on lanes: the OS samples of the oversampled signal that fall in one 48 kHz
+// sample, side by side. They stay lanes through a whole preamplifier, so one upX and one dnX serve several
+// stages; a filter between two stages is a runX of its one-sample step. A sound that saturates harder
+// asks for more lanes (2, 4 or 8):  gl = library("guitar.lib")[OS = 4;];
+declare name "guitar.lib";
+declare license "GPL-3.0-or-later";
+
+import("base.lib");
+
+// ---- the runner of the lanes and their filters ----
+OS = 2;
+FSX = OS * FS;
+taper(x) = 0.02 * (exp(3.932 * x) - 1);          // audio taper: 0, 0.12 at half, 1
+only(n, i) = drop(i), _, drop(n - 1 - i);         // signal i of n
+turn(k) = bus(k) <: (drop(1), bus(k - 1), only(k, 0)); // the first of k goes to the end
+// A step takes each of k lanes in turn: it eats the first one and leaves its result at the end.
+runk(k, n, step) = (seq(i, k, one) ~ bus(n)) : (drop(n), bus(k)) with {
+    one = (step, bus(k - 1)) : (bus(n), turn(k));
+};
+runX(n, step) = runk(OS, n, step);
+lpX(f) = runX(1, lps(g1(FSX, f)));
+hpX(f) = runX(1, hps(g1(FSX, f)));
+loX(f, a, b) = runX(1, mixs(g1(FSX, f), a, b));
+svfX(f, q, m0, m1, m2) = runX(2, svfs(cut(FSX, f), 1 / q, m0, m1, m2));
+lpqX(f, q) = svfX(f, q, 0, 0, 1);
+hpqX(f, q) = svfX(f, q, 1, 0 - 1 / q, -1);
+loshelfX(f, q, a) = runX(2, svfs(cut(FSX, f) / sqrt(r), 1 / q, 1, (r - 1) / q, a - 1)) with { r = sqrt(a); };
+hishelfX(f, q, a) = runX(2, svfs(cut(FSX, f) * sqrt(r), 1 / q, a, (1 - r) * r / q, 1 - a)) with { r = sqrt(a); };
+bellX(f, q, a) = runX(2, bells(cut(FSX, f), q * sqrt(a), a));
+
+// Delay by d samples (0..n - 2), linear interpolation.
+fdel(n, d, x) = mix(x @ i, x @ (i + 1), d - i) with { i = int(d) & (n - 1); };
+
+// ---- oversampling: polyphase half bands of first order all-passes. The one at 96 kHz is 64 dB down from
+// 31.7 kHz (what folds below 16 kHz) and flat to 20 kHz; the wider ones above it are 66 dB down in all that
+// folds below 22 kHz ----
+aps(c, s, x) = x - c * y, y with { y = c * x + s; };
+// k lanes after the filter: one each of its two branches, for the lanes below it.
+hbA(1) = run1(1, aps(0.09199472)) : run1(1, aps(0.58446083));
+hbB(1) = run1(1, aps(0.31710812)) : run1(1, aps(0.85418007));
+hbA(k) = runk(k, 1, aps(0.13186962));
+hbB(k) = runk(k, 1, aps(0.57462057));
+upk(1) = _;
+upk(n) = upk(k) <: (hbA(k), hbB(k)) <: par(i, k, (only(n, i), only(n, k + i))) with { k = n / 2; };
+dnk(1) = _;
+dnk(n) = bus(n) <: (par(i, k, only(n, 2 * i)), par(i, k, only(n, 2 * i + 1)))
+    : (hbB(k), hbA(k)) :> par(i, k, *(0.5)) : dnk(k) with { k = n / 2; };
+upX = upk(OS);
+dnX = dnk(OS);
+lanes(f) = par(i, OS, f);
+gainX(g) = lanes(*(g));
+wiresX = bus(OS);
+addX = bus(2 * OS) :> bus(OS);
+
+// ---- antialiased waveshapers ----
+// First order ADAA replaces f(x) by the mean of f between consecutive samples,
+// (F(a) - F(b)) / (a - b), F' = f. These curves have a closed form of the quotient without the
+// cancellation at a = b. Slope 1 at 0 unless noted.
+// `of` makes the m signals of a sample that `mean` needs from both ends, so that they are computed once.
+adaa(m, of, mean) = lanes(of) <: (bus(m * OS), (bus(m * OS - m), par(i, m, mem) : last)) <: par(i, OS, at(i) : mean)
+with {
+    last = bus(m * OS) <: (drop(m * OS - m), bus(m), bus(m * OS - m), drop(m));
+    at(i) = drop(m * i), bus(m), drop(m * (OS - 1)), bus(m), drop(m * (OS - 1 - i));
+};
+
+// x / sqrt(1 + x^2): the mean is (a + b) / (F(a) + F(b)), F = sqrt(1 + x^2).
+softX = adaa(2, of, mean) with {
+    of(x) = x, sqrt(1 + x * x) - 1; // minus 1: a cleared state is the state of silence
+    mean(a, ra, b, rb) = (a + b) / (2 + ra + rb);
+};
+softlimX(l) = gainX(1 / l) : softX : gainX(l);
+// At the base rate, for gentle curves.
+soft1(x) = (x + x') / (2 + s + s') with { s = sqrt(1 + x * x) - 1; };
+
+// The same curve with its own limit on each side: lp above 0, ln below.
+asymX(lp, ln) = adaa(3, of, mean) with {
+    of(x) = x, q, select2(x < 0, lp * lp, ln * ln) * q with { // x, sqrt - 1, F
+        q = sqrt(1 + sq(x * select2(x < 0, 1 / lp, 1 / ln))) - 1;
+    };
+    // Between samples of opposite sign the plain quotient is right, and well conditioned because
+    // a - b is not small.
+    mean(a, qa, fa, b, qb, fb) = select2(cross, a + b, fa - fb) / select2(cross, 2 + qa + qb, a - b)
+    with { cross = a * b < -0.001; };
+};
+
+// Hard limiter to [-1, 1]; F uses the part of x beyond the limit, so the quotient stays
+// accurate when both samples are far outside.
+hardX = adaa(2, of, mean) with {
+    of(x) = x, clamp(-1, 1, x);
+    mean(a, ca, b, cb) = select2(far, 0.5 * (ca + cb),
+        (0.5 * (ca - cb) * (ca + cb) + abs(a - ca) - abs(b - cb)) / select2(far, 1, a - b))
+    with { far = abs(a - b) > 0.01; };
+};
+hardlimX(l) = gainX(1 / l) : hardX : gainX(l);
+
+// Full-wave rectifier |x|, and the half wave max(0, x) from it.
+absX = adaa(1, _, mean) with {
+    mean(a, b) = select2(a * b < 0, 0.5 * abs(a + b), 0.5 * (a * a + b * b) / max(1.0e-9, abs(a - b)));
+};
+meanX = adaa(1, _, mean) with { mean(a, b) = 0.5 * (a + b); }; // the delay of ADAA for a parallel path
+halfX = bus(OS) <: (absX, meanX) : addX : gainX(0.5);
+// Dead zone of a starved stage: gain 1 - d at 0, 1 far from it, over the width w. The curve is
+// x (1 - d / r^3) with r = sqrt(1 + (x / w)^2), whose F is x^2 / 2 + d w^2 / r.
+crossX(d, w) = adaa(2, of, mean) with {
+    of(x) = x, sqrt(1 + sq(x / w)) - 1;
+    mean(a, qa, b, qb) = (a + b) * (0.5 - d / ((ra + rb) * ra * rb)) with { ra = 1 + qa; rb = 1 + qb; };
+};
+
+// ---- valve stages, in grid volts, on lanes ----
+// Coupling capacitor and grid: a high pass at f whose capacitor also takes the grid current that
+// flows when the grid goes positive. After a loud note the grid stays biased towards cut-off and
+// recovers through the grid leak. blk 0..1: amount of this blocking.
+coupleX(f, blk) = runX(1, st) with {
+    a = 2 * PI * f / FSX;
+    LEAK = 960 / FSX;
+    st(s, x) = s + a * y + blk * LEAK * max(0, y - 0.7), y with { y = x - s; };
+};
+// Common cathode stage: inverting, gain a from its grid to the next one. It clips at about +1.2 V
+// of grid drive (grid conduction, plate at the bottom), and later and softer towards cut-off;
+// bias (0 hot, 0.5 centre, 1 cold) moves the working point between the two.
+triodeX(a, bias) = asymX(0.7 + 1.2 * bias, 3.2 - 2.4 * bias) : gainX(0 - a);
+// Cathode bypass capacitor: full gain above f, the factor r of it far below.
+bypassX(f, r) = loX(f, r, 1);
+// Cathode follower: gain 1, compresses the positive side.
+followerX = asymX(1.6, 6.0);
+
+// ---- treble-middle-bass network ----
+// C1 from the source to the top of the treble pot R1 (its wiper is the output); slope resistor R4
+// from the source to C2 and C3; C2 to the bass pot R2 (a rheostat) at the lower end of R1; C3 to
+// the top of the middle pot R3 below it. Third order: (b1 s + b2 s^2 + b3 s^3) /
+// (1 + a1 s + a2 s^2 + a3 s^3), run with trapezoidal integrators, which stay accurate in single
+// precision with poles from 20 Hz to 20 kHz. Capacitors in nF, resistors in kohm (so s in 1/us).
+fmv(R1, R2, R3, R4, C1, C2, C3, tt, mm, ll) = h3(b1, b2, b3, a1, a2, a3) with {
+    t = tt;
+    m = mm;
+    l = exp((ll - 1) * 3.4) * R2; // audio taper bass pot
+    u = (1 - m) * R3 + l;         // what of the middle and bass pots is below the middle wiper
+    q = m * R3 * u;
+    c12 = C1 * C2; c13 = C1 * C3; c23 = C2 * C3; c3 = C1 * C2 * C3;
+    b1 = t * C1 * R1 + m * C3 * R3 + (l + R3) * (C1 + C2);
+    b2 = t * R1 * R4 * (c12 + c13) + q * (c13 + c23) + m * c13 * R1 * R3
+       + (l + R3) * (c12 * (R1 + R4) + c13 * R4);
+    b3 = c3 * (q * (R1 + R4) + t * R1 * R4 * u);
+    a1 = C1 * (R1 + R3) + C2 * (R3 + R4) + C3 * R4 + m * C3 * R3 + l * (C1 + C2);
+    a2 = m * R3 * (c13 * R1 - c23 * R4) + q * (c13 + c23)
+       + l * (c12 * (R4 + R1) + (c13 + c23) * R4)
+       + (c12 * (R1 * R4 + R3 * R4 + R1 * R3) + c13 * (R1 * R4 + R3 * R4) + c23 * R3 * R4);
+    a3 = c3 * (q * (R1 + R4) + R1 * R4 * u);
+};
+// Third order section from analogue coefficients (time in us), on lanes.
+h3(b1, b2, b3, a1, a2, a3) = runX(3, st) with {
+    W = 0.02; // 3.2 kHz in rad/us: scales the coefficients towards 1
+    g = W * 1.0e6 / (2 * FSX);
+    A3 = a3 * W * W * W; A2 = a2 * W * W; A1 = a1 * W;
+    n = 1 / (A3 + g * (A2 + g * (A1 + g)));
+    B3 = b3 * W * W * W; B2 = b2 * W * W; B1 = b1 * W;
+    st(s1, s2, s3, x) = 2 * w1 - s1, 2 * w2 - s2, 2 * w3 - s3, B3 * w0 + B2 * w1 + B1 * w2 with {
+        w0 = (x - A2 * s1 - A1 * (s2 + g * s1) - (s3 + g * (s2 + g * s1))) * n;
+        w1 = s1 + g * w0;
+        w2 = s2 + g * w1;
+        w3 = s3 + g * w2;
+    };
+};
+// Component sets; treble, middle, bass 0..1.
+stackClean(t, m, l) = fmv(250, 250, 10, 100, 0.25, 100, 47, t, m, l);   // deep middle dip
+stackLead(t, m, l) = fmv(250, 250, 25, 100, 0.25, 100, 47, t, m, l);     // the same with a middle control that fills the dip
+stackEarly(t, m, l) = fmv(250, 1000, 25, 56, 0.25, 20, 20, t, m, l);    // interactive, warm
+stackCrunch(t, m, l) = fmv(220, 1000, 25, 33, 0.47, 22, 22, t, m, l);   // forward upper middle
+stackChime(t, l) = fmv(1000, 1000, 10, 100, 0.056, 22, 22, t, 1, l);    // two controls, glassy
+stackModern(t, m, l) = fmv(250, 1000, 25, 47, 0.5, 22, 22, t, m, l);    // high gain
+stackLoud(t, m, l) = fmv(250, 500, 25, 100, 0.25, 47, 22, t, m, l);     // wide bass range, strong middle
+
+// ---- power amplifier, on lanes ----
+// sg: supply sag 0..1; tau: recovery in seconds; lp, ln: limits of the two halves of a single ended
+// stage; pushpullX has the same limit l for both. The supply falls with the smoothed output
+// current; a lower supply lowers the clipping level, so a loud note is squeezed and blooms back.
+// Full power is about 1.
+supplyX(sg, tau, curve) = (loop ~ _) : (!, bus(OS)) with {
+    loop(e) = gainX(1 / v) : curve : gainX(v) <: ((level : follow), bus(OS)) with {
+        v = 1 - 0.5 * sg * e;
+        follow(i) = e + select2(i > e, rel, att) * (i - e);
+    };
+    level = lanes(abs) :> *(1 / OS);
+    att = 1 / (0.012 * FS);
+    rel = 1 / (tau * FS);
+};
+pushpullX(sg, tau, l) = supplyX(sg, tau, softlimX(l));
+powerX(sg, tau, lp, ln) = supplyX(sg, tau, asymX(lp, ln));
+// Output transformer at the base rate: its magnetising current takes the bass, more of it as the
+// core saturates (sat 0..1).
+trafo(f, sat) = run1(1, st) with {
+    a = 2 * PI * f / FS;
+    st(s, x) = s + a * (1 + 40 * sat * min(4, s * s)) * y, y with { y = x - s; };
+};
+// Loudspeaker impedance seen by an output stage without much feedback: a peak at the cone
+// resonance and a rise towards the treble; z 0..1.
+load(fr, z) = bell(fr, 1.2, 1 + 1.0 * z) : lo1(2200, 1, 1 + 0.7 * z);
+
+// ---- loudspeaker, cabinet and microphone, at the base rate ----
+// Cone texture: n resonances and cancellations between lo and hi Hz; depth is a factor, seed picks
+// the pattern (positions and signs), as each cone differs in its paper, ribs and glue.
+cone(n, lo, hi, q, depth, seed, x) = x + (x <: sum(i, n, mode(f(i), q * (0.8 + 0.6 * h(i, 3)), a(i))))
+with {
+    h(i, c) = v - floor(v) with { v = sin((i + 1) * 12.9898 + (seed * 7 + c) * 78.233) * 43758.5; };
+    f(i) = lo * pow(hi / lo, (i + 0.15 + 0.7 * h(i, 1)) / n);
+    a(i) = depth * (0.5 + 0.5 * h(i, 5)) * (1 - 2 * (h(i, 2) > 0.45));
+};
+// Above its last break-up a cone falls steeply, but not smoothly: single parts still radiate and cancel.
+// Yeh, Bank, Karjalainen (DAFx-08) measured a 12 inch one with a deep dip at 4.5 kHz, a hump at 6 and
+// more of both on the way down to 10 kHz.
+top(seed) = cone(5, 5000, 11500, 4, 0.9, seed + 0.5);
+// Off the centre of the cone and off its axis the treble falls: the cone beams above the
+// frequency where its circumference is one wavelength (dia in cm, angle in degrees).
+beam(dia, pos, ang) = hishelf(f, 0.6, db(0 - 13 * pos - 0.17 * ang)) with {
+    f = 60000.0 / dia;
+};
+// Microphones: 0 dynamic, 1 ribbon, 2 condenser, 3 large dynamic, 4 broadcast dynamic,
+// 5 measurement. Rows: low corner, warmth up close, share of the pressure gradient, presence bell
+// (f, q, gain), high corner.
+NMIC = 6;
+mic(m, d) = hpm : warm : prox : pres : air with {
+    p(l) = pick(NMIC, m, l);
+    hpm = run1(1, hps(p((g1(FS, 70), g1(FS, 28), g1(FS, 18), g1(FS, 35), g1(FS, 45), g1(FS, 5)))));
+    // The gradient of a sound grows against its pressure below fc = c / (2 pi r), r the distance of a source
+    // with a radius of about 4 cm here, the middle of the cone (Beranek, Mellow, "Acoustics", on spherical
+    // waves). The filter is the change against 4 cm, where the voicings of the boxes and `warm` were set.
+    // Millot et al. (AES 122nd convention, 2007) measured a guitar combo: a cardioid loses 7 dB between 50
+    // and 200 Hz from 5 to 40 cm.
+    near(x) = p((70, 28, 18, 35, 45, 5)) + p((0.5, 1, 0.5, 0.35, 0.2, 0)) * 5459 / sqrt(x * x + 16);
+    prox = run1(1, mixs(g1(FS, near(4)), near(d) / near(4), 1));
+    warm = lo1(220, p((1.68, 2.5, 1.6, 1.38, 1.27, 1)), 1);
+    pres = run1(2, svfs(p((c(5200), c(3600), c(9000), c(420), c(3000), c(1000))), kk, 1,
+                       kk * (aa - 1), 0));
+    c(f) = cut(FS, f);
+    kk = p((0.75, 1.2, 1.0, 0.9, 1.3, 1.0));
+    aa = p((1.75, 0.82, 1.25, 0.5, 1.12, 1.0));
+    air = run1(2, svfs(p((c(13000), c(8500), c(19000), c(10000), c(12500), c(20500))), 1.3, 0, 0, 1));
+};
+// The paths to the microphone: the floor (h cm below the cone, soft) and, with several cones, the
+// neighbour at sp cm; both only matter once the microphone is not close. The sum keeps its power.
+paths(sp, h, d, x) = (x + refl(2 * h, down, 3500) + refl(sp, next, 2200)) / sqrt(1 + down * down + next * next) with {
+    way(s) = sqrt(d * d + s * s);
+    down = 0.55 * d / way(2 * h);
+    next = 0.6 * (sp > 0) * d / way(sp); // heard off its axis and off that of the microphone
+    refl(s, g, f) = g * fdel(256, min(250, (way(s) - d) * 1.3994), x : lp1(f));
+};
+// The rear wave of an open back: it cancels the bass around the edge and returns from the wall.
+openback(a) = lo1(140, 1 - 0.55 * a, 1) : comb with {
+    comb(x) = x - 0.28 * a * ((x : lp1(900)) @ 88);
+};
+
+// ---- dynamics ----
+todb(x) = 8.68588963806504 * log(max(1.0e-6, x));
+tc(s) = 1 - exp(-1 / (s * FS)); // one-pole coefficient of a time constant in seconds
+// Envelope of a level signal with separate attack and release coefficients.
+ar(a, r, x) = loop ~ _ with { loop(e) = e + select2(x > e, r, a) * (x - e); };
+// A gain factor in dB for a meter, without a logarithm: within 0.2 dB down to -20, 1 dB at -30.
+meter(g) = 52.1153163 * (g - 1) / (g + 4 * sqrt(g) + 1);
+lag(a, x) = loop ~ _ with { loop(e) = e + a * (x - e); };
+// Gain reduction in dB (>= 0) for a level over the threshold: slope 1 - 1 / ratio, knee kn dB.
+reduct(th, slope, kn, l) = slope * (sq(clamp(0, k, o)) / (2 * k) + max(0, o - k)) with {
+    k = max(0.1, kn);
+    o = l - th + k / 2;
+};
+// The factor for a reduction of r dB (0 to 40), without an exponential, within 0.1 dB: four times the
+// series of a quarter of it.
+fall(r) = sq(sq(1 / (1 + z * (1 + z * (0.5 + z * (0.1666667 + z * 0.0416667))))))
+    with { z = 0.0287823137 * r; };
+
+// ---- finishing: loudness and output ----
+// Loudness compensation of a control x (0..1): a quadratic in dB fitted by test/level_fit.py, so that
+// turning up the gain changes the sound and not the level. All in dB: a sum needs one exponential.
+levelled(x, c0, c1, c2) = c0 + x * (c1 + x * c2);
+mastered(master) = 6 * (0.5 - master);
+// The blocker is needed behind trafo too: a saturating core makes an offset.
+out(comp, level) = dcblock : *(db(comp + level));
+// Noise gate gain keyed by the clean input: opens in 1 ms, closes in rel seconds, 6 dB hysteresis;
+// th in dB, -80 is off.
+gate(th, rel, x) = abs(x) : ar(tc(0.0005), tc(0.03)) : hyst : ar(tc(0.001), tc(rel)) with {
+    hyst(e) = open ~ _ with { open(o) = (e > db(th) * (1 - 0.5 * o)) | (th < -79.5); };
+};
+
+// ---- stages that several amplifiers share ----
+// Input stage with its cathode capacitor: full gain above fk, the factor rk below.
+inputX(fg, fk, rk, bias) = coupleX(fg, 0) : bypassX(fk, rk) : triodeX(1, bias);
+// Gain stage: coupling at fg with blocking blk, gain a, bias, Miller low-pass at fm.
+stageX(fg, blk, a, bias, fm) = coupleX(fg, blk) : triodeX(a, bias) : lpX(fm);
+masterX(g, master) = gainX(g * (0.02 + master * master)); // hardly any at 0, g at 10
+// The feedback loop loses treble to the presence control, so the output stage is driven harder there.
+presenceX(f, a, b, pres) = loX(f, 1, a - 0.25 * b + 1.5 * b * pres);
+// The bias of the output stage: the two halves overlap when it is hot (0), and a dead zone opens between
+// them as it gets colder.
+crossoverX(bias) = crossX(0.95 * sq(bias), 0.03 + 0.12 * bias);
+
+// ---- controls that sounds share: i is the place in the order (1 to 9), d the default ----
+// Faust sorts labels as text, so every order prefix has two digits.
+driveKnob(i, d) = hslider("[0%i]Drive[style:knob][tooltip:Gain into the clipping stage]", d, 0, 10, 0.1) / 10;
+toneKnob(i, d) = hslider("[0%i]Tone[style:knob][tooltip:Treble after the clipping]", d, 0, 10, 0.1) / 10;
+gainKnob(i, d) = hslider("[0%i]Gain[style:knob][tooltip:Gain of the preamplifier]", d, 0, 10, 0.1) / 10;
+bassKnob(i, d) = hslider("[0%i]Bass[style:knob][tooltip:Bass of the tone network]", d, 0, 10, 0.1) / 10;
+midKnob(i, d) = hslider("[0%i]Middle[style:knob][tooltip:Middle of the tone network]", d, 0, 10, 0.1) / 10;
+trebleKnob(i, d) = hslider("[0%i]Treble[style:knob][tooltip:Treble of the tone network]", d, 0, 10, 0.1) / 10;
+masterKnob(i, d) = hslider("[0%i]Master[style:knob][tooltip:Level into the power amplifier: valves, sag and transformer react above 5]", d, 0, 10, 0.1) / 10;
+presenceKnob(i, d) = hslider("[0%i]Presence[style:knob][tooltip:Treble of the power amplifier, from its feedback loop]", d, 0, 10, 0.1) / 10;
+sagKnob(i, d) = hslider("[0%i]Sag[style:knob][tooltip:How far the supply voltage falls under load: squeeze and bloom]", d, 0, 10, 0.1) / 10;
+levelKnob(i) = hslider("[0%i]Level[style:knob][unit:dB][tooltip:Output level; does not change the sound]", 0, -24, 12, 0.5);
+mixKnob(i) = hslider("[0%i]Mix[style:knob][unit:%][tooltip:Below 100 the direct signal is mixed in]", 100, 0, 100, 1) / 100;
+openBackKnob(i, d) = hslider("[0%i]Open Back[style:knob][tooltip:Rear wave of the open cabinet: cancels bass and adds air]", d, 0, 10, 0.1) / 10;
+
+// ---- a cabinet with its microphone and controls ----
+// trim: dB that make the usual chain as loud as every other sound (test/chain.py); micr, dist: defaults; dia: cone in cm;
+// sp: distance of the neighbouring cone in cm (0: none); h: height over the floor in cm; speaker:
+// the box and cone as a filter. Controls 1 to 8; a sound may add its own from 9.
+cabinet(trim, micr, dist, dia, sp, h, speaker) =
+    bend : speaker : beam(dia, position, angle) : mic(microphone, distance) : paths(sp, h, distance)
+    : hpq(lowcut, 0.7) : lpq(highcut, 0.7) : *(db(trim + level)) with {
+    microphone = nentry("[01]Mic[style:menu{'Dynamic':0;'Ribbon':1;'Condenser':2;'Large Dyn':3;'Broadcast':4;'Measurement':5}][tooltip:Type of microphone]", micr, 0, 5, 1);
+    position = hslider("[02]Position[style:knob][tooltip:0 is the centre of the cone, 10 its edge: darker and softer]", 3, 0, 10, 0.1) / 10;
+    distance = hslider("[03]Distance[style:knob][unit:cm][scale:log][tooltip:Far microphones hear the floor and the neighbouring cones; close ones, but for Measurement, hear more of the bass]", dist, 1, 100, 0.5);
+    angle = hslider("[04]Angle[style:knob][unit:deg][tooltip:Turns the microphone off the axis]", 0, 0, 60, 1);
+    lowcut = hslider("[05]Low Cut[style:knob][unit:Hz][scale:log][tooltip:Second order high-pass]", 20, 20, 400, 1);
+    highcut = hslider("[06]High Cut[style:knob][unit:Hz][scale:log][tooltip:Second order low-pass, open at 20 kHz]", 20000, 2000, 20000, 10);
+    push = hslider("[07]Cone Push[style:knob][tooltip:Drives the cone towards its excursion limit: thicker, softer attacks]", 2, 0, 10, 0.1) / 10;
+    level = levelKnob(8);
+    // Excursion is largest in the bass, so the bend acts on a bass-heavy signal, undone after it: the zero
+    // of the first shelf, 200 * 1.8 / 0.6 Hz, is the pole of the second.
+    bend = lo1(200, 1.8, 0.6) : *(0.6 + 5 * push * push) : soft1 : lo1(600, 0.555556, 1.666667)
+         : *(db(levelled(push, 0, -20.6, 2.1)));
+};

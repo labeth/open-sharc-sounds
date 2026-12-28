@@ -1,0 +1,57 @@
+# Fuzz targets (cargo-fuzz, nightly; docs/static-analysis.md). A workspace of its own: the
+# libFuzzer runtime is not a dependency of the sound crates.
+[package]
+name = "helixlt-sounds-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+soundpack = { path = "../crates/soundpack" }
+soundconv = { path = "../crates/soundconv" }
+
+[workspace]
+members = ["."]
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "containers"
+path = "fuzz_targets/containers.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "nam_import"
+path = "fuzz_targets/nam_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "aidax_import"
+path = "fuzz_targets/aidax_import.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wav"
+path = "fuzz_targets/wav.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "module"
+path = "fuzz_targets/module.rs"
+test = false
+doc = false
+bench = false

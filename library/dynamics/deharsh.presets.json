@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.dynamics.deharsh","presets":[
+  {"name": "Fizz Tamer", "params": {"Frequency": 5000, "Width": 0.6}},
+  {"name": "Voice", "params": {"Frequency": 7500, "Width": 2.5, "Release": 30, "Sensitivity": 8, "Amount": 8}},
+  {"name": "Ice Pick", "params": {"Frequency": 2600, "Amount": 8, "Sensitivity": 6}}
+]}

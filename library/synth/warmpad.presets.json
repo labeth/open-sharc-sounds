@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.warmpad","presets":[
+  {"name": "Slow Bed", "params": {"Attack": 1200, "Release": 3000, "Cutoff": 600, "Level": 1}},
+  {"name": "Bright Choir", "params": {"Cutoff": 3000, "Motion": 2, "Octave": 0, "Attack": 250}},
+  {"name": "Deep Water", "params": {"Cutoff": 350, "Motion": 9, "Octave": 8, "Release": 2500}},
+  {"name": "Dry Pad", "params": {"Ensemble": 0, "Detune": 14}}
+]}

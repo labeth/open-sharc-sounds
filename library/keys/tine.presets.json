@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.keys.tine","presets":[
+  {"name": "Clean Ballad", "params": {"Bark": 3, "Bell": 6, "Decay": 9, "Level": 1.5}},
+  {"name": "Hard Bark", "params": {"Bark": 9, "Pickup": 7, "Bell": 3, "Level": -2}},
+  {"name": "Stereo Swirl", "params": {"Tremolo": 6, "Trem Rate": 5.2, "Bark": 2, "Bell": 8, "Level": 6.5}},
+  {"name": "Hollow Tines", "params": {"Pickup": 1, "Bark": 4, "Bell": 2, "Level": 1.5}},
+  {"name": "Short Funk", "params": {"Decay": 2.5, "Damper": 60, "Bark": 7, "Thump": 6, "Level": 1.5}}
+]}

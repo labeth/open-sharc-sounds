@@ -1,0 +1,9 @@
+/target
+/private/
+*.nam
+*.wav
+!tests/data/*.wav
+!crates/sound-bench/models/*.nam
+/model-trace.tmp/
+/.engmod/
+__pycache__/

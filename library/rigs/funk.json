@@ -1,0 +1,111 @@
+{
+ "name": "Funk Rhythm",
+ "about": "Tight, clean sixteenth notes that sit on top of the drums.",
+ "tempo": 104,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "dynamics/fet"
+  },
+  {
+   "sound": "amp/cleanlarge",
+   "set": {
+    "Bass": 3,
+    "Middle": 4,
+    "Treble": 6.5,
+    "Bright": 1
+   }
+  },
+  {
+   "sound": "cab/g212stiff",
+   "set": {
+    "Low Cut": 110,
+    "Level": -1.0
+   }
+  },
+  {
+   "sound": "modulation/classic_chorus",
+   "set": {
+    "Speed": 0.6,
+    "Mix": 30
+   }
+  },
+  {
+   "sound": "reverb/room",
+   "set": {
+    "Decay": 0.4,
+    "Mix": 12
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Rhythm",
+   "about": "Dry and even, for fast strumming.",
+   "off": [
+    "modulation/classic_chorus"
+   ]
+  },
+  {
+   "name": "Chorus",
+   "about": "Wider, for held chords.",
+   "set": {
+    "reverb/room": {
+     "Mix": 20
+    },
+    "cab/g212stiff": {
+     "Level": -0.5
+    }
+   }
+  },
+  {
+   "name": "Solo",
+   "about": "Fuller, and a little louder for single notes.",
+   "plays": "line",
+   "louder": 2,
+   "off": [
+    "modulation/classic_chorus"
+   ],
+   "set": {
+    "amp/cleanlarge": {
+     "Gain": 6,
+     "Middle": 6
+    },
+    "reverb/room": {
+     "Mix": 22
+    },
+    "cab/g212stiff": {
+     "Level": -1.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "dynamics/fet",
+   "about": "Evens out every stroke."
+  },
+  {
+   "do": "block",
+   "sound": "modulation/classic_chorus",
+   "about": "Makes the sound wide."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/room",
+   "about": "Puts the guitar in a room."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "reverb/room",
+  "control": "Mix",
+  "heel": 0,
+  "toe": 40,
+  "about": "From dry to a room around you."
+ }
+}

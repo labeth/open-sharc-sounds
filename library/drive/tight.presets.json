@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.tight","presets":[
+  {"name": "Low Tuned Rhythm", "params": {"Gain": 5, "Tight": 9, "Body": 8, "Bright": 7}},
+  {"name": "Lead", "params": {"Gain": 8, "Tight": 3, "Bright": 6, "Gate": -70}},
+  {"name": "Staccato", "params": {"Gain": 7, "Tight": 6, "Bright": 3, "Gate": -40}},
+  {"name": "Loose Doom", "params": {"Gain": 8, "Tight": 0, "Body": 9, "Bright": 3}}
+]}

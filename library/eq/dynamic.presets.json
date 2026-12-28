@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.eq.dynamic","presets":[
+  {"name": "Palm Mute Control", "params": {"Low Freq": 140, "Low Gain": -9, "High Gain": 0}},
+  {"name": "Soft Bite", "params": {"Low Gain": 0, "High Freq": 2800, "High Gain": -9}},
+  {"name": "Upward Punch", "params": {"Low Freq": 100, "Low Gain": 5, "High Freq": 4000, "High Gain": 4}}
+]}

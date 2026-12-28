@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.chiplead","presets":[
+  {"name": "Hero", "params": {"Wave": 2, "Vibrato": 25, "Sustain": 8, "Level": -3}},
+  {"name": "Coin", "params": {"Wave": 1, "Slide In": -12, "Decay": 450, "Sustain": 0, "Level": 6}},
+  {"name": "Minor Run", "params": {"Wave": 0, "Chord": 3, "Speed": 40, "Sustain": 8}},
+  {"name": "Console Bass", "params": {"Wave": 3, "Sustain": 10, "Vibrato": 0}}
+]}

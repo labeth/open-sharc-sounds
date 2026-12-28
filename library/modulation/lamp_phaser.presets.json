@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.lamp_phaser","presets":[
+{"name": "Slow Throb", "params": {"Speed": 0.9, "Depth": 90}},
+{"name": "Machine Drift", "params": {"Speed": 2.4, "Depth": 65, "Drive": 60}},
+{"name": "Seasick Vibrato", "params": {"Vibrato": 1, "Speed": 3.5, "Depth": 55, "Level": 2.7}},
+{"name": "Fast Rotor", "params": {"Speed": 6, "Depth": 70, "Lamp": 25}}
+]}

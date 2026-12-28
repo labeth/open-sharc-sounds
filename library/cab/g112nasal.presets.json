@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.g112nasal","presets":[
+  {"name": "Slide Bark", "params": {"Mic": 0, "Position": 0, "Cone Push": 10, "Low Cut": 120}},
+  {"name": "Softer Edge", "params": {"Mic": 1, "Position": 6, "Distance": 5, "Level": -2}},
+  {"name": "Lo-Fi Verse", "params": {"Mic": 3, "Position": 3, "Low Cut": 200, "High Cut": 3500, "Level": 4.5}}
+]}

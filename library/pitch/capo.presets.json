@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.pitch.capo","presets":[
+{"name": "Half Step Down", "params": {"Shift": -1}},
+{"name": "Whole Step Down", "params": {"Shift": -2, "Bright": 1.5}},
+{"name": "Baritone", "params": {"Shift": -5, "Bright": 3}},
+{"name": "Second Fret", "params": {"Shift": 2}},
+{"name": "Fifth Fret", "params": {"Shift": 5, "Bright": -1}}
+]}

@@ -1,0 +1,119 @@
+{
+ "name": "Singing Lead",
+ "about": "Smooth, endless notes for long solos.",
+ "tempo": 88,
+ "plays": "line",
+ "chain": [
+  {
+   "sound": "drive/middle",
+   "set": {
+    "Drive": 3,
+    "Tone": 4.5
+   }
+  },
+  {
+   "sound": "amp/smoothlead",
+   "set": {
+    "Gain": 6
+   }
+  },
+  {
+   "sound": "cab/g112nasal",
+   "set": {
+    "Level": 2.5
+   }
+  },
+  {
+   "sound": "delay/digital_delay",
+   "set": {
+    "Sync": "1/8.",
+    "Feedback": 28,
+    "Mix": 22,
+    "Duck": 8
+   }
+  },
+  {
+   "sound": "reverb/hall",
+   "set": {
+    "Mix": 18
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Lead",
+   "about": "Notes that sing and hold.",
+   "louder": 3
+  },
+  {
+   "name": "Rhythm",
+   "about": "Chords with half the gain.",
+   "plays": "chords",
+   "off": [
+    "drive/middle",
+    "delay/digital_delay"
+   ],
+   "set": {
+    "amp/smoothlead": {
+     "Gain": 4,
+     "OD Level": 4
+    },
+    "cab/g112nasal": {
+     "Level": 1.5
+    }
+   }
+  },
+  {
+   "name": "Clean",
+   "about": "Clean, in a hall, for the start of the song.",
+   "plays": "chords",
+   "off": [
+    "drive/middle"
+   ],
+   "set": {
+    "amp/smoothlead": {
+     "Gain": 1.5,
+     "OD Level": 1
+    },
+    "delay/digital_delay": {
+     "Mix": 14
+    },
+    "cab/g112nasal": {
+     "Level": 7.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/middle",
+   "about": "Even longer notes."
+  },
+  {
+   "do": "block",
+   "sound": "delay/digital_delay",
+   "about": "The echo."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/hall",
+   "about": "The hall."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "delay/digital_delay",
+  "control": "Mix",
+  "heel": 0,
+  "toe": 45,
+  "about": "How much echo is heard."
+ }
+}

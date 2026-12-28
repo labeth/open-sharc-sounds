@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.notch","presets":[
+  {"name": "Cutting Punk", "params": {"Distortion": 7, "Tone": 5.5}},
+  {"name": "Warm Drive", "params": {"Distortion": 3, "Tone": 2.5, "Mids": 5}},
+  {"name": "Full Mids", "params": {"Distortion": 6, "Tone": 4, "Mids": 9, "Level": -4.5}},
+  {"name": "Thin and Mean", "params": {"Distortion": 10, "Tone": 8, "Mids": 0}}
+]}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.delay.smear_delay","presets":[
+{"name": "Soft Repeats", "params": {"Smear": 40, "Feedback": 40}},
+{"name": "Fog Bank", "params": {"Smear": 100, "Feedback": 80, "Time": 600, "High Cut": 3.5, "Mix": 32}},
+{"name": "Short Room", "params": {"Time": 70, "Smear": 90, "Feedback": 50, "Mix": 30}},
+{"name": "Dotted Blur", "params": {"Sync": 8, "Smear": 70}}
+]}

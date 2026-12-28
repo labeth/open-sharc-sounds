@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drums.digital","presets":[
+  {"name": "Electro Street", "params": {"Kick Decay": 7, "Snare Snap": 8, "Hat Decay": 3}},
+  {"name": "Glass Pop", "params": {"Hat Tune": 5, "Ride Tune": 5, "Snare Tune": 3, "Perc Tune": 5}},
+  {"name": "Soft Circuit", "params": {"Kick Click": 0, "Snare Snap": 2, "Hat Tone": 1}}
+]}

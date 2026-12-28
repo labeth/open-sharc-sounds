@@ -1,0 +1,577 @@
+# CI: Rust (fmt, clippy -D warnings, test), Sound Studio's checks and tests (Node, headless),
+# dependency licences (cargo-deny) and the engineering model.
+# The sibling repositories come from .github/actions/neighbours. The jobs use no secret (docs/ci.md).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # every push: the short jobs; weekly, by hand on a branch and before a piece goes to main: all (ADR-SND-CI-MINUTES)
+  schedule:
+    - cron: '17 2 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  # not on main: the next run compares with the commit before it only, so what an ended run left out stays untested
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: '1.94.0'          # the same in docs/ci.md; bump together
+  NIGHTLY: nightly-2026-11-26     # Miri and cargo-fuzz only (docs/static-analysis.md)
+  EMG_COMMIT: 00d3f0ed0e1ac890475ecf0a38b512ed662c35fb   # engineering-model-go v0.22.0
+  # The compiler of every job: this one place
+  TOOLCHAIN_REF: 547b370b4e40e6430ab525c48f5593e1f8d9fbfc
+# with this shell a step fails when any command of a pipe fails
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          components: rustfmt, clippy
+          targets: thumbv7em-none-eabihf
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
+        with:
+          workspaces: open-helixlt-sounds -> target
+      - name: fmt
+        working-directory: open-helixlt-sounds
+        run: scripts/lint.sh fmt   # this workspace's own packages only, not sibling path dependencies
+      - name: clippy
+        working-directory: open-helixlt-sounds
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: clippy (all features)
+        working-directory: open-helixlt-sounds
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - name: libraries of the studio's native app
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev
+      - name: clippy (embedded target, the studio's crates)
+        working-directory: open-helixlt-sounds
+        run: |
+          mkdir -p studio/dist
+          scripts/lint.sh nostd
+          for w in studio/bridge studio/screen studio/convert studio/builder studio/unit studio/src-tauri; do (cd "$w" && cargo clippy --all-targets -- -D warnings); done
+      - name: test (the studio's native app, its bridge to the unit and its converter)
+        working-directory: open-helixlt-sounds
+        run: for w in studio/src-tauri studio/bridge studio/convert; do (cd "$w" && cargo test) || exit 1; done
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
+        id: faust
+        with:
+          path: |
+            open-sharc-toolchain/target/faust-sir/bin
+            open-sharc-toolchain/target/faust-sir/share
+          key: faust-host-${{ hashFiles('open-sharc-toolchain/tools/faust-sir/**') }}
+      - name: the Faust compiler, which soundc's tests run
+        if: steps.faust.outputs.cache-hit != 'true'
+        run: open-sharc-toolchain/tools/faust-sir/build.sh
+      - name: test
+        working-directory: open-helixlt-sounds
+        run: cargo test --workspace
+
+  studio:
+    # Sound Studio (studio/): format, lint, types, tests and the page. The tests compile sounds with
+    # the Faust compiler that the page ships and compare them with what soundc builds. Both builds of
+    # Faust are made here from the pinned source and kept in a cache.
+    runs-on: ubuntu-latest
+    env:
+      FAUST_WASM: ${{ github.workspace }}/open-sharc-toolchain/target/faust-wasm/dist
+      SOUNDC: ${{ github.workspace }}/open-helixlt-sounds/target/release/soundc
+      DSP_RENDER: ${{ github.workspace }}/unit-tools/dsp-render
+      ENGINE_LDR: ${{ github.workspace }}/unit-tools/engine.ldr
+      FAUST_SIR: ${{ github.workspace }}/open-sharc-toolchain/target/faust-sir/bin/faust
+      PYTHONPATH: ${{ github.workspace }}/python
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
+        with:
+          workspaces: |
+            open-helixlt-sounds -> target
+            open-helixlt-sounds/studio/unit -> target
+          key: studio
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444   # v5
+        with:
+          node-version: '22'
+      - name: Emscripten, for Faust and for the library's sounds in C
+        run: |
+          git clone --depth 1 --branch 4.0.23 https://github.com/emscripten-core/emsdk.git
+          emsdk/emsdk install 4.0.23
+          emsdk/emsdk activate 4.0.23
+          echo "$PWD/emsdk/upstream/emscripten" >> "$GITHUB_PATH"
+      - id: faust
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
+        with:
+          path: |
+            ${{ env.FAUST_WASM }}
+            open-sharc-toolchain/target/faust-sir/bin
+            open-sharc-toolchain/target/faust-sir/share
+          key: faust-${{ hashFiles('open-sharc-toolchain/tools/faust-sir/**') }}
+      - name: the Faust compiler, for this computer and as WebAssembly
+        if: steps.faust.outputs.cache-hit != 'true'
+        run: |
+          open-sharc-toolchain/tools/faust-sir/build-wasm.sh
+          open-sharc-toolchain/tools/faust-sir/build.sh
+      - name: the unit's builder
+        working-directory: open-helixlt-sounds
+        run: cargo build --release -p soundc
+      - name: the simulated unit, and what plays guitar for the tests
+        working-directory: open-helixlt-sounds
+        run: |
+          scripts/unit-tools.sh "$GITHUB_WORKSPACE/unit-tools"
+          python3 -m pip install --quiet --target "$GITHUB_WORKSPACE/python" --requirement library/test/requirements.txt
+      - name: the parts of the page in Rust
+        working-directory: open-helixlt-sounds/studio
+        run: npm ci && npm run wasm
+      - name: format, lint, types, tests
+        working-directory: open-helixlt-sounds
+        run: scripts/lint.sh ts
+      - name: the page
+        working-directory: open-helixlt-sounds/studio
+        run: npm run index && npx vite build && npx playwright install --with-deps chromium && npm run e2e
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
+        with:
+          name: studio-page
+          path: open-helixlt-sounds/studio/dist
+          if-no-files-found: error
+  studio-native:
+    # Sound Studio as a native app on Linux, on every run: its tests, the app around the page that the job
+    # `studio` has tested, and a new sound that goes to the trial unit and to a silent output.
+    runs-on: ubuntu-22.04
+    needs: studio
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
+        with:
+          workspaces: open-helixlt-sounds/studio/src-tauri -> target
+          key: studio-native
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444   # v5
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093   # v4
+        with:
+          name: studio-page
+          path: open-helixlt-sounds/studio/dist
+      - name: the web view and what drives it
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev gstreamer1.0-plugins-base \
+            gstreamer1.0-plugins-good webkit2gtk-driver xvfb dbus pulseaudio pulseaudio-utils
+      - name: from its tests to its first sound
+        working-directory: open-helixlt-sounds/studio
+        run: npm ci && tools/native-lane.sh "$RUNNER_TEMP/native.png"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
+        if: always()
+        with:
+          name: studio-native-window
+          path: ${{ runner.temp }}/native.png
+          if-no-files-found: ignore
+
+  studio-app:
+    # That Sound Studio can be built as a native app on Windows and macOS, with the page that the job `studio` has
+    # tested. Nothing of it is uploaded: nobody has tried the app there. On Linux `studio-native` builds and starts it.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: studio
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            args: ''
+          - os: macos-latest
+            args: --target universal-apple-darwin
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
+        with:
+          workspaces: open-helixlt-sounds/studio/src-tauri -> target
+          key: studio-app
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444   # v5
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093   # v4
+        with:
+          name: studio-page
+          path: open-helixlt-sounds/studio/dist
+      - name: the app and its installers
+        working-directory: open-helixlt-sounds/studio
+        env:
+          ARGS: ${{ matrix.args }}
+        run: |
+          npm ci
+          # shellcheck disable=SC2086
+          node tools/nopaths.mjs run node node_modules/@tauri-apps/cli/tauri.js \
+            build --config '{"build":{"beforeBuildCommand":null}}' $ARGS
+      - name: the app names no folder of this computer
+        working-directory: open-helixlt-sounds/studio
+        run: |
+          # shellcheck disable=SC2046
+          node tools/nopaths.mjs check $(find src-tauri/target -path '*/release/sound-studio*' -type f \
+            \( -name sound-studio -o -name sound-studio.exe \))
+
+  lint:
+    # The scripts/lint.sh steps not run above: the lint ratchet (lint-ratchet.toml), unused
+    # dependencies, spelling, shell, Python and workflow checks (docs/static-analysis.md).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
+        with:
+          workspaces: open-helixlt-sounds -> target
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b   # v2
+        with:
+          tool: cargo-machete@0.9.1,typos@1.40.0
+      - name: actionlint (a Go tool; the module checksum database verifies the pinned version)
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: ruff
+        run: pipx install ruff==0.17.8
+      - name: clang-tidy, cppcheck (scripts/c-check.sh)
+        run: sudo apt-get update && sudo apt-get install -y clang-tidy cppcheck python3-yaml
+      - name: ratchet, machete, typos, shellcheck, ruff, actionlint
+        working-directory: open-helixlt-sounds
+        env:
+          LINT_STRICT: '1'
+        run: scripts/lint.sh ratchet machete typos shell python limits actions c kani
+
+  library:
+    # The tests of the sound library (scripts/library-tests.sh, ADR-SND-CI-LIBRARY): the sounds that
+    # the change can affect, on this computer and on the simulated unit. No test is skipped for want of
+    # a tool (library/test/needs.py).
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+          fetch-depth: 0   # the sounds to test follow from the changes since the base revision
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: ./open-helixlt-sounds/.github/actions/library
+        with:
+          rust: ${{ env.RUST_VERSION }}
+      - name: sounds the change can affect
+        working-directory: open-helixlt-sounds
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: scripts/library-tests.sh "$BASE_SHA"
+
+  library-parts:
+    # Every sound, in eight parts of about 50 minutes of processor each (library/test/parts.py).
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: ./open-helixlt-sounds/.github/actions/library
+        with:
+          rust: ${{ env.RUST_VERSION }}
+      - name: the tests of this part
+        working-directory: open-helixlt-sounds
+        env:
+          PART: ${{ matrix.part }}
+        run: scripts/library-tests.sh part "$PART" 8 "$RUNNER_TEMP/part"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4   # v5
+        if: always()
+        with:
+          name: library-${{ matrix.part }}
+          path: ${{ runner.temp }}/part
+          if-no-files-found: error
+
+  library-complete:
+    # The tests that need sounds of several parts, and the check that no test and no sound is missing in the parts.
+    needs: library-parts
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: ./open-helixlt-sounds/.github/actions/library
+        with:
+          rust: ${{ env.RUST_VERSION }}
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0   # v5
+        with:
+          pattern: library-*
+          path: parts
+      - name: the rest, and the check
+        working-directory: open-helixlt-sounds
+        run: scripts/library-tests.sh finish 8 ../parts/library-*
+
+  fuzz:
+    # weekly and by hand (ADR-SND-CI-MINUTES)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # Smoke run of every cargo-fuzz target in fuzz/ (60 s each); longer runs are local
+    # (scripts/fuzz.sh 3600). A crash uploads its input as an artifact.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
+        with:
+          toolchain: ${{ env.NIGHTLY }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
+        with:
+          workspaces: open-helixlt-sounds/fuzz -> target
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b   # v2
+        with:
+          tool: cargo-fuzz@0.13.2
+      - name: fuzz (60 s per target)
+        working-directory: open-helixlt-sounds
+        env:
+          FUZZ_TOOLCHAIN: ${{ env.NIGHTLY }}
+        run: scripts/fuzz.sh 60
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4   # v5
+        if: failure()
+        with:
+          name: fuzz-artifacts
+          path: open-helixlt-sounds/fuzz/artifacts/
+
+  kani:
+    # weekly and by hand (ADR-SND-CI-MINUTES)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # Kani proofs of the content parsers (scripts/kani.sh), recorded for the engineering model.
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+      - name: Install Kani (the version docs/static-analysis.md records)
+        run: |
+          if ! command -v cargo-kani >/dev/null; then
+            cargo install --locked kani-verifier --version 0.68.0
+            cargo kani setup
+          fi
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16   # v6
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - name: Install engkani (records each run for the engineering model)
+        run: |
+          go install "github.com/labeth/engineering-model-go/cmd/engkani@$EMG_COMMIT"
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: kani (run, record, compare with the committed record)
+        working-directory: open-helixlt-sounds
+        run: scripts/kani.sh --check
+
+  coverage:
+    # weekly and by hand (ADR-SND-CI-MINUTES)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # Line coverage per crate (cargo-llvm-cov): a report in the job summary, not a gate.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          components: llvm-tools-preview
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
+        with:
+          workspaces: open-helixlt-sounds -> target
+          key: coverage
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b   # v2
+        with:
+          tool: cargo-llvm-cov@0.9.2
+      - name: coverage
+        working-directory: open-helixlt-sounds
+        run: |
+          (cd . && cargo llvm-cov --workspace --summary-only) | tee -a "$GITHUB_WORKSPACE/coverage.txt"
+          { echo '```'; cat "$GITHUB_WORKSPACE/coverage.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4   # v5
+        with:
+          name: coverage
+          path: coverage.txt
+
+  deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b   # v2
+        with:
+          tool: cargo-deny@0.22.3
+      - name: advisories, licences, bans and sources (deny.toml)
+        working-directory: open-helixlt-sounds
+        run: cargo deny check
+      - name: licences of every other workspace (any directory with a tracked Cargo.lock, e.g. fuzz/)
+        working-directory: open-helixlt-sounds
+        run: |
+          for l in $(git ls-files '*/Cargo.lock'); do
+            d=$(dirname "$l"); echo "== $d"
+            (cd "$d" && cargo deny check licenses)
+          done
+
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+        with:
+          path: open-helixlt-sounds
+          persist-credentials: false
+          fetch-depth: 0   # enghealth check compares with the base revision
+      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+        with:
+          toolchain: ${{ env.TOOLCHAIN_REF }}
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16   # v6
+        with:
+          go-version: '1.26.x'
+          cache: false
+      - name: Install engineering-model CLIs
+        run: |
+          for c in engdoc engview engtrace enghealth engquint; do
+            go install "github.com/labeth/engineering-model-go/cmd/$c@$EMG_COMMIT"
+          done
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          python3 -c 'import yaml' || python3 -m pip install --user --break-system-packages pyyaml
+      - name: Model workspace (the sibling models)
+        run: |
+          {
+            echo 'schemaVersion: 3'
+            echo 'replacements:'
+            for r in open-helixlt-sim open-sharc-toolchain open-helixlt-sdk open-helixlt-sounds open-helixlt-firmware; do
+              echo "- module: github.com/labeth/$r/model@v0"
+              echo "  path: ./$r/model"
+            done
+          } > engmod.work.yml
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961   # v5
+        # Apalache (quint verify) needs Java 21; verify mode runs weekly and on manual dispatch only
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Quint toolchain (the engine's pinned Quint 0.33.1 and Apalache 0.62.4)
+        run: |
+          git clone -q https://github.com/labeth/engineering-model-go emg
+          git -C emg checkout -q "$EMG_COMMIT"
+          emg/scripts/install-quint-toolchain.sh
+          echo "ENGMOD_QUINT=$PWD/emg/.engmod/tooling/quint/node_modules/.bin/quint" >> "$GITHUB_ENV"
+          echo "QUINT_HOME=$PWD/emg/.engmod/tooling/quint-home" >> "$GITHUB_ENV"
+      - name: Validate the model and render the documentation
+        # with the Quint check of every behavior machine first (ENGQUINT): the committed modules
+        # model/generated/quint must match the model (drift fails); run mode on each push, run and
+        # verify weekly; its evidence model/test-results/quint-formal.json feeds the trace
+        working-directory: open-helixlt-sounds
+        env:
+          ENGQUINT: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'both' || 'run' }}
+          ENGQUINT_ARGS: --timeout 90m   # run and verify of every machine took 30m on a loaded workstation
+        run: ./model/generate.sh
+      - name: Code health at tier product (committed baseline, ADR-SND-HEALTH-BASELINE)
+        working-directory: open-helixlt-sounds
+        run: |
+          enghealth baseline write --model model/engmod.yml --check || echo "::warning::model/health-baseline.json is not what enghealth baseline write produces (debt paid down: rewrite it)"
+          enghealth scan --model model/engmod.yml --fail-on-error --format text
+      - name: Code health of the change (enghealth check against the base revision)
+        working-directory: open-helixlt-sounds
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            enghealth check --model model/engmod.yml --base "$BASE_SHA" --head HEAD
+          else
+            echo "no base revision to compare with (first push or scheduled run): the scan above is the gate"
+          fi
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4   # v5
+        with:
+          name: model-docs
+          path: open-helixlt-sounds/model/generated/
+          if-no-files-found: error

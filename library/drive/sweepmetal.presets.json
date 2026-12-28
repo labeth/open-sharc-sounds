@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.sweepmetal","presets":[
+  {"name": "Scooped Thrash", "params": {"Distortion": 7, "Low": 5, "Mid": -10, "High": 3}},
+  {"name": "Mid Lead", "params": {"Distortion": 8, "Mid": 6, "Mid Freq": 1100, "Level": -6}},
+  {"name": "Tight Rhythm", "params": {"Distortion": 5, "Low": 0, "Mid": 2, "Mid Freq": 1600}},
+  {"name": "Low Growl", "params": {"Distortion": 10, "Low": 8, "Mid": -6, "Mid Freq": 450, "High": 4}}
+]}

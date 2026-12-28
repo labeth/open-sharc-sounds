@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.dynamics.transient","presets":[
+  {"name": "More Pick", "params": {"Attack": 6}},
+  {"name": "Soft Fingers", "params": {"Attack": -7, "Sustain": 2}},
+  {"name": "Ringing Chords", "params": {"Attack": 0, "Sustain": 7}},
+  {"name": "Tight Mute", "params": {"Attack": 3, "Sustain": -7}}
+]}

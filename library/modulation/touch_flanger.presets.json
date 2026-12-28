@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.modulation.touch_flanger","presets":[
+{"name": "Pick Jet", "params": {"Range": 100, "Feedback": 80, "Level": -1.4}},
+{"name": "Falling", "params": {"Range": -80, "Manual": 1, "Release": 600, "Level": -1.3}},
+{"name": "Funk Hollow", "params": {"Feedback": -80, "Release": 120, "Sens": 18, "Level": -3.8}},
+{"name": "Subtle Move", "params": {"Range": 45, "Feedback": 25, "Mix": 35}}
+]}

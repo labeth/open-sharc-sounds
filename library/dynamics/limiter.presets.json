@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.dynamics.limiter","presets":[
+  {"name": "Room for the Mix", "params": {"Ceiling": -12, "Release": 400, "Drive": 2}},
+  {"name": "Louder", "params": {"Drive": 9, "Release": 50}},
+  {"name": "Flat Out", "params": {"Drive": 16, "Release": 30}},
+  {"name": "Smooth Ceiling", "params": {"Drive": 7, "Ceiling": -5, "Release": 700}}
+]}

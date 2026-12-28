@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.reverb.irverb","presets":[
+{"name": "Wooden Hall", "params": {}},
+{"name": "Front Row", "params": {"Length": 0.6, "Mix": 20}},
+{"name": "Far Balcony", "params": {"Pre Delay": 40, "Mix": 34, "High Cut": 5}},
+{"name": "Dark Stairs", "params": {"High Cut": 2.5, "Low Cut": 150, "Mix": 35}},
+{"name": "In Mono", "params": {"Spread": 0, "Length": 1.5, "Mix": 30}}
+]}

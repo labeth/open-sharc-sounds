@@ -1,0 +1,423 @@
+schemaVersion: 3
+behavior:
+  relationships:
+  - type: implements
+    from: FU-SND-DSP
+    to: IF-SND-DSP-PROCESS-CALL
+  - type: implements
+    from: FU-SND-DSP
+    to: IF-SND-DSP-RUNTIME-LOAD
+  - type: implements
+    from: FU-SND-DSP
+    to: IF-SND-DSP-DRUM-KERNELS
+  - type: implements
+    from: FU-SND-DSP
+    to: IF-SND-DSP-STREAM-DRIVER
+  events:
+  - id: EVT-SND-DSP-RESERVE
+    name: Context reserved
+    description: The host builds a run-time instance at its final addresses (wload::instance_runtime,
+      conv::instance_runtime).
+    requirements:
+    - REQ-SND-205
+    - REQ-SND-206
+  - id: EVT-SND-DSP-PLACE-IMAGE
+    name: Image placed
+    description: The firmware places the arenas of a relocatable instance image in its block state.
+    requirements:
+    - REQ-SND-205
+  - id: EVT-SND-DSP-RELOCATE
+    name: Image relocated
+    description: The firmware calls _wl_reloc with the bank bases and the shared code's symbols.
+    requirements:
+    - REQ-SND-205
+  - id: EVT-SND-DSP-LOAD
+    name: Weights or IR loaded
+    description: The firmware calls _wl_load or _cv_load on the instance's context.
+    requirements:
+    - REQ-SND-205
+    - REQ-SND-206
+    - REQ-SND-214
+  - id: EVT-SND-DSP-ACTIVATE
+    name: Instance switched in
+    description: At a block boundary the engine passes this instance's context to the kernel's run entry from now on.
+    requirements:
+    - REQ-SND-207
+    - REQ-SND-214
+  - id: EVT-SND-DSP-DEACTIVATE
+    name: Instance switched out
+    description: At a block boundary the engine switches to another instance of the same kernel.
+    requirements:
+    - REQ-SND-207
+    - REQ-SND-214
+  - id: EVT-SND-DSP-PROCESS
+    name: Block processed
+    description: The engine runs the kernel on one block with the active instance's context.
+    requirements:
+    - REQ-SND-205
+    - REQ-SND-206
+  - id: EVT-SND-DSP-STREAM-CALL
+    name: Stream driver called
+    description: The engine calls an overlapped stream driver (epdma_lines2, sampler_fetch2, wt_cache2) before a block.
+    requirements:
+    - REQ-SND-208
+    - REQ-SND-209
+  - id: EVT-SND-DSP-CHAIN-DONE
+    name: Transfer chain finished
+    description: The EP DMA chain the driver started finishes (DMAS clear).
+    requirements:
+    - REQ-SND-208
+  machines:
+  - id: SM-SND-DSP-INSTANCE
+    name: Run-time kernel instance
+    description: 'Life of one instance of a shared-code amp model or convolver on the DSP: built at final addresses
+      or placed as a relocatable image and relocated, filled with weights or IR taps, then switched in and out at
+      block boundaries (docs/budgets.md, Cab IR and NAM / LSTM / GRU weights loaded at run time). A model or IR is
+      swapped by loading a second instance and switching the context pointer.'
+    owner: FU-SND-DSP
+    initial: STATE-SND-DSP-INST-UNPLACED
+    variables:
+    - name: placed
+      type: Boolean
+      initial: false
+    - name: loaded
+      type: Boolean
+      initial: false
+    - name: active
+      type: Boolean
+      initial: false
+    - name: loadedWhileActive
+      type: Boolean
+      initial: false
+    states:
+    - id: STATE-SND-DSP-INST-UNPLACED
+      name: Unplaced
+      description: No memory holds the instance yet.
+      requirements:
+      - REQ-SND-205
+      - REQ-SND-206
+    - id: STATE-SND-DSP-INST-IMAGE
+      name: Image placed, not relocated
+      description: The arenas of the relocatable image sit in the block state; their pointer words still hold offsets.
+      requirements:
+      - REQ-SND-205
+    - id: STATE-SND-DSP-INST-PLACED
+      name: Placed
+      description: The context and its weight regions are at their final addresses; the weights are not loaded.
+      requirements:
+      - REQ-SND-205
+      - REQ-SND-206
+    - id: STATE-SND-DSP-INST-LOADED
+      name: Loaded, inactive
+      description: Weights or IR spectra are in place; the engine does not run this instance.
+      requirements:
+      - REQ-SND-205
+      - REQ-SND-206
+      - REQ-SND-214
+    - id: STATE-SND-DSP-INST-ACTIVE
+      name: Active
+      description: The engine runs the kernel with this instance's context every block.
+      requirements:
+      - REQ-SND-207
+      - REQ-SND-214
+    transitions:
+    - id: TR-SND-DSP-INST-RESERVE
+      from: STATE-SND-DSP-INST-UNPLACED
+      to: STATE-SND-DSP-INST-PLACED
+      on: EVT-SND-DSP-RESERVE
+      effect: placed := true
+      description: instance_runtime builds the context at final addresses.
+      requirements:
+      - REQ-SND-205
+      - REQ-SND-206
+    - id: TR-SND-DSP-INST-PLACE-IMAGE
+      from: STATE-SND-DSP-INST-UNPLACED
+      to: STATE-SND-DSP-INST-IMAGE
+      on: EVT-SND-DSP-PLACE-IMAGE
+      description: The firmware places the arenas of the generated instance image.
+      requirements:
+      - REQ-SND-205
+    - id: TR-SND-DSP-INST-RELOCATE
+      from: STATE-SND-DSP-INST-IMAGE
+      to: STATE-SND-DSP-INST-PLACED
+      on: EVT-SND-DSP-RELOCATE
+      effect: placed := true
+      description: _wl_reloc adds the bank bases and symbol addresses to the pointer words.
+      requirements:
+      - REQ-SND-205
+    - id: TR-SND-DSP-INST-LOAD
+      from: STATE-SND-DSP-INST-PLACED
+      to: STATE-SND-DSP-INST-LOADED
+      on: EVT-SND-DSP-LOAD
+      effect: loaded := true; loadedWhileActive := active
+      description: _wl_load gathers the weights by the load map, or _cv_load builds the partition spectra.
+      requirements:
+      - REQ-SND-205
+      - REQ-SND-206
+    - id: TR-SND-DSP-INST-RELOAD
+      from: STATE-SND-DSP-INST-LOADED
+      to: STATE-SND-DSP-INST-LOADED
+      on: EVT-SND-DSP-LOAD
+      effect: loaded := true; loadedWhileActive := active
+      description: A new model or IR is loaded into the inactive instance (_cv_load fills the whole reserved room,
+        which clears a longer old IR).
+      requirements:
+      - REQ-SND-205
+      - REQ-SND-206
+      - REQ-SND-214
+    - id: TR-SND-DSP-INST-ACTIVATE
+      from: STATE-SND-DSP-INST-LOADED
+      to: STATE-SND-DSP-INST-ACTIVE
+      on: EVT-SND-DSP-ACTIVATE
+      effect: active := true
+      description: The engine passes this context to the shared code's run entry from the next block on.
+      requirements:
+      - REQ-SND-207
+      - REQ-SND-214
+    - id: TR-SND-DSP-INST-PROCESS
+      from: STATE-SND-DSP-INST-ACTIVE
+      to: STATE-SND-DSP-INST-ACTIVE
+      on: EVT-SND-DSP-PROCESS
+      description: One block through the kernel with this instance's context.
+      requirements:
+      - REQ-SND-205
+      - REQ-SND-206
+    - id: TR-SND-DSP-INST-DEACTIVATE
+      from: STATE-SND-DSP-INST-ACTIVE
+      to: STATE-SND-DSP-INST-LOADED
+      on: EVT-SND-DSP-DEACTIVATE
+      effect: active := false
+      description: Another instance is switched in at a block boundary; this one may be reloaded.
+      requirements:
+      - REQ-SND-207
+      - REQ-SND-214
+    invariants:
+    - id: INV-SND-DSP-INST-ACTIVE-LOADED
+      requirements:
+      - REQ-SND-205
+      - REQ-SND-206
+      expr: in_state(STATE-SND-DSP-INST-ACTIVE) implies (loaded and placed)
+      description: The engine runs only an instance whose addresses are final and whose weights or IR are loaded.
+    - id: INV-SND-DSP-INST-LOADED-PLACED
+      requirements:
+      - REQ-SND-205
+      expr: loaded implies placed
+      description: Weights are written only into an instance at its final addresses.
+    - id: INV-SND-DSP-INST-NO-LOAD-WHILE-ACTIVE
+      requirements:
+      - REQ-SND-214
+      expr: not loadedWhileActive
+      description: No load writes the instance the engine is running.
+    - id: INV-SND-DSP-INST-ACTIVE-FLAG
+      requirements:
+      - REQ-SND-207
+      expr: active == in_state(STATE-SND-DSP-INST-ACTIVE)
+      description: The instance is active exactly between switching in and switching out.
+  - id: SM-SND-DSP-STREAM
+    name: Overlapped EP DMA stream driver
+    description: 'One overlapped stream driver (epdma_lines2, sampler_fetch2, wt_cache2) with two buffers per stream:
+      each call waits for the chain started one block earlier, gives the kernel the buffer holding block k and starts
+      the chain that writes block k-1 back from the other buffer and reads block k+1 into it (asm/blocks/epdma2.s,
+      asm/blocks/samplerfetch2.s, synth::wt_cache2_asm; docs/budgets.md, Overlapped streaming).'
+    owner: FU-SND-DSP
+    initial: STATE-SND-DSP-STREAM-IDLE
+    variables:
+    - name: parity
+      type: Integer
+      initial: 0
+    - name: kbuf
+      type: Integer
+      initial: 0
+    - name: dbuf
+      type: Integer
+      initial: 1
+    states:
+    - id: STATE-SND-DSP-STREAM-IDLE
+      name: Idle
+      description: Built (context and TCBs laid out, parity 0); no chain started.
+      requirements:
+      - REQ-SND-208
+    - id: STATE-SND-DSP-STREAM-IN-FLIGHT
+      name: Transfer in flight
+      description: The chain for the next block runs on one buffer while the kernel processes the block in the other.
+      requirements:
+      - REQ-SND-208
+      - REQ-SND-209
+    - id: STATE-SND-DSP-STREAM-DONE
+      name: Transfer finished
+      description: The chain has finished; the next call starts the following one without waiting.
+      requirements:
+      - REQ-SND-208
+    transitions:
+    - id: TR-SND-DSP-STREAM-START
+      from: STATE-SND-DSP-STREAM-IDLE
+      to: STATE-SND-DSP-STREAM-IN-FLIGHT
+      on: EVT-SND-DSP-STREAM-CALL
+      effect: kbuf := parity; dbuf := 1 - parity; parity := 1 - parity
+      description: The first call points the kernel at buffer A and starts the chain on buffer B.
+      requirements:
+      - REQ-SND-208
+      - REQ-SND-209
+    - id: TR-SND-DSP-STREAM-WAIT-RESTART
+      from: STATE-SND-DSP-STREAM-IN-FLIGHT
+      to: STATE-SND-DSP-STREAM-IN-FLIGHT
+      on: EVT-SND-DSP-STREAM-CALL
+      effect: kbuf := parity; dbuf := 1 - parity; parity := 1 - parity
+      description: The call waits until the previous chain is done (DMAS), swaps the buffers and starts the next chain.
+      requirements:
+      - REQ-SND-208
+      - REQ-SND-209
+    - id: TR-SND-DSP-STREAM-FINISH
+      from: STATE-SND-DSP-STREAM-IN-FLIGHT
+      to: STATE-SND-DSP-STREAM-DONE
+      on: EVT-SND-DSP-CHAIN-DONE
+      description: The chain finishes during the block's processing.
+      requirements:
+      - REQ-SND-208
+    - id: TR-SND-DSP-STREAM-RESTART
+      from: STATE-SND-DSP-STREAM-DONE
+      to: STATE-SND-DSP-STREAM-IN-FLIGHT
+      on: EVT-SND-DSP-STREAM-CALL
+      effect: kbuf := parity; dbuf := 1 - parity; parity := 1 - parity
+      description: The call swaps the buffers and starts the chain for the next block.
+      requirements:
+      - REQ-SND-208
+      - REQ-SND-209
+    invariants:
+    - id: INV-SND-DSP-STREAM-SEPARATE
+      requirements:
+      - REQ-SND-209
+      expr: kbuf != dbuf
+      description: The kernel never works in the buffer the transfer reads or writes.
+    - id: INV-SND-DSP-STREAM-ALTERNATE
+      requirements:
+      - REQ-SND-208
+      expr: in_state(STATE-SND-DSP-STREAM-IDLE) or parity + kbuf == 1
+      description: After every call the next call gives the kernel the other buffer (the buffers alternate block by
+        block).
+    - id: INV-SND-DSP-STREAM-BUFFERS
+      requirements:
+      - REQ-SND-208
+      expr: kbuf >= 0 and kbuf <= 1 and dbuf >= 0 and dbuf <= 1
+      description: Each stream has exactly two buffers.
+  flows:
+  - id: FLOW-SND-DSP-RUNTIME-LOAD
+    title: A model or cab IR loaded on the DSP at run time
+    kind: data
+    direction: internal
+    frequency: on-demand
+    sourceRef: REF-SND-DSP-ENGINE
+    destinationRef: FU-SND-DSP
+    description: The host emits the instance image and load map per architecture; the firmware places and relocates
+      the image (or reserves a context at final addresses), loads the weights or IR taps into an inactive instance and
+      switches it in at a block boundary.
+    entry:
+    - emit-image
+    - load-ir
+    exits:
+    - switch-in
+    steps:
+    - id: emit-image
+      kind: system_action
+      ref: FU-SND-DSP
+      interfaceRef: IF-SND-DSP-RUNTIME-LOAD
+      action: Emit per architecture the C file with the relocatable instance image and the load map.
+      dataOut:
+      - DO-SND-DSP-INSTANCE-IMAGE
+      - DO-SND-DSP-LOAD-MAP
+      next:
+      - relocate
+    - id: relocate
+      kind: system_action
+      ref: FU-SND-DSP
+      sourceRef: REF-SND-DSP-ENGINE
+      interfaceRef: IF-SND-DSP-RUNTIME-LOAD
+      action: The firmware places the arenas in its block state and calls _wl_reloc.
+      dataIn:
+      - DO-SND-DSP-INSTANCE-IMAGE
+      dataOut:
+      - DO-SND-DSP-STATE
+      next:
+      - load-weights
+    - id: load-weights
+      kind: system_action
+      ref: FU-SND-DSP
+      sourceRef: REF-SND-DSP-ENGINE
+      interfaceRef: IF-SND-DSP-RUNTIME-LOAD
+      action: _wl_load zeroes the regions and gathers the flat weights by the load map.
+      dataIn:
+      - DO-SND-DSP-WEIGHTS
+      - DO-SND-DSP-LOAD-MAP
+      dataOut:
+      - DO-SND-DSP-STATE
+      next:
+      - switch-in
+    - id: load-ir
+      kind: system_action
+      ref: FU-SND-DSP
+      sourceRef: REF-SND-DSP-ENGINE
+      interfaceRef: IF-SND-DSP-RUNTIME-LOAD
+      action: _cv_load builds the partition spectra of a reserved convolver context from the IR taps.
+      dataIn:
+      - DO-SND-DSP-IR-TAPS
+      dataOut:
+      - DO-SND-DSP-STATE
+      next:
+      - switch-in
+    - id: switch-in
+      kind: system_action
+      ref: FU-SND-DSP
+      sourceRef: REF-SND-DSP-ENGINE
+      interfaceRef: IF-SND-DSP-PROCESS-CALL
+      action: At a block boundary the engine passes the loaded instance's context to the kernel's run entry.
+      dataIn:
+      - DO-SND-DSP-STATE
+  - id: FLOW-SND-DSP-BLOCK-PROCESS
+    title: One audio block through the SHARC kernels
+    kind: data
+    direction: internal
+    frequency: realtime
+    sourceRef: REF-SND-DSP-ENGINE
+    destinationRef: FU-SND-DSP
+    description: Before each block the engine runs the stream drivers, then calls each block, bank or generated kernel
+      on the block, and the drum voices through the drum kernels.
+    entry:
+    - stream
+    - drums
+    exits:
+    - process
+    - drums
+    steps:
+    - id: stream
+      kind: system_action
+      ref: FU-SND-DSP
+      sourceRef: REF-SND-DSP-ENGINE
+      interfaceRef: IF-SND-DSP-STREAM-DRIVER
+      action: The stream drivers write the previous block back to DDR2 and read the next block into internal buffers.
+      dataIn:
+      - DO-SND-DSP-DDR2-BLOCK
+      dataOut:
+      - DO-SND-DSP-DDR2-BLOCK
+      next:
+      - process
+    - id: process
+      kind: system_action
+      ref: FU-SND-DSP
+      sourceRef: REF-SND-DSP-ENGINE
+      interfaceRef: IF-SND-DSP-PROCESS-CALL
+      action: Each kernel processes the block with its state or instance context.
+      dataIn:
+      - DO-SND-BLOCK-IO
+      - DO-SND-DSP-STATE
+      dataOut:
+      - DO-SND-BLOCK-IO
+    - id: drums
+      kind: system_action
+      ref: FU-SND-DSP
+      sourceRef: REF-SND-DSP-ENGINE
+      interfaceRef: IF-SND-DSP-DRUM-KERNELS
+      action: The drum voices call the kernels with their argument blocks.
+      dataIn:
+      - DO-SND-DSP-DRUM-ARGS
+      dataOut:
+      - DO-SND-BLOCK-IO

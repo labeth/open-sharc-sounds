@@ -1,0 +1,467 @@
+schemaVersion: 3
+behavior:
+  relationships:
+  - type: implements
+    from: FU-SND-BENCH
+    to: IF-SND-BENCH-CLI
+  - type: implements
+    from: FU-SND-BENCH
+    to: IF-SND-BENCH-CALL-ABI
+  - type: implements
+    from: FU-SND-BENCH
+    to: IF-SND-BENCH-TRAINING-SET
+  - type: implements
+    from: FU-SND-POLICY
+    to: IF-SND-LINT-RATCHET
+  - type: interacts_with
+    from: ACT-SOUND-DEVELOPER
+    to: IF-SND-BENCH-CLI
+  - type: interacts_with
+    from: ACT-SOUND-DEVELOPER
+    to: IF-SND-BENCH-TRAINING-SET
+  - type: interacts_with
+    from: ACT-MAINTAINER
+    to: IF-SND-LINT-RATCHET
+  - type: depends_on
+    from: FU-SND-BENCH
+    to: IF-SND-BLOCK-API
+    description: compares every simulated block with the reference block
+  - type: writes
+    from: FU-SND-BENCH
+    to: DO-SND-BUDGET
+  - type: writes
+    from: FU-SND-BENCH
+    to: DO-SND-NAM-MODEL
+    description: trains our own NAM test and factory models
+  events:
+  - id: EVT-SND-BENCH-STUB-TIMED
+    name: Stub overhead measured
+    description: The empty call __t_empty has run once and its cycles are the stub overhead; the bench then writes
+      PLLM 18 with the PLL in bypass.
+    requirements: [REQ-SND-400, REQ-SND-401]
+  - id: EVT-SND-BENCH-DELAY-DONE
+    name: Start-up delay done
+    description: A __t_delay call of the start-up sequence has returned (5000 loop iterations in bypass, 1000 after
+      leaving bypass).
+    requirements: [REQ-SND-400]
+  - id: EVT-SND-BENCH-DDR2-READY
+    name: DDR2 controller ready
+    description: The DDR2 controller reports the end of its power-up (adsp2146x ddr2_ready).
+    requirements: [REQ-SND-400]
+  - id: EVT-SND-BENCH-DDR2-BUSY
+    name: DDR2 controller busy
+    description: A poll finds the DDR2 power-up still running; the bench waits 4000 loop iterations.
+    requirements: [REQ-SND-405]
+  - id: EVT-SND-BENCH-CALL
+    name: Kernel call prepared
+    description: The bench writes the target and up to 16 argument words for the stub and points the core at _start
+      (Dsp::prepare_call).
+    requirements: [REQ-SND-020]
+  - id: EVT-SND-BENCH-MARK0
+    name: Cycle mark 0 reached
+    description: The core reaches __t_mark0, just before the stub jumps to the kernel.
+    requirements: [REQ-SND-401]
+  - id: EVT-SND-BENCH-MARK1
+    name: Cycle mark 1 reached
+    description: The core reaches __t_mark1 after the kernel returned (seen only after mark 0).
+    requirements: [REQ-SND-401]
+  - id: EVT-SND-BENCH-CORE-IDLE
+    name: Core idle
+    description: The core executes the stub's IDLE.
+    requirements: [REQ-SND-401, REQ-SND-402]
+  - id: EVT-SND-BENCH-SIM-STOP
+    name: Simulator stop
+    description: The simulator halts (strict mode, an undefined opcode or unbacked memory) or the call exceeds its
+      cycle or step budget.
+    requirements: [REQ-SND-402]
+  machines:
+  - id: SM-SND-BENCH-START
+    name: Simulated DSP start-up
+    description: Dsp::new and Dsp::start_clocks_and_ddr2 in crates/sound-bench/src/sim.rs. After the image is loaded,
+      the bench measures the stub overhead, programs the PLL as the unit's DSP start-up does (bypass, wait, leave
+      bypass, wait), makes external bank 0 DDR2 and polls the DDR2 power-up at most 50 times. Only a ready DSP
+      is measured.
+    owner: FU-SND-BENCH
+    initial: STATE-SND-BENCH-START-LOADED
+    variables:
+    - name: pllLocked
+      type: Boolean
+      initial: false
+    - name: ddr2Ready
+      type: Boolean
+      initial: false
+    - name: polls
+      type: Integer
+      initial: 0
+    states:
+    - id: STATE-SND-BENCH-START-LOADED
+      name: Image loaded
+      description: The allocated sections are in the simulator's memory and the peripherals are reset (BOOT_CFG no
+        boot).
+      requirements: [REQ-SND-400]
+    - id: STATE-SND-BENCH-START-PLL-BYPASS
+      name: PLL in bypass
+      description: PMCTL holds PLLM 18 with the bypass bit; the bench waits more than 4096 CLKIN cycles.
+      requirements: [REQ-SND-400]
+    - id: STATE-SND-BENCH-START-PLL-LOCKED
+      name: PLL locked
+      description: PMCTL leaves bypass; CCLK is 450 MHz after the wait.
+      requirements: [REQ-SND-400]
+    - id: STATE-SND-BENCH-START-DDR2-POWERUP
+      name: DDR2 power-up
+      description: EPCTL makes bank 0 DDR2 and DDR2CTL0.DDR2PSS starts the power-up; the bench polls the controller.
+      requirements: [REQ-SND-400, REQ-SND-405]
+    - id: STATE-SND-BENCH-START-READY
+      name: Ready to measure
+      description: Clocks and DDR2 are as on the unit; the stub overhead is measured again and Dsp::new returns.
+      final: true
+      requirements: [REQ-SND-400]
+    - id: STATE-SND-BENCH-START-FAILED
+      name: Start-up failed
+      description: The DDR2 controller stayed busy; Dsp::new returns an error and nothing is measured.
+      final: true
+      requirements: [REQ-SND-405]
+    transitions:
+    - id: TR-SND-BENCH-START-BYPASS
+      from: STATE-SND-BENCH-START-LOADED
+      to: STATE-SND-BENCH-START-PLL-BYPASS
+      on: EVT-SND-BENCH-STUB-TIMED
+      description: Write PLLM 18 with the bypass bit set.
+      requirements: [REQ-SND-400]
+    - id: TR-SND-BENCH-START-LOCK
+      from: STATE-SND-BENCH-START-PLL-BYPASS
+      to: STATE-SND-BENCH-START-PLL-LOCKED
+      on: EVT-SND-BENCH-DELAY-DONE
+      effect: pllLocked := true
+      description: After the bypass wait, leave bypass (2 x 18 x 25 MHz / 2).
+      requirements: [REQ-SND-400]
+    - id: TR-SND-BENCH-START-DDR2
+      from: STATE-SND-BENCH-START-PLL-LOCKED
+      to: STATE-SND-BENCH-START-DDR2-POWERUP
+      on: EVT-SND-BENCH-DELAY-DONE
+      description: After the lock wait, make bank 0 DDR2 and start the DDR2 power-up.
+      requirements: [REQ-SND-400]
+    - id: TR-SND-BENCH-START-READY
+      from: STATE-SND-BENCH-START-DDR2-POWERUP
+      to: STATE-SND-BENCH-START-READY
+      on: EVT-SND-BENCH-DDR2-READY
+      effect: ddr2Ready := true
+      description: The controller reports ready; re-measure the stub overhead.
+      requirements: [REQ-SND-400]
+    - id: TR-SND-BENCH-START-WAIT
+      from: STATE-SND-BENCH-START-DDR2-POWERUP
+      to: STATE-SND-BENCH-START-DDR2-POWERUP
+      on: EVT-SND-BENCH-DDR2-BUSY
+      guard: polls < 49
+      effect: polls := polls + 1
+      description: Still busy; wait and poll again.
+      requirements: [REQ-SND-405]
+    - id: TR-SND-BENCH-START-FAIL
+      from: STATE-SND-BENCH-START-DDR2-POWERUP
+      to: STATE-SND-BENCH-START-FAILED
+      on: EVT-SND-BENCH-DDR2-BUSY
+      guard: polls >= 49
+      effect: polls := polls + 1
+      description: The 50th poll finds it busy; report "DDR2 controller did not become ready".
+      requirements: [REQ-SND-405]
+    invariants:
+    - id: INV-SND-BENCH-START-READY-CLOCKED
+      requirements: [REQ-SND-400]
+      expr: in_state(STATE-SND-BENCH-START-READY) implies (pllLocked and ddr2Ready)
+      description: A DSP is ready to measure only with the PLL out of bypass and the DDR2 powered up.
+    - id: INV-SND-BENCH-START-DDR2-AFTER-PLL
+      requirements: [REQ-SND-400]
+      expr: (ddr2Ready or in_state(STATE-SND-BENCH-START-DDR2-POWERUP)) implies pllLocked
+      description: The DDR2 power-up starts only after the PLL has left bypass, as on the unit.
+    - id: INV-SND-BENCH-START-POLL-BOUND
+      requirements: [REQ-SND-405]
+      expr: polls <= 50
+      description: The bench polls the DDR2 controller at most 50 times.
+    - id: INV-SND-BENCH-START-FAIL-AFTER-WAIT
+      requirements: [REQ-SND-405]
+      expr: in_state(STATE-SND-BENCH-START-FAILED) implies (polls == 50 and not ddr2Ready)
+      description: Start-up fails only after the whole power-up wait, with the controller never ready.
+  - id: SM-SND-BENCH-CALL
+    name: Bench kernel call
+    description: Dsp::call_ret in crates/sound-bench/src/sim.rs. A call runs from the stub's _start to its IDLE; the
+      kernel's cycles are the core cycle counter at mark 1 less that at mark 0, less the stub overhead. A simulator
+      stop, or an IDLE without both marks, is an error of the call and gives no cycle count; the bench does not
+      reuse the DSP after an error.
+    owner: FU-SND-BENCH
+    initial: STATE-SND-BENCH-CALL-IDLE
+    variables:
+    - name: mark0Seen
+      type: Boolean
+      initial: false
+    - name: mark1Seen
+      type: Boolean
+      initial: false
+    - name: counted
+      type: Boolean
+      initial: false
+    states:
+    - id: STATE-SND-BENCH-CALL-IDLE
+      name: Core idle
+      description: The core sits at the stub's IDLE; after a call, its cycles have been counted.
+      requirements: [REQ-SND-020, REQ-SND-401]
+    - id: STATE-SND-BENCH-CALL-PREPARED
+      name: Call prepared
+      description: Target and arguments are written; the core runs the stub's set-up towards mark 0.
+      requirements: [REQ-SND-020]
+    - id: STATE-SND-BENCH-CALL-IN-KERNEL
+      name: In the kernel
+      description: Mark 0 passed; the counter at mark 0 is recorded and the kernel runs.
+      requirements: [REQ-SND-401]
+    - id: STATE-SND-BENCH-CALL-RETURNED
+      name: Kernel returned
+      description: Mark 1 passed; the counter at mark 1 is recorded and the stub stores R0 and R1 and single-steps
+        to its IDLE.
+      requirements: [REQ-SND-401]
+    - id: STATE-SND-BENCH-CALL-FAILED
+      name: Call failed
+      description: The call returned an error naming the kernel; no cycle count.
+      final: true
+      requirements: [REQ-SND-402]
+    transitions:
+    - id: TR-SND-BENCH-CALL-START
+      from: STATE-SND-BENCH-CALL-IDLE
+      to: STATE-SND-BENCH-CALL-PREPARED
+      on: EVT-SND-BENCH-CALL
+      effect: mark0Seen := false; mark1Seen := false; counted := false
+      description: prepare_call writes the target and arguments and points the core at _start.
+      requirements: [REQ-SND-020]
+    - id: TR-SND-BENCH-CALL-ENTER
+      from: STATE-SND-BENCH-CALL-PREPARED
+      to: STATE-SND-BENCH-CALL-IN-KERNEL
+      on: EVT-SND-BENCH-MARK0
+      effect: mark0Seen := true
+      description: Record the cycle counter at mark 0.
+      requirements: [REQ-SND-401]
+    - id: TR-SND-BENCH-CALL-RETURN
+      from: STATE-SND-BENCH-CALL-IN-KERNEL
+      to: STATE-SND-BENCH-CALL-RETURNED
+      on: EVT-SND-BENCH-MARK1
+      effect: mark1Seen := true
+      description: Record the cycle counter at mark 1 (a mark 1 before mark 0 is ignored).
+      requirements: [REQ-SND-401]
+    - id: TR-SND-BENCH-CALL-COUNT
+      from: STATE-SND-BENCH-CALL-RETURNED
+      to: STATE-SND-BENCH-CALL-IDLE
+      on: EVT-SND-BENCH-CORE-IDLE
+      effect: counted := true
+      description: Count mark 1 less mark 0 less the stub overhead and read R0.
+      requirements: [REQ-SND-020, REQ-SND-401]
+    - id: TR-SND-BENCH-CALL-NO-ENTRY
+      from: STATE-SND-BENCH-CALL-PREPARED
+      to: STATE-SND-BENCH-CALL-FAILED
+      on: EVT-SND-BENCH-CORE-IDLE
+      description: IDLE without mark 0 ("did not return through the stub").
+      requirements: [REQ-SND-402]
+    - id: TR-SND-BENCH-CALL-NO-RETURN
+      from: STATE-SND-BENCH-CALL-IN-KERNEL
+      to: STATE-SND-BENCH-CALL-FAILED
+      on: EVT-SND-BENCH-CORE-IDLE
+      description: IDLE without mark 1 ("did not return through the stub").
+      requirements: [REQ-SND-402]
+    - id: TR-SND-BENCH-CALL-STOP-PREPARED
+      from: STATE-SND-BENCH-CALL-PREPARED
+      to: STATE-SND-BENCH-CALL-FAILED
+      on: EVT-SND-BENCH-SIM-STOP
+      description: The simulator stops before the kernel is entered.
+      requirements: [REQ-SND-402]
+    - id: TR-SND-BENCH-CALL-STOP-KERNEL
+      from: STATE-SND-BENCH-CALL-IN-KERNEL
+      to: STATE-SND-BENCH-CALL-FAILED
+      on: EVT-SND-BENCH-SIM-STOP
+      description: The simulator stops in the kernel, or the call exceeds its budget.
+      requirements: [REQ-SND-402]
+    - id: TR-SND-BENCH-CALL-STOP-RETURNED
+      from: STATE-SND-BENCH-CALL-RETURNED
+      to: STATE-SND-BENCH-CALL-FAILED
+      on: EVT-SND-BENCH-SIM-STOP
+      description: The stub's tail fails to reach IDLE within 1024 instructions.
+      requirements: [REQ-SND-402]
+    invariants:
+    - id: INV-SND-BENCH-CALL-MARK-ORDER
+      requirements: [REQ-SND-401]
+      expr: mark1Seen implies mark0Seen
+      description: Mark 1 counts only after mark 0, so the counted interval is the kernel's.
+    - id: INV-SND-BENCH-CALL-COUNT-NEEDS-MARKS
+      requirements: [REQ-SND-020, REQ-SND-401]
+      expr: counted implies (mark0Seen and mark1Seen)
+      description: A cycle count exists only for a call that passed both marks.
+    - id: INV-SND-BENCH-CALL-NO-COUNT-ON-FAIL
+      requirements: [REQ-SND-402]
+      expr: in_state(STATE-SND-BENCH-CALL-FAILED) implies not counted
+      description: A failed call has no cycle count.
+    - id: INV-SND-BENCH-CALL-IDLE-COUNTED
+      requirements: [REQ-SND-020]
+      expr: in_state(STATE-SND-BENCH-CALL-IDLE) implies (counted == mark1Seen)
+      description: Back at IDLE, every call that returned through the stub has been counted.
+  flows:
+  - id: FLOW-SND-BENCH-MEASURE
+    title: A bench measurement from command to budget report
+    kind: data
+    direction: internal
+    frequency: on-demand
+    sourceRef: ACT-SOUND-DEVELOPER
+    destinationRef: FU-SND-BENCH
+    description: The developer runs a sound-bench command; for each kernel the bench builds the image with the loop
+      check, starts the simulated DSP as the unit does, calls the kernel block by block, compares the output with
+      the reference block and prints the budget as text or JSON.
+    entry:
+    - run-command
+    exits:
+    - write-budget
+    - report-failure
+    steps:
+    - id: run-command
+      kind: user_action
+      ref: FU-SND-BENCH
+      sourceRef: ACT-SOUND-DEVELOPER
+      destinationRef: FU-SND-BENCH
+      interfaceRef: IF-SND-BENCH-CLI
+      action: Choose the subcommand, the block sizes and --json.
+      dataIn:
+      - DO-SND-BENCH-COMMAND
+      next:
+      - build-image
+    - id: build-image
+      kind: system_action
+      ref: FU-SND-BENCH
+      interfaceRef: IF-SND-DSP-BLOCKS
+      action: Assemble (C through sharc-cc first) and link the kernel with the call stub; any loop-check warning
+        fails the build.
+      dataIn:
+      - DO-SND-DSP-OBJECT
+      next:
+      - start-dsp
+      onError:
+      - report-failure
+    - id: start-dsp
+      kind: system_action
+      ref: FU-SND-BENCH
+      action: Load the image and start clocks and DDR2 as the unit's DSP start-up does (SM-SND-BENCH-START).
+      next:
+      - call-kernel
+      onError:
+      - report-failure
+    - id: call-kernel
+      kind: system_action
+      ref: FU-SND-BENCH
+      interfaceRef: IF-SND-BENCH-CALL-ABI
+      action: Call the kernel on each block and count its cycles between the stub's marks (SM-SND-BENCH-CALL).
+      dataIn:
+      - DO-SND-BLOCK-IO
+      dataOut:
+      - DO-SND-BLOCK-IO
+      next:
+      - compare-reference
+      onError:
+      - report-failure
+    - id: compare-reference
+      kind: system_action
+      ref: FU-SND-BENCH
+      interfaceRef: IF-SND-BLOCK-API
+      action: Run the reference block on the same input and take the maximum error relative to its peak.
+      dataIn:
+      - DO-SND-BLOCK-IO
+      next:
+      - write-budget
+    - id: write-budget
+      kind: system_action
+      ref: FU-SND-BENCH
+      interfaceRef: IF-SND-BENCH-REPORT
+      action: Print cycles per block and per sample, share of one DSP, instances, memory, code size and error, as
+        text or one JSON object per budget.
+      dataOut:
+      - DO-SND-BUDGET
+    - id: report-failure
+      kind: system_action
+      ref: FU-SND-BENCH
+      action: Print the error with the kernel's name and exit 1; no budget for it.
+  - id: FLOW-SND-BENCH-TRAIN
+    title: A NAM test model trained on our own material
+    kind: data
+    direction: internal
+    frequency: on-demand
+    sourceRef: ACT-SOUND-DEVELOPER
+    destinationRef: FU-SND-BENCH
+    description: The developer exports the generated training material, trains a WaveNet on it (CPU trainer or the
+      GPU trainer), writes it as a NAM 0.5.4 file and measures its held-out ESR.
+    entry:
+    - export-material
+    exits:
+    - measure-esr
+    steps:
+    - id: export-material
+      kind: system_action
+      ref: FU-SND-BENCH
+      interfaceRef: IF-SND-BENCH-TRAINING-SET
+      action: sound-bench export-di writes 60 s of generated DI and our amp's output, the held-out sets and init.nam.
+      dataOut:
+      - DO-SND-BENCH-TRAINING-SET
+      next:
+      - train-model
+    - id: train-model
+      kind: system_action
+      ref: FU-SND-BENCH
+      interfaceRef: IF-SND-BENCH-TRAINING-SET
+      action: gpu/train_nam_gpu.py (or train-nam / train-di on the CPU) trains on that material and writes the model.
+      dataIn:
+      - DO-SND-BENCH-TRAINING-SET
+      dataOut:
+      - DO-SND-NAM-MODEL
+      next:
+      - measure-esr
+    - id: measure-esr
+      kind: user_action
+      ref: FU-SND-BENCH
+      sourceRef: ACT-SOUND-DEVELOPER
+      destinationRef: FU-SND-BENCH
+      interfaceRef: IF-SND-BENCH-CLI
+      action: sound-bench esr reports the held-out ESR on the DI set and the pluck sequence.
+      dataIn:
+      - DO-SND-NAM-MODEL
+      dataOut:
+      - DO-SND-BENCH-ESR
+  - id: FLOW-SND-LINT-RATCHET
+    title: The lint ratchet on a change
+    kind: data
+    direction: internal
+    frequency: on-demand
+    sourceRef: ACT-MAINTAINER
+    destinationRef: FU-SND-POLICY
+    description: scripts/lint.sh runs the ratchet; it counts the clippy findings of each ratcheted lint per crate and
+      fails when a count rises; --update lowers the baselines.
+    entry:
+    - read-baseline
+    exits:
+    - compare-counts
+    steps:
+    - id: read-baseline
+      kind: system_action
+      ref: FU-SND-POLICY
+      interfaceRef: IF-SND-LINT-RATCHET
+      action: Read lint-ratchet.toml.
+      dataIn:
+      - DO-SND-LINT-BASELINE
+      next:
+      - count-findings
+    - id: count-findings
+      kind: system_action
+      ref: FU-SND-POLICY
+      action: Run clippy with the ratcheted lints as warnings and count the findings per crate.
+      dataOut:
+      - DO-SND-LINT-FINDINGS
+      next:
+      - compare-counts
+    - id: compare-counts
+      kind: system_action
+      ref: FU-SND-POLICY
+      interfaceRef: IF-SND-LINT-RATCHET
+      action: Fail on a count above its baseline; with --update, write the lowered baselines.
+      dataIn:
+      - DO-SND-LINT-FINDINGS
+      dataOut:
+      - DO-SND-LINT-BASELINE

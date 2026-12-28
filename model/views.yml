@@ -1,0 +1,52 @@
+schemaVersion: 3
+views:
+- id: VIEW-SYSTEM
+  kind: architecture-intent
+  roots:
+  - FG-SND-RUNTIME
+  - FG-SND-CONTENT
+  - FG-SND-MODULES
+- id: VIEW-COMMUNICATION
+  kind: communication
+  roots:
+  - IF-SND-BLOCK-API
+  - IF-SND-PACK
+  - IF-SND-EDITOR-PROTOCOL
+  - IF-SND-BENCH-REPORT
+  - IF-SND-MODULE-FILE
+  - IF-SND-MODULE-ABI
+  - IF-SND-BUILD-API
+  - IF-SND-MODULE-UI
+  excludeKinds:
+  - referenced_element
+- id: VIEW-DEPLOYMENT
+  kind: deployment
+  roots:
+  - DEP-DEV-PC
+  - DEP-UNIT
+  - DEP-BROWSER
+- id: VIEW-PROVENANCE
+  kind: security
+  roots:
+  - CTRL-SND-BIT-COMPARE
+  - CTRL-SND-CONTENT-SCAN
+  - CTRL-SND-LICENCE-CHECK
+design:
+  id: DESIGN-HELIXLT-SOUNDS
+  title: open-helixlt-sounds Architecture
+  functionalGroups:
+  - id: FG-SND-RUNTIME
+    views:
+      architecture_intent:
+        title: Sound runtime
+        narrative: Reference blocks, their SHARC implementations and the budget bench.
+  - id: FG-SND-CONTENT
+    views:
+      architecture_intent:
+        title: Content and access
+        narrative: Content formats, the converter and the repository policy checks.
+  - id: FG-SND-MODULES
+    views:
+      architecture_intent:
+        title: Sound modules
+        narrative: The module compiler, the library of sounds, guitar to MIDI and Sound Studio.

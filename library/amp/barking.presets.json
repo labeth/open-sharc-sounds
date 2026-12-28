@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.barking","presets":[
+  {"name": "Tight Hard Rock", "params": {"Gain": 5.5, "Bass": 2, "Bright Cap": 10, "Presence": 7}},
+  {"name": "Boosted Thrash", "params": {"Gain": 10, "Bass": 2, "Middle": 3, "Presence": 8, "Master": 4, "Level": 2.5}},
+  {"name": "Crunch", "params": {"Gain": 4, "Master": 6, "Level": -2}},
+  {"name": "Arena Lead", "params": {"Gain": 8.5, "Middle": 9, "Treble": 4.5, "Master": 6, "Bright Cap": 2, "Level": -2}}
+]}

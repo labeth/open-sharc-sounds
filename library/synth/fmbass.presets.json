@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.fmbass","presets":[
+  {"name": "Slap", "params": {"Bite": 9, "Bite Ratio": 5, "Bite Decay": 90, "Body": 2}},
+  {"name": "Solid", "params": {"Bite": 3, "Body": 6, "Growl": 5, "Sustain": 8, "Level": 1.5}},
+  {"name": "Wood", "params": {"Bite": 5, "Bite Ratio": 2, "Bite Decay": 60, "Body": 0, "Decay": 700, "Sustain": 0, "Level": 3}},
+  {"name": "Electric", "params": {"Bite": 7, "Bite Ratio": 4, "Bite Decay": 400, "Body": 4, "Growl": 7}}
+]}

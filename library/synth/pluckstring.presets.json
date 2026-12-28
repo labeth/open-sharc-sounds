@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.synth.pluckstring","presets":[
+  {"name": "Nylon", "params": {"Brightness": 3, "Pick Place": 6, "Ring": 2.5, "Body": 8, "Level": 4}},
+  {"name": "Steel", "params": {"Brightness": 9, "Pick Place": 2, "Ring": 7, "Body": 4, "Level": -4}},
+  {"name": "Muted", "params": {"Ring": 0.4, "Brightness": 4, "Damp": 60, "Level": 5.5}},
+  {"name": "Harp", "params": {"Pick Place": 10, "Brightness": 5, "Ring": 5, "Damp": 4000, "Body": 3, "Level": 1}}
+]}

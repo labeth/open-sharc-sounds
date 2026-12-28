@@ -1,0 +1,109 @@
+{
+ "name": "Reggae Off-beats",
+ "about": "Short, dry chords between the beats, and an echo to throw.",
+ "tempo": 76,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "dynamics/opto",
+   "set": {
+    "Reduction": 8
+   }
+  },
+  {
+   "sound": "amp/loudclean",
+   "set": {
+    "Gain": 3,
+    "Bass": 3,
+    "Middle": 6.5
+   }
+  },
+  {
+   "sound": "cab/g212stiff",
+   "set": {
+    "Low Cut": 120,
+    "Level": -6.5
+   }
+  },
+  {
+   "sound": "delay/tape_echo",
+   "set": {
+    "Sync": "1/8.",
+    "Feedback": 55,
+    "Mix": 32
+   }
+  },
+  {
+   "sound": "reverb/spring",
+   "set": {
+    "Mix": 18
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Skank",
+   "about": "Dry and short.",
+   "off": [
+    "delay/tape_echo"
+   ]
+  },
+  {
+   "name": "Dub",
+   "about": "Chords that run away in the echo.",
+   "set": {
+    "cab/g212stiff": {
+     "Level": -8.5
+    }
+   }
+  },
+  {
+   "name": "Melody",
+   "about": "Muted single notes.",
+   "plays": "line",
+   "off": [
+    "delay/tape_echo"
+   ],
+   "set": {
+    "amp/loudclean": {
+     "Bass": 5
+    },
+    "cab/g212stiff": {
+     "Level": -4.0
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "dynamics/opto",
+   "about": "Keeps the strokes even."
+  },
+  {
+   "do": "block",
+   "sound": "delay/tape_echo",
+   "about": "Throws a chord into the echo."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/spring",
+   "about": "The springs."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "delay/tape_echo",
+  "control": "Feedback",
+  "heel": 30,
+  "toe": 90,
+  "about": "Lets the echo run away; come back before it gets loud."
+ }
+}

@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.filter.comb_filter","presets":[
+{"name": "Tuned Pipe", "params": {"Feedback": 85, "Level": -2.1}},
+{"name": "Hollow Odd", "params": {"Feedback": -85, "Note": 24, "Level": 4.1}},
+{"name": "Sweeping Metal", "params": {"Sweep": 7, "Speed": 0.1, "Feedback": 80, "Level": 6.0}},
+{"name": "Robot Throat", "params": {"Note": 5, "Feedback": 92, "Damp": 66, "Mix": 80, "Level": -6.8}},
+{"name": "Light Body", "params": {"Note": 16, "Feedback": 45, "Mix": 35, "Level": 6.0}}
+]}

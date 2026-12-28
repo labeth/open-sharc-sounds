@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.amp.cleanlarge","presets":[
+  {"name": "Glass Clean", "params": {"Gain": 3, "Bright": 1, "Treble": 5.5, "Bass": 6.5}},
+  {"name": "Warm Jazz", "params": {"Gain": 3, "Bass": 6, "Middle": 7, "Treble": 3, "Presence": 2}},
+  {"name": "Pushed Combo", "params": {"Gain": 9, "Master": 7, "Middle": 7, "Level": -8}},
+  {"name": "Small Combo", "params": {"Gain": 5.2, "Master": 6, "Bass": 3.5, "Sag": 6, "Level": -5}},
+  {"name": "Surf", "params": {"Gain": 4.5, "Treble": 8.5, "Bass": 5, "Middle": 2, "Presence": 9, "Level": -0.5}}
+]}

@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drive.attack","presets":[
+  {"name": "Long Lead", "params": {"Attack": 10, "Tone": 5, "Starve": 0}},
+  {"name": "Ripped Speaker", "params": {"Attack": 8, "Starve": 8}},
+  {"name": "Low Attack", "params": {"Attack": 3, "Tone": 6.5, "Starve": 1}}
+]}

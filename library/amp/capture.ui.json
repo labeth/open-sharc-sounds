@@ -1,0 +1,8 @@
+{"ui": [{"type": "vgroup", "label": "capture", "items": [
+  {"type": "nentry", "label": "Model", "meta": [{"resource": "model"}, {"tooltip": "The neural model to play, from your library"}], "init": 0, "min": 0, "max": 65535, "step": 1},
+  {"type": "hslider", "label": "Input", "meta": [{"style": "knob"}, {"unit": "dB"}, {"tooltip": "Level into the model: more drives it harder"}], "init": 0, "min": -24, "max": 24, "step": 0.5},
+  {"type": "hslider", "label": "Bass", "meta": [{"style": "knob"}, {"unit": "dB"}, {"tooltip": "Shelf at 140 Hz, after the model"}], "init": 0, "min": -12, "max": 12, "step": 0.5},
+  {"type": "hslider", "label": "Middle", "meta": [{"style": "knob"}, {"unit": "dB"}, {"tooltip": "Bell at 650 Hz, after the model"}], "init": 0, "min": -12, "max": 12, "step": 0.5},
+  {"type": "hslider", "label": "Treble", "meta": [{"style": "knob"}, {"unit": "dB"}, {"tooltip": "Shelf at 2.6 kHz, after the model"}], "init": 0, "min": -12, "max": 12, "step": 0.5},
+  {"type": "hslider", "label": "Level", "meta": [{"style": "knob"}, {"unit": "dB"}, {"tooltip": "Output level; does not change the sound"}], "init": 0, "min": -24, "max": 12, "step": 0.5}
+]}]}

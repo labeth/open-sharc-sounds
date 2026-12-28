@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.filter.pedal_wah","presets":[
+{"name": "Classic Sweep", "params": {"Pedal": 50}},
+{"name": "Vocal Funk", "params": {"Heel": 450, "Toe": 1700, "Sharpness": 65}},
+{"name": "Wide and Fat", "params": {"Sharpness": 20, "Body": 60, "Level": 0.2}},
+{"name": "Parked Mid", "params": {"Pedal": 62, "Sharpness": 60, "Mix": 80, "Level": 0.8}},
+{"name": "Bass Wah", "params": {"Heel": 180, "Toe": 1200, "Body": 80, "Level": 0.9}}
+]}

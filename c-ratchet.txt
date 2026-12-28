@@ -1,0 +1,4 @@
+# C findings main is not yet clean for (scripts/c-check.sh, docs/static-analysis.md):
+# "tool check count  # reason, date". Counts may only fall.
+gcc lightamp.c:pointer-to-int-cast 0  # la_tube stores the table pointer in a 32-bit state word (SHARC-only layout; a host build truncates it), 2026-11-27
+clang-tidy clang-diagnostic-pointer-to-int-cast 1  # the same cast, 2026-11-27

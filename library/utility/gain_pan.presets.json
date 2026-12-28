@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.utility.gain_pan","presets":[
+{"name": "Lead Boost", "params": {"Gain": 6}},
+{"name": "Half Left", "params": {"Pan": -50}},
+{"name": "Half Right", "params": {"Pan": 50}},
+{"name": "Mono Check", "params": {"Mono": 1}}
+]}

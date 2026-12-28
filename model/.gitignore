@@ -1,0 +1,8 @@
+engmod.lock.local.yml
+# generated/ is rebuilt by model/generate.sh; committed are the Kani run record (engkani record) and the Quint
+# modules of the machines (engquint generate; CI fails on drift), not the run-dependent Quint results.
+generated/*
+!generated/kani/
+!generated/quint/
+generated/quint/results.json
+test-results/

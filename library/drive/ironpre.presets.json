@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.ironpre","presets":[
+  {"name": "Subtle Glue", "params": {"Drive": 2, "Iron": 3, "Air": 1}},
+  {"name": "Bass Weight", "params": {"Drive": 8.5, "Iron": 10, "Air": 0}},
+  {"name": "Thick Lead", "params": {"Drive": 8, "Iron": 3, "Air": 0}},
+  {"name": "Air Lift", "params": {"Drive": 3, "Iron": 2, "Air": 6}}
+]}

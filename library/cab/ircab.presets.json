@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.cab.ircab","presets":[
+  {"name": "Close and Dry", "params": {"Length": 8, "Low Cut": 70}},
+  {"name": "Mix Ready", "params": {"Low Cut": 90, "High Cut": 7500}},
+  {"name": "Half Direct", "params": {"Mix": 50}}
+]}

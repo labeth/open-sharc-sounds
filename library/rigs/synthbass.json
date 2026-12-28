@@ -1,0 +1,94 @@
+{
+ "name": "Synth Bass",
+ "about": "A synthesiser that follows your bass, one note at a time.",
+ "tempo": 122,
+ "plays": "bass",
+ "chain": [
+  {
+   "sound": "pitch/follow_synth",
+   "set": {
+    "Octave": "0",
+    "Filter": 600,
+    "Mix": 80
+   }
+  },
+  {
+   "sound": "drive/bassdi",
+   "set": {
+    "Drive": 4,
+    "Bass": 5
+   }
+  },
+  {
+   "sound": "cab/b118",
+   "set": {
+    "Level": -7.0
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Synth",
+   "about": "A round, buzzing synthesiser."
+  },
+  {
+   "name": "Both",
+   "about": "Half synthesiser, half bass.",
+   "set": {
+    "pitch/follow_synth": {
+     "Mix": 50
+    },
+    "cab/b118": {
+     "Level": -4.5
+    }
+   }
+  },
+  {
+   "name": "Bass",
+   "about": "Your bass alone.",
+   "off": [
+    "pitch/follow_synth"
+   ],
+   "set": {
+    "cab/b118": {
+     "Level": -6.0
+    }
+   }
+  },
+  {
+   "name": "Sub",
+   "about": "An octave lower.",
+   "set": {
+    "pitch/follow_synth": {
+     "Octave": "-1"
+    },
+    "cab/b118": {
+     "Level": -2.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "pitch/follow_synth",
+   "about": "The synthesiser."
+  },
+  {
+   "do": "block",
+   "sound": "drive/bassdi",
+   "about": "Warmth and weight."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "pitch/follow_synth",
+  "control": "Filter",
+  "heel": 150,
+  "toe": 4000,
+  "about": "Opens the filter."
+ }
+}

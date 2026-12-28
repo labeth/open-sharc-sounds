@@ -1,0 +1,3 @@
+nam_import -max_len=131072
+containers -max_len=32768
+module -max_len=1024

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.pitch.analog_octaver","presets":[
+{"name": "Bass Below", "params": {"Octave 1": 80, "Octave 2": 0, "Tone": 350}},
+{"name": "Deep Two", "params": {"Octave 1": 40, "Octave 2": 70, "Level": -0.9}},
+{"name": "Synth Bass", "params": {"Direct": 0, "Octave 1": 100, "Shape": 100, "Tone": 700, "Level": -1.7}},
+{"name": "Thick Lead", "params": {"Octave 1": 45, "Octave 2": 0, "Tone": 1200}}
+]}

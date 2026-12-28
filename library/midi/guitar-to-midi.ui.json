@@ -1,0 +1,214 @@
+{
+ "ui": [
+  {
+   "type": "vgroup",
+   "label": "Playing",
+   "items": [
+    {
+     "type": "hslider",
+     "label": "Sensitivity",
+     "meta": [
+      {
+       "style": "knob"
+      },
+      {
+       "tooltip": "How soft a note may be. Lower it if noise plays notes."
+      }
+     ],
+     "init": 0.5,
+     "min": 0,
+     "max": 1,
+     "step": 0.01
+    },
+    {
+     "type": "nentry",
+     "label": "Range",
+     "meta": [
+      {
+       "style": "menu{'Guitar':0;'Bass':1}"
+      },
+      {
+       "tooltip": "Bass reaches the low B of a five-string and answers later."
+      }
+     ],
+     "init": 0,
+     "min": 0,
+     "max": 1,
+     "step": 1
+    },
+    {
+     "type": "hslider",
+     "label": "Dynamics",
+     "meta": [
+      {
+       "style": "knob"
+      },
+      {
+       "tooltip": "How much the picking strength changes the velocity. 0 plays every note alike."
+      }
+     ],
+     "init": 0.6,
+     "min": 0,
+     "max": 1,
+     "step": 0.01
+    },
+    {
+     "type": "nentry",
+     "label": "Pitch",
+     "meta": [
+      {
+       "style": "menu{'Steps':0;'Bends':1;'Everything':2}"
+      },
+      {
+       "tooltip": "Steps: fixed notes. Bends: finger bends and vibrato. Everything: also a guitar that is out of tune."
+      }
+     ],
+     "init": 1,
+     "min": 0,
+     "max": 2,
+     "step": 1
+    },
+    {
+     "type": "nentry",
+     "label": "Octave",
+     "meta": [
+      {
+       "style": "knob"
+      },
+      {
+       "tooltip": "Octaves between the string and the note that goes out"
+      }
+     ],
+     "init": 0,
+     "min": -3,
+     "max": 3,
+     "step": 1
+    },
+    {
+     "type": "hslider",
+     "label": "Thru",
+     "meta": [
+      {
+       "style": "knob"
+      },
+      {
+       "tooltip": "Level of the guitar itself at the output."
+      }
+     ],
+     "init": 0,
+     "min": 0,
+     "max": 1,
+     "step": 0.01
+    }
+   ]
+  },
+  {
+   "type": "vgroup",
+   "label": "Fine",
+   "items": [
+    {
+     "type": "nentry",
+     "label": "Legato",
+     "meta": [
+      {
+       "style": "menu{'New notes':0;'Slur':1}"
+      },
+      {
+       "tooltip": "Hammer-ons, pull-offs and slides: new notes, or tied to the first by a bend. Slur is experimental: it ties slides and about four of ten hammer-ons and pull-offs; the others start a new note"
+      }
+     ],
+     "init": 0,
+     "min": 0,
+     "max": 1,
+     "step": 1
+    },
+    {
+     "type": "nentry",
+     "label": "Joined",
+     "meta": [
+      {
+       "style": "menu{'Checked':0;'At once':1}"
+      },
+      {
+       "tooltip": "For a note that you play while the last one still rings. Checked: it comes about a thirtieth of a second late, and few false notes sound. At once: no wait, but many notes sound that you did not play"
+      }
+     ],
+     "init": 0,
+     "min": 0,
+     "max": 1,
+     "step": 1
+    },
+    {
+     "type": "hslider",
+     "label": "Hold",
+     "meta": [
+      {
+       "style": "knob"
+      },
+      {
+       "tooltip": "How far a note may fade before it ends."
+      }
+     ],
+     "init": 0.5,
+     "min": 0,
+     "max": 1,
+     "step": 0.01
+    },
+    {
+     "type": "hslider",
+     "label": "Softest",
+     "meta": [
+      {
+       "style": "knob"
+      },
+      {
+       "tooltip": "The lowest velocity sent."
+      }
+     ],
+     "init": 0.1,
+     "min": 0,
+     "max": 1,
+     "step": 0.01
+    },
+    {
+     "type": "hslider",
+     "label": "Speed",
+     "meta": [
+      {
+       "style": "knob"
+      },
+      {
+       "smooth": "0"
+      },
+      {
+       "tooltip": "Faster answers earlier and errs more often."
+      }
+     ],
+     "init": 0.5,
+     "min": 0,
+     "max": 1,
+     "step": 0.01
+    },
+    {
+     "type": "hslider",
+     "label": "Tuning",
+     "meta": [
+      {
+       "style": "knob"
+      },
+      {
+       "unit": "Hz"
+      },
+      {
+       "tooltip": "Pitch of the A that the guitar is tuned to"
+      }
+     ],
+     "init": 440,
+     "min": 430,
+     "max": 450,
+     "step": 0.1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.utility.stereo_maker","presets":[
+{"name": "Wide Mono", "params": {"Width": 80}},
+{"name": "Gentle", "params": {"Width": 35}},
+{"name": "Keep the Lows", "params": {"Bass Mono": 400}},
+{"name": "Cloudy", "params": {"Blur": 100, "Width": 70}}
+]}

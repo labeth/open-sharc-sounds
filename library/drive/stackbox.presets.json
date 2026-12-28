@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drive.stackbox","presets":[
+  {"name": "Later Stack", "params": {"Gain": 8, "Bass": 6, "Middle": 5, "Treble": 7}},
+  {"name": "Classic Crunch", "params": {"Gain": 3, "Treble": 6.5}},
+  {"name": "Mid Lead", "params": {"Gain": 8, "Middle": 10, "Bass": 4}}
+]}

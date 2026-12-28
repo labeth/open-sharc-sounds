@@ -1,0 +1,55 @@
+schemaVersion: 3
+# Catalog terms of the reference blocks (FU-SND-REF, crates/sound-ref), used by requirements-ref.yml.
+catalog:
+  dataTerms:
+  - id: TERM-REF-DSP-EVALUATION
+    name: DSP evaluation
+    definition: The evaluation of an activation, reciprocal, exponential, logarithm or sine in the operation order
+      and with the polynomial or seed approximations of the SHARC kernel that implements the block.
+  - id: TERM-REF-RECIPS-SEED
+    name: RECIPS seed
+    definition: The reciprocal seed the SHARC RECIPS instruction returns; the manual (PGR 11-41) promises 8-bit
+      accuracy and does not publish the table.
+  - id: TERM-REF-REFERENCE-AMP
+    name: reference amp
+    definition: An amp-and-cab chain built from the reference blocks (light, clean, high-gain and bass amps in
+      sound_ref::patch) that the factory NAM models are trained to imitate.
+  - id: TERM-REF-DI-PERFORMANCE
+    name: DI performance
+    definition: A generated direct-input guitar or bass recording (sound_ref::di) in six sections over the instrument's
+      range and pickups, used as training material.
+  - id: TERM-REF-END-LEVEL
+    name: drum end level
+    definition: The amplitude 3e-5 below which the drums block ends a voice (drums.c of the firmware engine).
+  events:
+  - id: EVT-REF-TRAIN
+    name: the developer trains a NAM model
+    definition: The developer trains a WaveNet model with sound_ref::train (sound-bench train-nam).
+  - id: EVT-REF-GATE-ON
+    name: the gate of a released voice goes on
+    definition: The gate input of a synth voice envelope rises to 0.5 or above while the envelope is in its release
+      segment.
+  - id: EVT-REF-ENV-PEAK
+    name: an attacking envelope reaches full level
+    definition: The value of an envelope in its attack segment reaches 1.0.
+  - id: EVT-REF-GATE-OFF
+    name: the gate of a voice goes off
+    definition: The gate input of a voice envelope falls below 0.5, or a one-shot envelope's gate length ends.
+  - id: EVT-REF-GATE-RISE
+    name: the input envelope rises above the gate's open threshold
+    definition: The envelope follower of the noise gate exceeds the open threshold.
+  - id: EVT-REF-GATE-FALL
+    name: the input envelope falls below the gate's close threshold
+    definition: The envelope follower of the noise gate falls below the close threshold, which is lower than the
+      open threshold.
+  - id: EVT-REF-DRUM-HIT
+    name: a drum voice is hit
+    definition: The drums block triggers one of its voices with a velocity.
+  - id: EVT-REF-DRUM-DECAYED
+    name: a drum voice decays below the end level
+    definition: After a rendered block, the main envelope of a sounding drum voice is below the drum end level.
+  states:
+  - id: CST-REF-CLAP-BURSTS
+    name: the clap voice plays its three bursts
+    definition: The clap voice of the drums block is within the first 1296 samples of its hit, the span of its three
+      noise bursts 432 samples apart.

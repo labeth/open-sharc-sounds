@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.dynamics.opto","presets":[
+  {"name": "Lead Leveler", "params": {"Reduction": 6.5, "Emphasis": 5}},
+  {"name": "Slow Limit", "params": {"Reduction": 7, "Mode": 1, "Gain": 8.5}},
+  {"name": "Just Warm", "params": {"Reduction": 1.5, "Warmth": 8}}
+]}

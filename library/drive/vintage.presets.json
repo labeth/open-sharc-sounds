@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.drive.vintage","presets":[
+  {"name": "Germanium Lead", "params": {"Distortion": 9, "Tone": 5.5}},
+  {"name": "Silicon Bite", "params": {"Distortion": 8, "Diodes": 1}},
+  {"name": "Soft Grit", "params": {"Distortion": 3, "Tone": 7}},
+  {"name": "Amp Kicker", "params": {"Distortion": 5, "Level": 8}}
+]}

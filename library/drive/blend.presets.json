@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.drive.blend","presets":[
+  {"name": "Always On", "params": {"Drive": 1.5, "Treble": 5.5, "Bass": 5}},
+  {"name": "Clean Boost", "params": {"Drive": 0, "Treble": 5, "Bass": 5, "Level": 8}},
+  {"name": "Mid Push", "params": {"Drive": 6, "Treble": 5, "Bass": 5, "Level": 3}},
+  {"name": "Full Clip", "params": {"Drive": 10, "Treble": 4, "Bass": 5}},
+  {"name": "Sparkle", "params": {"Drive": 3, "Treble": 7, "Bass": 4}}
+]}

@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.delay.glass_grains","presets":[
+{"name": "Glass Rain", "params": {"Pitch": 3, "Feedback": 60}},
+{"name": "Under Water", "params": {"Pitch": 0, "High Cut": 3, "Grain": 350}},
+{"name": "Backward Unison", "params": {"Pitch": 1, "Plain": 0, "Grain": 400, "Mix": 45}},
+{"name": "Star Field", "params": {"Pitch": 4, "Grain": 120, "Feedback": 70, "Mix": 25}},
+{"name": "Forward Fifth", "params": {"Pitch": 2, "Forward": 1, "Feedback": 55}}
+]}

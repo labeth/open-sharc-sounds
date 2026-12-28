@@ -1,0 +1,137 @@
+{
+ "name": "Modern Low Tuning",
+ "about": "Percussive riffs for seven strings or a low tuning.",
+ "tempo": 120,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "dynamics/gate",
+   "set": {
+    "Threshold": -52,
+    "Release": 30
+   }
+  },
+  {
+   "sound": "drive/tight",
+   "set": {
+    "Gain": 2.5,
+    "Tight": 8
+   }
+  },
+  {
+   "sound": "amp/percussive",
+   "set": {
+    "Gain": 6
+   }
+  },
+  {
+   "sound": "amp/loudclean",
+   "set": {
+    "Gain": 2
+   }
+  },
+  {
+   "sound": "cab/g412lead",
+   "set": {
+    "Low Cut": 75
+   }
+  },
+  {
+   "sound": "eq/parametric",
+   "set": {
+    "Mid 1 Freq": 300,
+    "Mid 1 Gain": -2.5,
+    "Mid 2 Freq": 1800,
+    "Mid 2 Gain": 1.5
+   }
+  },
+  {
+   "sound": "delay/digital_delay",
+   "set": {
+    "Sync": "1/4",
+    "Feedback": 20,
+    "Mix": 16
+   }
+  },
+  {
+   "sound": "reverb/hall",
+   "set": {
+    "Mix": 13
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Rhythm",
+   "about": "Dry and hard.",
+   "off": [
+    "delay/digital_delay",
+    "reverb/hall",
+    "amp/loudclean"
+   ]
+  },
+  {
+   "name": "Lead",
+   "about": "A louder line in a hall.",
+   "plays": "line",
+   "louder": 3,
+   "set": {
+    "cab/g412lead": {
+     "Level": 4.0
+    }
+   },
+   "off": [
+    "amp/loudclean"
+   ]
+  },
+  {
+   "name": "Ambient",
+   "about": "Clean, wide and far away.",
+   "off": [
+    "drive/tight",
+    "dynamics/gate",
+    "amp/percussive"
+   ],
+   "set": {
+    "reverb/hall": {
+     "Mix": 65
+    },
+    "cab/g412lead": {
+     "Level": -1.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "dynamics/gate",
+   "about": "Closes when you stop."
+  },
+  {
+   "do": "block",
+   "sound": "drive/tight",
+   "about": "Tightens the low strings."
+  },
+  {
+   "do": "block",
+   "sound": "delay/digital_delay",
+   "about": "The echo."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "reverb/hall",
+  "control": "Mix",
+  "heel": 0,
+  "toe": 70,
+  "about": "From dry to a large hall."
+ }
+}

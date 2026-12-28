@@ -1,0 +1,127 @@
+{
+ "name": "Post-Rock Crescendo",
+ "about": "From a whisper to a storm in four steps.",
+ "tempo": 84,
+ "plays": "chords",
+ "chain": [
+  {
+   "sound": "drive/valvedrive",
+   "set": {
+    "Drive": 5
+   }
+  },
+  {
+   "sound": "amp/opencrunch",
+   "set": {
+    "Gain": 1.5
+   }
+  },
+  {
+   "sound": "cab/g212alnico",
+   "set": {
+    "Level": -1.0
+   }
+  },
+  {
+   "sound": "delay/dual_delay",
+   "set": {
+    "Sync": "1/4",
+    "Right": "3/4",
+    "Feedback": 42,
+    "Mix": 26
+   }
+  },
+  {
+   "sound": "reverb/cathedral",
+   "set": {
+    "Mix": 24
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "name": "Whisper",
+   "about": "Clean and far away.",
+   "off": [
+    "drive/valvedrive"
+   ]
+  },
+  {
+   "name": "Pulse",
+   "about": "Rougher; the echo carries the rhythm.",
+   "off": [
+    "drive/valvedrive"
+   ],
+   "set": {
+    "amp/opencrunch": {
+     "Gain": 5
+    },
+    "delay/dual_delay": {
+     "Mix": 38
+    },
+    "cab/g212alnico": {
+     "Level": -2.5
+    }
+   }
+  },
+  {
+   "name": "Storm",
+   "about": "Everything on, and louder.",
+   "louder": 3,
+   "set": {
+    "amp/opencrunch": {
+     "Gain": 6
+    },
+    "cab/g212alnico": {
+     "Level": 0.0
+    }
+   }
+  },
+  {
+   "name": "Lead",
+   "about": "A line above the storm.",
+   "plays": "line",
+   "louder": 4,
+   "set": {
+    "amp/opencrunch": {
+     "Gain": 7
+    },
+    "cab/g212alnico": {
+     "Level": 2.5
+    }
+   }
+  }
+ ],
+ "switches": [
+  {
+   "do": "block",
+   "sound": "drive/valvedrive",
+   "about": "The storm."
+  },
+  {
+   "do": "block",
+   "sound": "delay/dual_delay",
+   "about": "The echo."
+  },
+  {
+   "do": "block",
+   "sound": "reverb/cathedral",
+   "about": "The cathedral."
+  },
+  {
+   "do": "tap",
+   "about": "Tap the tempo of the echo."
+  },
+  {
+   "do": "tuner",
+   "about": "Tune without a sound."
+  }
+ ],
+ "pedal": {
+  "sound": "delay/dual_delay",
+  "control": "Feedback",
+  "heel": 20,
+  "toe": 85,
+  "about": "Lets the echo build up."
+ }
+}

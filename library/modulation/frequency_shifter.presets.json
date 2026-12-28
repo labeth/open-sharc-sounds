@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.modulation.frequency_shifter","presets":[
+{"name": "Slow Barber", "params": {"Fine": 0.3, "Feedback": 65, "Delay": 3}},
+{"name": "Wide Beat", "params": {"Opposite": 1, "Fine": 1.2, "Feedback": 0}},
+{"name": "Clang", "params": {"Shift": 180, "Mix": 70}},
+{"name": "Down Spiral", "params": {"Shift": -35, "Feedback": 75, "Delay": 70}},
+{"name": "Up Spiral", "params": {"Shift": 28, "Feedback": 80, "Delay": 60}}
+]}

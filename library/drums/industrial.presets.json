@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drums.industrial","presets":[
+  {"name": "Press Shop", "params": {"Kick Click": 8, "Snare Decay": 7, "Ride Tune": -7}},
+  {"name": "Steel Yard", "params": {"Hat Tune": -5, "Perc Tune": -5, "Crash Decay": 8}},
+  {"name": "Tight Wire", "params": {"Kick Decay": 3, "Snare Decay": 3, "Snare Snap": 9}}
+]}

@@ -1,0 +1,707 @@
+schemaVersion: 3
+# Requirements of the sound library as a whole and of its drives, amplifiers, cabinets, dynamics and equalisers.
+requirements:
+- id: REQ-SND-800
+  title: Sound conventions
+  text: >-
+    The sound library shall declare in every sound the metadata, controls, channels and tempo pair that docs/sound-modules.md section 4 asks for.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: constraint
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    library/test/check.py (lint.py) reads the metadata, control ranges, menus, label order and channel counts of every source and reports each deviation as an error.
+- id: REQ-SND-801
+  title: Bounded output
+  text: >-
+    The sound library shall keep the output of every sound finite and bounded at every setting of its controls.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    check.py plays silence, an impulse, a sweep, noise and a guitar chord at the default, minimum, maximum and random settings and at every preset; no sample is NaN or infinite, the peak is at most 14 dBFS at the default and presets and 40 dBFS at the others, and the output does not grow after the input stops. Limits in library/test/judge.py: PEAK_NAMED 14; PEAK_ANY 40. Limits of single sounds: drive/cleanboost peak 22; pitch/feedback_sustainer tail 0; utility/tone_generator tail 0.
+- id: REQ-SND-802
+  title: Silence stays silent
+  text: >-
+    When an effect receives silence, the sound library shall keep the output of the effect below -70 dBFS.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    check.py measures the output peak with silent input at every setting; a sound that makes its own signal by design declares it.
+- id: REQ-SND-803
+  title: No offset
+  text: >-
+    The sound library shall keep the mean of the output of every effect below 1 % of full scale or 3 % of its RMS value, whichever is larger.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    check.py measures the mean over the noise and the chord at every setting.
+- id: REQ-SND-804
+  title: Matched loudness
+  text: >-
+    The sound library shall play every sound that takes a signal at its default setting within the level range of its class,
+    and every amplifier and cabinet in the usual chain within 1.5 dB of -23 LUFS.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23. The ranges were lowered on 2026-12-23 (drives to -14, amplifiers -24 to -12 dBFS before), because 2 610 of 15 525 chains went over full scale, by up to 7.1 dB. Agreed by an AI agent. Changed again on 2026-12-23, decided by an AI agent, reviewed by a second agent 2026-12-23: one loudness for guitar sounds, effects and instruments, -23 LUFS; cabinets answer with -31 to -21 dBFS (-28 to -20 before). On 2026-12-24 instruments and kits went to REQ-SND-886 and REQ-SND-132 (ADR-SND-INSTRUMENT-LEVEL).'
+  status: approved
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    check.py plays a chord of -24 dBFS RMS: drives answer with -26 to -18 dBFS, amplifiers with -28 to -20, cabinets with -31 to -21, so that a chain keeps room (REQ-SND-894), other effects with -28 to -20. A sound with another range states its reason beside the override and stands here. chain.py plays chords, for a bass a line of single notes, through every amplifier into the usual cabinet and through the usual amplifier into every cabinet, and measures the loudness as ITU-R BS.1770 defines it (loudness.py; test_loudness.py checks it against the reference tones). Limits in library/test/loudness.py: TARGET -23; SPREAD 2. Limits in library/test/chain.py: EVEN 1.5. Limits in library/test/judge.py: LEVEL drive -26 to -18, amp -28 to -20, cab -31 to -21, synth -32 to -9; OTHER_LEVEL -28 to -20. Limits of single sounds: drive/treblebooster level -28 to -14; drive/cleanboost level -26 to -12; amp/capture level -26 to -12; dynamics/deharsh level -30 to -20; dynamics/swell level -32 to -20; eq/tilt level -30 to -18; midi/guitar-to-midi level -201 to -20; utility/tone_generator level -20 to -10.
+- id: REQ-SND-805
+  title: Low aliasing
+  text: >-
+    The sound library shall keep the components off the harmonics of a loud tone below the limit of the class of the sound.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23. Changed on 2026-12-23: measured up to 20 kHz only, because what remained lay at 22 to 23 kHz, where nobody hears it; the limits below that became stricter (drives -45 and -30, amplifiers -39 and -28 dB before), and no sound has an exception any more. Agreed by an AI agent. The spectrum is that of the 48 kHz output, so a tone that folds counts where it lands. Not seen: what lands between 20 and 24 kHz, and what lands exactly on a harmonic of the tone.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: performance
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    check.py plays 1.25 kHz and 4.2 kHz tones at the default and every preset and measures up to 20 kHz: drives and amplifiers stay below -55 and -45 dB, cabinets, dynamics and equalisers below -65 and -60 dB. A tone that folds from above 20 kHz to below it counts. Limits in library/test/judge.py: ALIAS drive -55 to -45, amp -55 to -45, cab -65 to -60, dynamics -65 to -60, eq -65 to -60. character.py also reports every setting of the guitar families that is more than 3 dB worse than its record.
+- id: REQ-SND-806
+  title: Gain without loudness
+  text: >-
+    When the user turns the gain of a sound, the sound library shall keep the loudness of a chord within 3 dB.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: verified
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    families.py measures the chord at six points of the control that each compensated sound names; level_fit.py fits the compensation.
+- id: REQ-SND-807
+  title: Cost per class
+  text: >-
+    The sound library shall keep every sound within the DSP cycles and program size of its class.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23. The limits come from ADR-SND-SOUND-COST, those of single sounds from ADR-SND-SINGLE-COST. They hold on the merged compiler too: a sound that a new compiler puts over its limit is a finding and no reason to move the limit. amp/capture and cab/ircab were measured without a model or an impulse response, so their figures say nothing about their cost in use.'
+  status: approved
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: performance
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    check.py --sharc takes the module that soundc builds and its worst 32 sample block while the controls move, on the simulated ADSP-21469, in percent of a DSP: the classes below, and 4 % for the other effects; an instrument is measured with all its voices and has the limits of a module. Code is at most 3000 instructions, of an amplifier 5000. Limits in library/test/cost.py: BUDGET drive 12, amp 22, cab 6, modulation 6, delay 6, reverb 22, pitch 15, synth 100, keys 100, drums 100; OTHER 4; CODE_LIMIT 3000; AMP_CODE 5000. Limits of single sounds: pitch/chord_shifter cycles 75, code 4000; reverb/irverb code 6500; delay/pitch_delay cycles 10; delay/grain_cloud cycles 9; modulation/stage_phaser cycles 9. scripts/limits_check.py names every sound with a limit of its own that no decision allows.
+- id: REQ-SND-808
+  title: Presets of every sound
+  text: >-
+    The sound library shall give every sound three to twelve presets that name its controls and stay in their ranges.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    check.py (lint.py) reads name.presets.json of every source and plays every preset. presets.py (distinct) plays a phrase through every preset of the guitar families: two presets of a sound differ by at least 1 dB in the balance of their third octaves or in their course, or clearly in their static curve or times. Limits in library/test/presets.py: APART 1.
+- id: REQ-SND-809
+  title: Building blocks after their references
+  text: >-
+    The sound library shall compute the tone networks, filters and waveshapers of library/lib/guitar.lib within 0.4 dB of their circuits, design points and curves.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: verified
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    blocks.py compares tone networks with a nodal analysis of the circuit, filters with their design points (1.2 dB above 12 kHz) and waveshapers with a numerical mean of the curve between samples. It also measures what no design point covers: microphones, the open back, the neighbouring cone, cone texture, supply recovery, the saturating transformer and grid blocking.
+- id: REQ-SND-810
+  title: Distortion follows gain
+  text: >-
+    When the user turns up the first control of a saturating sound, the sound library shall raise the harmonics of a soft note by at least 3 dB.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    families.py measures harmonics 2 to 8 of a 200 Hz tone at both ends of the control. The sounds outside this check have one of their own: clean sounds keep harmonics under -30 dB, octave sounds make the octave the strongest component, the starved fuzz stops a fading note, the bass fuzz keeps the fundamental on top. playing.py checks the octave on plucked notes from 110 to 660 Hz, and that a hard pick blocks the overdriven valve for a moment.
+- id: REQ-SND-811
+  title: Cabinets band-limit
+  text: >-
+    The sound library shall attenuate the top octave of every guitar and bass cabinet by at least 15 dB against its passband.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    families.py compares the response at 10 and 14 kHz with the one between 100 Hz and 2.5 kHz, except for the full-range monitor; it also measures the proximity effect of the ribbon microphone.
+- id: REQ-SND-812
+  title: State placement known
+  text: >-
+    The sound library shall state the internal and external memory of every sound by the placement rule of docs/sound-modules.md section 4.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    check.py (cost.py) counts the words of every array and applies the 4096 word rule; the numbers are in its table. Limits in library/test/cost.py: INTERNAL 4096.
+- id: REQ-SND-813
+  title: User impulse responses
+  text: >-
+    When the user chooses an impulse response, the sound library shall play the first 40 ms of the response in the impulse-response cabinet without added latency.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    test_library.py plays an impulse with a generated response: its first tap comes out with the impulse and its shape is kept. A response of single taps, longer than the cabinet plays and with energy at the cut, comes out tap by tap at two lengths with one straight fall over the last eighth, once with a stand-in of the FIR accelerator that is as late as the real one and once without. Responses of any level play equally loud, and a cabinet whose idle calls are done plays its response in the first block. on_unit.py plays the built module with the same response on the engine image and its accelerator, where DSP_RENDER and ENGINE_LDR name them. check.py plays a response with an invalid tap.
+- id: REQ-SND-814
+  title: A sound without its item
+  text: >-
+    If the library item of a sound is missing, then the sound library shall play a voice of its own or the input.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    check.py plays the impulse-response cabinet with item 0 and the neural amplifier with a refused model.
+- id: REQ-SND-815
+  title: User neural models
+  text: >-
+    When the user chooses a neural model, the sound library shall play the model between the input and tone controls of the neural amplifier.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    test_library.py plays the module with a stand-in model that clips: the input control drives it into clipping, and a tone control lifts its output over the clipping level. The engine service itself is tested with the engine.
+- id: REQ-SND-816
+  title: Playable notes
+  text: >-
+    When an instrument receives a note, the sound library shall sound the note in tune until its release has ended.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    check.py plays notes and drums at every setting and measures peak, pitch within 15 cents, offset and what is left 2 s after note off. Instruments without dampers may ring on and end by REQ-SND-899; a drum has no key to let go and ends by REQ-SND-875. Limits of single sounds: keys/marimba release -20; keys/thumb release -20; keys/bells release -14; synth/fmbell release -24.
+- id: REQ-SND-817
+  title: Repeatable measurements
+  text: >-
+    The sound library shall be measured with generated signals that are the same on every run.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    The signals and random settings of check.py and families.py come from fixed seeds; no recording is in the repository.
+- id: REQ-SND-818
+  title: Gates remove hiss
+  text: >-
+    When a gate receives hiss of -75 dBFS, the sound library shall lower the hiss by at least 12 dB.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    families.py measures the hiss, and a note at -12 dBFS that changes by less than 1 dB, on the gate and the noise reducer.
+- id: REQ-SND-819
+  title: Dynamics hold levels
+  text: >-
+    When the input of a compressor rises by 20 dB, the sound library shall let the output rise by less than 14 dB.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: verified
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    families.py measures a 500 Hz tone at -30 and -10 dBFS on every compressor, and that the limiter keeps noise bursts under its ceiling.
+- id: REQ-SND-820
+  title: Equaliser gains as shown
+  text: >-
+    When the user sets a band of an equaliser, the sound library shall change the response by the shown gain within a quarter.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: verified
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    families.py measures the response over 25 Hz to 16 kHz with every gain control at its maximum against all at zero, and the dynamic equaliser at two input levels. test_filter.py holds the filters that the C modules share (filter.h) against the formulas of the cookbook in double precision, from 20 Hz to 16 kHz, and lets one last bit of each coefficient be off, which must not be heard. Limits in library/test/test_filter.py: CURVE 0.01; LAST_BIT -80.
+- id: REQ-SND-821
+  title: Renders to listen to
+  text: >-
+    When the developer asks for renders, the sound library shall write the default setting and every preset of a sound as WAV files.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    check.py --render writes one 32-bit WAV per setting from a generated phrase or a given file.
+- id: REQ-SND-822
+  title: Unintended changes show
+  text: >-
+    When a measured property of a guitar sound moves from its record, the sound library shall report the property.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    families.py compares third octaves, harmonics at three levels, the static curve, step times, level and aliasing at the default and every preset with library/test/records: 1 dB for the response, 1.5 dB for harmonics, 0.7 dB for level and curve, 20 % or 6 ms for times. A record shows change; it is no evidence that a sound is right. character.py --record writes it after an intended change. Limits in library/test/character.py: TOLERANCE level 0.7, bands 1, harmonics 1.5, curve 0.7; TIME_SHARE 0.2; TIME_MS 6; ALIAS_WORSE 3; FLOOR bands -70, harmonics -60, curve -80.
+- id: REQ-SND-823
+  title: Controls do what they say
+  text: >-
+    When the user turns a control of a guitar sound, the sound library shall change the property that the label of the control names.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    controls.py moves each control over its range at the default and every preset: bass, middle and treble controls move their bands against the others, Level gives the shown dB, bands of an equaliser peak at the labelled frequency, and no control or menu choice is without effect. Exceptions are listed with their reason. promises.py states for every other control what turning it up does, with a number: the balance of two bands, harmonics, the course of a note, or the shown dB at a frequency. A control that no rule, promise, menu test or unit test holds is an error.
+- id: REQ-SND-824
+  title: Every sound is itself
+  text: >-
+    The sound library shall give every drive, amplifier and cabinet the response, harmonics and dynamics that its circuit or loudspeaker is known for.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23. The 1.5 dB between two sounds were chosen on 2026-12-23 after the distances were known; turning Treble by 3 of 10 moves the same measure by 0.7 to 1.6 dB. Accepted by an AI agent, because it makes the rule stricter. Three pairs were closer (0.5, 1.2 and 1.3 dB) and were changed. The way by touch was added later that day because it ranks the pairs differently; g212wide was removed for it.'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    identity.py states for each sound what sets it apart, from the circuit and not from the measurement, and checks it at the default and every preset; a preset that breaks a claim on purpose is named beside it. twins.py compares every two sounds of a class in two ways, and they are at least 1.5 dB apart in both. By gain: a phrase of chords and notes, played with the first control at 30, 60 and 100 % of its range (a cabinet at its default). By touch: a chord at -38, -24 and -14 dBFS RMS at the default setting, with a drive or an amplifier playing into cab/g412woody (a cabinet at -24 dBFS only). After levelling, the distance is the larger of the root mean square differences of the third octaves from 60 Hz and of the level every 10 ms, and the largest of the three counts. It is a floor and no proof that two sounds are different to the ear, which a reviewer judges. Limits in library/test/twins.py: APART 1.5. networks.py compares the tone controls of 17 amplifiers with the nodal analysis of their circuit.
+- id: REQ-SND-825
+  title: Meters tell the truth
+  text: >-
+    When a dynamics sound reduces the gain, the sound library shall show the reduction on its meter within 1.5 dB.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    units_dynamics.py compares the meter with the measured change of gain of a steady tone.
+- id: REQ-SND-826
+  title: Units are kept
+  text: >-
+    When the user sets a control with a unit, the sound library shall make the dynamics or equaliser sound act at the shown frequency, level, ratio or time.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    units_dynamics.py measures thresholds, ratios, knees, attack, hold and release times with steps of a tone; units_eq.py measures the response at the named frequencies. Limits in library/test/units_eq.py: TOLERANCE 0.8.
+- id: REQ-SND-827
+  title: Presets as loud as their sound
+  text: >-
+    The sound library shall play every preset of a guitar sound within 4 dB of its default setting.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22. Criteria changed on 2026-12-23, reviewed by a second agent 2026-12-23: presets of amplifiers and cabinets in LUFS within 2 dB instead of RMS within 4 dB; boosts within 1.5 dB of the figure that is stated for each instead of 4 to 14 dB.'
+  status: verified
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    presets.py measures the chord. Boosts are listed by name with how much louder they are, 4 to 12 dB, and are within 1.5 dB of that; presets that are quiet by design are listed too. Presets of drives and amplifiers whose name promises more or less distortion must have it against the default. The presets of amplifiers and cabinets are measured in the usual chain instead (chain.py, REQ-SND-804) and are within 2 dB of -23 LUFS. Limits in library/test/presets.py: SPREAD 4; BOOST_SPREAD 1.5. Limits in library/test/chain.py: PRESETS_EVEN 2.
+- id: REQ-SND-828
+  title: Channels alike
+  text: >-
+    When a stereo guitar sound receives different channels, the sound library shall process each channel alike into its own output.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: verified
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    presets.py plays equal, different, swapped and one-sided channels: equal inputs give equal outputs, so that the mono sum keeps the effect, and swapped inputs only swap the outputs.
+- id: REQ-SND-829
+  title: Mix fades
+  text: >-
+    When the user turns the Mix control of a guitar sound, the sound library shall fade between the direct signal and the effect.
+  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    presets.py compares Mix 0 % with the input, and 50 % with the mean of 0 and 100 %, sample by sample.
+- id: REQ-SND-890
+  title: Compressors never turn down a louder note
+  text: >-
+    When the input of a levelling sound rises, the sound library shall never lower the output.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    units_dynamics.py (rising) measures the static curve of every compressor and limiter from -40 to 0 dBFS in steps of 5 dB, at the default, at every preset and with each control that leads into the compression at both of its ends; no step gives less output than the one before, within 0.1 dB.
+- id: REQ-SND-895
+  title: A swell hides the pick
+  text: >-
+    When a new note starts while the last one still rings, the sound library shall keep the pick in a swell at least 12 dB under the note that follows.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    units_dynamics.py (picks) plays six plucked notes that ring into each other at three rise times and compares the peak of the first 30 ms of each note, less the 5 ms in which the last one closes, with the peak after 100 ms.
+- id: REQ-SND-891
+  title: High notes stay clean of folded overtones
+  text: >-
+    While the brightest setting of a distorting sound meets the highest notes of a guitar, the sound library shall keep every component between the harmonics under 12 kHz at least 55 dB below the notes.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: performance
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    playing.py (folding) plays the E two octaves over the open first string and a double stop, at -20 dBFS, as a hard played note, with every control that adds gain or treble at its maximum. The limit is what a player hears: the hum and hiss of a real amplifier at that gain lie 50 to 55 dB under the note, and a cabinet passes little over 12 kHz. Limits in library/test/playing.py: FOLDED -55.
+- id: REQ-SND-892
+  title: Cabinets keep their top
+  text: >-
+    The sound library shall reproduce the fall of a measured guitar loudspeaker above its last break-up in every guitar cabinet.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    playing.py (top) measures the default against the mean from 500 Hz to 3.15 kHz: 4.5 to 7 kHz lies above -12 dB, 9 to 11.2 kHz between -35 and -10 dB, the range of the 12 inch loudspeakers that Yeh, Bank and Karjalainen measured (DAFx-08). The bass cabinets and the radio are outside this check. The full-range monitor stays within 3 dB from 100 Hz to 6.4 kHz.
+- id: REQ-SND-893
+  title: Distance adds bass up close
+  text: >-
+    When the user brings the microphone of a cabinet close, the sound library shall raise the bass against the middle at every step from 30 cm to 1 cm and by at least 3 dB in total.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    playing.py (approach) compares 70 to 160 Hz with 400 Hz to 2.5 kHz at 1, 2, 4, 10 and 30 cm of the dynamic microphone in every cabinet, those with several loudspeakers too. blocks.py compares each microphone at four distances with the pressure gradient of a spherical wave, and the neighbouring loudspeaker with the geometry of its path.
+- id: REQ-SND-894
+  title: A whole chain stays under full scale
+  text: >-
+    When a whole guitar chain plays, the sound library shall keep the peak of an open chord at least
+    1 dB below full scale, and at least 3 dB below it when no drive plays.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23. Changed on 2026-12-23, decided by an AI agent, reviewed by a second agent 2026-12-23: 3 dB of room instead of none for an amplifier into a cabinet; 1 dB with a drive, whose highest measured peak is -1.6 dBFS; the presets of amplifiers and cabinets count as well.'
+  status: approved
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    chain.py plays a strummed chord of six strings at -24 dBFS RMS through every drive into every amplifier, and through every cabinet the amplifiers alone and with the three drives that make each of them peak the highest, all at their defaults. It also plays every preset of an amplifier into the usual cabinet and every preset of a cabinet behind the usual amplifier. ROOM holds for chains with a drive, CLEAR for the usual chain of an amplifier and a cabinet. Limits in library/test/chain.py: ROOM -1; CLEAR -3.
+- id: REQ-SND-896
+  title: Tone controls work while playing
+  text: >-
+    When the user turns a tone control of an amplifier while a guitar plays, the sound library shall move the band of the control against the rest of the sound by at least 2 dB, treble by at least 4 dB.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  kind: reaction
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    playing.py (turning) plays a phrase of chords and single notes at the default setting and compares the third octaves of 60 to 160 Hz, 400 Hz to 1 kHz and 2.5 to 8 kHz with the rest. Two bass controls that sit in front of the gain say so in their tooltips and change the distortion instead; they are named in the test.
+- id: REQ-SND-897
+  title: Choices do what they are called
+  text: >-
+    When the user chooses an entry of a menu of a guitar sound, the sound library shall give the sound the property that the name of the entry promises.
+  notes: 'AI approved: claude-opus-5-6 2026-12-23'
+  status: approved
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    menus.py chooses every entry by its name and measures its property: headroom, clipping, component sets, order of stages, middle frequency, supply, channel and microphone type. A menu without a test fails. The menus of the compressors and equalisers are measured in units_dynamics.py and units_eq.py. controls.py proves the direction of the other controls; playing.py that of Bias and of the gates inside a sound.
+- id: REQ-SND-093
+  title: Rigs are complete and explained
+  text: >-
+    The sound library shall hold rigs for guitar and bass, each a preset of sounds of the library with snapshots, footswitches and an expression pedal, whose purpose one sentence each tells the player.
+  notes: 'Written on 2026-12-23, not yet reviewed.'
+  status: draft
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    rigs.py reads every file of library/rigs: each sound, control and value that it names is there, at most 12 sounds, 2 to 5 snapshots, 1 to 5 switches of its own that do what the unit can do (one to tap the tempo only where a sound follows it), names of at most 24 characters, and a sentence for the rig, each snapshot, each switch and the pedal. The first snapshot is the chain as it stands. test_rigs.py spoils a small rig in each of these ways and expects the fault to be found, and compares its export with the preset form of the unit.
+- id: REQ-SND-094
+  title: Rigs are equally loud
+  text: >-
+    The sound library shall play every snapshot of a rig, for chords of a guitar and lines of a bass at -24 dBFS RMS and single notes of a guitar at -30, within 2 dB of -23 LUFS, or of as many dB above it, at most 4, as the rig states for a lead, and at least 1 dB below full scale.
+  notes: 'Written on 2026-12-23, not yet reviewed. The peak holds for these levels at the input only: a hotter pickup drives a clean rig closer to full scale, or over it.'
+  status: draft
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    rigs.py plays each snapshot through its whole chain, in stereo where a sound is stereo, with what it is for: chords at -24 dBFS RMS, a line of single notes at -30 on a guitar and at -24 on a bass. The peak is also measured for a chord in every snapshot that is for single notes on a guitar. Limits in library/test/rigs.py: EVEN 2; PEAK -1; LOUDER 4.
+- id: REQ-SND-095
+  title: Rigs do what they promise
+  text: >-
+    The sound library shall make every switch and the pedal of a rig change its sound, and give each rig the measurable property that its purpose names.
+  notes: 'Written on 2026-12-23, changed on 2026-12-23 after a review by a second agent. The limits were set after first measurements, except the rates and the time of the echo, which follow from the settings. With them two rigs failed at even strokes and got another compressor, funk and country. Two methods were changed because they measured something else: the pulse is taken from one side at 1.5 kHz, since the microphones of the rotary speaker cancel each other in the mean and 330 Hz comes from its slower drum; the long notes of slide are compared with its own compressor off, since its clean snapshot has the same compressor. After the first measurement of the promises that the review asked for: distortion under 1 % counts as clean, noise is compared with the noise that goes in, and the lowest string of a bass by its share of the sound, because the level knobs differ between the snapshots; jazz, bassslap, garage and acoustic were changed, no limit was. On 2026-12-25 every sentence got its check; their limits were set from what can be heard, before the first measurement. After it about 25 checks were replaced: some measure another quantity (rooms without the hum of the pickup, a dry sound by its tail and not by the time to its end), some belong to a sentence that was rewritten together with the rig (garage, seventies, slowblues, slide, country, jazz, modern, bassround). They were chosen with the figures known, so a reader who did not write them has to judge them. One did on 2026-12-25: the limit of 3 dB on a loud tone at 3 kHz (acoustic), the harmonics of the lowest string (seventies) and the weight of a bass note through the synthesiser (synthbass) were added for that, their limits set before a figure was known. The hum of the pickup is left out where a sentence speaks of a room, because the room is what is judged and the hum lies over it; it is kept in where a sentence promises silence between the strokes (modern, thrash), because there the hum is what the gate has to take away. The sentence on warmth and weight in synthbass belongs to a switch, so it is tested both under the synthesiser and under the bass alone.'
+  status: draft
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    rig_promises.py plays each rig with and without each sound that has a switch (at least 1 dB in an octave within 40 dB of the loudest one, or over the course of the phrase) and at both ends of the pedal (at least 2 dB, at most 6 LU above its loudest snapshot, at least 1 dB below full scale). PROMISES quotes the words of every sentence of a rig, its snapshots, switches and pedal that say how it sounds; each quote has a check with its limit (rig_measures.py, rig_checks.py) and names what it rests on. test_rigs.py demands that every sentence is quoted there or in ELSEWHERE, which holds what only a listener can judge and what says how to play, that each check holds, and that it fails when what it rests on is taken away; it also plants a sentence that nothing quotes.
+- id: REQ-SND-096
+  title: Rigs fit the unit
+  text: >-
+    The sound library shall hold only rigs that the host application of the unit loads and places on its two DSPs with room for the tuner and one more small effect, except for the instruments that the project has named as full, for which the limit is what a DSP may use at most.
+  notes: 'Written on 2026-12-23, split from REQ-SND-093 after a review by a second agent. Draft until the final set of tools gives the cost of every sound. The exception for a few full instruments, the organ among them, is the owner''s decision of 2026-12-27, made in conversation and written down by an AI agent; the wording and the list''s reasons are the agent''s and not approved by the owner.'
+  status: draft
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    rig_unit.py exports the rigs and has `ohfw-xtask rig` of open-helixlt-firmware load each one with the modules that soundc builds: the reader of presets and the placement are those of the unit, and it refuses a preset that it cannot play whole. Footswitches 1 to 5 choose the snapshots of the rig with their sounds on or off, 7 to 10 switch the sounds that the rig says, and neither DSP is estimated above 71 %: the 79 % that sounds may use, less 4 % for the tuner and 4 % for one more small effect. Limits in library/test/rig_unit.py: MOST 71; WHOLE 90. WHOLE is what a DSP may use; it holds for the rigs in FULL, and a rig that does not need it may not stand there. library/CATALOGUE-guitar.md states the load of both DSPs.
+- id: REQ-SND-143
+  title: Rigs sound the same on the unit
+  text: >-
+    The sound library shall hold only rigs of which the unit plays every snapshot within 2 dB of the loudness it has on the computer, with every octave from 62.5 Hz to 8 kHz that is heard within 3 dB of what it has there, and all of them together within 1 dB at full volume, without a refused or late message or block, and with at most the load that the host application reckons with.
+  notes: 'Written on 2026-12-25, not yet reviewed. The limits were set before the first run, which waits for the tools of the unit. What all rigs have in common is taken out of the comparison of one rig and has a limit of its own, so a fault that makes everything softer does not pass. Loudness does not show a wrong tone, so the octaves are compared as well.'
+  status: draft
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    rig_played.py has the engine image on both simulated DSPs play what `ohfw-xtask rig` sends for each rig, with the phrase of the rig at the input and 1.2 s for each snapshot, of which the last 0.8 s are compared in LUFS and, in the octaves within 40 dB of the loudest, in dBFS. The volume that the unit sets is taken out, and the middle of the differences of all snapshots is what the rigs have in common. The load is the longest block that a DSP reports from the first footswitch on. test_rigs.py spoils a result in each of these ways and expects the fault to be found; it leaves out a cabinet and swaps one, at the same loudness, and expects the wrong tone to be found. Limits in library/test/rig_played.py: NEAR 2; TONE 3; LEVEL 1.
+- id: REQ-SND-933
+  title: The unit plays what the PC measures
+  text: >-
+    The sound library shall give, for every sound that is not an instrument, an output in the simulated DSP that differs from that of the same C, built by gcc for the PC, by at least 80 dB less than the sound itself, and by at least 60 dB less for a delay, a reverb or a pitch effect, whose place in a long line is itself a rounded number.
+  notes: 'The tests of the library measure a sound as gcc builds it. A fault of the compiler of the unit would pass them: a value from the block before that is wrong, for example. The bars come from the two ways of computing and were set before the first comparison was run; alike.py gives the reasons. A delay reads its line between two samples: 48000 samples back, the place has steps of 2^-8 of a sample, which makes an error of -72 dB for 1 kHz, and more in a feedback path. That is where the 20 dB come from. The instruments are compared in library/test/inst/test_on_unit.py, within -30 dB and the pianos by their level, since their noise and slow movements run on from the moment of loading. A sound that misses its bar is a finding for the owner of the compiler and gets no wider bar from the author of the test.'
+  status: draft
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    Every sound of the library that is not an instrument is built by soundc and played in the simulated DSP; the C that soundc wrote is built by gcc and plays the same: chords that start and stop, controls moved and switched, a preset, a gap as bypass leaves it, a reset and the beginning again. In each tenth of a second the block that differs most is compared with the sound of that tenth, which counts as at least QUIET below the loudest tenth so far; every setting lasts for the same chord twice, and the defaults come back before the reset: a difference above SMALL that is larger by more than GROWS at the last chord of a setting than at its first, or at the last chord with the defaults than at the first, is a fault too. Where the same chord does not sound twice under the same setting, as while the long performance moves every control to its ends, the output says that growth was not looked at. Sounds of the folders delay, reverb and pitch have the bar LONG, all others USUAL. In every run the test also has to find a word of the state that is changed, lost or late by one block, one wrong instruction in a finished module, and a sample that is not finite, so that it does not depend on a faulty compiler to show that it works. Two sounds that a compiler of 2026-12-24 built wrongly have to play the same as well. Limits in library/test/alike.py: USUAL -80; LONG -60; QUIET -30; GROWS 12; SMALL -110; AGAIN 8.
+- id: REQ-SND-141
+  title: Broken guitar sounds are noticed
+  text: >-
+    The sound library shall bring tests that notice at least 90 % of a list of over 250 breakages, each of which makes something false that the texts of a drive, an amplifier or a cabinet promise.
+  notes: 'The list is made from the descriptions, tooltips and presets of the sounds and from the requirements, and not from what the tests measure. The record does not count, because it shows a change and not a fault. A breakage that gets through stays in the list and is a finding. The list is a sample: it says how much the tests notice, not that they notice everything. Checks have been written for breakages that had got through, so the share among those says less than that of a list by somebody who has not seen the tests.'
+  status: draft
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    guitar_breakages.py: over 250 breakages, at least one in every drive, amplifier and cabinet, each applied to a private copy of the library, whose tests must fail with a measured value. A sound that fails as it is, or a text that is no longer in the source, fails the run. test_breakages.py checks the rule for passing. Limits in library/test/guitar_breakages.py: SHARE 0.9.
+- id: REQ-SND-142
+  title: Descriptions of guitar sounds hold
+  text: >-
+    The sound library shall give every drive, amplifier and cabinet the touch, the place of its controls and the difference from another sound that its description or its tooltips state.
+  notes: 'The limits come from the words and were set before the first measurement. A statement that proves false is reported; the author of the test does not change the limit. On 2026-12-25 twelve sounds failed their statements, and the sounds were changed and not the texts or the limits.'
+  status: draft
+  realizes:
+  - CAP-SND-LIBRARY
+  category: functional
+  appliesTo:
+  - FU-SND-LIBRARY
+  verificationMethods:
+  - test
+  verificationCriteria: >-
+    described.py plays a sound as its text describes it. Touch: compression, sustain, the guitar turned down, a hard note with little gain, and how far the pick stands over the rest of a note. Place: a control before the distortion moves a frequency that is played and the same frequency as a harmonic by amounts that differ by over MOVED, one behind it by amounts that differ by less than KEPT. Difference: a sound that is compared with another one is measured beside it. Box: a tight one is silent TIGHT ms after a click, and a smooth cone has no narrow resonance. Every control that the source of a sound writes is there, and both cuts of a cabinet are of second order. Limits in library/test/described.py: MOVED 3; KEPT 1; TIGHT 20.

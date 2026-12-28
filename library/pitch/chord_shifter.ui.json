@@ -1,0 +1,12 @@
+{"ui": [{"type": "vgroup", "label": "chord_shifter", "items": [
+  {"type": "hslider", "label": "Shift 1", "meta": [{"style": "knob"}, {"unit": "st"}, {"tooltip": "Interval of voice 1"}], "init": -2, "min": -12, "max": 12, "step": 1},
+  {"type": "hslider", "label": "Shift 2", "meta": [{"style": "knob"}, {"unit": "st"}, {"tooltip": "Interval of voice 2"}], "init": 12, "min": -12, "max": 12, "step": 1},
+  {"type": "hslider", "label": "Level 1", "meta": [{"style": "knob"}, {"unit": "%"}, {"tooltip": "Level of voice 1"}], "init": 100, "min": 0, "max": 100, "step": 1},
+  {"type": "hslider", "label": "Level 2", "meta": [{"style": "knob"}, {"unit": "%"}, {"tooltip": "Level of voice 2"}], "init": 0, "min": 0, "max": 100, "step": 1},
+  {"type": "hslider", "label": "Direct", "meta": [{"style": "knob"}, {"unit": "%"}, {"tooltip": "Level of the direct sound, which has no delay"}], "init": 0, "min": 0, "max": 100, "step": 1},
+  {"type": "hslider", "label": "Level", "meta": [{"style": "knob"}, {"unit": "dB"}, {"tooltip": "Output level"}], "init": 0, "min": -24, "max": 6, "step": 0.1},
+  {"type": "hslider", "label": "Fine 1", "meta": [{"style": "knob"}, {"unit": "ct"}, {"tooltip": "Fine tuning of voice 1"}], "init": 0, "min": -50, "max": 50, "step": 1},
+  {"type": "hslider", "label": "Fine 2", "meta": [{"style": "knob"}, {"unit": "ct"}, {"tooltip": "Fine tuning of voice 2"}], "init": 0, "min": -50, "max": 50, "step": 1},
+  {"type": "hslider", "label": "Spread", "meta": [{"style": "knob"}, {"unit": "%"}, {"tooltip": "Voices to the sides"}], "init": 0, "min": 0, "max": 100, "step": 1},
+  {"type": "hslider", "label": "Bright", "meta": [{"style": "knob"}, {"unit": "dB"}, {"tooltip": "Makes up for the treble that a shift moves"}], "init": 0, "min": -6, "max": 9, "step": 0.1}
+]}]}

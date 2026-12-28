@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.pitch.guitarsynth","presets":[
+  {"name": "Solo Voice", "params": {"Cutoff": 900, "Touch": 30, "Sub": 2, "Glide": 25}},
+  {"name": "Deep Double", "params": {"Octave": -1, "Sub": 7, "Cutoff": 300, "Guitar": 5}},
+  {"name": "Swell Pad", "params": {"Attack": 500, "Cutoff": 700, "Fifth": 6, "Glide": 15}},
+  {"name": "Fifth Stack", "params": {"Fifth": 8, "Sub": 6, "Cutoff": 600, "Resonance": 6}}
+]}

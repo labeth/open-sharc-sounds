@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.delay.filter_delay","presets":[
+{"name": "Sweeping Band", "params": {"Rate": 0.15, "Resonance": 60}},
+{"name": "Closing Low", "params": {"Type": 0, "Filter": 1800, "Sweep": 70, "Feedback": 70, "Mix": 25}},
+{"name": "Radio Echo", "params": {"Filter": 1400, "Sweep": 0, "Resonance": 30}},
+{"name": "Touch Wah Trail", "params": {"Touch": 80, "Sweep": 0, "Filter": 450, "Resonance": 65}},
+{"name": "Thin Air", "params": {"Type": 2, "Filter": 1500, "Sweep": 50, "Rate": 0.4}}
+]}

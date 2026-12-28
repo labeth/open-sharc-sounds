@@ -1,0 +1,1155 @@
+schemaVersion: 3
+decisions:
+- id: ADR-SND-MODEL-TIER
+  title: The sound layer's engineering model is held to the product life-cycle tier
+  status: accepted
+  date: '2026-11-27'
+  context: 'Owner decision: every open-source repository''s engineering model is held to the product life-cycle
+    tier, like open-dso-core, so that every requirement is approved, traced to code and tests, and every gap is
+    visible. The models compose each other, and a product-tier model refuses a dependency below its tier.'
+  decision: 'The model declares its life-cycle tier in engmod.yml and requirement links are strict: every requirement
+    realizes a capability of this model, is linked from code and tests (TRLC-LINKS), and is approved; a gap that
+    cannot be closed yet is a POA&M item with its reason. The security bundle commits the model to control, risk
+    and trust-boundary records for its external interfaces.
+
+
+    Tier: Product
+
+
+    Bundles: Foundation, Security
+
+
+    AI decides: yes
+
+    AI decides risk: RISK-SND-AI-DECIDES
+
+    '
+  acceptedBy:
+    actor: '@labeth'
+    role: owner
+    date: '2026-12-13'
+    statement: 'ADR-SND-MODEL-TIER, with its lines AI decides: yes and AI decides risk: RISK-SND-AI-DECIDES, is accepted
+      by the owner on 2026-12-13, in conversation; an AI agent wrote it down. The owner allowed AI agents to take decisions, by a risk-based decision.'
+    independence: other-person
+  consequences:
+  - Missing TRLC-LINKS markers and unlinked requirements are errors.
+  - Requirements for features not built yet carry POA&M deferrals naming the milestone.
+  - All four models move together, since each composes the others' publications.
+  - 'The AI decides option of engineering-model-go (v0.18.0 and later) is on while RISK-SND-AI-DECIDES stays accepted
+    by the owner: an AI agent may accept a decision (acceptedBy role ai-decides, independence same-model) and
+    approve a requirement (a notes line AI approved: <agent> <YYYY-MM-DD>); each such record is an
+    acceptance.ai_decided warning the owner audits. Risks, threat scenarios, tier and information-class decisions
+    and this decision stay accepted by a person. AI decides: no, with the owner accepting this decision again,
+    turns the option off.'
+- id: ADR-SND-NO-BUNDLED-CONTENT
+  title: No bundled content; users load their own, with licence metadata
+  status: accepted
+  date: '2026-11-26'
+  context: Captures and IRs carry their authors' licences, often non-free or unclear; bundling them would make the
+    repository depend on third-party terms.
+  decision: The repository bundles no content. Users convert and load their own; every pack records the licence
+    and provenance of what it holds, and conversion asks for a licence when the content gives none. Test content
+    is generated or trained by us.
+  consequences:
+  - REQ-SND-030, REQ-SND-031, REQ-SND-032.
+  - Amended by ADR-SND-OWN-LIBRARY, which makes our own sounds and presets part of the repository. For recordings,
+    captures and impulse responses of others the rule stands.
+  - A proposal to allow reviewed CC0/CC-BY files is ADR-SND-THIRD-PARTY-CONTENT (proposed, decision by the owner);
+    until then this decision stands unchanged.
+- id: ADR-SND-PERMISSIVE-CODE
+  title: Permissive-only code
+  status: superseded
+  date: '2026-11-26'
+  context: 'First rule: only permissively licensed code, to keep the sound layer usable anywhere.'
+  decision: Only MIT/BSD/Apache-2.0-style code.
+  supersededBy: ADR-SND-GPL
+  consequences:
+  - 'Superseded by ADR-SND-GPL: open GPL DSP code is a large gain.'
+- id: ADR-SND-GPL
+  title: GPL-3.0-or-later for the sound layer
+  status: accepted
+  date: '2026-11-26'
+  supersedes:
+  - ADR-SND-PERMISSIVE-CODE
+  context: 'The owner decided that a copyleft licence is fine. Open amp simulators, synth engines
+    and effect libraries are often GPL; using them is a large gain.'
+  decision: The repository is GPL-3.0-or-later (relicensed on 2026-11-26). Any GPL-3-compatible code may be
+    imported (GPL-3.0, GPL-2.0-or-later, LGPL, MIT, BSD, Apache-2.0, MPL-2.0, ISC, zlib, CC0; AGPL-3.0 only by decision),
+    recorded in docs/third-party.md with its notices. GPL-2.0-only and non-free code are excluded.
+  consequences:
+  - Firmware that includes the sound layer is GPL, as intended.
+  - cargo-deny checks the allow-list in CI (deny.toml).
+- id: ADR-SND-MEASURE-FIRST
+  title: Measure budgets in the simulator before designing
+  status: accepted
+  date: '2026-11-26'
+  context: Whether a WaveNet model, a long IR and effects fit in one 450 MHz SHARC at 48 kHz decides the whole sound
+    architecture; estimates from other processors do not transfer.
+  decision: 'Every block is first measured in the simulated DSP (sound-bench: cycles per sample and per block, memory);
+    signal-chain designs and model sizes are chosen from the measured numbers.'
+  consequences:
+  - REQ-SND-020; the simulator's cycle-approximate timing bounds (ADR-SIM-PICOSECOND-QUANTUM) apply to the numbers.
+  - Budgets are re-measured whenever a block or the compiler changes.
+- id: ADR-SND-OWN-EDITOR-PROTOCOL
+  title: A browser editor with our own protocol
+  status: superseded
+  supersededBy: ADR-SND-STUDIO
+  date: '2026-11-26'
+  context: Users need a library and preset editor without installing software. Re-implementing the vendor editor's
+    protocol would copy vendor behaviour and tie the firmware to it.
+  decision: The editor runs in the browser over WebUSB and Web MIDI and speaks our own documented protocol, implemented
+    by our firmware; the vendor's editor protocol is not used.
+  consequences:
+  - REQ-SND-040.
+  - The vendor's editor does not work with the open firmware, by design.
+- id: ADR-SND-DRIVE-MODE
+  title: USB drive mode only outside the spec 09 partitions
+  status: accepted
+  date: '2026-11-26'
+  context: A USB mass-storage mode is the simplest way to copy content, but exposing the eMMC risks overwriting
+    the firmware partitions.
+  decision: Drive mode, in the SDK firmware templates, exposes only eMMC space outside the partitions of spec 09;
+    the firmware partitions are never visible to the PC.
+  consequences:
+  - The firmware carries the requirement (ADR-FW-USB-DRIVE in open-helixlt-firmware).
+  - A corrupted user volume is not meant to stop the unit from starting; that is not tried on a unit.
+- id: ADR-SND-MODEL-RENDERS
+  title: Rendered model documentation is a CI artifact, not committed
+  status: accepted
+  date: '2026-11-27'
+  context: model/generate.sh renders ARCHITECTURE.adoc, DECISIONS.adoc, the views and TRACE-MATRIX.json. Committed
+    renders churned about a megabyte per model pass and went stale between passes; the family repository open-helixlt
+    already uploads its renders as an artifact.
+  decision: The YAML model is the only committed source. model/generated/ is ignored; the CI model job validates
+    the model and uploads model/generated/ as the artifact model-docs. Locally, model/generate.sh renders the same
+    files.
+  consequences:
+  - Reviewers read the rendered documentation from the CI run of a commit (artifact model-docs).
+  - History holds only model changes.
+- id: ADR-SND-GENERIC-NAMES
+  title: Content uses generic names, never product or brand names
+  status: accepted
+  date: '2026-11-27'
+  context: Amp, cab, effect and drum content is usually known by the product it imitates; using those names in files,
+    presets or docs would claim an association with their makers and carry their trademarks into the repository.
+  decision: 'Content, presets, models and their documentation describe what a sound is with
+    generic names ("tweed-style bass amp", "4x10 bass cab"), never product or brand names, in file names, preset
+    names and docs.'
+  consequences:
+  - REQ-SND-052; the repo-policy vendor-name test catches the vendor's own names, other brand names are checked
+    in review.
+- id: ADR-SND-THIRD-PARTY-CONTENT
+  title: Bundling third-party CC0/CC-BY content with attribution (proposed, decision by the owner)
+  status: proposed
+  date: '2026-11-27'
+  context: ADR-SND-NO-BUNDLED-CONTENT bundles only our own generated or trained content. Free third-party content
+    (CC0, CC-BY) would give useful IRs, captures and samples; its licences allow redistribution with attribution.
+  decision: 'Proposed, for the owner to decide: allow third-party files under CC0 or CC-BY in this repository, each
+    imported with soundconv import --bundle, recorded with source URL, author, licence and sha256 in an attribution
+    file, and reviewed by the owner before it is added. Until the owner decides, ADR-SND-NO-BUNDLED-CONTENT and
+    REQ-SND-032 stand: no third-party content in the repository, and --bundle only writes attribution rows into
+    the user''s own pack.'
+  consequences:
+  - 'If accepted: (a) this decision amends ADR-SND-NO-BUNDLED-CONTENT for reviewed CC0/CC-BY files, and CONTRIBUTING.md
+    is updated with it.'
+  - 'If accepted: (b) REQ-SND-032 is amended to allow such files with their attribution record and the owner''s
+    review.'
+  - 'If accepted: (d) repo-policy lets a bundled third-party file pass only when the attribution file lists its
+    sha256, licence, author and source, like the self-trained model rule.'
+- id: ADR-SND-STATIC-ANALYSIS
+  title: Curated lints with a ratchet, supply-chain and C static analysis
+  status: accepted
+  date: '2026-11-27'
+  context: Clippy defaults miss unsafe-code and outside-input hazards, blanket pedantic buries them in style findings,
+    and fixing every finding at once would stall other work. Supply-chain, embedded-target and C checks were not run
+    at all. Details in docs/static-analysis.md.
+  decision: Static analysis uses a curated lint set enforced in CI by one local entry point (scripts/lint.sh), with a
+    ratchet for findings main is not yet clean for, plus supply-chain, embedded-target, C and coverage checks as listed
+    below.
+  consequences:
+  - 'Lint set (D1): a curated [workspace.lints] (unsafe_op_in_unsafe_fn and missing_safety_doc deny, raw-pointer cast
+    lints, dbg/todo/mem_forget, unused_qualifications, a 14-lint pedantic subset) enforced by clippy -D warnings; not
+    blanket pedantic, which is mostly style and buries the useful lints. Generated register-access crates do not inherit
+    it.'
+  - 'Ratchet (D2): lints main is not yet clean for are listed in lint-ratchet.toml with per-crate counts, a date and
+    a reason, allowed in the gate, counted by scripts/lint-ratchet.py, and may only fall; a lint at 0 moves into [workspace.lints].
+    C code has the same in c-ratchet.txt.'
+  - 'Outside input (D3): indexing_slicing and arithmetic_side_effects apply only to crates that parse outside input;
+    this repo has none at present. cast_possible_truncation and cast_sign_loss apply only to register and bus models
+    and encoders.'
+  - 'Supply chain (D4): full cargo deny check (advisories included; unmaintained crates only with dated ignores) for
+    every workspace; cargo-machete with machete-allow.txt (crate, dependency, reason, date); typos with the shared typos.toml.'
+  - 'Embedded targets (D5): clippy for thumbv7em-none-eabihf, thumbv7em-none-eabi, thumbv7m-none-eabi and thumbv6m-none-eabi
+    on the no_std crates, images and templates (NOSTD in scripts/lint.sh), where the repo has them.'
+  - 'Toolchains (D6): nightly (pinned nightly-2026-11-26) only for Miri (scripts/miri.sh, without the JIT) and cargo-fuzz
+    (fuzz/, its own workspace; 60 s per target in CI, longer runs locally); stable 1.94 for everything else. typos-cli
+    1.40.0 and cargo-machete 0.9.1 are pinned as the last releases that build on 1.94.'
+  - 'C code (D7): host builds with -Wall -Wextra -Wconversion -Werror (missing-field-initializers off for designated
+    initializers), clang-tidy (bugprone, cert, clang-analyzer, misc, a readability subset; checks assuming 8-bit char
+    or 64-bit size_t off, since the SHARC has 32-bit words), cppcheck, and ASan/UBSan runs of the C tests (scripts/c-check.sh),
+    where the repo has C code.'
+  - 'Coverage (D8): a cargo-llvm-cov report job, not a gate.'
+  - Before merging, run scripts/lint.sh fmt clippy nostd ratchet (the full scripts/lint.sh before milestones);
+    it runs the CI checks with the ratchet allowances.
+- id: ADR-SND-CI-MINUTES
+  title: Short jobs on every push, the complete tests weekly, by hand and before a piece goes to main
+  status: accepted
+  date: '2026-12-24'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-24'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. Options: everything on each
+      push; the complete tests only weekly; also by hand and before a piece goes to main (chosen).'
+    independence: same-model
+  context: The repositories are public from their first commit on, so GitHub runs their jobs without a charge, on
+    machines with four processors and for at most six hours a job. The complete tests take about nine hours of processor here.
+  decision: Pushes and pull requests run lint, unit tests, policy, licences, the model, Sound Studio's tests and the tests
+    of the sounds that the change can affect. Every sound of the library, divided among several machines, the fuzz runs,
+    Kani, the installers and the coverage run weekly and by hand on a branch. The divided run ends with a check that
+    every test and every sound was in a part.
+  consequences:
+  - A fault that only the complete tests find is found before the piece goes to main, or within a week.
+  - No script imitates the workflows on one computer any more. The scripts that the jobs call run there as they are.
+- id: ADR-SND-CI-LIBRARY
+  title: 'CI tests the sounds that a change can affect; every sound weekly'
+  status: accepted
+  date: '2026-12-23'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-23'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. Options: every sound on each
+      change; only weekly; the affected sounds on each change and every sound weekly (chosen).'
+    independence: same-model
+  context: 'No CI job ran the tests of the sound library. For every sound they take about ten minutes on a workstation, and
+    about an hour with the module built and measured on the simulated DSP.'
+  decision: 'On a push or pull request, scripts/library-tests.sh tests the sounds that the change can affect: a sound with
+    changed files of its own, and every sound that includes a changed file, for example of library/lib, directly or through
+    another file. On the weekly schedule of ADR-SND-CI-MINUTES and on manual dispatch it tests every sound. Each of these
+    sounds is also built by soundc and measured on the simulated DSP, and no test is skipped for want of a tool
+    (REQ-SND-077; added on 2026-12-23; before that only the weekly run measured).'
+  consequences:
+  - 'A changed test, or a changed record of a family, runs on every sound that it checks.'
+  - 'What a change in the toolchain or in Faust does to the sounds shows only in the weekly run. The same holds for the
+    complete chain of REQ-SND-082 when a change affects only some of its classes.'
+  - 'A change of library/lib or of block.h, which nearly every sound uses, takes about an hour more in CI. That is an estimate
+    from the run of every sound on a workstation; it was not measured on GitHub.'
+  - 'The job builds Faust from the sources in open-sharc-toolchain when they have changed, and otherwise takes it from the
+    cache. The script writes nothing in a sibling checkout, because others may be measuring with the Faust there.'
+  - 'The job has not run on GitHub yet.'
+- id: ADR-SND-HEALTH-BASELINE
+  title: The existing code health debt of the sounds repository is recorded in model/health-baseline.json
+  status: accepted
+  date: '2026-12-02'
+  acceptedBy:
+    actor: '@labeth'
+    date: '2026-12-03'
+    statement: 'The owner accepted this decision on 2026-12-03, in conversation; an AI agent wrote it down: every code health
+      baseline and Kani decision of the engineering-model upgrade is accepted.'
+    independence: other-person
+  context: 'Asked for by the owner in conversation on 2026-12-02: every engineering model on the latest engineering-model
+    tool with zero errors at tier product and the code-health checks turned on, "enghealth scan in CI at product with
+    committed baseline + enghealth check for changes". At product every code health finding is an error and every file
+    must score 10.0, so the debt that existed before the upgrade has to be recorded. This record was drafted by an AI agent from that request; the owner did not review the individual findings and can reverse it at any
+    time.'
+  decision: Accept the findings listed in model/health-baseline.json (health.baseline, written by enghealth baseline
+    write at tier product) as existing debt. The baseline can only shrink. Build output and installed packages are
+    excluded from the scan, not baselined.
+  consequences:
+  - Baselined findings still count toward the score but are neither errors nor counted by the gate.
+  - A new file must score 10.0, and a new or worsened finding fails enghealth check; paying the debt down is fixing the
+    code and rewriting the baseline.
+- id: ADR-SND-POAM-LOCATED
+  title: The missing-link POA&M defers located findings instead of the rule
+  status: accepted
+  date: '2026-12-04'
+  acceptedBy:
+    actor: '@labeth'
+    role: owner
+    date: '2026-12-04'
+    statement: 'ADR-SND-POAM-LOCATED is accepted by the owner on 2026-12-04, in conversation; an AI agent wrote it down.'
+    independence: other-person
+  context: 'POAM-SND-HELPER-MARKERS deferred code.missing_trlc_link code-wide (a rule, lifecycle.poam_defers_pattern, which defers
+    nothing once the engine enforces it in v0.15). Every function is now linked to the requirement it implements or
+    verifies except the developer aids listed in the item, so the item is narrowed to one located entry per file.
+    enghealth check counts the located entries as defers the base did not have (health.policy_weakened), although
+    the base entry covered every one of these findings and many more. Drafted by an AI agent.'
+  decision: Replace the code-wide defers entry of POAM-SND-HELPER-MARKERS with one entry per file that still has a function serving
+    no requirement; each file and function is named in the item's artifacts as an owner question.
+  consequences:
+  - A new unlinked function anywhere else is a finding again (warning at product until v0.15, then per the tier).
+  - Once accepted, model/engmod.yml names this decision as health.policyDecision so enghealth check records the change.
+- id: ADR-SND-GPL-COMPATIBLE-CODE
+  title: Third-party code under any licence that GPLv3 can include
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Decided by an AI agent under the AI decides option. The owner decided on 2026-12-22 that the whole
+      project is under GPL version 3; the list of usable licences below is an AI agent''s reading of what GPLv3 can
+      include. Options: keep to permissive licences only; allow every licence that GPLv3 can include (chosen); allow
+      AGPL-3.0 too (left to a decision of its own, since its network clause would bind the combined work).'
+    independence: same-model
+  context: 'The owner decided on 2026-12-22 that the whole project is under GPL version 3. Until then only code under
+    permissive licences could come in, which left out much of the open code for sounds and signal processing.'
+  decision: Third-party code may be used under any licence that GPLv3 can include, which are permissive licences, MPL-2.0,
+    LGPL, GPL-3.0 and GPL-2.0 "or later". GPL-2.0-only, non-commercial and unlicensed code stays out, and AGPL-3.0 needs a
+    decision of its own. Notices are kept, and docs/third-party.md records source, author and licence.
+  consequences:
+  - deny.toml lists these licences and cargo-deny checks every workspace against it; own crates need no exception any more.
+  - A work that includes GPL code is GPL as a whole; a sound module that includes some names a GPL licence.
+  - The rules on content are unchanged (no third-party recordings, captures or impulse responses, no vendor material).
+- id: ADR-SND-MODULES
+  title: 'Every sound is a loadable module'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: keep the compiled-in blocks and add modules beside them (two ways to make a
+      sound, and an engine image that leaves little code memory for modules); make every sound a module (chosen).'
+    independence: same-model
+  context: 'The owner asked on 2026-12-22 for a base firmware with the core and the update, and a library beside it
+    whose sounds are added and removed over USB, without loading the firmware again. Until now the sounds were blocks
+    compiled into the engine image, with their parameters in a table of the firmware.'
+  decision: 'Every effect, instrument and MIDI source, the factory ones included, is a sound module: one file (OHSX,
+    docs/sound-modules.md) with its code, parameters, user interface, presets and licence. The base firmware holds the
+    update service, the engine core and the library manager, and no sound.'
+  consequences:
+  - 'REQ-SND-060, REQ-SND-061; the block classes, their parameter table and their kernels go when a module replaces
+    them.'
+  - 'A unit without modules has only tuner, looper and metronome; how a new unit gets its first sounds is still open.'
+  - 'The code memory the blocks used becomes the arena for modules.'
+- id: ADR-SND-MODULE-IMAGE
+  title: 'Modules are relocatable native SHARC code bound through an append-only import table'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: an interpreter or byte code (safe, but several times slower on a budget that is
+      already tight); compiling on the unit (no compiler fits); images linked against one engine build (break at each
+      engine change); relocatable native code with a numbered import table (chosen).'
+    independence: same-model
+  context: 'A module has to run at the speed of built-in code, in 32-sample blocks on a DSP without memory protection, and
+    has to stay valid when the engine is rebuilt.'
+  decision: 'The DSP image holds native instructions, data and relocations. It reaches the engine only through the ids of an
+    append-only import table (crates/soundpack/abi/imports.txt) and the block class of block.h. The loader checks
+    every field before it runs the code.'
+  consequences:
+  - 'A new engine must keep the ids and the behaviour of all imports; a change of the class structure raises the abi
+    number.'
+  - 'Native code cannot be confined by the DSP: RISK-SND-UNTRUSTED-MODULE.'
+- id: ADR-SND-FAUST
+  title: 'Faust is the default language of sounds, C the alternative'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: C only (more work per sound, and a user interface to write by hand); Faust only
+      (state machines and event sources are awkward); both, Faust first (chosen).'
+    independence: same-model
+  context: 'The owner asked on 2026-12-22 for a sound studio in which sounds are written in Faust, or in C, with an
+    effect in Faust as the first one.'
+  decision: 'Sounds are written in Faust; C is for what Faust cannot express well, such as the pitch detector of guitar to
+    MIDI. Both pass through soundc and become the same module file.'
+  consequences:
+  - 'soundc generates the block class, the voice allocator and the parameter code; no sound contains engine glue.'
+  - 'The Faust compiler and the C compiler are both part of Sound Studio.'
+- id: ADR-SND-ONE-UI
+  title: 'The Faust user interface is the screen of the unit and of Sound Studio'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: Faust layout code running on the unit (a second program per sound on the host);
+      a hand-written screen per sound (what the owner wants to avoid); a declarative tree drawn by a common renderer
+      (chosen).'
+    independence: same-model
+  context: 'The owner asked on 2026-12-22 that the controls which a sound declares in Faust are also its screen on the
+    unit, so that a new sound needs no work on the screens.'
+  decision: 'soundc turns the Faust user interface of a sound into one UI tree (UIJS) in the module. Sound Studio and the unit
+    draw that tree; neither has code for a particular sound. The first six controls are the six knobs of page 1, and
+    so on.'
+  consequences:
+  - 'Both renderers must draw every widget; an unknown widget is drawn as a knob.'
+  - 'What the tree cannot say (graphics of its own) a sound cannot show.'
+  - 'A C module brings the same description as name.ui.json.'
+- id: ADR-SND-STUDIO
+  title: 'Sound Studio: one web application, also as a native program, without a server'
+  status: accepted
+  date: '2026-12-22'
+  supersedes:
+  - ADR-SND-OWN-EDITOR-PROTOCOL
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: a compile server (excluded by "no server"); two programs, web and native (two
+      user interfaces to maintain); one web application with a native shell (chosen).'
+    independence: same-model
+  context: 'The owner asked on 2026-12-22 for one studio that is both a website and a program for every operating
+    system, with the update of the unit and the sounds to add and remove in it. It has no server, sounds can be
+    shared, and the simulator comes first. The old browser editor was a preset and library editor only.'
+  decision: 'studio/ is one code base: a page that any static host can serve and the same page in a native program. Compiling,
+    preview, library, sharing and updates run on the user''s computer. It talks to the unit in our own documented
+    protocol, as the old editor did; the vendor''s editor protocol is not used. Sounds are shared as files.'
+  consequences:
+  - 'REQ-SND-040, REQ-SND-061, REQ-SND-062. editor/ is deleted.'
+  - 'The Faust and SHARC compilers must run as WebAssembly in the page.'
+  - 'What a browser cannot do exists only in the native program.'
+- id: ADR-SND-STUDIO-PARTS
+  title: 'Sound Studio: Preact and Vite, Tauri as the native shell, our own audio engine, soundc as its own program'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Chosen by an AI agent under the AI decides option; not seen by the owner.'
+    independence: same-model
+  context: 'ADR-SND-STUDIO asks for one code base for the page and the native program. The published faustwasm package
+    brought its own Faust compiler, of another version than the one that builds the modules.'
+  decision: 'The page is written with Preact and built with Vite; Tauri 2 shows the same page as the native program. The
+    preview runs in our own AudioWorklet engine with the Faust 2.79.3 build of the toolchain, which is delivered as
+    separate files, not inside the page''s script. The native program builds with the page''s own
+    builder in a worker as well (changed on 2026-12-27; before, it started soundc, which reads every file that a source
+    names). The WebSerial and Web MIDI transports of the old editor are dropped.'
+  consequences:
+  - 'CTRL-SND-FAUST-COMPARE compares the preview with the output of soundc.'
+  - 'The update page works on the in-memory model of a unit in hxupdate only; no real unit was updated with it.'
+  - 'docs/third-party.md lists the packages of the page and of the native program.'
+- id: ADR-SND-OWN-LIBRARY
+  title: 'A large library of our own sounds is part of the repository'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: keep the repository without content (contradicts the instruction); add
+      third-party captures and impulse responses (a separate proposal, ADR-SND-THIRD-PARTY-CONTENT, which only the
+      owner decides); our own synthetic sounds only (chosen).'
+    independence: same-model
+  context: 'The owner asked on 2026-12-22 for open versions of every kind of sound that such units have, and a large
+    library to choose from in all areas. ADR-SND-NO-BUNDLED-CONTENT kept the repository without any content, because
+    the recordings and captures of others carry unclear licences.'
+  decision: 'library/ holds our own effects, amplifiers, cabinets, instruments and drum kits with their presets, written from
+    public circuit descriptions, papers and component data. Names are generic (ADR-SND-GENERIC-NAMES). Third-party
+    recordings, captures and impulse responses stay out; cabinets are computed by our own models.'
+  consequences:
+  - 'REQ-SND-032 names third-party content only; REQ-SND-063 asks for a sound in every class.'
+  - 'Each sound cites the source of its circuit or algorithm and passes library/test.'
+- id: ADR-SND-FITTED-PARAMETERS
+  title: 'Parameters may be fitted to measurements of free recordings'
+  status: accepted
+  date: '2026-12-23'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-23'
+    statement: 'Decided by an AI agent (docs/sound-modules.md section 7) under the AI decides option; not seen by the owner. A technical reading of the licences, not legal advice. Options: curves from published papers only; fitted
+      parameters from recordings under a free licence, with credit (chosen).'
+    independence: same-model
+  context: 'The grand piano takes its curves for stiffness, level and decay from measurements of the Salamander Grand Piano V3
+    by Alexander Holm (CC BY 3.0). ADR-SND-OWN-LIBRARY keeps the recordings of others out and names papers and component
+    data as sources.'
+  decision: 'Parameters of a model may be fitted to measurements of recordings under a free licence that allows changed versions
+    (CC0, CC BY): a few numbers per quantity such as tuning, level or decay, never audio, wave tables or stored spectra.
+    The source file and docs/third-party.md credit the recording, its author and its licence.'
+  consequences:
+  - 'library/keys/piano.c was read against this rule on 2026-12-23: it holds coefficients of low-order curves and no
+    recorded data. The figures of single partials in library/keys/piano-partials.h, added later that day, go beyond a few
+    numbers per quantity and rest on ADR-SND-FITTED-PARTIALS.'
+  - 'Amended by ADR-SND-FITTED-PARTIALS for recordings in the public domain or under CC0. For CC BY this rule stands.'
+  - 'Third-party recordings as content stay a proposal for the owner (ADR-SND-THIRD-PARTY-CONTENT).'
+- id: ADR-SND-FITTED-PARTIALS
+  title: 'Figures of single partials may be fitted to recordings in the public domain'
+  status: accepted
+  date: '2026-12-23'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-23'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. A technical reading of the
+      licences, not legal advice. Options: smooth curves only, as ADR-SND-FITTED-PARAMETERS says, with chance for the
+      differences between partials; fitted figures of single partials from sources in the public domain or under CC0
+      (chosen); the same from CC BY sources (rejected).'
+    independence: same-model
+  context: 'Smooth curves do not give the grand piano the irregular partials of a real one. library/keys/piano-partials.h
+    therefore holds four fitted numbers (two levels, two decays) for each of 1 068 partials of 30 notes, and the stiffness of 14
+    wound strings, measured in the Salamander Grand
+    Piano V3 by Alexander Holm. The page of that piano, https://rytmenpinne.wordpress.com/sounds-and-such/salamander-grandpiano/,
+    says "As of 4.3.2022, this is now public domain!", and a post of the same day,
+    https://rytmenpinne.wordpress.com/2022/03/04/good-news-everyone/, gives all sampled instruments of its author to the
+    public domain. Both read on 2026-12-23. Neither names CC0 or another licence text, and copies elsewhere, such as the
+    one at archive.org, still say CC BY 3.0.'
+  decision: 'Only from recordings in the public domain or under CC0, a table may hold fitted figures of single partials: level
+    and decay. Audio, wave tables and stored spectra stay out, whatever the licence. For CC BY the rule of
+    ADR-SND-FITTED-PARAMETERS stands: a few numbers per quantity. The credit stays in the source and in
+    docs/third-party.md, also where the public domain does not ask for it.'
+  consequences:
+  - 'Beside such a table the repository holds the script that computes it and the checksums of the recordings it was run
+    on, so that anybody can repeat the fit. The recordings themselves stay out.'
+  - 'docs/third-party.md names the public domain statement with its address and date, and the CC BY 3.0 that older copies carry.'
+  - 'If the statement turned out not to hold, CC BY 3.0 would still allow changed versions with credit, but this rule would
+    not: the table would go and the smooth curves stay.'
+- id: ADR-SND-MIDI-PROOF-SET
+  title: 'Guitar to MIDI is proved on recordings that its development never used'
+  status: accepted
+  date: '2026-12-23'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-23'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. Options: synthesised strings (every figure is good, and recordings show other errors); all recordings for both
+      (the detector is fitted to its own test); a split by excerpt (the same player on both sides); a split by player
+      (chosen).'
+    independence: same-model
+  context: 'On synthesised strings the module had no wrong note in 689; on 815 notes of real recordings 13.1 % were scored as
+    wrong. The recordings are the solo parts of GuitarSet (CC BY 4.0): six players, 30 excerpts each. Two excerpts of every
+    player (BN1 and Jazz2) had been used before this rule.'
+  decision: 'Development uses the players 00 to 03, and the excerpts BN1-129-Eb and Jazz2-187-F# of all players. The proof uses
+    the other solo recordings of the players 04 and 05. The module gets the sum of the six strings, as from a pickup, and is
+    scored on the notes that sound alone. A proof run prints totals per requirement only. A recording whose single notes
+    somebody looked at belongs to development from then on. The second set is Guitar-TECHS (electric guitar, direct input, three
+    players; H. Pedroza Villalobos, T. Taheri, W. Abreu, R. Corey, I. R. Roman, ICASSP 2025,
+    https://zenodo.org/records/14963133, CC BY 4.0): player 1 for development, player 2 (scales, single notes, palm mute,
+    vibrato) and player 3 (music) for the proof only. The rules that judge its labels are committed in
+    library/midi/test/electric.py before the recordings of the players 2 and 3 are downloaded. A proof run on this set may also
+    print the figures for each kind of playing and each string, with the number of notes behind each, but no single note. The targets apply to each set by itself, never to
+    an average of the two, and the electric set counts first, because that is what is plugged into the unit.'
+  consequences:
+  - 'Wrong, missed and extra notes, latency and velocity are verified only by a proof run. Synthesised strings stay as the
+    quick check of each change.'
+  - 'A note is judged by the first note on that is sent for it. The right note after its own wrong start belongs to the same
+    fault and is not an extra note. Changed on 2026-12-23 after the first measurement, because such a fault counted twice; a
+    wrong start stays wrong, because the player hears it.'
+  - 'The new count came after a bad result. So every report gives the old count and the new one until the detector is
+    finished, and the first version of the detector is measured with both. The targets are unchanged and apply to
+    the new count.'
+  - 'Each report also gives the share of notes that start with a wrong pitch and are corrected later, and how long the wrong
+    pitch sounds.'
+  - 'Every proof run is recorded with its date, commit and figures, also a failed one: a proof set that is asked often
+    becomes a development set.'
+  - 'The annotated onsets are late by some 5 to 30 ms, so the latency needs onsets that are found in the recording without
+    the detector of the module.'
+  - 'The recordings stay outside the repository, so CI does not run the proof.'
+  - 'A figure in the catalogue or a tooltip says what it was measured on.'
+  - 'GuitarSet is an acoustic guitar. The record of Guitar-TECHS says that its signals may be up to 100 ms out of line, and
+    its MIDI comes from a pickup with a delay of its own. Its labels are checked first; what they cannot judge (latency, the
+    first pitch) is not claimed from them.'
+  - 'The figures for each kind of playing and each string tell more than a total. A change of the detector made because of
+    them uses the proof set up: the next proof run is then reported as one after such a change.'
+  - 'First proof run, 2026-12-23: the targets are missed. Player 2 in scales (2 297 notes): 1.4 % wrong,
+    3.4 % missed, 13.5 % extra, where player 1 had shown 0.6, 2.1 and 2.5 %. Player 3 in music (145 notes): 35.9, 13.8
+    and 41.4 %. Acoustic (3 135 notes): 4.3, 6.2 and 6.0 %. One player was too few to develop on.'
+  - 'On 2026-12-24 the windows of some lags became a sample longer, because the unit and a PC cut them differently. The proof
+    recordings were not run again. The development recordings were, with the old and the new windows: player 2 in scales 1.36 to
+    1.31 % wrong and 11.89 to 11.94 extra notes for 100; acoustic 3.62 to 3.61 % missed and 11.61 to 11.63 extra for 100; for
+    all other kinds of playing what is wrong, missed and extra stayed the same.'
+  - 'On 2026-12-25 the shortest period that the detector looks at became 4 samples instead of 8, so that notes over the last
+    fret keep their octave. The proof recordings were not run again. The development recordings, before and after: player 1 in
+    scales 0.62 and 0.58 % wrong, 1.75 and 1.79 % missed, 1.83 and 1.52 extra notes for 100; player 2 in scales 1.31 and 1.18 %
+    wrong, 11.94 and 11.24 extra; acoustic 9.55 and 9.20 % wrong, 3.61 and 3.67 % missed, 11.63 and 11.31 extra. With vibrato
+    player 1 has 2 extra notes instead of 1; with single notes player 2 has 1 note missed instead of none and 41.2 extra for
+    100 instead of 44.9.'
+  - 'Second round, 2026-12-25, on the development recordings alone. All 257 extra notes of player 2 in scales were sorted by
+    a program: 40.1 % are the finger that sounds the new pitch before the pick (in the middle 34 ms before it and 13 dB under
+    it), 33.9 % the string that is left and sounds another fret, 11.3 % a repeat at the attack, 9.0 % the pitch before or
+    another one, 2.4 % octaves, 2.3 % the pitch of the next note, which is probably a fault of the labels, and 1.2 % the old
+    pitch before the pick. So a note goes out at once only when it is loud against the playing of the last seconds and
+    brings treble, as a pick does; every other one waits 32 ms, a slur and a bass note 20 ms as before. A picked note counts as
+    coming out of a gap from a rise of 5 dB on instead of 7, because hammer-ons on high strings, whose notes die fast,
+    waited for no reason. Before and after, player 2 in scales: 1.18 and 0.39 % wrong, 1.75 and 1.75 % missed, 11.24 and 3.37 extra notes for 100; player 1 in
+    scales: 0.58 and 0.19 % wrong, 1.79 and 1.91 % missed, 1.52 and 0.43 extra. The rules were tuned on these
+    recordings, so the figures are no proof. A joined note that is picked comes about 12 ms later for it.'
+  - 'Measured in the same round: a note could start a semitone high, because the first periods give a pitch that still falls.
+    It waits now while its pitch is on the way to another note. On steady synthesised strings 40 of 1 440 bass notes start
+    wrong instead of 111, and 2 of 1 568 guitar notes instead of 12; most of the 40 are the lowest five notes of a
+    five-string bass.'
+  - 'There is one more round (decided by an AI agent on 2026-12-23). Player 2 becomes development, first for a count of
+    the causes of its extra notes without any tuning. The detector is then tuned on several players at once and judged by
+    leaving out one player each time. A clean proof needs players that nobody has used, from a further set with a free licence or from new recordings. Player 3 and the acoustic players 04 and 05 are from then on reported as opened
+    for the second time.'
+  - 'Causes of 60 extra notes of player 2 in scales, every fifth one, sorted by eye by one AI agent: 29 a soft tone of the fretting
+    finger before the pick, 24 the last moment of the old note at another fret, 7 a fault of the labels. None of the 60 was a
+    second pick.'
+  - 'Plan of the second round, set by an AI agent before it began. (1) First the end of long notes, then the label rule
+    for the attack, committed before anyone looks at new figures and counted for both players with the old rule beside it, then
+    the soft tone before the pick and the last moment of the old note. (2) A tone is held back only when it is soft against
+    the recent picks of the player, a level that the module learns while it plays, because players and pickups differ by more
+    than 10 dB. (3) A pull-off keeps or raises its level at the new pitch, a string that is being left falls; that
+    difference is tested before a wait of 40 ms for all notes is accepted. (4) One control from Fast to Clean sets the wait, and each
+    end states its measured latency and false notes. (5) False notes are also reported by velocity; the limit stays on the
+    count. (6) The same recordings are tested 10 dB softer and louder. (7) Hammer-ons that are missed or late are
+    measured beside the extra notes, because waiting costs exactly those.'
+  - 'Until a proof is passed the module is marked unfinished (REQ-SND-084) in the catalogue, the unit and the studio, with the figures of the
+    proof. If the second round fails as well, it stays unfinished, and the owner decides whether it stays in the library.'
+  - 'The labels of the electric set come from a pickup that slips, so rules drop and join some of them; they look at the
+    recording and never at what the detector sent. The last rule (a label that ends before the attack near it) came after a look
+    at missed notes of player 1. So each run also gives the figures without this rule and with the raw labels: in the scales
+    of player 1 the detector of that run misses 2.1 % with all rules, 3.6 % without the last one and 12.2 % with raw
+    labels.'
+  - 'After a gap means that the level fell by 8 dB within the 60 ms before the note. Of the notes of player 1 about 97 % follow
+    a gap, so the electric set can hardly show joined notes. The latency of joined notes is reported apart, with the number of
+    notes, and the latency of all notes together stays in each report.'
+  - 'There is no bass in this set. REQ-SND-868 has no proof on recordings until a free set of bass recordings is found.'
+- id: ADR-SND-MIDI-NETWORK
+  title: 'Guitar to MIDI may contain a small network trained on free recordings'
+  status: accepted
+  date: '2026-12-23'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-23'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. A technical reading of the
+      licence, not legal advice. Options: rules only (11 % of the notes start wrong and 44 % extra notes on recordings); a
+      small network trained on free recordings and synthesised strings (chosen, if it is clearly better than a rule).'
+    independence: same-model
+  context: 'ADR-SND-FITTED-PARAMETERS allows a few numbers per quantity from free recordings; the weights of a network are more
+    than that. The record of Guitar-TECHS at its source (https://zenodo.org/records/14963133, read on 2026-12-23) gives the
+    licence CC BY 4.0 and names H. E. Pedroza Villalobos, T. Taheri, W. Abreu, R. Corey and I. R. Roman. The record of
+    GuitarSet 1.1.0 at its source (https://zenodo.org/records/3371780, doi 10.5281/zenodo.3371780,
+    read on 2026-12-23) gives the licence CC BY 4.0 and names Q. Xi, R. M. Bittner, J. Pauwels, X. Ye and J. P. Bello.'
+  decision: 'The module may hold the weights of a small network that is trained on the development recordings of
+    ADR-SND-MIDI-PROOF-SET and on synthesised strings. The source file and docs/third-party.md credit the data set, its
+    authors and its licence. The training script, its seed and the list of recordings are in the repository; the recordings
+    are not.'
+  consequences:
+  - 'The network goes in only if it is clearly better, on players that it has not heard, than a simple rule (level, note
+    already sounding, shortest time between notes) on the same data. The figures are given for each player.'
+  - 'The script and the seed give the same weights, or figures within a margin that is stated.'
+  - 'No recording of the proof set is used for the training, the size, a threshold or the moment to stop. The proof set is
+    opened once, at the end; a second time after a change is said in the report.'
+  - 'REQ-SND-861 and REQ-SND-867 hold with the network, and the bounds of its table accesses can be proved by sir-bounds.'
+  - 'Three sizes are measured: within 15 % of a DSP and 4 096 words, about a third of a DSP, and up to a whole DSP. For each:
+    wrong, missed and extra notes per player, latency, cycles and words. The choice is made from that table, and
+    REQ-SND-867 changes only then. The smallest one that meets the targets is preferred.'
+  - 'The normal use is tested together: guitar to MIDI on DSP 1 and a synth of the library on DSP 2.'
+  - 'Neither set has a bass, so the figures say nothing about the bass range.'
+- id: ADR-SND-LIBRARY-ITEMS
+  title: 'The library of a unit holds modules, impulse responses and neural amp models'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: keep the seven kinds (a loader and a screen for each); modules only, with the
+      data compiled in (a new build for each impulse response); three kinds (chosen).'
+    independence: same-model
+  context: 'The older formats also had drum kits, wavetable sets and block preset banks, each with its own loader, and packs
+    that the unit unpacked.'
+  decision: 'A unit stores three kinds of item: sound modules, impulse responses and neural amp models. The last two are the
+    user''s own data, which a module plays through a control marked as a data item. Drum kits and wavetables are
+    modules. A pack is a file for sharing that Sound Studio unpacks.'
+  consequences:
+  - 'The formats and converters of kits, wavetable sets and banks are deleted.'
+  - 'A preset stores the item id of its data beside the module.'
+- id: ADR-SND-NO-COMPATIBILITY
+  title: 'No backwards compatibility before the first load on a unit'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: version fallbacks (code and tests for files nobody has); replace (chosen).'
+    independence: same-model
+  context: 'The owner decided on 2026-12-22 that nothing has to stay compatible with earlier versions, because none
+    has run on a unit.'
+  decision: 'Formats, protocols, preset layouts and code are replaced and deleted, not kept beside their successors. No reader
+    accepts an older version of a format of ours.'
+  consequences:
+  - 'Version numbers stay in the formats so that a wrong file is refused with a clear message.'
+  - 'This decision ends with the first load on a real unit, which is the owner''s decision; compatibility rules are
+    decided then.'
+- id: ADR-SND-LIMITS
+  title: 'soundc refuses a module that is too heavy or not provably bounded, unless built as experimental'
+  status: superseded
+  supersededBy: ADR-SND-BUDGET
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: warn only (a stage failure waiting to happen); refuse without exception (blocks
+      honest work whose bounds the tool cannot prove); refuse with a visible override (chosen).'
+    independence: same-model
+  context: 'A module shares one DSP with others. Its cycles, code, state and memory accesses decide whether the unit keeps
+    playing.'
+  decision: 'soundc measures the cycles in the simulated DSP, takes a bound from sharc-wcet where there is one and checks
+    memory accesses with sir-bounds. A module over a limit or with an access that cannot be proved is refused. The
+    user can build it as experimental, which the file records and the unit shows.'
+  consequences:
+  - 'The figures in the file are claims of whoever built it, so the unit still watches the time of each module.'
+  - 'REQ-SND-064 for damaged files; the unit''s part is in the firmware model.'
+  - 'The check of memory accesses was not built while this decision stood (found on 2026-12-23).'
+- id: ADR-SND-BUDGET
+  title: 'One budget: measured cycles with a margin; soundc refuses a module over its limit'
+  status: accepted
+  date: '2026-12-23'
+  supersedes:
+  - ADR-SND-LIMITS
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-23'
+    statement: 'Decided by an AI agent (docs/sound-modules.md section 6) under the AI decides option; not seen by the owner. Options: static bounds for engine and modules (safe, but so far above the real time that few sounds fit);
+      bounds for the engine and measured figures for modules (two scales in one sum); the most cycles measured under
+      stress plus one margin for both (chosen).'
+    independence: same-model
+  context: 'The engine was counted by static bounds and the modules by measured cycles, and soundc, the studio and the host each
+    had figures of their own. The sums could not be compared.'
+  decision: 'Engine and modules are counted by the most cycles measured under stress plus the same margin; a DSP is full at
+    90 % of a block. Static bounds are a check, not the budget. crates/soundpack/abi/limits.toml holds the room on each
+    DSP and the limits of a normal module; soundc, the studio and the host read it and have no figures of their own.
+    soundc refuses a module over a limit. The user can build it as experimental, which the file records and the unit
+    shows.'
+  consequences:
+  - 'REQ-SND-066 for the one set of limits; the unit''s part is ADR-FW-BUDGET in open-helixlt-firmware.'
+  - 'soundc does not check memory accesses today. A check with sir-bounds is planned; whether it can prove enough of a
+    module is being measured first. It would cover only files built by a soundc that one trusts, because a file carries
+    no proof of it that the unit could verify.'
+  - 'A measured maximum is less certain than a proven bound: a case that no test reached can take longer. The engine''s
+    handling of overruns covers the rest (RISK-FW-STAGE-OVERLOAD).'
+  - 'The figures in a file are claims of whoever built it, so the unit still watches the time of each module.'
+  - 'An instrument of normal size may take 210 000 cycles (70 % of a block), a drum kit 150 000 (50 %). Decided by an AI agent under the AI decides option on 2026-12-23; not reviewed by the owner. Instruments: the owner says that a
+    synth needs few effects after it and that some sounds may be very large. Kits: a kit is played together with a
+    guitar or a bass, and a DSP has about 78 % for sounds, so 28 % stays for an amplifier, a cabinet and a drive. Both
+    are looser than the 35 % and 20 % that REQ-SND-874 had before the engine was measured; nine instruments and all ten
+    kits were over those.'
+  - 'The library records the measured cost of each sound. It may not grow unnoticed: an intended increase needs its
+    reason in the commit.'
+- id: ADR-SND-AMPLIFIER-CODE
+  title: 'One amplifier may stay above the target for program size'
+  status: superseded
+  supersededBy: ADR-SND-SOUND-COST
+  date: '2026-12-23'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-23'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. Options: raise the target for
+      all sounds; change the amplifier for 15 instructions; an exception for it by name (chosen).'
+    independence: same-model
+  context: 'The target of REQ-SND-807 is 3000 instructions. Before soundc cleared a module''s state with a single fill, two of 101
+    guitar sounds were over it: amp/focused (3117) and amp/coldclip (3180), and both had an exception. Since then they
+    have 2904 and 3015.'
+  decision: 'amp/coldclip may keep 3015 instructions, no more. The target stays at 3000 for every other sound, amp/focused
+    included.'
+  consequences:
+  - 'For the player: 15 instructions are not worth a change of the amplifier''s sound; under 3000 it would lose something that
+    makes it.'
+  - 'For the unit: it takes about 12 % of the 24 576 instruction words of a DSP and leaves over 21 500. The target is the
+    library''s own; a module may have 8192.'
+- id: ADR-SND-SOUND-COST
+  title: 'Distorting sounds and reverbs may cost more, as long as a complete chain fits the unit'
+  status: accepted
+  date: '2026-12-23'
+  supersedes: [ADR-SND-AMPLIFIER-CODE]
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-23'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. Options: keep the limits and
+      the folded overtones; a limit for each sound just above what it takes; a limit for each class with a complete chain as the
+      test of it (chosen).'
+    independence: same-model
+  context: 'Drives had 5 % of a DSP, amplifiers and reverbs 15 %, all of them 3000 instructions. High notes through the brightest
+    settings left folded overtones only 29 dB under the note. With four times the sample rate they lie 55 dB under it
+    (REQ-SND-891), and the dearest drives take 11.0 %, the dearest amplifier within its class 21.0 % and 4733 instructions.
+    Of the 18 reverbs 14 take more than 15 %, up to 21.8 %. All figures are from the simulated ADSP-21469.'
+  decision: 'A drive may take 12 % of a DSP, an amplifier 22 % and 5000 instructions, a reverb 22 %. The condition is REQ-SND-082:
+    a complete chain of the dearest sounds fits the unit with both DSPs within 90 %. If it does not fit, the limits come down.
+    From now on a limit moves only by a decision with a reason, before the file of the test changes (REQ-SND-081).'
+  consequences:
+  - 'For the player: high notes stay clean of false tones, and a full chain still loads.'
+  - 'The numbers came after the measurement of the sounds. The chain is the check that does not follow from them.'
+  - 'Two sounds that were over their class came down to it instead of getting limits of their own. drive/gated loses treble
+    between its two stages: folded overtones at -70 dB with four times the rate, 10.2 % and 2321 instructions (before: eight
+    times, 19.1 % and 3990; the old circuit at four times gave -53 and -51 dB). amp/vocal lost a cathode follower and one
+    asymmetry: 21.3 % and 4596 instructions (before 26.3 % and 5510).'
+  - 'First placement by the unit''s host on 2026-12-23: noise reducer, valve compressor, two drives, amplifier, cabinet,
+    equaliser, phaser, grain delay and shimmer reverb, each the dearest or close to it, take 61.4 and 61.2 % of a block on the
+    two DSPs, the engine under stress included. With gated and vocal as they were it was 74.8 and 61.2 %. With the
+    impulse reverb and its response in place of the shimmer it is 61.4 and 62.2 %.'
+  - 'Reverbs with four delay lines in place of eight would cost less. They were not built, so what they would lose is a reason
+    from the design and not a measurement.'
+- id: ADR-SND-SINGLE-COST
+  title: 'Five effects may cost more than their class, each for something measured'
+  status: accepted
+  date: '2026-12-23'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-23'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. Options for each sound: the
+      cheaper version within the class, or closer to it; a limit of its own (chosen, where the cheaper version is worse in a
+      measurement or loses what the sound is for).'
+    independence: same-model
+  context: 'Seven effects had set limits for themselves that no decision held. Measured on 2026-12-23 with soundc on the
+    simulated ADSP-21469, worst block. tone_generator (3.9 %) and smear_delay (6.0 %) came down to their classes.'
+  decision: 'pitch/chord_shifter: 75 % of a DSP and 4000 instructions. reverb/irverb: 6500 instructions, within the 22 % of a
+    reverb. delay/pitch_delay: 10 %. delay/grain_cloud: 9 %. modulation/stage_phaser: 9 %.'
+  consequences:
+  - 'chord_shifter takes 74.6 % and 3716 instructions. The cheaper version is dual_shifter in its Chords mode, within 15 %: on
+    twelve chords what lies beside the wanted notes is at worst 5.6 to 15.5 dB under them, against 20.7 to 39.1 dB, and it
+    misses REQ-SND-836 at every interval measured. It is a large sound for the player: the unit and the studio show the cost before
+    it is chosen and say what to do when it does not fit, and the text of dual_shifter calls its Chords mode the light one,
+    with audible side tones. A chain with amplifier, cabinet, delay and reverb is part of REQ-SND-082.'
+  - 'irverb takes 20.9 % and 6050 instructions. The cheaper version is ircab with 1574 instructions, which plays at most 40 ms; a
+    room lasts 1 to 3 s and needs two partitioned transforms.'
+  - 'pitch_delay takes 9.8 %. Without the search for the splice it takes 7.1 %, and what lies beside a steady note is only 2 and
+    4 dB under it, against 41 and 40 dB.'
+  - 'grain_cloud takes 8.2 % with three grains. With two it takes 6.4 %, and the level of noise through it moves by 2.9 dB
+    instead of 1.2 dB. A fourth grain changed nothing and is gone.'
+  - 'stage_phaser takes 8.1 %. With 8 stages at most it takes 6.4 %, with both sides alike 4.7 %. This buys features and not
+    quality: 12 stages and movement between the sides are why a player would choose it.'
+  - 'stage_phaser and grain_cloud get no more than this. A later feature that costs more replaces another one.'
+- id: ADR-SND-MONO-INPUT
+  title: 'A drive or an amplifier behind a stereo sound plays the mean of both sides'
+  status: accepted
+  date: '2026-12-23'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-23'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. Options: every mono sound runs
+      once for each side (an amplifier then costs twice); one output for the chord shifter only; drives and amplifiers run
+      once, and the player can choose stereo (chosen).'
+    independence: same-model
+  context: 'A mono sound behind a stereo one ran twice, once for each side. Behind the chord shifter an amplifier took 43 % of a
+    block instead of 21 %, and a chain of chord shifter, amplifier, cabinet, delay and reverb did not fit (112 % of the time for
+    sounds). Sounds with a neural model already ran once.'
+  decision: 'Drives, amplifiers and every sound with a neural model take the mean of both sides and run once. For drives and
+    amplifiers without a model the player can set the block to "Stereo (runs twice)". All other mono sounds run once for
+    each side. docs/sound-modules.md section 4 has the rule.'
+  consequences:
+  - 'For the player: a chorus in front of an amplifier no longer doubles its cost, as with a real amplifier, which has one input.
+    The block is marked "mono", and the choice of stereo shows its cost and is refused with a message where it does not fit.'
+  - 'What a stereo effect adds must not cancel in the mean of its sides (REQ-SND-844).'
+  - 'The unit, the studio and the cost shown follow the same rule. REQ-SND-082 is tested with it.'
+- id: ADR-SND-LARGE-MODULES
+  title: 'A module may be large: one DSP, or both'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. The owner asks for really large sounds that load fast, and for a piano that may use both
+      DSPs without effects; the declaration, the split into two parts and the notice are an AI agent''s choices.
+      Options: one limit for all (no piano); a higher limit for all (ordinary sounds would grow until few fit beside
+      each other); a declared size (chosen). For the split: soundc divides one program by itself (a hard compiler
+      problem); two separate sources (they drift apart); audio in both directions (a block of delay in a loop); one
+      source with a part number and audio one way (chosen).'
+    independence: same-model
+  context: 'The owner asked on 2026-12-22 that a sound may be really large if the unit can load it fast, since a
+    synthesiser needs few effects after it, and that a piano may use both DSPs and leave no room for effects. The
+    limits of soundc for normal modules would refuse such an instrument, or force it to be marked experimental.'
+  decision: 'A sound that declares helix_size "large" may use all the time and memory the engine leaves for modules on one
+    DSP. A sound that declares "unit" uses both DSPs and leaves no room for other sounds: its file has two DSP images,
+    built from one source in which the constant helix_part is 0 or 1; the audio of part 0 goes to part 1 and nothing
+    flows back; both parts get the same events and controls in the same order. Both sizes are normal, safe modules:
+    every check applies. The file records the size, and Sound Studio and the unit show it, and what it occupies,
+    before the sound is added.'
+  consequences:
+  - 'A normal module over its limit is still refused; the message names the declaration.'
+  - 'The parts of a unit sound agree on the voices only because both see the same events in the same order; a lost
+    event would make them differ until all notes end.'
+  - 'Where a large module runs and how fast it loads are decisions of the firmware (ADR-FW-LARGE-MODULES,
+    ADR-FW-FAST-LOADING).'
+  - 'soundc bench does not play 16 strikes, 16 released keys and the falling pedal in one block of a full piano. A stricter
+    measurement that does found 231 143 and 229 744 cycles for the grand piano on 2026-12-25, within the 234 700. That is
+    the dearest block of a short run and not a bound. The stricter measurement comes with the next compiler, when all
+    records are renewed.'
+- id: ADR-SND-TWO-PIANOS
+  title: 'Two grand pianos stand side by side until one is chosen by ear'
+  status: accepted
+  date: '2026-12-25'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-25'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. Options: the next version
+      takes the place of the present one (a choice that belongs to the owner, who has not compared them); it waits on a
+      branch (nobody can compare them in Sound Studio); both are in the library (chosen).'
+    independence: same-model
+  context: 'The next version of the grand piano loses fewer notes under the pedal, is as loud as the other instruments and
+    is a little closer to a recorded grand by measurement (4.4 dB instead of 4.6 on average). Nobody has listened to it, and it has not been measured on a unit.'
+  decision: 'library/keys/piano.c stays, and gets mends of faults only. library/keys/piano2.c, Grand Piano 2, is a module of its own with its own
+    presets and controls. It is marked unfinished, and its description says that it was not measured on the unit yet.'
+  consequences:
+  - 'The owner compares both in Sound Studio. The one that is not chosen is deleted with its tests, and Grand Piano 2 then
+    takes the name of the first one.'
+  - 'Both read library/keys/piano-partials.h, which did not change. The stiffness of the wound strings is in a file of its
+    own, library/keys/piano-wound.h, which Grand Piano 2 alone reads.'
+  - 'Its cost of 231 269 and 231 540 cycles is reckoned from earlier measurements. The search for the dearest block comes
+    with the final compiler.'
+- id: ADR-SND-SIGNING
+  title: 'Modules may be signed; a signature says who made a sound, not that it is safe'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: no signatures (a changed copy cannot be told from the original); signatures
+      required from known keys (needs an authority, thus a server); optional signatures with keys the user learns to
+      trust (chosen).'
+    independence: same-model
+  context: 'Sounds are shared as files between people, without a server that could vouch for them.'
+  decision: 'A module can end with an Ed25519 public key and a signature over all earlier chunks. Sound Studio and the unit
+    show an unknown key before the module is installed. An unsigned module can be installed. The checks of the file
+    run in every case.'
+  consequences:
+  - 'RISK-SND-KEY-TRUST: the first key of a maker is accepted on sight.'
+  - 'A lost or stolen key cannot be revoked centrally.'
+- id: ADR-SND-FAST-MATHS
+  title: 'Fast maths functions by default, exact ones on request'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: exact by default (fewer sounds fit); fast without a way back (wrong for a few
+      algorithms); fast by default with a declaration (chosen).'
+    independence: same-model
+  context: 'The C library''s exp, pow, log and tanh cost many cycles per sample; the toolchain has faster ones with stated
+    errors and ranges (open-sharc-toolchain docs/libm.md).'
+  decision: 'soundc maps the maths functions a sound calls to the fast versions where those are faster, and makes the edges of
+    their ranges safe. `declare helix_math "exact";` keeps the C library''s.'
+  consequences:
+  - 'Preview and unit may differ within the stated error.'
+  - 'A sound whose result depends on the last bits declares exact.'
+- id: ADR-SND-STATE-PLACEMENT
+  title: 'soundc places the state of a module: long tables outside, the rest inside'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: the author marks each table (Faust has no way to say it); everything internal
+      (long delays do not fit); a rule in the compiler (chosen).'
+    independence: same-model
+  context: 'The internal memory for state, about 28K words, is shared by all nodes of a DSP; external memory is large but
+    slow at scattered addresses.'
+  decision: 'Each delay line or table of 4096 words or more goes to external memory, then the largest remaining ones until the
+    internal state is at most 4096 words per node.'
+  consequences:
+  - 'Sounds with many scattered reads of a long line cost more; the build report shows the cycles.'
+- id: ADR-SND-GUITAR-PITCH
+  title: 'Guitar to MIDI detects pitch with a normalised difference function whose window follows the lag'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: YIN or McLeod with a fixed window (two periods of the lowest note, 25 to 50 ms
+      on every string); an ESPRIT method (Derrien, DAFx 2014: about one period, but an eigenvalue problem per
+      decision); bitstream autocorrelation (cheap, weak on strong harmonics); the window that follows the lag
+      (chosen).'
+    independence: same-model
+  context: 'The latency should be the lowest a guitar allows, within 15 % of a DSP and 4096 words. Proposed and measured by
+    its author.'
+  decision: 'A normalised difference function with a window proportional to the lag, updated recursively, with onset detection
+    from treble, level and period breaks and with subtraction of a note that rings on.'
+  consequences:
+  - 'Measured by its author on synthesised strings, not on a guitar: 95 % of the notes within 8 to 10 ms on the B and
+    high E strings and 25 ms on the low E, no wrong notes, 1.8 % missed, about 9 % of a DSP.'
+  - 'One note at a time (ADR-SND-GUITAR-MONO).'
+- id: ADR-SND-GUITAR-MONO
+  title: 'Guitar to MIDI follows single notes; chords are not detected'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: ship the factorisation (most chords wrong); a small neural network (needs
+      training data and a decision of its own; left open); single notes only (chosen).'
+    independence: same-model
+  context: 'A prototype of chord detection on a PC (non-negative matrix factorisation of the spectrum on a dictionary of 40
+    notes) reached an F1 of 0.47 with a window of 21 ms, 0.69 with 43 ms and 0.75 with
+    128 ms on clean synthetic chords; 5 to 20 % of the chords were right as a whole.'
+  decision: 'The module sends one note at a time. For chords the library has sounds that process the audio, such as the guitar
+    synthesiser.'
+  consequences:
+  - 'Playing chords on the guitar does not play chords on an instrument.'
+- id: ADR-SND-AREAS
+  title: 'Each area of the model has its own files and owner'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. Options: one file per document kind (conflicts at each merge); files per area (chosen).'
+    independence: same-model
+  context: 'Several people or AI agents may write the model at the same time.'
+  decision: 'requirements-, architecture-, behavior- and catalog-<area>.yml (core, studio, guitar, fx, inst) belong to whoever
+    writes that area. engmod.yml, decisions, assurance, composition and the files without an area belong to the
+    model''s maintainer. The publication lists units and interfaces only, so that an area adds a requirement without
+    touching a shared file.'
+  consequences:
+  - 'Requirement ranges: core 600-699, studio 700-799, guitar 800-829, fx 830-859, inst 860-899.'
+- id: ADR-SND-ALIASING
+  title: 'Limits for aliasing by class of sound, shapers at 96 kHz'
+  status: accepted
+  date: '2026-12-22'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-22'
+    statement: 'Accepted by an AI agent under the AI decides option; not seen by the owner. An AI agent set these limits after measuring the sounds, so they say what the
+      sounds do now, not what a listener needs. Options: one limit for all; 192 kHz, which in a trial with four sounds
+      lowered the aliasing by 15 to 36 dB, at about twice the cycles by estimate, not measured; limits by class at 96
+      kHz (chosen for the cost).'
+    independence: same-model
+  context: 'Distortion makes overtones above half the sample rate, which come back as tones off the harmonics. A higher rate
+    in the distorting stages lowers them and costs more cycles.'
+  decision: 'The distorting stages run at 96 kHz. Drives stay below -45 and -30 dB for tones of 1.25 and 4.2 kHz, amplifiers
+    below -39 and -28 dB, and four fuzzes below -37 and -26 dB, each named with its reason.'
+  consequences:
+  - 'REQ-SND-805. The limits keep the sounds from getting worse.'
+  - 'Open: the cycles at 192 kHz, and a comparison by ear. The trial ran the whole library at the higher rate, so its
+    filters moved too.'
+  - 'Some sounds are far better than the limit of their class. The library records the aliasing of every setting of a guitar
+    sound, and its test fails when a setting gets more than 3 dB worse than its record.'
+- id: ADR-SND-UNIT-COMPARISON
+  title: 'A module in the simulated DSP is compared with the same C built by gcc, against bars set beforehand'
+  status: proposed
+  date: '2026-12-24'
+  context: 'The tests of the library measure sounds as gcc builds them for the PC. The unit runs what another compiler makes of the
+    same C, so a fault of that compiler would pass them. Two such faults were found on 2026-12-24. The two sides never agree to
+    the last bit: the unit divides by an approximation, and its compiler may sum in another order.'
+  decision: 'Every sound that is not an instrument plays the same performance on both sides (library/test/on_dsp.py), and
+    library/test/alike.py compares the outputs. For each tenth of a second it takes the 32-sample block that differs most,
+    against the level of that tenth, which counts as at least 30 dB below the loudest tenth so far. The bars are -80 dB, and -60 dB for
+    delays, reverbs and pitch shifters, whose moving place in a long line rounds more. They follow from the rounding of single
+    precision and were set before the first comparison. A sound that misses its bar gets no wider one: it is a
+    finding, and somebody else than the author of the test judges it.'
+  consequences:
+  - 'Changed after results were seen, 2026-12-24, silence: a block whose difference is at -144 dBFS or less counts as equal. Before,
+    silence on both sides was held against silence and read as 0 dB, which could fail a sound wrongly. An output that is
+    silent as a whole still fails, for then nothing was compared.'
+  - 'Changed after results were seen, 2026-12-24, growth: the old rule failed a sound when the second half of the performance
+    differed by over 12 dB more than the first. The mended silence showed that this compares two settings: the amplifier
+    precise was at -111 dB or better with the defaults and at -97 with its preset (12.6 dB), the drive ironpre at -125 and
+    -88 (21.6 dB). Both were inside the bar and back at their first figures with the defaults. The new rule
+    compares the same chord under the same setting, first against last, and the defaults at the beginning against the
+    defaults at the end with all other settings between and no reset. The 12 dB stay.'
+  - 'Tried on 2026-12-24 before it counted: precise and ironpre pass with 0 dB of growth. The pattern of pitch shifts step_shifter,
+    from before it counted samples, was at -81 dB, inside its bar of -60, and fails by the new rule alone, with 24 dB within a
+    setting and 23 dB from the first defaults to the last. A gain error that adds up at every block fails as well (test_on_dsp.py). A glide
+    that stopped short of its goal is NOT seen: rhythm_taps and dual_delay with it give the same bits on both sides.'
+  - 'The comparison proves sameness, not rightness: what both sides compute wrongly in the same way, it cannot see. That is for the tests
+    of the sounds themselves; the glide is held by the test of the effects that a turned time is reached to the sample.'
+  - 'For the new rule every setting lasts two chords, so the performance is over twice as long. Figures of the old performance are not
+    compared with those of the new one.'
+  - 'Not looked at: instruments, notes, impulse responses and captures loaded into a sound, growth over more than some seconds, and
+    growth where the same chord does not sound twice under the same setting, which the output names. In the long performance
+    that is the part that moves every control to its ends; the comparison of the defaults covers what adds up in it. The simulated DSP stands for the unit; no unit was measured.'
+  - 'REQ-SND-933.'
+- id: ADR-SND-INSTRUMENT-LEVEL
+  title: One rule for the loudness of instruments and kits
+  status: accepted
+  date: '2026-12-24'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-24'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. Options: keep both rules and move
+      the lower limits of single notes down by about 9 dB; let the loudness of a phrase alone decide; let it decide and
+      bound the span between single keys by a rule of its own (chosen).'
+    independence: same-model
+  context: 'Two rules contradicted each other. A phrase of an instrument is to have -23 LUFS within 2 dB, so that sounds can be
+    exchanged and a full hand has room; four keys at a time then lie near -30 dBFS each. The older rule asked -32 to
+    -9 dBFS of single notes of a synth and -34 to -9 of keys, one voice without its effect, which most instruments then
+    miss.'
+  decision: 'For instruments and kits library/test/inst/test_levels.py judges the loudness, for every preset (REQ-SND-886), and that no
+    key is lost beside the others (REQ-SND-132). library/test/judge.py goes on to ask of their notes that they are heard, end,
+    are in tune and have no offset. Effects, and the synth that listens to a guitar, stay under REQ-SND-804.'
+  consequences:
+  - 'No longer checked: the level in dBFS of single notes at the default (-32 to -9 for a synth, -34 to -9 for keys, -45 to -9 for the
+    loudest drum, and the bounds of vibraphone, marimba and thumb piano); peak and level of single notes of each preset; that
+    presets of one instrument lie within 6 dB of each other; that the effect of an instrument keeps the level.'
+  - 'In their place: the loudness of a phrase through the effect within 2 dB, room for four and six keys, and the span between keys.'
+  - 'How much louder a hard stroke is than a soft one stays with REQ-SND-885.'
+- id: ADR-SND-ONE-LICENCE
+  title: Every file of our own states GPL-3.0-or-later
+  status: accepted
+  date: '2026-12-24'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-24'
+    statement: 'Decided by an AI agent under the AI decides option. The owner asked on 2026-12-24 for the same
+      licence in all repositories, and had chosen GPL version 3 on 2026-12-22. "Or later", the exceptions and the
+      check are an AI agent''s reading. Options: leave the scripts and some DSP files MIT as they were; one licence
+      without any exception, although the start-up code comes from a public MIT file; one licence with a list of named
+      exceptions (chosen).'
+    independence: same-model
+  context: Some of our scripts and DSP files said MIT, from the time when the tools were MIT and the sounds and the firmware
+    GPL. Whoever copies a file could not tell which licence was meant.
+  decision: Every file of our own that states a licence states GPL-3.0-or-later, and so does every package. There is no exception in this repository.
+    Third-party code and fonts keep their own licences and notices.
+  consequences:
+  - The policy test fails for a file or a package under another licence, unless it is on the list of exceptions in the
+    test and is named with its licence in the README.
+  - A file without a licence line is under the LICENSE of the repository.
+- id: ADR-SND-FACT-ORIGINS
+  title: Every fact names the kind of its origin
+  status: accepted
+  date: '2026-12-24'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-24'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner.
+      Options: leave the origin out (a reader takes an unsourced fact for a public one); mark only new facts; mark every fact by the kind of its origin, piece by piece, and say so where it is not known any more (chosen).'
+  context: 'A reader has to tell a fact from a public manual from one that was learnt otherwise.'
+  decision: 'Every fact on the hardware or a protocol names the kind of its origin beside the fact, its table or its
+    section: public manual, measured on a unit, seen in the maker''s firmware, package or program, own choice, or origin not known any more. Nobody guesses an origin (ADR-FAM-FACT-ORIGINS of open-helixlt).'
+  consequences:
+  - 'The files are marked piece by piece, after the specifications.'
+  - 'A fact taken from a specification cites its section, which names the origin.'
+- id: ADR-SND-POINTS-LIMIT
+  title: Points when at least a third of the marks is sure
+  status: accepted
+  date: '2026-12-25'
+  acceptedBy:
+    actor: claude-opus-5-6
+    role: ai-decides
+    date: '2026-12-25'
+    statement: 'Decided by an AI agent under the AI decides option; not seen by the owner. The rule was
+      changed after a measurement. Options: points only when at most a third of the marks is unsure, as the document promised and the code
+      never did; points at any number of sure marks, as the code did (one sure note of 48 could be 100 points); points when at least a
+      third is sure, and a sentence beside them when it is less than half (chosen).'
+    independence: same-model
+  context: 'The listener is often not sure about the notes of a strummed chord. Of 108 performances of two players that were played as
+    written, 57 have more than a third of their marks unsure and would get no points under the old rule; 38 have fewer than a third sure. These 108
+    say nothing about points that are too high for wrong playing.'
+  decision: 'The practice gives points when at least a third of the marks of a run is sure. While fewer than half are, the page says so.'
+  consequences:
+  - 'Measured on kept answers of the listener, with made mistakes of the strumming hand: of 108 performances with a stroke left out in every round, the old rule
+    rates 48, of which 25 get 90 points or more, and the new one 27 more, of which 14 do. The points are about the chords; the
+    stroke is told by the advice, whatever the points are.'
+  - 'These were counted from the kept answers without the rule for single strings, so they are near the page and not the same.'
+  - 'On the page itself, 4 of 204 performances played as written lose points, all from one recording.'
+  - 'Not measured: a wrong chord, late strokes or a missed bar of a real player, since there are no such takes. REQ-SND-924 stays approved until then.'
+  - 'All of these players were known when the limit was chosen.'

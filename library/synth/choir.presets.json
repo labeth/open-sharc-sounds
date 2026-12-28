@@ -1,0 +1,7 @@
+{"v":1,"module":"org.openhelix.synth.choir","presets":[
+  {"name": "Aah", "params": {"Vowel": 5, "Motion": 0, "Breath": 0.5, "Vibrato": 20}},
+  {"name": "Ooh Bed", "params": {"Vowel": 0.5, "Attack": 500, "Release": 1500, "Breath": 4, "Level": 1}},
+  {"name": "Low Monks", "params": {"Size": -5, "Vowel": 2.5, "Breath": 2, "Motion": 3}},
+  {"name": "Talking", "params": {"Motion": 10, "Vowel": 4, "Attack": 30}},
+  {"name": "Bright Ee", "params": {"Vowel": 10, "Size": 2, "Breath": 1}}
+]}

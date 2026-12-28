@@ -1,0 +1,5 @@
+{"v":1,"module":"org.openhelix.drums.studio","presets":[
+  {"name": "Open Tuning", "params": {"Kick Tune": 2, "Snare Tune": 2, "Tom Tune": 3, "Tom Decay": 7}},
+  {"name": "Low And Tight", "params": {"Kick Tune": -2, "Kick Decay": 3.5, "Snare Tune": -2, "Snare Decay": 4, "Tom Tune": -2, "Tom Decay": 3.5, "Kick Level": 1, "Snare Level": 1}},
+  {"name": "Bright Pop", "params": {"Kick Click": 8, "Snare Snap": 8, "Hat Tone": 8}}
+]}

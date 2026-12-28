@@ -1,0 +1,6 @@
+{"v":1,"module":"org.openhelix.amp.basslarge","presets":[
+  {"name": "Arena Rock", "params": {"Gain": 7, "Middle": 6, "Master": 8, "Level": -4}},
+  {"name": "Driven Growl", "params": {"Gain": 9, "Master": 7, "Mid Freq": 2, "Middle": 7, "Level": -1.5}},
+  {"name": "Deep Reggae", "params": {"Gain": 3, "Deep Scoop": 1, "Treble": 3, "Level": 1}},
+  {"name": "Pick Attack", "params": {"Gain": 5.5, "Bright": 1, "Mid Freq": 3, "Middle": 7}}
+]}
