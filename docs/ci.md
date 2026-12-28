@@ -34,6 +34,7 @@ On 28 December 2026 these are red, or known to be wrong without a test.
 
 | Check | Where it runs | Why |
 |---|---|---|
+| `model`, validation | every push | REQ-SND-093 to 096, 115, 141 to 143 and 933 are not approved and wait for the project owner. The job stops here, so what comes after it does not run |
 | `test_on_dsp`, five effects | weekly, and on a push that changes one of them | on the simulated DSP they differ from the PC by a little more than the limit; rounding is enough to explain it, a fault of the compiler is not excluded |
 | `filterpluck` | the same | a click of 7.0 dB where 6 is allowed |
 | `test_joined_checks_that_the_string_was_not_stopped` | the same | guitar to MIDI plays a short wrong note when a string is stopped right after a hammer-on |

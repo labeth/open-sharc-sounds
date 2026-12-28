@@ -284,6 +284,8 @@ jobs:
         run: pipx install ruff==0.17.8
       - name: clang-tidy, cppcheck (scripts/c-check.sh)
         run: sudo apt-get update && sudo apt-get install -y clang-tidy cppcheck python3-yaml
+      - name: numpy, with which scripts/limits_check.py reads the tests of the library
+        run: python3 -m pip install --user --break-system-packages --requirement open-helixlt-sounds/library/test/requirements.txt
       - name: ratchet, machete, typos, shellcheck, ruff, actionlint
         working-directory: open-helixlt-sounds
         env:
