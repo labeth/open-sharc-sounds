@@ -141,15 +141,15 @@ jobs:
         run: |
           scripts/unit-tools.sh "$GITHUB_WORKSPACE/unit-tools"
           python3 -m pip install --quiet --target "$GITHUB_WORKSPACE/python" --requirement library/test/requirements.txt
-      - name: the parts of the page in Rust
+      - name: the parts of the page in Rust, and the index of the library, which the tests read
         working-directory: open-helixlt-sounds/studio
-        run: npm ci && npm run wasm
+        run: npm ci && npm run wasm && npm run index
       - name: format, lint, types, tests
         working-directory: open-helixlt-sounds
         run: scripts/lint.sh ts
       - name: the page
         working-directory: open-helixlt-sounds/studio
-        run: npm run index && npx vite build && npx playwright install --with-deps chromium && npm run e2e
+        run: npx vite build && npx playwright install --with-deps chromium && npm run e2e
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
         with:
           name: studio-page
