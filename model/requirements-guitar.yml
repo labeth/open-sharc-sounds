@@ -356,7 +356,7 @@ requirements:
   title: Controls do what they say
   text: >-
     When the user turns a control of a guitar sound, the sound library shall change the property that the label of the control names.
-  notes: 'AI approved: claude-opus-5-6 2026-12-22'
+  notes: 'AI approved: claude-opus-5-6 2026-12-22; the verification with tooltips.py: claude-opus-5-6 2026-12-28'
   status: approved
   realizes:
   - CAP-SND-LIBRARY
@@ -366,7 +366,7 @@ requirements:
   verificationMethods:
   - test
   verificationCriteria: >-
-    controls.py moves each control over its range at the default and every preset: bass, middle and treble controls move their bands against the others, Level gives the shown dB, bands of an equaliser peak at the labelled frequency, and no control or menu choice is without effect. Exceptions are listed with their reason. promises.py states for every other control what turning it up does, with a number: the balance of two bands, harmonics, the course of a note, or the shown dB at a frequency. A control that no rule, promise, menu test or unit test holds is an error.
+    controls.py moves each control over its range at the default and every preset: bass, middle and treble controls move their bands against the others, Level gives the shown dB, bands of an equaliser peak at the labelled frequency, and no control or menu choice is without effect. Exceptions are listed with their reason. promises.py states for every other control what turning it up does, with a number: the balance of two bands, harmonics, the course of a note, or the shown dB at a frequency. A control that no rule, promise, menu test or unit test holds is an error. tooltips.py measures what the words of the tooltips say in every sound that uses them: where a band or a shelf in dB works and by how much, what is darker or softer, that a gain and a distortion distort, and what an octave is.
 - id: REQ-SND-824
   title: Every sound is itself
   text: >-

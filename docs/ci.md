@@ -35,6 +35,7 @@ On 28 December 2026 these are red, or known to be wrong without a test.
 | Check | Where it runs | Why |
 |---|---|---|
 | `model`, validation | every push | REQ-SND-093 to 096, 115, 141 to 143 and 933 are not approved and wait for the project owner. The job stops here, so what comes after it does not run |
+| `rig_played.py`, the 36 rigs on both simulated DSPs (REQ-SND-143, not met) | by hand, about 14 minutes a rig | 28 are as on this computer. In four, `harmony`, `modern`, `octavefuzz` and `slide`, DSP 2 misses 2 blocks when the rig is loaded. In six, `modern`, `octavefuzz`, `organ`, `reggae`, `swells` and `synthbass`, a snapshot differs by up to 6.4 dB in loudness (2 allowed) or 10.4 dB in an octave (3 allowed). A large part is what sounded before: the simulated unit keeps echoes and slow movements, and here each snapshot starts afresh. With the same past the loudness of the first snapshot of four of them is within 0.6 dB; for the later ones that is not proven. The script gives a rig 600 s, which was too short on our computer; these runs had 7200 s |
 | `test_on_dsp`, five effects | weekly, and on a push that changes one of them | on the simulated DSP they differ from the PC by a little more than the limit; rounding is enough to explain it, a fault of the compiler is not excluded |
 | `filterpluck` | the same | a click of 7.0 dB where 6 is allowed |
 | `test_joined_checks_that_the_string_was_not_stopped` | the same | guitar to MIDI plays a short wrong note when a string is stopped right after a hammer-on |
@@ -56,6 +57,12 @@ the first complete green run there, a red one can be a fault of the workflow.
 
 The run of every sound is divided among several machines. A test that needs several sounds together is skipped by the
 parts and runs in `library-complete`, with the costs that the parts have measured.
+
+By hand: `library/test/guitar_breakages.py` breaks the drives, amplifiers and cabinets in 264 ways and counts how many
+the tests of the sounds notice; it passes from 90 % on. On 28 December 2026 it was 242, or 91.7 %; before the tests of the
+tooltips were added on that day, 235. Those tests were written when it was known which breakages had got through, and three
+of their rules were changed after a first measurement (the reasons are in `library/test/tooltips.py`). Each rule holds for
+every sound with the same words, not for one breakage.
 
 The policy test `workflow_files_parse` fails if a workflow file is not valid YAML, because GitHub then runs nothing.
 

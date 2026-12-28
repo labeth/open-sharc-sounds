@@ -9,7 +9,8 @@ Drives and amplifiers distort more with their first control up, at the same loud
 with a softer touch;
 cabinets remove the top octave; compressors flatten levels, the limiter holds its ceiling, gates
 close on hiss; equalisers reach the gain their controls show. Every sound must also be as recorded
-(character.py), be what it claims to be (identity.py, described.py), have controls (controls.py, promises.py, units_*.py),
+(character.py), be what it claims to be (identity.py, described.py), have controls (controls.py, promises.py,
+tooltips.py, units_*.py),
 presets and channels (presets.py) that do what they say."""
 import concurrent.futures as cf
 import math
@@ -27,6 +28,7 @@ import playing
 import presets
 import promises
 import sounds
+import tooltips
 import units_dynamics
 import units_eq
 from rig import FS, Rig, at, harmonics, noise, response, rms, sine
@@ -242,6 +244,7 @@ def itself(rig):
              "its controls": controls.errors(sound, table),
              "its promises": promises.errors(rig),
              "its description": described.errors(rig),
+             "its tooltips": tooltips.errors(rig),
              "its units": units.errors(rig),
              "its presets are as loud": presets.loudness(sound.path, voices),
              "its tone network": networks.errors(rig),
