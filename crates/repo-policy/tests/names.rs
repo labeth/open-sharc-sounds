@@ -73,7 +73,10 @@ fn elsewhere(list: &str) -> BTreeMap<&str, &str> {
 // TRLC-LINKS: REQ-SND-050
 fn lacks(repository: &Path, name: &str) -> bool {
     if repository.exists() {
-        let name = if repository.file_name().is_some_and(|n| n == "open-sound-studio") {
+        let name = if repository
+            .file_name()
+            .is_some_and(|n| n == "open-sound-studio")
+        {
             name.strip_prefix("studio/").unwrap_or(name)
         } else {
             name

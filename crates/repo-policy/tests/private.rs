@@ -6,11 +6,7 @@ use repo_policy::{repo_root, tracked_files};
 use std::fs;
 
 /// Texts of others, which stay as they are.
-const FOREIGN: &[&str] = &[
-    "LICENSE",
-    "package-lock.json",
-    "Cargo.lock",
-];
+const FOREIGN: &[&str] = &["LICENSE", "package-lock.json", "Cargo.lock"];
 
 /// A business of somebody (this file does not hold the words either).
 const FIRM: [&str; 2] = [concat!("comp", "any"), concat!("comp", "anies")];
