@@ -21,8 +21,10 @@
 
 #define DSP_FS        48000
 #define DSP_FS_F      48000.0f
-/* Block size in samples: 0.667 ms. Even (kernels process SIMD pairs). */
+/* Block size in samples (default 32 = 0.667 ms; 16 = 0.333 ms). Even (kernels process SIMD pairs). */
+#ifndef DSP_BLOCK
 #define DSP_BLOCK     32
+#endif
 
 #define BLK_MAX_IO      4
 #define BLK_MAX_PARAMS  40

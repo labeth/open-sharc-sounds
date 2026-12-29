@@ -168,6 +168,8 @@ pub struct Module {
     pub size: Size,
     /// The most samples of an impulse response it plays; 0: all, or it plays none.
     pub ir_samples: u32,
+    /// Samples per process() block (0 or 32 = default 32; 16 for 16-sample hosts).
+    pub block_size: u32,
     pub params: Vec<Param>,
     /// The UI tree (JSON text, §4).
     pub ui: String,
@@ -281,6 +283,17 @@ impl Param {
 }
 
 impl Module {
+    /// Default block size in samples when header word 14 is 0.
+    pub const DEFAULT_BLOCK: u32 = 32;
+
+    /// Samples per process() block (32 by default, or 16 when built with `--block 16`).
+    pub fn block_size(&self) -> u32 {
+        match self.block_size {
+            0 => Self::DEFAULT_BLOCK,
+            n => n,
+        }
+    }
+
     /// The images, in the order of the DSPs.
     // TRLC-LINKS: REQ-SND-076
     pub fn parts(&self) -> impl Iterator<Item = &Image> {
@@ -349,6 +362,7 @@ impl Module {
             self.ir_samples == 0 || plays && self.ir_samples <= MAX_IR_SAMPLES,
             "impulse response samples",
         )?;
+        check(matches!(self.block_size, 0 | 16 | 32), "block size")?;
         check(
             self.meta.get("module").is_some_and(is_module_name),
             "module name",
@@ -488,7 +502,11 @@ impl Module {
             self.emits,
             self.flags(),
             self.ir_samples,
-            0,
+            if self.block_size == 0 || self.block_size == Self::DEFAULT_BLOCK {
+                0
+            } else {
+                self.block_size
+            },
             0,
         ] {
             h.u32(x);
@@ -586,6 +604,11 @@ impl Module {
             unfinished: w[12] & MF_UNFINISHED != 0,
             size: read_size(w[12])?,
             ir_samples: w[13],
+            block_size: if w[14] == 0 {
+                Self::DEFAULT_BLOCK
+            } else {
+                w[14]
+            },
             params: read_params(c.require(&TAG_PARAMS)?, w[3])?,
             ui: ui.into(),
             image,
@@ -669,7 +692,10 @@ fn read_module_header(h: &[u8], image: &ImageWords) -> Result<[u32; 16]> {
             image.code,
         ];
     check(same, "module header disagrees with the image")?;
-    check(w[14..] == [0; 2], "module header reserved words")?;
+    check(
+        matches!(w[14], 0 | 16 | 32) && w[15] == 0,
+        "module header reserved words",
+    )?;
     Ok(w)
 }
 
@@ -748,6 +774,7 @@ mod tests {
             unfinished: false,
             size: Size::Normal,
             ir_samples: 0,
+            block_size: Module::DEFAULT_BLOCK,
             params: vec![Param {
                 min: 0.0,
                 max: 1.0,
@@ -792,6 +819,18 @@ mod tests {
             m.digest().unwrap()
         );
         assert_ne!(Module::id(&b), Module::id(&s));
+    }
+
+    #[test]
+    fn round_trip_block_16() {
+        let mut m = sample();
+        m.block_size = 16;
+        let b = m.to_bytes().unwrap();
+        let parsed = Module::from_bytes(&b).unwrap();
+        assert_eq!(parsed.block_size(), 16);
+        assert_eq!(parsed, m);
+        m.block_size = 24;
+        assert!(m.to_bytes().is_err());
     }
 
     #[test]
