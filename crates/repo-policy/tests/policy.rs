@@ -12,7 +12,7 @@ const SIBLINGS: &[&str] = &[
     "open-helixlt-sim",
     "open-sharc-toolchain",
     "open-helixlt-sdk",
-    "open-helixlt-sounds",
+    "open-sharc-sounds",
     "open-sound-studio",
     "open-helixlt-firmware",
 ];

@@ -11,7 +11,7 @@
 > without any warranty; see the LICENSE file. None of this firmware has ever run on a real unit. It may
 > damage a unit, and sound can suddenly be very loud.
 
-# open-helixlt-sounds
+# open-sharc-sounds
 
 The sound layer for open Helix LT firmware: a library of our own sounds as modules, Sound Studio in the browser or
 as an app, the compiler that makes a module from Faust or C (`soundc`), and a converter for the player's own amplifier

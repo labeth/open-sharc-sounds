@@ -1,6 +1,6 @@
 /* ENGMODEL-OWNER-UNIT: FU-SND-DSP
  * SPDX-License-Identifier: GPL-3.0-or-later
- * Light amp block (open-helixlt-sounds): noise gate, two 12AX7 preamp stages (Guitarix
+ * Light amp block (open-sharc-sounds): noise gate, two 12AX7 preamp stages (Guitarix
  * tubestage port), passive tone stack (tweed / high-gain / clean styles, D. Yeh, J. Smith,
  * discretisation of a passive tone stack, DAFx 2006, as in Guitarix), 12AX7 power stage; on the
  * SHARC kernels gate_process, tube_process and iir3_process (sound-dsp asm/blocks). Reference:

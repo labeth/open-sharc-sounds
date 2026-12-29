@@ -419,7 +419,7 @@ fn cmd_import(a: &Args) -> Result<String, String> {
     Ok(text)
 }
 
-/// The self-trained models of open-helixlt-sounds (crates/sound-bench/models, provenance in
+/// The self-trained models of open-sharc-sounds (crates/sound-bench/models, provenance in
 /// its README): (file name, display name, NAM JSON).
 pub const FACTORY_MODELS: &[(&str, &str, &str)] = &[
     (
@@ -464,9 +464,9 @@ const OWN: [&str; 6] = [
     "--licence",
     "GPL-3.0-or-later",
     "--author",
-    "open-helixlt-sounds",
+    "open-sharc-sounds",
     "--copyright",
-    "open-helixlt-sounds contributors",
+    "open-sharc-sounds contributors",
 ];
 
 /// Provenance of our own generated content.
@@ -474,8 +474,8 @@ const OWN: [&str; 6] = [
 fn own_prov(title: &str, notes: String) -> Provenance {
     Provenance {
         spdx: "GPL-3.0-or-later".into(),
-        author: "open-helixlt-sounds".into(),
-        copyright: "open-helixlt-sounds contributors".into(),
+        author: "open-sharc-sounds".into(),
+        copyright: "open-sharc-sounds contributors".into(),
         title: title.into(),
         notes,
         redistributable: true,
@@ -720,7 +720,7 @@ impl Content {
             "--title".into(),
             name.to_string(),
             "--notes".into(),
-            format!("trained by open-helixlt-sounds (sound-bench train-nam), crates/sound-bench/models/{id}.nam"),
+            format!("trained by open-sharc-sounds (sound-bench train-nam), crates/sound-bench/models/{id}.nam"),
         ];
         self.convert(["model", "ohm"], &n, extra)?;
         self.s += &format!("{id}.ohm  {name}\n");
@@ -788,9 +788,9 @@ impl Content {
             "-o".into(),
             p.display().to_string(),
             "--name".into(),
-            "open-helixlt-sounds factory".into(),
+            "open-sharc-sounds factory".into(),
             "--author".into(),
-            "open-helixlt-sounds".into(),
+            "open-sharc-sounds".into(),
             "--description".into(),
             "Generated cab IRs, self-trained amp models and synthesised drum kits (GPL-3.0-or-later)"
                 .into(),

@@ -13,7 +13,7 @@ MODEL = """\
     and tools/cost.py.
   status: approved
 - id: REQ-SND-002
-  verificationCriteria: 'The test in open-helixlt-sounds, not_here.'
+  verificationCriteria: 'The test in open-sharc-sounds, not_here.'
 # ---- a heading ----
 """
 
@@ -22,7 +22,7 @@ class Criteria(unittest.TestCase):
     # TRLC-LINKS: REQ-SND-420
     def test_criteria_are_read_over_lines(self):
         want = [("REQ-SND-001", "The test a_tone_is_heard, and tools/cost.py."),
-                ("REQ-SND-002", "'The test in open-helixlt-sounds, not_here.'")]
+                ("REQ-SND-002", "'The test in open-sharc-sounds, not_here.'")]
         self.assertEqual(list(check.criteria(MODEL)), want)
 
     # TRLC-LINKS: REQ-SND-420

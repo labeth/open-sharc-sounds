@@ -1,6 +1,6 @@
 # The sibling repositories next to this one, for every job (docs/ci.md): the compiler at the commit of the workflow, the
 # simulator and the SDK at the commits that the firmware pins. They are public: no token, no key. This repository
-# itself is already checked out in open-helixlt-sounds.
+# itself is already checked out in open-sharc-sounds.
 name: neighbours
 description: The sibling repositories at their pinned commits
 inputs:

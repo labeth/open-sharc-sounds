@@ -1,5 +1,5 @@
 // ENGMODEL-OWNER-UNIT: FU-SND-PACK
-//! On-unit content formats of open-helixlt-sounds.
+//! On-unit content formats of open-sharc-sounds.
 //!
 //! Seven file kinds share one chunked container ([`container`]); an eighth, the
 //! patch, is the host firmware's preset file `OHPR` ([`ohpr`]):

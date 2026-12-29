@@ -35,9 +35,9 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          path: open-helixlt-sounds
+          path: open-sharc-sounds
           persist-credentials: false
-      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+      - uses: ./open-sharc-sounds/.github/actions/neighbours
         with:
           toolchain: ${{ env.TOOLCHAIN_REF }}
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
@@ -47,18 +47,18 @@ jobs:
           targets: thumbv7em-none-eabihf
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
         with:
-          workspaces: open-helixlt-sounds -> target
+          workspaces: open-sharc-sounds -> target
       - name: fmt
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         run: scripts/lint.sh fmt   # this workspace's own packages only, not sibling path dependencies
       - name: clippy
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: clippy (all features)
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         run: cargo clippy --workspace --all-targets --all-features -- -D warnings
       - name: clippy (embedded target)
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         run: scripts/lint.sh nostd
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
         id: faust
@@ -71,7 +71,7 @@ jobs:
         if: steps.faust.outputs.cache-hit != 'true'
         run: open-sharc-toolchain/tools/faust-sir/build.sh
       - name: test
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         run: cargo test --workspace
 
   lint:
@@ -81,9 +81,9 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          path: open-helixlt-sounds
+          path: open-sharc-sounds
           persist-credentials: false
-      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+      - uses: ./open-sharc-sounds/.github/actions/neighbours
         with:
           toolchain: ${{ env.TOOLCHAIN_REF }}
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
@@ -92,7 +92,7 @@ jobs:
           components: clippy
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
         with:
-          workspaces: open-helixlt-sounds -> target
+          workspaces: open-sharc-sounds -> target
       - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b   # v2
         with:
           tool: cargo-machete@0.9.1,typos@1.40.0
@@ -105,9 +105,9 @@ jobs:
       - name: clang-tidy, cppcheck (scripts/c-check.sh)
         run: sudo apt-get update && sudo apt-get install -y clang-tidy cppcheck python3-yaml
       - name: numpy, with which scripts/limits_check.py reads the tests of the library
-        run: python3 -m pip install --user --break-system-packages --requirement open-helixlt-sounds/library/test/requirements.txt
+        run: python3 -m pip install --user --break-system-packages --requirement open-sharc-sounds/library/test/requirements.txt
       - name: ratchet, machete, typos, shellcheck, ruff, actionlint
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         env:
           LINT_STRICT: '1'
         run: scripts/lint.sh ratchet machete typos shell python limits actions c kani
@@ -122,17 +122,17 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          path: open-helixlt-sounds
+          path: open-sharc-sounds
           persist-credentials: false
           fetch-depth: 0   # the sounds to test follow from the changes since the base revision
-      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+      - uses: ./open-sharc-sounds/.github/actions/neighbours
         with:
           toolchain: ${{ env.TOOLCHAIN_REF }}
-      - uses: ./open-helixlt-sounds/.github/actions/library
+      - uses: ./open-sharc-sounds/.github/actions/library
         with:
           rust: ${{ env.RUST_VERSION }}
       - name: sounds the change can affect
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         env:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: scripts/library-tests.sh "$BASE_SHA"
@@ -149,16 +149,16 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          path: open-helixlt-sounds
+          path: open-sharc-sounds
           persist-credentials: false
-      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+      - uses: ./open-sharc-sounds/.github/actions/neighbours
         with:
           toolchain: ${{ env.TOOLCHAIN_REF }}
-      - uses: ./open-helixlt-sounds/.github/actions/library
+      - uses: ./open-sharc-sounds/.github/actions/library
         with:
           rust: ${{ env.RUST_VERSION }}
       - name: the tests of this part
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         env:
           PART: ${{ matrix.part }}
         run: scripts/library-tests.sh part "$PART" 8 "$RUNNER_TEMP/part"
@@ -177,12 +177,12 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          path: open-helixlt-sounds
+          path: open-sharc-sounds
           persist-credentials: false
-      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+      - uses: ./open-sharc-sounds/.github/actions/neighbours
         with:
           toolchain: ${{ env.TOOLCHAIN_REF }}
-      - uses: ./open-helixlt-sounds/.github/actions/library
+      - uses: ./open-sharc-sounds/.github/actions/library
         with:
           rust: ${{ env.RUST_VERSION }}
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0   # v5
@@ -190,7 +190,7 @@ jobs:
           pattern: library-*
           path: parts
       - name: the rest, and the check
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         run: scripts/library-tests.sh finish 8 ../parts/library-*
 
   fuzz:
@@ -202,9 +202,9 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          path: open-helixlt-sounds
+          path: open-sharc-sounds
           persist-credentials: false
-      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+      - uses: ./open-sharc-sounds/.github/actions/neighbours
         with:
           toolchain: ${{ env.TOOLCHAIN_REF }}
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
@@ -212,12 +212,12 @@ jobs:
           toolchain: ${{ env.NIGHTLY }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
         with:
-          workspaces: open-helixlt-sounds/fuzz -> target
+          workspaces: open-sharc-sounds/fuzz -> target
       - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b   # v2
         with:
           tool: cargo-fuzz@0.13.2
       - name: fuzz (60 s per target)
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         env:
           FUZZ_TOOLCHAIN: ${{ env.NIGHTLY }}
         run: scripts/fuzz.sh 60
@@ -225,7 +225,7 @@ jobs:
         if: failure()
         with:
           name: fuzz-artifacts
-          path: open-helixlt-sounds/fuzz/artifacts/
+          path: open-sharc-sounds/fuzz/artifacts/
 
   kani:
     # weekly and by hand (ADR-SND-CI-MINUTES)
@@ -236,9 +236,9 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          path: open-helixlt-sounds
+          path: open-sharc-sounds
           persist-credentials: false
-      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+      - uses: ./open-sharc-sounds/.github/actions/neighbours
         with:
           toolchain: ${{ env.TOOLCHAIN_REF }}
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
@@ -259,7 +259,7 @@ jobs:
           go install "github.com/labeth/engineering-model-go/cmd/engkani@$EMG_COMMIT"
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: kani (run, record, compare with the committed record)
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         run: scripts/kani.sh --check
 
   coverage:
@@ -270,9 +270,9 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          path: open-helixlt-sounds
+          path: open-sharc-sounds
           persist-credentials: false
-      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+      - uses: ./open-sharc-sounds/.github/actions/neighbours
         with:
           toolchain: ${{ env.TOOLCHAIN_REF }}
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
@@ -281,13 +281,13 @@ jobs:
           components: llvm-tools-preview
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
         with:
-          workspaces: open-helixlt-sounds -> target
+          workspaces: open-sharc-sounds -> target
           key: coverage
       - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b   # v2
         with:
           tool: cargo-llvm-cov@0.9.2
       - name: coverage
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         run: |
           (cd . && cargo llvm-cov --workspace --summary-only) | tee -a "$GITHUB_WORKSPACE/coverage.txt"
           { echo '```'; cat "$GITHUB_WORKSPACE/coverage.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
@@ -301,9 +301,9 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          path: open-helixlt-sounds
+          path: open-sharc-sounds
           persist-credentials: false
-      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+      - uses: ./open-sharc-sounds/.github/actions/neighbours
         with:
           toolchain: ${{ env.TOOLCHAIN_REF }}
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31   # master
@@ -313,10 +313,10 @@ jobs:
         with:
           tool: cargo-deny@0.22.3
       - name: advisories, licences, bans and sources (deny.toml)
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         run: cargo deny check
       - name: licences of every other workspace (any directory with a tracked Cargo.lock, e.g. fuzz/)
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         run: |
           for l in $(git ls-files '*/Cargo.lock'); do
             d=$(dirname "$l"); echo "== $d"
@@ -328,10 +328,10 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
         with:
-          path: open-helixlt-sounds
+          path: open-sharc-sounds
           persist-credentials: false
           fetch-depth: 0   # enghealth check compares with the base revision
-      - uses: ./open-helixlt-sounds/.github/actions/neighbours
+      - uses: ./open-sharc-sounds/.github/actions/neighbours
         with:
           toolchain: ${{ env.TOOLCHAIN_REF }}
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16   # v6
@@ -350,7 +350,7 @@ jobs:
           {
             echo 'schemaVersion: 3'
             echo 'replacements:'
-            for r in open-helixlt-sim open-sharc-toolchain open-helixlt-sdk open-helixlt-sounds open-helixlt-firmware; do
+            for r in open-helixlt-sim open-sharc-toolchain open-helixlt-sdk open-sharc-sounds open-helixlt-firmware; do
               echo "- module: github.com/labeth/$r/model@v0"
               echo "  path: ./$r/model"
             done
@@ -372,18 +372,18 @@ jobs:
         # with the Quint check of every behavior machine first (ENGQUINT): the committed modules
         # model/generated/quint must match the model (drift fails); run mode on each push, run and
         # verify weekly; its evidence model/test-results/quint-formal.json feeds the trace
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         env:
           ENGQUINT: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'both' || 'run' }}
           ENGQUINT_ARGS: --timeout 90m   # run and verify of every machine took 30m on a loaded workstation
         run: ./model/generate.sh
       - name: Code health at tier product (committed baseline, ADR-SND-HEALTH-BASELINE)
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         run: |
           enghealth baseline write --model model/engmod.yml --check || echo "::warning::model/health-baseline.json is not what enghealth baseline write produces (debt paid down: rewrite it)"
           enghealth scan --model model/engmod.yml --fail-on-error --format text
       - name: Code health of the change (enghealth check against the base revision)
-        working-directory: open-helixlt-sounds
+        working-directory: open-sharc-sounds
         env:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
@@ -395,5 +395,5 @@ jobs:
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4   # v5
         with:
           name: model-docs
-          path: open-helixlt-sounds/model/generated/
+          path: open-sharc-sounds/model/generated/
           if-no-files-found: error

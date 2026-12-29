@@ -3,10 +3,10 @@ catalog:
   systems:
   - id: SYS-SOUNDS
     name: sound layer
-    definition: 'open-helixlt-sounds: the DSP sound runtime, content formats and converter, and the access layer.'
+    definition: 'open-sharc-sounds: the DSP sound runtime, content formats and converter, and the access layer.'
     aliases:
     - the sound layer
-    - open-helixlt-sounds
+    - open-sharc-sounds
   - id: SYS-SOUNDC
     name: soundc
     definition: The compiler that turns a Faust or C source into a sound module.

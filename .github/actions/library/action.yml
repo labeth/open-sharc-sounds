@@ -14,7 +14,7 @@ runs:
         toolchain: ${{ inputs.rust }}
     - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0   # v2
       with:
-        workspaces: open-helixlt-sounds -> target
+        workspaces: open-sharc-sounds -> target
         key: library
     - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4
       with:
@@ -26,7 +26,7 @@ runs:
     - name: sources of the engine image and dsp-render
       id: unit
       shell: bash
-      working-directory: open-helixlt-sounds
+      working-directory: open-sharc-sounds
       run: |
         key=$(scripts/unit-tools.sh --sources | sha256sum | cut -c1-40)
         echo "key=$key" >> "$GITHUB_OUTPUT"

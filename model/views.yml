@@ -33,7 +33,7 @@ views:
   - CTRL-SND-LICENCE-CHECK
 design:
   id: DESIGN-HELIXLT-SOUNDS
-  title: open-helixlt-sounds Architecture
+  title: open-sharc-sounds Architecture
   functionalGroups:
   - id: FG-SND-RUNTIME
     views:
