@@ -27,15 +27,24 @@ pub struct Generated {
     pub state_ext: u32,
 }
 
+fn block_prefix(block_size: u32) -> String {
+    if block_size == 32 {
+        String::new()
+    } else {
+        format!("#define DSP_BLOCK {block_size}\n")
+    }
+}
+
 /// A C module's text: its files and block.h in place of their includes. For a module of two parts
 /// `helix_part` says which one it is.
 // TRLC-LINKS: REQ-SND-611, REQ-SND-076
-pub fn c_module(source: &Source, name: &str, part: Option<u32>) -> String {
+pub fn c_module(source: &Source, name: &str, part: Option<u32>, block_size: u32) -> String {
     let source = source
         .with_includes(&format!("{name}.c"))
         .replace("#include \"block.h\"", "/* block.h */");
     let part = part.map_or(String::new(), |p| format!("#define helix_part {p}\n"));
-    format!("{BLOCK_H}\n{part}{source}")
+    let bp = block_prefix(block_size);
+    format!("{bp}{BLOCK_H}\n{part}{source}")
 }
 
 /// The C of a Faust module.
@@ -44,6 +53,7 @@ pub fn faust_module(
     main: &FaustOutput,
     effect: Option<&FaustOutput>,
     ui: &Ui,
+    block_size: u32,
 ) -> Result<Generated, Diagnostic> {
     let voices = ui.nvoices.max(1);
     let w = Wrapper {
@@ -54,6 +64,7 @@ pub fn faust_module(
             None => None,
         },
         voices,
+        block_size,
     };
     w.check()?;
     Ok(Generated {
@@ -67,6 +78,7 @@ struct Wrapper<'a> {
     main: Part,
     effect: Option<Part>,
     voices: u32,
+    block_size: u32,
 }
 
 /// A table of the wrapper: its rows, and the constant with their number.
@@ -168,7 +180,8 @@ impl Wrapper<'_> {
 
     // TRLC-LINKS: REQ-SND-610
     fn c(&self) -> String {
-        let mut c = format!("{BLOCK_H}{PRELUDE}{}", self.main.c());
+        let bp = block_prefix(self.block_size);
+        let mut c = format!("{bp}{BLOCK_H}{PRELUDE}{}", self.main.c());
         if let Some(e) = &self.effect {
             c.push_str(&e.c());
         }

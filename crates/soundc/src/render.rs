@@ -3,7 +3,7 @@
 
 use crate::args::{number, Args};
 use crate::{module, write};
-use soundc::sim::{self, Action, Take, BLOCK};
+use soundc::sim::{self, Action, Take};
 use soundconv::wav;
 use soundpack::Module;
 use std::path::Path;
@@ -19,6 +19,7 @@ pub fn render(args: &[String]) -> Result<(), String> {
         "-o",
         "-I",
         "-i",
+        "--block",
         "--seconds",
         "--set",
         "--note",
@@ -28,9 +29,10 @@ pub fn render(args: &[String]) -> Result<(), String> {
     let a = Args::parse(args, &options, &[])?;
     let out = a.get("-o").ok_or("render needs -o OUT.wav")?;
     let m = module(&a.files[0], &a)?;
-    let mut take = input(&m, &a)?;
+    let bs = m.block_size() as usize;
+    let mut take = input(&m, &a, bs)?;
     take.actions = settings(&m, &a)?;
-    take.actions.extend(notes(&a)?);
+    take.actions.extend(notes(&a, bs)?);
     take.actions.extend(script(&a)?);
     take.actions.sort_by_key(|(b, _)| *b);
     let y = sim::render(&m, &take)?;
@@ -44,22 +46,22 @@ pub fn render(args: &[String]) -> Result<(), String> {
     let y64: Vec<Vec<f64>> = y.iter().map(wide).collect();
     write(Path::new(out), &wav::write(&format, &y64))?;
     let peak = y.iter().flatten().fold(0.0f32, |a, x| a.max(x.abs()));
-    let seconds = (take.blocks * BLOCK) as f32 / RATE as f32;
+    let seconds = (take.blocks * bs) as f32 / RATE as f32;
     println!("{out}: {seconds:.2} s, peak {peak:.3}");
     Ok(())
 }
 
 /// The block at a time in seconds.
 // TRLC-LINKS: REQ-SND-631
-fn block_at(t: f32) -> usize {
-    (t * RATE as f32 / BLOCK as f32) as usize
+fn block_at(t: f32, block_size: usize) -> usize {
+    (t * RATE as f32 / block_size as f32) as usize
 }
 
 /// The input and its length: the WAV file of `-i`, or a plucked string.
 // TRLC-LINKS: REQ-SND-631
-fn input(m: &Module, a: &Args) -> Result<Take, String> {
+fn input(m: &Module, a: &Args, block_size: usize) -> Result<Take, String> {
     let mut t = Take {
-        blocks: block_at(a.number("--seconds", 4.0)?),
+        blocks: block_at(a.number("--seconds", 4.0)?, block_size),
         ..Take::default()
     };
     let channels = m.image.n_in as usize;
@@ -67,10 +69,11 @@ fn input(m: &Module, a: &Args) -> Result<Take, String> {
         t.input = read_wav(f)?;
         if a.get("--seconds").is_none() {
             let samples = t.input.first().map_or(0, Vec::len);
-            t.blocks = samples.div_ceil(BLOCK) + block_at(a.number("--tail", 0.0)?);
+            t.blocks =
+                samples.div_ceil(block_size) + block_at(a.number("--tail", 0.0)?, block_size);
         }
     } else if channels > 0 {
-        t.input = vec![soundc::measure::test_signal(t.blocks).concat()];
+        t.input = vec![soundc::measure::test_signal_n(t.blocks, block_size).concat()];
     }
     if let [mono] = &t.input[..] {
         t.input = vec![mono.clone(); channels];
@@ -104,15 +107,15 @@ fn settings(m: &Module, a: &Args) -> Result<Vec<(usize, Action)>, String> {
 
 /// `--note N[:VELOCITY[:START[:LENGTH]]]`: note on and off.
 // TRLC-LINKS: REQ-SND-631
-fn notes(a: &Args) -> Result<Vec<(usize, Action)>, String> {
+fn notes(a: &Args, block_size: usize) -> Result<Vec<(usize, Action)>, String> {
     let mut v = Vec::new();
     for s in a.all("--note") {
         let x: Vec<f32> = s.split(':').map(number).collect::<Result<_, _>>()?;
         let get = |k: usize, d: f32| x.get(k).copied().unwrap_or(d);
         let (note, start) = (get(0, 60.0) as u32, get(2, 0.0));
         let on = Action::Event(NOTE_ON, vec![note, get(1, 0.8).to_bits()]);
-        v.push((block_at(start), on));
-        let end = block_at(start + get(3, 1.0));
+        v.push((block_at(start, block_size), on));
+        let end = block_at(start + get(3, 1.0), block_size);
         v.push((end, Action::Event(NOTE_OFF, vec![note])));
     }
     Ok(v)

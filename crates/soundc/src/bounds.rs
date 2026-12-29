@@ -50,8 +50,13 @@ fn symbols(m: &sir::Module) -> BTreeSet<&str> {
 /// The models of the imports the module uses (one that nothing calls would be held to what it
 /// asks of any caller).
 // TRLC-LINKS: REQ-SND-074
-fn imports(module: &sir::Module) -> Result<sir::Module, String> {
-    let models = compile(&format!("{BLOCK_H}\n{IMPORTS}"), IMPORTS_NAME)?;
+fn imports(module: &sir::Module, block_size: u32) -> Result<sir::Module, String> {
+    let bp = if block_size == 32 {
+        String::new()
+    } else {
+        format!("#define DSP_BLOCK {block_size}\n")
+    };
+    let models = compile(&format!("{bp}{BLOCK_H}\n{IMPORTS}"), IMPORTS_NAME)?;
     let used = symbols(module).into_iter();
     let used = used.filter(|name| module.func(name).is_none() && models.func(name).is_some());
     let used: Vec<String> = used
@@ -81,14 +86,30 @@ fn with_items(c: &str, name: &str) -> String {
     format!("{before}{BLOCK_H}\n{ITEMS}\n#line {line} \"{name}\"\n{after}")
 }
 
-/// The accesses of a module's C that are not proven. The check gives up when it has evaluated
-/// `steps` instructions.
+/// The accesses of a module's C that are not proven (32-sample block). The check gives up when it
+/// has evaluated `steps` instructions.
 // TRLC-LINKS: REQ-SND-074
 pub fn unproven((c, name): (&str, &str), steps: u64) -> Result<Unproven, String> {
+    unproven_block((c, name), 32, steps)
+}
+
+/// The accesses of a module's C that are not proven for the given block size (16 or 32 samples).
+/// The check gives up when it has evaluated `steps` instructions.
+// TRLC-LINKS: REQ-SND-074
+pub fn unproven_block(
+    (c, name): (&str, &str),
+    block_size: u32,
+    steps: u64,
+) -> Result<Unproven, String> {
     let module = compile(&with_items(c, name), name)?;
-    let models = imports(&module)?;
+    let models = imports(&module, block_size)?;
     let parts = vec![(name.into(), module), (IMPORTS_NAME.into(), models)];
-    let mut contract = Config::parse(CONTRACT, Path::new("."))?;
+    let contract_text = if block_size == 32 {
+        CONTRACT.to_string()
+    } else {
+        CONTRACT.replace("buf=32 n=32", &format!("buf={block_size} n={block_size}"))
+    };
+    let mut contract = Config::parse(&contract_text, Path::new("."))?;
     contract.steps = Some(steps);
     let found = sir_bounds::analyze_module(&link::merge(parts)?, &contract)?;
     if !found.converged {

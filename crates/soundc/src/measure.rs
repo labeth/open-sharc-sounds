@@ -56,19 +56,34 @@ impl Rng {
 
 /// A plucked string of 110 Hz with noise, amplitude about 0.5; the same on every channel.
 // TRLC-LINKS: REQ-SND-620
-pub fn test_signal(blocks: usize) -> Vec<[f32; BLOCK]> {
+pub fn test_signal_n(blocks: usize, block_size: usize) -> Vec<Vec<f32>> {
     let mut rng = Rng(0x1234_5678);
     (0..blocks)
         .map(|b| {
-            std::array::from_fn(|i| {
-                let n = b * BLOCK + i;
-                let t = (n % 24000) as f32 / 48000.0;
-                let phase = 2.0 * std::f32::consts::PI * 110.0 * t;
-                let string: f32 = (1..8)
-                    .map(|h| (phase * h as f32).sin() / h as f32 * (-t * h as f32 * 3.0).exp())
-                    .sum();
-                0.3 * string + 0.02 * (rng.unit() - 0.5)
-            })
+            (0..block_size)
+                .map(|i| {
+                    let n = b * block_size + i;
+                    let t = (n % 24000) as f32 / 48000.0;
+                    let phase = 2.0 * std::f32::consts::PI * 110.0 * t;
+                    let string: f32 = (1..8)
+                        .map(|h| (phase * h as f32).sin() / h as f32 * (-t * h as f32 * 3.0).exp())
+                        .sum();
+                    0.3 * string + 0.02 * (rng.unit() - 0.5)
+                })
+                .collect()
+        })
+        .collect()
+}
+
+/// A plucked string of 110 Hz with noise, amplitude about 0.5; the same on every channel.
+// TRLC-LINKS: REQ-SND-620
+pub fn test_signal(blocks: usize) -> Vec<[f32; BLOCK]> {
+    test_signal_n(blocks, BLOCK)
+        .into_iter()
+        .map(|v| {
+            let mut a = [0.0; BLOCK];
+            a.copy_from_slice(&v);
+            a
         })
         .collect()
 }
@@ -176,8 +191,8 @@ impl Measure<'_> {
 
     /// One block: its cycles with the calls before it, and its peak.
     // TRLC-LINKS: REQ-SND-620
-    fn block(&mut self, input: &[f32; BLOCK]) -> Result<(u32, f32), String> {
-        let out = self.r.process(&[*input; 4])?;
+    fn block(&mut self, input: &[f32]) -> Result<(u32, f32), String> {
+        let out = self.r.process_n(&[input; 4])?;
         let cycles = u32::try_from(self.r.take_cycles()).unwrap_or(u32::MAX);
         self.steps.next();
         let samples = out.iter().flatten();
@@ -198,7 +213,7 @@ impl Measure<'_> {
     // TRLC-LINKS: REQ-SND-071
     fn loaded(
         &mut self,
-        signal: &[[f32; BLOCK]],
+        signal: &[Vec<f32>],
         params: &[usize],
         rep: &mut Report,
     ) -> Result<f32, String> {
@@ -216,7 +231,7 @@ impl Measure<'_> {
     }
 
     // TRLC-LINKS: REQ-SND-620
-    fn at_defaults(&mut self, signal: &[[f32; BLOCK]]) -> Result<Report, String> {
+    fn at_defaults(&mut self, signal: &[Vec<f32>]) -> Result<Report, String> {
         let mut rep = Report::default();
         let mut sum = 0u64;
         for (k, s) in signal.iter().enumerate() {
@@ -232,7 +247,7 @@ impl Measure<'_> {
 
     /// Enters the cycles of random settings into the report; the largest output sample.
     // TRLC-LINKS: REQ-SND-620
-    fn at_random(&mut self, signal: &[[f32; BLOCK]], rep: &mut Report) -> Result<f32, String> {
+    fn at_random(&mut self, signal: &[Vec<f32>], rep: &mut Report) -> Result<f32, String> {
         let mut loudest = 0.0f32;
         for (k, s) in signal
             .iter()
@@ -327,7 +342,7 @@ fn part(m: &Module, image: &Image, steps: &mut Steps) -> Result<Report, String> 
         steps,
     };
     let params = responses(m);
-    let signal = test_signal(DEFAULT_BLOCKS);
+    let signal = test_signal_n(DEFAULT_BLOCKS, m.block_size() as usize);
     let mut rep = x.at_defaults(&signal)?;
     let loudest = x.at_random(&signal, &mut rep)?;
     let mut loaded = Report::default();
@@ -348,7 +363,8 @@ fn part(m: &Module, image: &Image, steps: &mut Steps) -> Result<Report, String> 
 // TRLC-LINKS: REQ-SND-621
 fn remarks(rep: &Report, x: &Measure<'_>, loudest: f32) -> Vec<Diagnostic> {
     let m = x.m;
-    let share = 100.0 * rep.cycles_max as f32 / limits::BLOCK as f32;
+    let block_budget = limits::BLOCK as f32 * m.block_size() as f32 / Module::DEFAULT_BLOCK as f32;
+    let share = 100.0 * rep.cycles_max as f32 / block_budget;
     let mut v = vec![Diagnostic::new(
         Severity::Info,
         format!(

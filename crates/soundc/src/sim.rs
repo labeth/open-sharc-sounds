@@ -73,6 +73,7 @@ pub struct Runner {
     state: u32,
     n_in: usize,
     n_out: usize,
+    block_size: usize,
     param: bool,
     event: bool,
     reset: bool,
@@ -114,12 +115,14 @@ impl Runner {
         let prog = runtime()?;
         let mut dsp = Dsp::new(&prog)?;
         dsp.limit = limits::RETURN_CYCLES.into();
+        let block_size = m.block_size() as usize;
         let mut r = Runner {
             name: m.meta.get("name").unwrap_or("The sound").into(),
             dsp,
             state: INT,
             n_in: i.n_in as usize,
             n_out: i.n_out as usize,
+            block_size,
             param: false,
             event: false,
             reset: false,
@@ -134,6 +137,7 @@ impl Runner {
             ("_rt_ext", EXT.0),
             ("_rt_ext_end", EXT.1),
             ("_rt_refuse", refuse),
+            ("_rt_block", block_size as u32),
         ];
         for (n, v) in sets {
             let a = r.dsp.sym(n);
@@ -306,27 +310,45 @@ impl Runner {
         self.settle()
     }
 
+    /// Block size in samples configured for this runner (16 or 32).
+    pub fn block_size(&self) -> usize {
+        self.block_size
+    }
+
+    /// One block of `self.block_size()` samples and the call of `idle` after it.
+    // TRLC-LINKS: REQ-SND-633
+    pub fn process_n(&mut self, input: &[&[f32]]) -> Result<Vec<Vec<f32>>, String> {
+        let bs = self.block_size;
+        let mbpm = self.mbpm;
+        self.dsp.call("_rt_tick", &[mbpm])?;
+        let buf = |k: usize| IO_AT + 32 + (k * bs) as u32;
+        let ptr = IO_AT + 16;
+        let ptrs: Vec<u32> = (0..8).map(buf).collect();
+        self.dsp.write_u32(ptr, &ptrs);
+        let silence = vec![0.0; bs];
+        for k in 0..self.n_in {
+            let ch = input.get(k).copied().unwrap_or(&silence);
+            self.dsp.write_f32(buf(k), &ch[..bs]);
+        }
+        let args = [self.state, ptr, ptr + 4, bs as u32];
+        self.call("process", &args)?;
+        self.idle()?;
+        Ok((0..self.n_out)
+            .map(|k| self.dsp.read_f32(buf(4 + k), bs))
+            .collect())
+    }
+
     /// One block and the call of `idle` that the engine makes after it; `input` has [`BLOCK`] samples per
     /// input channel.
     // TRLC-LINKS: REQ-SND-633
     pub fn process(&mut self, input: &[[f32; BLOCK]]) -> Result<Vec<[f32; BLOCK]>, String> {
-        let mbpm = self.mbpm;
-        self.dsp.call("_rt_tick", &[mbpm])?;
-        let buf = |k: usize| IO_AT + 32 + (k * BLOCK) as u32;
-        let ptr = IO_AT + 16;
-        let ptrs: Vec<u32> = (0..8).map(buf).collect();
-        self.dsp.write_u32(ptr, &ptrs);
-        for k in 0..self.n_in {
-            let silence = [0.0; BLOCK];
-            self.dsp.write_f32(buf(k), input.get(k).unwrap_or(&silence));
-        }
-        let args = [self.state, ptr, ptr + 4, BLOCK as u32];
-        self.call("process", &args)?;
-        self.idle()?;
-        Ok((0..self.n_out)
-            .map(|k| {
+        let slices: Vec<&[f32]> = input.iter().map(|c| &c[..]).collect();
+        let out = self.process_n(&slices)?;
+        Ok(out
+            .into_iter()
+            .map(|v| {
                 let mut o = [0.0; BLOCK];
-                o.copy_from_slice(&self.dsp.read_f32(buf(4 + k), BLOCK));
+                o.copy_from_slice(&v[..BLOCK]);
                 o
             })
             .collect())
@@ -377,11 +399,11 @@ pub struct Take {
 
 impl Take {
     // TRLC-LINKS: REQ-SND-633
-    fn input_block(&self, b: usize) -> Vec<[f32; BLOCK]> {
-        let sample = |c: &[f32], i: usize| c.get(b * BLOCK + i).copied().unwrap_or(0.0);
+    fn input_block_n(&self, b: usize, block_size: usize) -> Vec<Vec<f32>> {
+        let sample = |c: &[f32], i: usize| c.get(b * block_size + i).copied().unwrap_or(0.0);
         let channels = self.input.iter();
         channels
-            .map(|c| std::array::from_fn(|i| sample(c, i)))
+            .map(|c| (0..block_size).map(|i| sample(c, i)).collect())
             .collect()
     }
 }
@@ -390,17 +412,21 @@ impl Take {
 /// the outputs of the first, without the delay of the link between the DSPs.
 // TRLC-LINKS: REQ-SND-633, REQ-SND-076
 pub fn render(m: &Module, take: &Take) -> Result<Vec<Vec<f32>>, String> {
+    let bs = m.block_size() as usize;
     let parts = m.parts().map(|i| Runner::part(m, i));
     let mut parts = parts.collect::<Result<Vec<_>, _>>()?;
     let n_out = parts.last().map_or(0, |r| r.n_out);
-    let mut out = vec![Vec::with_capacity(take.blocks * BLOCK); n_out];
+    let mut out = vec![Vec::with_capacity(take.blocks * bs); n_out];
     let mut next = take.actions.iter().peekable();
     for b in 0..take.blocks {
         while let Some((_, a)) = next.next_if(|(at, _)| *at <= b) {
             parts.iter_mut().try_for_each(|r| r.act(a))?;
         }
-        let input = take.input_block(b);
-        let y = parts.iter_mut().try_fold(input, |x, r| r.process(&x))?;
+        let input = take.input_block_n(b, bs);
+        let y = parts.iter_mut().try_fold(input, |x, r| {
+            let refs: Vec<&[f32]> = x.iter().map(Vec::as_slice).collect();
+            r.process_n(&refs)
+        })?;
         out.iter_mut().zip(y).for_each(|(o, y)| o.extend(y));
     }
     Ok(out)

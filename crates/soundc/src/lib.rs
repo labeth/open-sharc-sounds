@@ -124,6 +124,8 @@ pub struct Request {
     pub check_steps: u64,
     /// Only check the memory accesses: no module is made.
     pub only_check: bool,
+    /// Samples per process() block (32 by default; 16 for 16-sample hosts).
+    pub block_size: u32,
     /// Told of each block of the measurement; it takes seconds.
     pub progress: Progress,
 }
@@ -146,6 +148,7 @@ impl Request {
             every_access: false,
             check_steps: sir_bounds::analyze::MAX_STEPS,
             only_check: false,
+            block_size: Module::DEFAULT_BLOCK,
             progress: |_, _| (),
         }
     }
@@ -164,11 +167,21 @@ pub struct Built {
     pub asm: String,
 }
 
+fn check_block_size(block_size: u32) -> Result<(), Diagnostic> {
+    match block_size {
+        16 | 32 => Ok(()),
+        n => Err(Diagnostic::error(format!(
+            "block size must be 16 or 32, not {n}"
+        ))),
+    }
+}
+
 /// Builds a module from its source.
 // ENGMODEL-LINKS: IF-SND-BUILD-API, DO-SND-MODULE-SOURCE
 // TRLC-LINKS: REQ-SND-610
 pub fn build(faust: &dyn Faust, req: &Request) -> Built {
     outcome(|b| {
+        check_block_size(req.block_size)?;
         let source = Source::parse(&req.source).map_err(Diagnostic::error)?;
         if req.lang == Lang::C {
             return c_module(&source, req, b);
@@ -194,7 +207,10 @@ pub fn build(faust: &dyn Faust, req: &Request) -> Built {
 /// Builds a module from Faust's output for [`Program::args`], for the program and the effect.
 // TRLC-LINKS: REQ-SND-610
 pub fn build_from_faust(main: &FaustOutput, effect: Option<&FaustOutput>, req: &Request) -> Built {
-    outcome(|b| faust_module((main, effect), req, b))
+    outcome(|b| {
+        check_block_size(req.block_size)?;
+        faust_module((main, effect), req, b)
+    })
 }
 
 /// Runs a build that notes its messages in the result and stops at a fault.
@@ -228,7 +244,7 @@ fn faust_module(
             "a sound for the whole unit must be written in C: a Faust program has no helix_part";
         return Err(Diagnostic::error(text));
     }
-    let g = wrap::faust_module(main, effect, &u)?;
+    let g = wrap::faust_module(main, effect, &u, req.block_size)?;
     b.c = g.c.clone();
     finish(&u, (req, g.state_ext), (&[g.c], b))
 }
@@ -242,9 +258,9 @@ fn c_module(source: &Source, req: &Request, b: &mut Built) -> Result<Option<Modu
     let words = words.map_err(|_| Diagnostic::error("state_ext must be a number of words"))?;
     let texts: Vec<String> = match size(&u)? {
         Size::Unit => (0..2)
-            .map(|part| wrap::c_module(source, &req.name, Some(part)))
+            .map(|part| wrap::c_module(source, &req.name, Some(part), req.block_size))
             .collect(),
-        _ => vec![wrap::c_module(source, &req.name, None)],
+        _ => vec![wrap::c_module(source, &req.name, None, req.block_size)],
     };
     b.c = texts.concat();
     finish(&u, (req, words), (&texts, b))
@@ -260,8 +276,8 @@ fn check_accesses(
     let name = format!("{}.c", req.name);
     let (mut array, mut outside) = (Vec::new(), Vec::new());
     for c in parts {
-        let open =
-            bounds::unproven((c, &name), req.check_steps).map_err(|e| Diagnostic::located(&e))?;
+        let open = bounds::unproven_block((c, &name), req.block_size, req.check_steps)
+            .map_err(|e| Diagnostic::located(&e))?;
         let about = |open: &[_]| match req.lang {
             Lang::C => bounds::in_source(open, (c, &name), req.every_access),
             Lang::Faust => bounds::in_program(open, (u, c), req.every_access),
@@ -336,7 +352,7 @@ fn finish(
         Ok(image)
     });
     let images = images.collect::<Result<_, _>>()?;
-    let mut m = module(images, u)?;
+    let mut m = module(images, u, req.block_size)?;
     if req.include_source {
         m.source = Some(req.source.clone().into_bytes());
     }
@@ -365,8 +381,9 @@ pub fn over_limits(m: &Module) -> Vec<String> {
     let most = |amount: fn(&Image) -> u32| m.parts().map(amount).max().unwrap_or(0);
     let code = most(|i| i.code.len() as u32);
     let internal = most(|i| i.state_int + i.bss + i.data.len() as u32);
+    let max_cycles = max.cycles * m.block_size() / Module::DEFAULT_BLOCK;
     [
-        (m.cycles, max.cycles, "cycles per block"),
+        (m.cycles, max_cycles, "cycles per block"),
         (code, max.code, "instructions"),
         (internal, max.internal, "words of internal memory"),
     ]
@@ -520,7 +537,7 @@ fn params(image: &Image, u: &Ui) -> Vec<Param> {
 
 /// The module of the linked images.
 // TRLC-LINKS: REQ-SND-610
-fn module(images: Vec<Image>, u: &Ui) -> Result<Module, Diagnostic> {
+fn module(images: Vec<Image>, u: &Ui, block_size: u32) -> Result<Module, Diagnostic> {
     ui::check_size(&u.json)?;
     let count = u.params.len();
     if let Some(image) = images.iter().find(|i| i.n_params as usize != count) {
@@ -544,6 +561,7 @@ fn module(images: Vec<Image>, u: &Ui) -> Result<Module, Diagnostic> {
         unfinished: unfinished(u)?,
         size: size(u)?,
         ir_samples: ir_samples(u)?,
+        block_size,
         params: params(&image, u),
         ui: u.json.clone(),
         image,

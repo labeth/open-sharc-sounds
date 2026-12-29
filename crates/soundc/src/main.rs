@@ -16,24 +16,25 @@ use std::process::ExitCode;
 const USAGE: &str = "\
 soundc: sound modules from Faust or C (docs/sound-modules.md)
 
-  soundc build SOURCE... [-o FILE.ohx] [-I DIR]... [--experimental] [--no-source] [--keep DIR]
+  soundc build SOURCE... [-o FILE.ohx] [-I DIR]... [--block 16|32] [--experimental] [--no-source] [--keep DIR]
         compile SOURCE (.dsp, or .c with .ui.json), measure it, write the module; a
         .presets.json beside it is checked and embedded. Files it imports are searched beside
         it, in each DIR and in the library/lib of its own tree, and go into the module.
+        --block selects the block size in samples (default 32; 16 for 16-sample hosts).
         --keep writes the generated C and assembly.
         soundc reads every file and asks every address that a source names, wherever it is: do not
         build a sound from somebody else with it; Sound Studio does that without any files.
   soundc check FILE.ohx...
         read and check modules
-  soundc prove SOURCE... [-I DIR]...
+  soundc prove SOURCE... [-I DIR]... [--block 16|32]
         whether an access of a sound may leave its own memory or an array in it,
         with every place where it may not (a build checks this too); measures nothing and
         writes no file
-  soundc bench SOURCE|FILE.ohx... [-I DIR]...
+  soundc bench SOURCE|FILE.ohx... [-I DIR]... [--block 16|32]
         cycles, code and memory in the simulated ADSP-21469; writes no file
   soundc source FILE.ohx [-o SOURCE]
         the source a module carries
-  soundc render SOURCE|FILE.ohx -o OUT.wav [-I DIR]... [-i IN.wav] [--seconds S] [--tail S]
+  soundc render SOURCE|FILE.ohx -o OUT.wav [-I DIR]... [-i IN.wav] [--block 16|32] [--seconds S] [--tail S]
         [--set LABEL=VALUE]... [--note N[:VELOCITY[:START[:LENGTH]]]]...
         [--play FILE]
         the sound of a module; without -i an effect gets a plucked string. FILE has a line for
@@ -129,6 +130,15 @@ fn request(p: &Path, a: &Args) -> Result<Request, String> {
     req.presets = beside("presets.json")?;
     req.experimental = a.has("--experimental");
     req.include_source = !a.has("--no-source");
+    if let Some(b) = a.get("--block") {
+        let n: u32 = b
+            .parse()
+            .map_err(|_| format!("--block: {b} is not a number (expected 16 or 32)"))?;
+        if !matches!(n, 16 | 32) {
+            return Err(format!("--block must be 16 or 32, not {n}"));
+        }
+        req.block_size = n;
+    }
     Ok(req)
 }
 
@@ -165,10 +175,12 @@ fn keep_files(dir: &Path, name: &str, b: &Built) -> Result<(), String> {
 
 // TRLC-LINKS: REQ-SND-632
 fn sizes(m: &Module) -> String {
+    let bs = m.block_size();
+    let budget = soundpack::limits::BLOCK as f32 * bs as f32 / Module::DEFAULT_BLOCK as f32;
     let mut text = format!(
-        "{} cycles/block ({:.1} %)",
+        "{} cycles/{bs}-sample block ({:.1} %)",
         m.cycles,
-        100.0 * m.cycles as f32 / soundpack::limits::BLOCK as f32
+        100.0 * m.cycles as f32 / budget
     );
     for (k, i) in m.parts().enumerate() {
         if m.second.is_some() {
@@ -189,7 +201,7 @@ fn sizes(m: &Module) -> String {
 fn build(args: &[String]) -> Result<(), String> {
     let a = Args::parse(
         args,
-        &["-o", "-I", "--keep"],
+        &["-o", "-I", "--keep", "--block"],
         &["--experimental", "--no-source"],
     )?;
     if a.files.len() > 1 && a.get("-o").is_some() {
@@ -246,7 +258,7 @@ fn check(args: &[String]) -> Result<(), String> {
 /// Every sound is checked, also after one with open accesses.
 // TRLC-LINKS: REQ-SND-074, REQ-SND-073
 fn prove(args: &[String]) -> Result<(), String> {
-    let a = Args::parse(args, &["-I"], &[])?;
+    let a = Args::parse(args, &["-I", "--block"], &[])?;
     let mut open = 0;
     for p in &a.files {
         let mut req = request(p, &a)?;
@@ -276,7 +288,7 @@ fn prove(args: &[String]) -> Result<(), String> {
 
 // TRLC-LINKS: REQ-SND-620
 fn bench(args: &[String]) -> Result<(), String> {
-    let a = Args::parse(args, &["-I"], &[])?;
+    let a = Args::parse(args, &["-I", "--block"], &[])?;
     for p in &a.files {
         let mut m = module(p, &a)?;
         let r = soundc::measure::enter(&mut m, |_, _| ())
