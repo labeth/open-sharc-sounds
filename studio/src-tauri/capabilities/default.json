@@ -1,6 +1,0 @@
-{
-  "identifier": "default",
-  "description": "The window may call the commands of this app and nothing of the system",
-  "windows": ["main"],
-  "permissions": ["core:default"]
-}

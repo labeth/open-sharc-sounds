@@ -13,6 +13,7 @@ const SIBLINGS: &[&str] = &[
     "open-sharc-toolchain",
     "open-helixlt-sdk",
     "open-helixlt-sounds",
+    "open-sound-studio",
     "open-helixlt-firmware",
 ];
 
@@ -184,7 +185,6 @@ fn node_packages_state_the_licence() {
         .iter()
         .filter(|f| f.ends_with("package.json"))
         .collect();
-    assert!(!own.is_empty(), "no package.json was found");
     for f in own {
         let text = fs::read_to_string(repo_root().join(f)).unwrap();
         assert!(
@@ -323,13 +323,6 @@ fn only_the_notice_may_name_the_maker() {
     assert!(rest.len() < readme.len(), "the README lacks the notice");
     assert_eq!(rest.lines().count(), readme.lines().count());
     assert_eq!(without_notice("docs/ci.md", &readme), readme);
-    let page = readme[..].replace(
-        "the LICENSE file",
-        "{\" \"}\n<a href=\"LICENSE.txt\">\n the LICENSE file\n</a>\n",
-    );
-    let rest = without_notice("studio/src/ui/firstwords.tsx", &page);
-    assert_eq!(rest.lines().count(), page.lines().count());
-    assert!(rest.len() < page.len(), "the page's link hides the notice");
     let changed = readme.replace("not affiliated", "affiliated");
     assert_eq!(without_notice("README.md", &changed), changed);
 }

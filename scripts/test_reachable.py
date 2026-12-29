@@ -20,6 +20,7 @@ BY_HAND = {
     "crates/sound-ref/tools/log_exp_fit.py": "found the numbers in fx.rs; the tests check these",
     "crates/sound-ref/tools/sin_fit.py": "found the numbers in synth.rs; the tests check these",
     "crates/sound-ref/tools/tanh_fit.py": "found the numbers in act.rs; the tests check these",
+    "library/midi/test/for_page.py": "called by open-sound-studio (test/guitarnotes.test.ts)",
     "library/test/fx_breakages.py": "breaks the sounds on purpose, for hours, to test the tests",
 }
 
@@ -79,7 +80,7 @@ class Reachable(unittest.TestCase):
     # TRLC-LINKS: REQ-SND-050
     def test_every_script_is_called_by_a_job(self):
         jobs = "\n".join((ROOT / f).read_text() for f in tracked(".github"))
-        kinds = ("*.sh", "*.py", "*.rs", "*.mjs", "*.json", "*.toml", "studio/test/*.test.ts")
+        kinds = ("*.sh", "*.py", "*.rs", "*.mjs", "*.json", "*.toml")
         texts = {f: (ROOT / f).read_text() for f in tracked(*kinds)}
         del texts[f"scripts/{Path(__file__).name}"]  # it names the files that no job calls
         # the tests that unittest finds by itself, in the directories that a job names, and those that vitest finds

@@ -24,7 +24,7 @@ ROOT=$PWD
 C_DIR=crates/sound-dsp/c
 # With them: the C modules of the sound library, against the ABI header that soundc uses, and the
 # host programs around soundc's voice allocation.
-C_UNITS=(biquad.c lightamp.c ../../soundc/tests/host/voices.c ../../../studio/test/files/voices.c)
+C_UNITS=(biquad.c lightamp.c ../../soundc/tests/host/voices.c)
 for f in library/[!t]*/*.c; do # (library/test needs what Faust generates)
     C_UNITS+=("../../../$f")
 done

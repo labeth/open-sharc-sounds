@@ -8,7 +8,6 @@ use std::fs;
 /// Texts of others, which stay as they are.
 const FOREIGN: &[&str] = &[
     "LICENSE",
-    "studio/licences/",
     "package-lock.json",
     "Cargo.lock",
 ];

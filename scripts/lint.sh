@@ -15,7 +15,7 @@ ROOT=$PWD
 
 # ---- per-repository settings ----------------------------------------------------------------
 # Cargo workspaces (directories with a [workspace] Cargo.toml) checked by fmt/clippy/deny/machete.
-WORKSPACES=(. studio/bridge studio/screen studio/convert studio/builder studio/unit studio/src-tauri)
+WORKSPACES=(.)
 # Workspaces checked by deny and machete only (e.g. embedded-only workspaces); default: WORKSPACES.
 DENY_WORKSPACES=()
 # no_std crates also checked for the embedded targets: "workspace:package:target[:features]"
@@ -139,13 +139,6 @@ s_actions() {
     [ -d .github/workflows ] || return 0
     run actionlint
 }
-s_ts() { # Sound Studio: format, lint, types (strict, no allowed errors) and tests
-    have npm || return 0
-    pushd studio >/dev/null
-    [ -d node_modules ] || npm ci --no-fund --no-audit
-    npm run --silent check || FAILED+=("ts")
-    popd >/dev/null
-}
 s_c() {
     [ -x scripts/c-check.sh ] || return 0
     run scripts/c-check.sh
@@ -156,7 +149,7 @@ s_kani() { # the record of the proofs belongs to these sources; the proofs run i
     run scripts/kani.sh --fits
 }
 
-ALL=(fmt clippy nostd ratchet deny machete typos shell python limits actions ts c kani)
+ALL=(fmt clippy nostd ratchet deny machete typos shell python limits actions c kani)
 STEPS=("$@")
 [ ${#STEPS[@]} -gt 0 ] || STEPS=("${ALL[@]}")
 for CUR in "${STEPS[@]}"; do

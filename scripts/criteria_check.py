@@ -30,7 +30,7 @@ def criteria(text):
 # TRLC-LINKS: REQ-SND-420
 def missing(criterion, files, words):
     """What the criterion names and is neither among the files nor among the words in them."""
-    if re.search(r"open-(helixlt|sharc)-", criterion):
+    if re.search(r"open-(helixlt|sharc|sound)-", criterion):
         return []
     lost = [n for n in FILE.findall(criterion) if not any(f"/{f}".endswith(f"/{n}") for f in files)]
     return lost + [n for n in NAME.findall(criterion) if n not in words and not any(n in f for f in files)]
@@ -38,15 +38,32 @@ def missing(criterion, files, words):
 
 # TRLC-LINKS: REQ-SND-420
 def listed():
-    """The files of the repository but those of the model."""
+    """The files of the repository (and sibling open-sound-studio, if checked out) but those of the model."""
     run = subprocess.run(["git", "-C", ROOT, "ls-files"], capture_output=True, text=True, check=True)
-    return [f for f in run.stdout.splitlines() if not f.startswith("model/") and (ROOT / f).is_file()]
+    files = [f for f in run.stdout.splitlines() if not f.startswith("model/") and (ROOT / f).is_file()]
+    return files
+
+
+# TRLC-LINKS: REQ-SND-420
+def studio_listed():
+    """Files of sibling open-sound-studio, prefixed with studio/ so model criteria keep checking them."""
+    studio = ROOT.parent / "open-sound-studio"
+    if not (studio / ".git").exists():
+        return [], {}
+    run = subprocess.run(["git", "-C", studio, "ls-files"], capture_output=True, text=True, check=True)
+    raw = [f for f in run.stdout.splitlines() if (studio / f).is_file()]
+    files = [f"studio/{f}" for f in raw]
+    words = {w for f in raw for w in NAME.findall((studio / f).read_text(errors="ignore"))}
+    return files, words
 
 
 # TRLC-LINKS: REQ-SND-420
 def main():
     files = listed()
     words = {w for f in files for w in NAME.findall((ROOT / f).read_text(errors="ignore"))}
+    sfiles, swords = studio_listed()
+    files = files + sfiles
+    words |= swords
     found = [c for f in sorted((ROOT / "model").glob("*.yml")) for c in criteria(f.read_text())]
     lost = {number: names for number, text in found if (names := missing(text, files, words))}
     for number, names in lost.items():

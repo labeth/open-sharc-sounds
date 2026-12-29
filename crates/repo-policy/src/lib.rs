@@ -43,11 +43,7 @@ pub fn fnv1a(s: &str) -> u64 {
 const NOTICE: u64 = 0x5a57_03d5_da4a_b316;
 
 /// The files that hold the notice.
-const NOTICE_FILES: &[&str] = &[
-    "README.md",
-    "studio/src/ui/firstwords.tsx",
-    "studio/e2e/first.spec.ts",
-];
+const NOTICE_FILES: &[&str] = &["README.md"];
 
 /// `text` of the file `f` without the notice, the one text that may name the maker and the product
 /// (ADR-FAM-NOMINATIVE-NAMES of open-helixlt). With one word changed it is no longer the notice. The line numbers stay.
