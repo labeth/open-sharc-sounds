@@ -28,7 +28,6 @@ float rt_meter[4];
 #define ACC_WORDS(taps)  (2u * (taps) + 2u * DSP_BLOCK + 14u + (ACC_PASSES(taps) - 1u) * (3u * DSP_BLOCK - 1u))
 #define ACC_WAIT(taps)   (2u * ACC_WORDS(taps))
 uint32_t rt_services;
-uint32_t rt_block = DSP_BLOCK;
 uint32_t rt_response, rt_response_words; /* the impulse response of every id but 0; 0 words: none */
 transport g_tp;
 
@@ -192,7 +191,7 @@ void fir_f_run(fir_f *f, const float *x, float *y)
 {
     uint32_t i;
     rt_services += FIR_CYCLES(f->taps);
-    for (i = 0; i < rt_block; i++)
+    for (i = 0; i < DSP_BLOCK; i++)
         y[i] = x[i];
 }
 
@@ -214,7 +213,7 @@ void mod_nam_run(void *h, const float *x, float *y)
 {
     uint32_t i;
     (void)h;
-    for (i = 0; i < rt_block; i++)
+    for (i = 0; i < DSP_BLOCK; i++)
         y[i] = x[i];
 }
 
@@ -222,7 +221,7 @@ void mod_nam_run(void *h, const float *x, float *y)
 /* TRLC-LINKS: REQ-SND-633 */
 void rt_tick(uint32_t mbpm)
 {
-    uint32_t o = 0, left = rt_block;
+    uint32_t o = 0, left = DSP_BLOCK;
     rt_block_events = 0;
     g_tp.started = !g_tp.playing;
     if (g_tp.started) {

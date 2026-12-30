@@ -23,13 +23,18 @@ const RESPONSE: u32 = EXT.1;
 
 /// The stub, the engine's services and the run-time library, with every import linked in.
 // TRLC-LINKS: REQ-SND-633
-fn runtime() -> Result<Program, String> {
-    static CACHE: OnceLock<Result<Program, String>> = OnceLock::new();
-    CACHE.get_or_init(link_runtime).clone()
+fn runtime(block_size: usize) -> Result<Program, String> {
+    static CACHE_32: OnceLock<Result<Program, String>> = OnceLock::new();
+    static CACHE_16: OnceLock<Result<Program, String>> = OnceLock::new();
+    if block_size == BLOCK {
+        CACHE_32.get_or_init(|| link_runtime(BLOCK)).clone()
+    } else {
+        CACHE_16.get_or_init(|| link_runtime(block_size)).clone()
+    }
 }
 
 // TRLC-LINKS: REQ-SND-633
-fn link_runtime() -> Result<Program, String> {
+fn link_runtime(block_size: usize) -> Result<Program, String> {
     use sharc_cc::driver;
     use sharc_ld::Input;
     let input = |name: &str, obj| Input {
@@ -44,9 +49,17 @@ fn link_runtime() -> Result<Program, String> {
     for n in dspx::import_names() {
         table += &format!("    .word {n};\n");
     }
-    let rt = include_str!("../c/bench_rt.c").replace(
-        "#include \"block.h\"",
-        include_str!("../../soundpack/abi/block.h"),
+    let prefix = if block_size == BLOCK {
+        String::new()
+    } else {
+        format!("#define DSP_BLOCK {block_size}\n")
+    };
+    let rt = format!(
+        "{prefix}{}",
+        include_str!("../c/bench_rt.c").replace(
+            "#include \"block.h\"",
+            include_str!("../../soundpack/abi/block.h"),
+        )
     );
     let ro = driver::runtime_opts();
     let rt = driver::to_asm(&rt, "bench_rt.c", &ro)?;
@@ -112,10 +125,10 @@ impl Runner {
     /// 0: none).
     // TRLC-LINKS: REQ-SND-130
     pub fn refusing(m: &Module, i: &Image, refuse: u32) -> Result<Runner, String> {
-        let prog = runtime()?;
+        let block_size = m.block_size() as usize;
+        let prog = runtime(block_size)?;
         let mut dsp = Dsp::new(&prog)?;
         dsp.limit = limits::RETURN_CYCLES.into();
-        let block_size = m.block_size() as usize;
         let mut r = Runner {
             name: m.meta.get("name").unwrap_or("The sound").into(),
             dsp,
@@ -137,7 +150,6 @@ impl Runner {
             ("_rt_ext", EXT.0),
             ("_rt_ext_end", EXT.1),
             ("_rt_refuse", refuse),
-            ("_rt_block", block_size as u32),
         ];
         for (n, v) in sets {
             let a = r.dsp.sym(n);
