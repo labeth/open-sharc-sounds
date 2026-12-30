@@ -30,7 +30,7 @@ build of open-sharc-toolchain (`tools/faust-sir/build-wasm.sh`). `studio/tools/c
 the whole build, with `COPYING.txt` and `SOURCE.txt`, which says where its exact source is.
 The About page of the studio shows this list (`studio/src/licences.json`); a test compares both with
 `package-lock.json` and the `Cargo.lock` files of `studio/`. `studio/bridge` depends by path on `usbip` of the sibling repository
-open-helixlt-sim (same project), not copied.
+open-helix-sim (same project), not copied.
 
 ### In the page (npm)
 

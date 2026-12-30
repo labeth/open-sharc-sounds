@@ -8,9 +8,9 @@ version.workspace = true
 [dependencies]
 sound-ref = { path = "../sound-ref" }
 sound-dsp = { path = "../sound-dsp" }
-sharc = { path = "../../../open-helixlt-sim/crates/sharc", default-features = false }
-adsp2146x = { path = "../../../open-helixlt-sim/crates/adsp2146x" }
-sim-core = { path = "../../../open-helixlt-sim/crates/sim-core" }
+sharc = { path = "../../../open-helix-sim/crates/sharc", default-features = false }
+adsp2146x = { path = "../../../open-helix-sim/crates/adsp2146x" }
+sim-core = { path = "../../../open-helix-sim/crates/sim-core" }
 sharc-as = { path = "../../../open-sharc-toolchain/crates/sharc-as" }
 sharc-ld = { path = "../../../open-sharc-toolchain/crates/sharc-ld" }
 sharc-obj = { path = "../../../open-sharc-toolchain/crates/sharc-obj" }

@@ -3,7 +3,7 @@
 """Plays a built module with an item of the user's library on the simulated unit: the real engine image on both
 DSPs, with its FIR accelerator, over the converters.
 
-DSP_RENDER and ENGINE_LDR name dsp-render (open-helixlt-sim) and the engine image (open-helixlt-firmware)."""
+DSP_RENDER and ENGINE_LDR name dsp-render (open-helix-sim) and the engine image (open-helixlt-firmware)."""
 
 import argparse
 import array

@@ -156,6 +156,6 @@ Layout on the volume: `/PACKS/*.ohp`, `/MODELS/*.ohm`, `/IRS/*.ohi` (single item
 - UD-2 If a unit fails the uniformity check, a guided override (download a backup of the region
   through the editor first, then claim) could be added; not designed yet.
 - UD-3 Whether the original firmware ever writes this gap (e.g. on factory reset) is not
-  verified on a unit; the emulator (`open-helixlt-sim`) can log all eMMC accesses of the
+  verified on a unit; the emulator (`open-helix-sim`) can log all eMMC accesses of the
   original firmware to confirm. Until then the uniformity check and the descriptor guard
   against both directions of surprise.

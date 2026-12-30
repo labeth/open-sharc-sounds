@@ -128,7 +128,7 @@ pub const TANH_WN_C: [f32; 6] = [
     0.012_639_262,
 ];
 
-/// The RECIPS seed as the simulator models it (open-helixlt-sim `sharc::alu::recips`,
+/// The RECIPS seed as the simulator models it (open-helix-sim `sharc::alu::recips`,
 /// PGR 11-41): for the input interval [a, b) chosen by the 7 most significant fraction
 /// bits, 2 / (a + b) rounded to 23 fraction bits, so |seed q - 1| <= 1/257 < 2^-8 as the manual
 /// documents. The real ROM table is not published (open question #recips). For finite normal

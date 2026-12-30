@@ -8,7 +8,7 @@
 #                                      from the sources as they are now
 #   scripts/unit-tools.sh --sources    what they are built from, one line each (the key of CI's cache)
 #
-# Needs git, cargo, python3 and the sibling repositories open-helixlt-firmware, open-helixlt-sim,
+# Needs git, cargo, python3 and the sibling repositories open-helixlt-firmware, open-helix-sim,
 # open-helixlt-sdk, open-sharc-toolchain and open-sharc-sim next to this one. Writes nothing in the
 # siblings.
 set -euo pipefail
@@ -26,7 +26,7 @@ sources() {
 $root crates/soundpack
 $root Cargo.toml
 $beside/open-helixlt-firmware dsp
-$beside/open-helixlt-sim crates
+$beside/open-helix-sim crates
 $beside/open-helixlt-sdk crates
 $beside/open-sharc-toolchain crates
 EOF

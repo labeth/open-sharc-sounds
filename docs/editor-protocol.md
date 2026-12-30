@@ -1,6 +1,10 @@
 # Studio protocol (OHEP v1)
 
-The protocol between Sound Studio (`studio/`) and a unit that runs our own firmware, the
+<!-- ENGMODEL-OWNER-UNIT: FU-SND-PACK -->
+<!-- TRLC-LINKS: REQ-SND-040 -->
+<!-- ENGMODEL-LINKS: IF-SND-EDITOR-PROTOCOL -->
+
+The protocol between Sound Studio (`open-sound-studio`) and a unit that runs our own firmware, the
 simulator, or the studio's trial unit. It is our own design: request/response frames with a
 CRC, carried over two transports. Nothing here follows a vendor protocol.
 

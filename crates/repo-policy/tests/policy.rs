@@ -9,7 +9,7 @@ const LICENCE: &str = "GPL-3.0-or-later";
 
 /// Sibling repositories checked out next to this one (CI and the local workspace).
 const SIBLINGS: &[&str] = &[
-    "open-helixlt-sim",
+    "open-helix-sim",
     "open-sharc-toolchain",
     "open-helixlt-sdk",
     "open-sharc-sounds",

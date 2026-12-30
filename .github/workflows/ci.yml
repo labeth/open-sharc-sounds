@@ -350,7 +350,7 @@ jobs:
           {
             echo 'schemaVersion: 3'
             echo 'replacements:'
-            for r in open-helixlt-sim open-sharc-toolchain open-helixlt-sdk open-sharc-sounds open-helixlt-firmware; do
+            for r in open-helix-sim open-sharc-toolchain open-helixlt-sdk open-sharc-sounds open-helixlt-firmware; do
               echo "- module: github.com/labeth/$r/model@v0"
               echo "  path: ./$r/model"
             done

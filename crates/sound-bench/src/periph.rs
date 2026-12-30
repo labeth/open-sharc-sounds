@@ -1,5 +1,5 @@
 // ENGMODEL-OWNER-UNIT: FU-SND-BENCH
-//! The ADSP-21469 on-chip peripherals (`adsp2146x` crate of open-helixlt-sim) as the core's
+//! The ADSP-21469 on-chip peripherals (`adsp2146x` crate of open-helix-sim) as the core's
 //! bus, so kernels can use the FIR/IIR/FFT accelerators (HWR ch. 7) and DMA with the timing
 //! the peripheral model gives. No pins or peers are attached: audio, SPI and link ports are
 //! idle.

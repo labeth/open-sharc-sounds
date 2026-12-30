@@ -44,7 +44,7 @@ LSTM and GRU keep the precise function (`tanh_dsp`).
 
 With one Newton step the result depends on the seed. The real seed ROM is not published: the
 manual (PGR 11-41) only promises 8-bit accuracy.
-- **Simulator:** open-helixlt-sim models the table as the best seed for each
+- **Simulator:** open-helix-sim models the table as the best seed for each
   input interval, 2 / (a + b), accurate to 1/257 < 2^-8 (open question #recips). The earlier
   model was accurate to only 5.6e-3.
 - **Reference:** `act::recips_seed` reproduces that seed, so the kernel and the reference agree

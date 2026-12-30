@@ -4,7 +4,7 @@
 |---|---|
 | `sound-ref` | reference implementations in Rust (f32/f64) of every block: NAM WaveNet + LSTM inference, uniform/non-uniform partitioned convolution, filters, reverbs, oscillators, drum voices. Ground truth for tests; also runs on a PC (offline WAV render, later a plugin) |
 | `sound-dsp` | the same blocks for the SHARC, in C/asm for `open-sharc-toolchain` (later the DSP dataflow language), using SIMD, hardware loops, circular buffers and the 2146x FIR/IIR/FFT accelerators; bit-compared against `sound-ref` in the simulator |
-| `sound-bench` | runs each block in the simulated DSP (`open-helixlt-sim`), reports cycles per sample/block and memory, i.e. what fits in one DSP at 48 kHz |
+| `sound-bench` | runs each block in the simulated DSP (`open-helix-sim`), reports cycles per sample/block and memory, i.e. what fits in one DSP at 48 kHz |
 | `soundpack` | content formats: model and IR containers for the unit (weights layout, quantisation, IR length/sample-rate), licence and provenance metadata, a pack manifest |
 | `soundconv` | CLI: `.nam`/LSTM JSON/IR WAV → `soundpack`; resampling, IR trimming/minimum phase options, licence check, budget estimate from `sound-bench` |
 | `studio/` | Sound Studio, a web page without a server and a native app: write sounds in Faust or C and hear them, browse the library, build presets, add sounds to the unit over USB |

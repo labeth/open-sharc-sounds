@@ -1,7 +1,7 @@
 # DSP budgets (ADSP-21469, 48 kHz)
 
 Measured by `sound-bench` (crate `crates/sound-bench`): every kernel from `sound-dsp` is
-assembled, linked and run in the `sharc` simulator of open-helixlt-sim (cycle counts follow
+assembled, linked and run in the `sharc` simulator of open-helix-sim (cycle counts follow
 the stall rules of the SHARC Processor Programming Reference, PGR 4-109..4-120, as that
 simulator models them), and its output is compared with the `sound-ref` reference. Unless a
 row says "computed" or "formula", the cycle count is the simulator's.
@@ -25,7 +25,7 @@ Assumptions:
   (sharc `ext_wait` with adsp2146x `ext_core_time`, `Ddr2X16`). The bench programs the PLL to
   450 MHz and powers up the DDR2 controller as the maker's start-up code does. EP DMA is timed
   with the same DDR2 model: per-bank open rows, tRCD / tRP on a row change, refresh, and
-  one DDR2 clock per word (as open-helixlt-sim models it, open question 57). The
+  one DDR2 clock per word (as open-helix-sim models it, open question 57). The
   DDR2 and EP DMA figures below were measured that way and are final.
 
 ## Summary: what fits
