@@ -13,11 +13,11 @@
 
 # open-sharc-sounds
 
-The sound layer for open Helix LT firmware: a library of our own sounds as modules, Sound Studio in the browser or
-as an app, the compiler that makes a module from Faust or C (`soundc`), and a converter for the player's own amplifier
-models and impulse responses, with their licence. The unit plays amplifier models (`.nam`, WaveNet) of three shapes only:
-nano, feather and a smaller one of ours (4x7-2x3). It refuses larger WaveNets, and LSTM and GRU models. Captures and
-impulse responses of others are not in the library; users load their own.
+The sound layer for open SHARC audio firmware: a library of our own sounds as modules, the compiler that makes a module
+from Faust or C (`soundc`), and a converter for the player's own amplifier models and impulse responses, with their
+licence. The unit plays amplifier models (`.nam`, WaveNet) of three shapes only: nano, feather and a smaller one of
+ours (4x7-2x3). It refuses larger WaveNets, and LSTM and GRU models. Captures and impulse responses of others are not in
+the library; users load their own.
 See `docs/architecture.md`. Licence: GPL-3.0-or-later for every file of our own, and so is firmware that includes
 these sounds; that is intended. Third-party code and fonts keep their licences (`docs/third-party.md`).
 
