@@ -177,11 +177,12 @@ fn keep_files(dir: &Path, name: &str, b: &Built) -> Result<(), String> {
 fn sizes(m: &Module) -> String {
     let bs = m.block_size();
     let budget = soundpack::limits::BLOCK as f32 * bs as f32 / Module::DEFAULT_BLOCK as f32;
-    let mut text = format!(
-        "{} cycles/{bs}-sample block ({:.1} %)",
-        m.cycles,
-        100.0 * m.cycles as f32 / budget
-    );
+    let pct = 100.0 * m.cycles as f32 / budget;
+    let mut text = if bs == Module::DEFAULT_BLOCK {
+        format!("{} cycles/block ({pct:.1} %)", m.cycles)
+    } else {
+        format!("{} cycles/{bs}-sample block ({pct:.1} %)", m.cycles)
+    };
     for (k, i) in m.parts().enumerate() {
         if m.second.is_some() {
             text += &format!("; DSP {}", k + 1);
