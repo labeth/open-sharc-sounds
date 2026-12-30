@@ -2,8 +2,8 @@
 
 The Create page of Sound Studio is made for somebody who has never programmed. It shows a sound as a picture of its parts, lets every
 part be heard, and changes the sound by words of the ear. There is one document behind it, the Faust text: each press in the picture is a
-small change of that text, and Undo is the undo of the text. The code is in `studio/src/workshop`, the requirements are
-`model/requirements-workshop.yml`.
+small change of that text, and Undo is the undo of the text. The code lives in the sibling repository
+`open-sound-studio` (`src/workshop`).
 
 ## What is on the page
 
