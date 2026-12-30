@@ -167,6 +167,7 @@ pub struct Built {
     pub asm: String,
 }
 
+// TRLC-LINKS: REQ-SND-610
 fn check_block_size(block_size: u32) -> Result<(), Diagnostic> {
     match block_size {
         16 | 32 => Ok(()),
@@ -244,7 +245,7 @@ fn faust_module(
             "a sound for the whole unit must be written in C: a Faust program has no helix_part";
         return Err(Diagnostic::error(text));
     }
-    let g = wrap::faust_module(main, effect, &u, req.block_size)?;
+    let g = wrap::faust_module((main, effect), &u, req.block_size)?;
     b.c = g.c.clone();
     finish(&u, (req, g.state_ext), (&[g.c], b))
 }
@@ -258,9 +259,9 @@ fn c_module(source: &Source, req: &Request, b: &mut Built) -> Result<Option<Modu
     let words = words.map_err(|_| Diagnostic::error("state_ext must be a number of words"))?;
     let texts: Vec<String> = match size(&u)? {
         Size::Unit => (0..2)
-            .map(|part| wrap::c_module(source, &req.name, Some(part), req.block_size))
+            .map(|part| wrap::c_module(source, &req.name, (Some(part), req.block_size)))
             .collect(),
-        _ => vec![wrap::c_module(source, &req.name, None, req.block_size)],
+        _ => vec![wrap::c_module(source, &req.name, (None, req.block_size))],
     };
     b.c = texts.concat();
     finish(&u, (req, words), (&texts, b))

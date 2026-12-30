@@ -311,6 +311,7 @@ impl Runner {
     }
 
     /// Block size in samples configured for this runner (16 or 32).
+    // TRLC-LINKS: REQ-SND-633
     pub fn block_size(&self) -> usize {
         self.block_size
     }

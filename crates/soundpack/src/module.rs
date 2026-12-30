@@ -287,6 +287,7 @@ impl Module {
     pub const DEFAULT_BLOCK: u32 = 32;
 
     /// Samples per process() block (32 by default, or 16 when built with `--block 16`).
+    // TRLC-LINKS: REQ-SND-076
     pub fn block_size(&self) -> u32 {
         match self.block_size {
             0 => Self::DEFAULT_BLOCK,
@@ -822,6 +823,7 @@ mod tests {
     }
 
     #[test]
+    // TRLC-LINKS: REQ-SND-076
     fn round_trip_block_16() {
         let mut m = sample();
         m.block_size = 16;

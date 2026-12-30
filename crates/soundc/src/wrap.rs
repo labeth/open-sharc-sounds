@@ -27,6 +27,7 @@ pub struct Generated {
     pub state_ext: u32,
 }
 
+// TRLC-LINKS: REQ-SND-610
 fn block_prefix(block_size: u32) -> String {
     if block_size == 32 {
         String::new()
@@ -38,7 +39,7 @@ fn block_prefix(block_size: u32) -> String {
 /// A C module's text: its files and block.h in place of their includes. For a module of two parts
 /// `helix_part` says which one it is.
 // TRLC-LINKS: REQ-SND-611, REQ-SND-076
-pub fn c_module(source: &Source, name: &str, part: Option<u32>, block_size: u32) -> String {
+pub fn c_module(source: &Source, name: &str, (part, block_size): (Option<u32>, u32)) -> String {
     let source = source
         .with_includes(&format!("{name}.c"))
         .replace("#include \"block.h\"", "/* block.h */");
@@ -50,8 +51,7 @@ pub fn c_module(source: &Source, name: &str, part: Option<u32>, block_size: u32)
 /// The C of a Faust module.
 // TRLC-LINKS: REQ-SND-610
 pub fn faust_module(
-    main: &FaustOutput,
-    effect: Option<&FaustOutput>,
+    (main, effect): (&FaustOutput, Option<&FaustOutput>),
     ui: &Ui,
     block_size: u32,
 ) -> Result<Generated, Diagnostic> {
