@@ -6,8 +6,8 @@ module:
   title: open-sharc-sounds engineering model
   introduction: 'The sounds for open Helix LT firmware. Every sound is a module made in Faust or C that a user adds to
     a unit or removes from it over USB: the module compiler soundc, the file formats with licence metadata and measured
-    DSP cost, a library of our own sounds, guitar to MIDI, and Sound Studio, the web page and native program that makes
-    and manages them. No third-party content is bundled. GPL-3.0-or-later.'
+    DSP cost, a library of our own sounds, and guitar to MIDI (Sound Studio is in the companion repository
+    open-sound-studio). No third-party content is bundled. GPL-3.0-or-later.'
   kind: system
 documents:
   catalog: [catalog.yml, catalog-*.yml]
@@ -20,7 +20,7 @@ documents:
   decisions: [decisions.yml]
 dependencies:
 - alias: sim
-  path: github.com/labeth/open-helixlt-sim/model@v0
+  path: github.com/labeth/open-helix-sim/model@v0
   version: v0.1.0
   publications:
   - public

@@ -17,77 +17,77 @@ architecture:
   - id: FU-SND-REF
     name: Reference blocks
     group: FG-SND-RUNTIME
-    prose: 'sound-ref: reference implementations in Rust (f32/f64) of every block: NAM WaveNet and LSTM inference,
-      uniform and non-uniform partitioned convolution, filters, reverbs, oscillators, drum voices. Ground truth
-      for tests; also renders WAV offline on a PC.'
+    prose: 'sound-ref: reference implementations in Rust (f32/f64) of every block: NAM WaveNet and LSTM inference, uniform
+      and non-uniform partitioned convolution, filters, reverbs, oscillators, drum voices. Ground truth for tests; also renders
+      WAV offline on a PC.'
     tags:
     - crate:sound-ref
   - id: FU-SND-DSP
     name: SHARC blocks
     group: FG-SND-RUNTIME
-    prose: 'sound-dsp: the same blocks for the SHARC in C and assembly for open-sharc-toolchain, using SIMD, hardware
-      loops, circular buffers and the 2146x FIR/IIR/FFT accelerators; bit-compared against sound-ref in the simulator.'
+    prose: 'sound-dsp: the same blocks for the SHARC in C and assembly for open-sharc-toolchain, using SIMD, hardware loops,
+      circular buffers and the 2146x FIR/IIR/FFT accelerators; bit-compared against sound-ref in the simulator.'
     tags:
     - crate:sound-dsp
   - id: FU-SND-BENCH
     name: DSP budget bench
     group: FG-SND-RUNTIME
-    prose: 'sound-bench: runs each block in the simulated DSP and reports cycles per sample and per block and memory:
-      what fits in one DSP at 48 kHz. Documented in: docs/budgets.md.'
+    prose: 'sound-bench: runs each block in the simulated DSP and reports cycles per sample and per block and memory: what
+      fits in one DSP at 48 kHz. Documented in: docs/budgets.md.'
     tags:
     - crate:sound-bench
   - id: FU-SND-PACK
     name: Content formats
     group: FG-SND-CONTENT
-    prose: 'soundpack: the file formats a unit and the tools read: sound modules (OHSX, with the DSP image and the
-      import table crates/soundpack/abi/imports.txt), neural amp models, impulse responses and packs, with licence and
-      provenance metadata. Documented in: docs/sound-modules.md and docs/formats.md.'
+    prose: 'soundpack: the file formats a unit and the tools read: sound modules (OHSX, with the DSP image and the import
+      table crates/soundpack/abi/imports.txt), neural amp models, impulse responses and packs, with licence and provenance
+      metadata. Documented in: docs/sound-modules.md and docs/formats.md.'
     tags:
     - crate:soundpack
   - id: FU-SND-CONV
     name: Content converter
     group: FG-SND-CONTENT
-    prose: 'soundconv: CLI converting .nam, LSTM JSON and IR WAV files into soundpack; resampling, IR trimming and
-      minimum-phase options, licence check, budget estimate from sound-bench.'
+    prose: 'soundconv: CLI converting .nam, LSTM JSON and IR WAV files into soundpack; resampling, IR trimming and minimum-phase
+      options, licence check, budget estimate from sound-bench.'
     tags:
     - crate:soundconv
   - id: FU-SND-SOUNDC
     name: Module compiler
     group: FG-SND-MODULES
-    prose: 'soundc: turns a Faust or C source into a sound module: the engine''s block class around it, parameters,
-      voices, events and data items, the UI tree, the DSP image, the measured cycles and the limits of
-      docs/sound-modules.md section 6. A library, a command line and a WebAssembly module with the same build API.'
+    prose: 'soundc: turns a Faust or C source into a sound module: the engine''s block class around it, parameters, voices,
+      events and data items, the UI tree, the DSP image, the measured cycles and the limits of docs/sound-modules.md section
+      6. A library, a command line and a WebAssembly module with the same build API.'
     tags:
     - crate:soundc
   - id: FU-SND-LIBRARY
     name: Sound library
     group: FG-SND-MODULES
-    prose: 'library/: our own effects, amplifiers, cabinets, instruments and drum kits as Faust and C sources with their
-      presets, the shared Faust libraries (library/lib) and the checks every sound passes (library/test).'
+    prose: 'library/: our own effects, amplifiers, cabinets, instruments and drum kits as Faust and C sources with their presets,
+      the shared Faust libraries (library/lib) and the checks every sound passes (library/test).'
     tags:
     - dir:library
   - id: FU-SND-GUITAR-MIDI
     name: Guitar to MIDI
     group: FG-SND-MODULES
-    prose: 'library/midi: the MIDI source module that detects the notes of a guitar or a bass and sends them as events,
-      with its synthesised test signals and scoring.'
+    prose: 'library/midi: the MIDI source module that detects the notes of a guitar or a bass and sends them as events, with
+      its synthesised test signals and scoring.'
     tags:
     - dir:library/midi
   - id: FU-SND-STUDIO
     name: Sound Studio
     group: FG-SND-MODULES
-    prose: 'studio/: the web page and the native program (one code base) in which users write, hear, build, sign and
-      share sounds, add them to and remove them from a unit over USB, edit presets and update the base firmware.
-      No server takes part.'
+    prose: 'studio/: the web page and the native program (one code base) in which users write, hear, build, sign and share
+      sounds, add them to and remove them from a unit over USB, edit presets and update the base firmware. No server takes
+      part.'
     tags:
     - dir:studio
   - id: FU-SND-POLICY
     name: Repository policy checks
     group: FG-SND-CONTENT
-    prose: 'repo-policy: tests run in CI that check the repository against its own rules: the licence of every crate,
-      every registry dependency recorded in docs/third-party.md, no vendor or vendor-product names (by hash), no
-      firmware images, vendor tool output, captures, impulse responses or build directories, and a source citation
-      in every modelling source file (exempt files listed with reasons).'
+    prose: 'repo-policy: tests run in CI that check the repository against its own rules: the licence of every crate, every
+      registry dependency recorded in docs/third-party.md, no vendor or vendor-product names (by hash), no firmware images,
+      vendor tool output, captures, impulse responses or build directories, and a source citation in every modelling source
+      file (exempt files listed with reasons).'
     tags:
     - crate:repo-policy
   contract:
@@ -116,8 +116,8 @@ architecture:
       note: Add a sound to a unit and remove it over USB without a firmware update.
     - id: CAP-SND-STUDIO
       kind: capability
-      note: Make a sound in Faust or C and hear it, build it, share it and put it on a unit, in a web page or a native
-        program, without a server.
+      note: Make a sound in Faust or C and hear it, build it, share it and put it on a unit, in a web page or a native program,
+        without a server.
     - id: CAP-SND-LIBRARY
       kind: capability
       note: Choose from a large library of our own open sounds in every class of docs/sound-modules.md section 3.
@@ -181,18 +181,18 @@ architecture:
     owner: FU-SND-CONV
   - id: IF-SND-MODULE-FILE
     name: Sound module file
-    protocol: 'OHSX container, library item kind 8 (docs/sound-modules.md section 2): header, parameters, UI tree, DSP
-      image, presets, source, signature'
+    protocol: 'OHSX container, library item kind 8 (docs/sound-modules.md section 2): header, parameters, UI tree, DSP image,
+      presets, source, signature'
     owner: FU-SND-PACK
   - id: IF-SND-MODULE-ABI
     name: Module ABI and import table
-    protocol: 'DSP image DSPX (docs/sound-modules.md section 5), the engine''s block class blk_class (block.h) and the
-      append-only import table crates/soundpack/abi/imports.txt'
+    protocol: DSP image DSPX (docs/sound-modules.md section 5), the engine's block class blk_class (block.h) and the append-only
+      import table crates/soundpack/abi/imports.txt
     owner: FU-SND-PACK
   - id: IF-SND-BUILD-API
     name: Module build API
-    protocol: 'soundc as a Rust library, a command line and a WebAssembly module: source and options in; module file,
-      report (cycles, memory, limits) and located messages out'
+    protocol: 'soundc as a Rust library, a command line and a WebAssembly module: source and options in; module file, report
+      (cycles, memory, limits) and located messages out'
     owner: FU-SND-SOUNDC
   - id: IF-SND-MODULE-UI
     name: Module UI tree
@@ -202,10 +202,6 @@ architecture:
     name: Module preset file
     protocol: name.presets.json beside the source (docs/sound-modules.md section 4), embedded as PRES
     owner: FU-SND-LIBRARY
-  - id: IF-SND-STUDIO-UI
-    name: Sound Studio
-    protocol: Web page from any static host, and the same page in a native program for Linux, macOS and Windows
-    owner: FU-SND-STUDIO
   - id: IF-REF-NAM-FORMAT
     name: NAM model file
     protocol: NAM model JSON as publicly documented
@@ -270,7 +266,7 @@ architecture:
   composition:
     subsystems:
     - id: SUB-SIMULATOR
-      name: open-helixlt-sim
+      name: open-helix-sim
       dependency: sim
       publication: public
       description: Runs the DSP blocks for bit comparison and budgets.

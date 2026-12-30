@@ -45,9 +45,6 @@ behavior:
     to: IF-SND-MODULE-PRESETS
   - type: implements
     from: FU-SND-STUDIO
-    to: IF-SND-STUDIO-UI
-  - type: implements
-    from: FU-SND-STUDIO
     to: IF-SND-EDITOR-PROTOCOL
   - type: depends_on
     from: FU-SND-SOUNDC
@@ -86,12 +83,6 @@ behavior:
   - type: reads
     from: FU-SND-SOUNDC
     to: DO-SND-MODULE-SOURCE
-  - type: interacts_with
-    from: ACT-MUSICIAN
-    to: IF-SND-STUDIO-UI
-  - type: interacts_with
-    from: ACT-SOUND-DEVELOPER
-    to: IF-SND-STUDIO-UI
   - type: interacts_with
     from: ACT-SOUND-DEVELOPER
     to: IF-SND-BUILD-API
@@ -197,7 +188,8 @@ behavior:
   - type: reads
     from: FU-SND-REF
     to: DO-SND-FW-FIXTURE
-    description: bit-exact tests against the firmware's own code and tables; drift from firmware main is checked with each change of the model
+    description: bit-exact tests against the firmware's own code and tables; drift from firmware main is checked with each
+      change of the model
   flows:
   - id: FLOW-SND-MODULE
     title: A sound from source to unit
@@ -219,7 +211,6 @@ behavior:
       ref: FU-SND-STUDIO
       sourceRef: ACT-SOUND-DEVELOPER
       destinationRef: FU-SND-STUDIO
-      interfaceRef: IF-SND-STUDIO-UI
       action: Write the source, or open a sound of the library, and choose its presets.
       dataIn:
       - DO-SND-MODULE-SOURCE
@@ -295,8 +286,8 @@ behavior:
     frequency: on-demand
     sourceRef: ACT-MUSICIAN
     destinationRef: sdk::FU-SDK-TEMPLATES
-    description: The musician converts their own NAM models, IRs and presets into a sound pack with licence metadata and
-      measured DSP budgets, then loads it from Sound Studio or through the unit's USB drive mode.
+    description: The musician converts their own NAM models, IRs and presets into a sound pack with licence metadata and measured
+      DSP budgets, then loads it from Sound Studio or through the unit's USB drive mode.
     entry:
     - convert-content
     exits:
@@ -362,7 +353,6 @@ behavior:
       ref: FU-SND-STUDIO
       sourceRef: ACT-MUSICIAN
       destinationRef: FU-SND-STUDIO
-      interfaceRef: IF-SND-STUDIO-UI
       action: Open Sound Studio and choose the pack.
       dataIn:
       - DO-SND-PACK
@@ -405,8 +395,8 @@ behavior:
     frequency: on-demand
     sourceRef: ACT-SOUND-DEVELOPER
     destinationRef: FU-SND-BENCH
-    description: The developer writes the reference block from the cited algorithm, the SHARC block that matches it bit
-      for bit, and measures its cycles and memory on the simulated DSP.
+    description: The developer writes the reference block from the cited algorithm, the SHARC block that matches it bit for
+      bit, and measures its cycles and memory on the simulated DSP.
     entry:
     - write-reference-block
     exits:

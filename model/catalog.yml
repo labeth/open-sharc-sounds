@@ -39,8 +39,8 @@ catalog:
   dataTerms:
   - id: TERM-MODULE
     name: sound module
-    definition: 'One effect, instrument or tool as a file (OHSX, docs/sound-modules.md) that a user adds to a unit or
-      removes from it over USB without a firmware update.'
+    definition: One effect, instrument or tool as a file (OHSX, docs/sound-modules.md) that a user adds to a unit or removes
+      from it over USB without a firmware update.
   - id: TERM-PACK
     name: sound pack
     definition: 'A soundpack container: converted models and IRs, manifest, licence and provenance metadata.'
@@ -52,10 +52,9 @@ catalog:
     definition: Cycles per sample and per block and memory of a block on one DSP at 48 kHz, measured in the simulator.
   - id: TERM-FW-FIXTURE
     name: firmware-derived test fixture
-    definition: 'Copies of open-helixlt-firmware sources and tables (same owner, GPL-3.0-or-later) pinned at a firmware
-      commit for bit-exact tests: the drum sources in crates/sound-ref/tests/data/fw-drums, and
-      the blocks.toml parameter tables of synth_wt, synth_fm6 and drums plus the wavetable layout 8 x 6 x 256, stride
-      258.'
+    definition: 'Copies of open-helixlt-firmware sources and tables (same owner, GPL-3.0-or-later) pinned at a firmware commit
+      for bit-exact tests: the drum sources in crates/sound-ref/tests/data/fw-drums, and the blocks.toml parameter tables
+      of synth_wt, synth_fm6 and drums plus the wavetable layout 8 x 6 x 256, stride 258.'
   events:
   - id: EVT-CONVERT
     name: the user converts content
@@ -66,62 +65,71 @@ catalog:
   - id: EVT-IMPORT
     name: the user imports third-party content
     definition: The user imports third-party content with soundconv.
-  - id: EVT-MODULE-LIBRARY-CHANGE
-    name: the user changes the library of the unit
-    definition: The user adds a module to the library of a connected unit, or removes one from it, in Sound Studio.
   - id: EVT-GUITAR-NOTE
     name: a guitar string is played
     definition: A single string of a guitar or a bass is picked, hammered on or pulled off.
   - id: EVT-SOUND-UNFINISHED
     name: a source declares its sound unfinished
-    definition: The source of a sound holds the line declare helix_unfinished "1", because the sound does not reach its goals yet.
+    definition: The source of a sound holds the line declare helix_unfinished "1", because the sound does not reach its goals
+      yet.
   conditions:
   - id: CND-ACCELERATOR-OUTPUT-MISSING
     name: an output of the FIR accelerator is missing when it is due
-    definition: Two blocks after a sound handed a channel over, the engine reports the outputs of that block as not whole (acc_ready), or it had not taken the channel (acc_add).
+    definition: Two blocks after a sound handed a channel over, the engine reports the outputs of that block as not whole
+      (acc_ready), or it had not taken the channel (acc_add).
   - id: CND-UNPROVEN-REPORTED
     name: the module compiler reports a memory access that it cannot prove
-    definition: The check of a module's memory accesses ends with a warning or an error about a load, a store or a call of the engine.
+    definition: The check of a module's memory accesses ends with a warning or an error about a load, a store or a call of
+      the engine.
   - id: CND-ACCESS-OUTSIDE
     name: the module compiler cannot prove that a memory access of a module stays inside the memory of the module interface
-    definition: For some value of a signal, a parameter or an event, the check cannot rule out that the access reaches a word that is neither the module's state, stack or tables nor given to it by the engine.
+    definition: For some value of a signal, a parameter or an event, the check cannot rule out that the access reaches a word
+      that is neither the module's state, stack or tables nor given to it by the engine.
   - id: CND-ACCESS-PAST-ARRAY
     name: a memory access of a module may leave its array but stays inside the module's memory
-    definition: The check cannot rule out an index outside the array that the source names, and has proven that the word reached is still the module's own.
+    definition: The check cannot rule out an index outside the array that the source names, and has proven that the word reached
+      is still the module's own.
   - id: CND-STACK-OVER-LIMIT
     name: a sound module can use more stack than the limit
-    definition: The frames along its deepest call path, functions of the engine included, are together more than stack_words, or the path cannot be followed, as with recursion.
+    definition: The frames along its deepest call path, functions of the engine included, are together more than stack_words,
+      or the path cannot be followed, as with recursion.
   - id: CND-WRITES-OTHERS-DATA
     name: a sound module can write to data that it only reads
     definition: A store of the module may reach one of its input signals or the transport of the engine.
   - id: CND-CODE-STOPS-DSP
     name: the code of a sound module can stop the DSP
-    definition: Its compiled code holds an idle instruction, or an instruction from which no return can be reached, as in a loop that nothing leaves.
+    definition: Its compiled code holds an idle instruction, or an instruction from which no return can be reached, as in
+      a loop that nothing leaves.
   - id: CND-TABLES-DIFFER
     name: the parameter table of a C module differs from its description
-    definition: Smallest, largest or default value of a parameter, or a flag that both can state, is not the same in the blk_param table of the C source and in the .ui.json.
+    definition: Smallest, largest or default value of a parameter, or a flag that both can state, is not the same in the blk_param
+      table of the C source and in the .ui.json.
   - id: CND-RUNS-ON
     name: a function of a sound module runs longer than its limit
     definition: One call of init, param, process, event or idle runs for more than return_cycles in the simulator.
   - id: CND-LIMIT-DIFFERS
     name: a test holds a limit that differs from the number in its requirement
-    definition: A constant of a test file, or a limit that a sound sets for itself, is not the number that a requirement states for it, or one of the two is missing.
+    definition: A constant of a test file, or a limit that a sound sets for itself, is not the number that a requirement states
+      for it, or one of the two is missing.
   - id: CND-OTHER-THAN-COMMIT
     name: a complete run could test something else than its commit
-    definition: The checkout holds changes at the start or the end of the run, or the build directory belongs to another commit or checkout.
+    definition: The checkout holds changes at the start or the end of the run, or the build directory belongs to another commit
+      or checkout.
   - id: CND-FOREIGN-COMMIT
     name: a commit comes from another history
-    definition: It descends from another first commit than the one in scripts/first-commit, alone or beside it, or its author or its committer has no noreply address.
+    definition: It descends from another first commit than the one in scripts/first-commit, alone or beside it, or its author
+      or its committer has no noreply address.
   - id: CND-MOVING-NEIGHBOUR
     name: a repository beside the checkout can move during the run
-    definition: Its place is a link to a checkout on a branch other than main, or a link beside the real place of a linked repository leads to one.
+    definition: Its place is a link to a checkout on a branch other than main, or a link beside the real place of a linked
+      repository leads to one.
   - id: CND-UNIT-CONNECTED
     name: the unit is connected
     definition: Sound Studio has an open connection to a unit, a simulated unit or the trial unit.
   - id: CND-MODULE-CHECK-FAILS
     name: a sound module fails its checks
-    definition: The header, a size, a checksum, an import, a relocation or the signature of a sound module is not valid
-      (docs/sound-modules.md sections 2 and 5).
+    definition: The header, a size, a checksum, an import, a relocation or the signature of a sound module is not valid (docs/sound-modules.md
+      sections 2 and 5).
   - id: CND-NO-LICENCE
     name: the content lacks licence information
     definition: The content gives no licence.
