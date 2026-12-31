@@ -4,8 +4,8 @@
 # Builds what the library's tests need to play a sound on the simulated unit: the engine image of
 # open-helixlt-firmware, and dsp-render, which runs it on two simulated DSPs.
 #
-#   scripts/unit-tools.sh DIR          DIR/dsp-render and DIR/engine.ldr, unless they are there and built
-#                                      from the sources as they are now
+#   scripts/unit-tools.sh DIR          DIR/dsp-render, DIR/engine.ldr and DIR/engine.map, unless
+#                                      they are there and built from the sources as they are now
 #   scripts/unit-tools.sh --sources    what they are built from, one line each (the key of CI's cache)
 #
 # Needs git, cargo, python3 and the sibling repositories open-helixlt-firmware, open-helix-sim,
@@ -23,6 +23,7 @@ sources() {
         echo "$(basename "$repo") $path $(git -C "$repo" rev-parse "HEAD:$path")" \
             "$(git -C "$repo" diff HEAD -- "$path" | sha256sum | cut -c1-12)"
     done <<EOF
+$root scripts/unit-tools.sh
 $root crates/soundpack
 $root Cargo.toml
 $beside/open-helixlt-firmware dsp
@@ -40,7 +41,8 @@ fi
 mkdir -p "$1"
 out=$(cd "$1" && pwd)
 now=$(sources)
-if [ "$(cat "$out/sources" 2>/dev/null)" = "$now" ]; then
+if [ "$(cat "$out/sources" 2>/dev/null)" = "$now" ] \
+    && [ -f "$out/dsp-render" ] && [ -f "$out/engine.ldr" ] && [ -f "$out/engine.map" ]; then
     exit 0
 fi
 rm -f "$out/sources"
@@ -50,5 +52,5 @@ cargo build --release --locked --manifest-path "$beside/open-helixlt-firmware/ds
 SHARC_TOOLCHAIN_BIN=$out/build/release SHARC_TOOLCHAIN_SRC=$beside/open-sharc-toolchain \
     HELIXLT_SDK=$beside/open-helixlt-sdk SOUND_MODULE_ABI=$root/crates/soundpack/abi \
     OUT_DIR=$out/image "$beside/open-helixlt-firmware/dsp/build.sh"
-cp "$out/image/engine.ldr" "$out/build/release/dsp-render" "$out"
+cp "$out/image/engine.ldr" "$out/image/engine.map" "$out/build/release/dsp-render" "$out"
 echo "$now" > "$out/sources"

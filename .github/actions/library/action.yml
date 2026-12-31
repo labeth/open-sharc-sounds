@@ -35,6 +35,7 @@ runs:
         path: |
           unit-tools/dsp-render
           unit-tools/engine.ldr
+          unit-tools/engine.map
           unit-tools/sources
         key: unit-tools-${{ inputs.rust }}-${{ steps.unit.outputs.key }}
     - name: where the tools are

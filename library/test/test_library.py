@@ -66,6 +66,28 @@ def judged(quality, instruments=False):
             if (r["cls"] in sounds.INSTRUMENTS) == instruments for e in quality(r, q)]
 
 
+# TRLC-LINKS: REQ-SND-082
+def in_place(path, place):
+    """Whether `path` is one of the sounds that a slot of a chain considers."""
+    cls, names, _ = place
+    return path.parent.name == cls and (names is None or path.stem in names)
+
+
+# TRLC-LINKS: REQ-SND-082
+def chain_sources(places):
+    """Every sound of the library in the classes that `places` picks from."""
+    all_sounds = check.sources([])
+    return {p for place in places for p in all_sounds if in_place(p, place)}
+
+
+# TRLC-LINKS: REQ-SND-082
+def chain_cycles(needed):
+    """Measured cycles when every sound in `needed` can be among them, else empty."""
+    if PATHS and not os.environ.get("LIBRARY_COSTS") and not needed <= set(check.sources(PATHS)):
+        return {}
+    return cycles()
+
+
 class Library(unittest.TestCase):
     maxDiff = None
 
@@ -152,9 +174,11 @@ class Library(unittest.TestCase):
 
     # TRLC-LINKS: REQ-SND-082
     def chain(self, places):
-        chain = complete.dearest(complete.loaded(cycles()), places)
-        if len(chain) < sum(count for _, _, count in places):
-            self.incomplete("not every class of the chain is among the sounds")
+        needed = chain_sources(places)
+        measured = chain_cycles(needed)
+        chain = complete.dearest(complete.loaded(measured), places)
+        if not needed <= measured.keys() or len(chain) < sum(count for _, _, count in places):
+            self.incomplete("not every sound of the chain's classes is among the sounds")
         return chain
 
     # TRLC-LINKS: REQ-SND-082
