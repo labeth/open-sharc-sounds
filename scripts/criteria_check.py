@@ -49,7 +49,7 @@ def studio_listed():
     """Files of sibling open-sound-studio, prefixed with studio/ so model criteria keep checking them."""
     studio = ROOT.parent / "open-sound-studio"
     if not (studio / ".git").exists():
-        return [], {}
+        return [], set()
     run = subprocess.run(["git", "-C", studio, "ls-files"], capture_output=True, text=True, check=True)
     raw = [f for f in run.stdout.splitlines() if (studio / f).is_file()]
     files = [f"studio/{f}" for f in raw]

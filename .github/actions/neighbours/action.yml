@@ -39,3 +39,9 @@ runs:
         repository: labeth/open-sharc-sim
         path: open-sharc-sim
         persist-credentials: false
+    # model verification criteria and repo-policy check files moved to open-sound-studio
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5
+      with:
+        repository: labeth/open-sound-studio
+        path: open-sound-studio
+        persist-credentials: false
