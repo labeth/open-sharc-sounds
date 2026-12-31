@@ -38,7 +38,7 @@ small change of that text, and Undo is the undo of the text. The code lives in t
   `words.ts`, `libwords.ts` and `instwords.ts`; a part of the player's own is explained by its comment. A comment that begins with a name in quotes
   and a colon, `// "First valve": warms the tone.`, gives the part that name in the picture.
 - A change is offered only when it was tried with the compiler (mistakes) or is tested at every place of both beginnings (changes by
-  ear). `studio/test/workshop/ways.test.ts` measures that each does what its word says: darker has less top, longer rings longer.
+  ear). `test/workshop/ways.test.ts` in `open-sound-studio` measures that each does what its word says: darker has less top, longer rings longer.
 - In a loop, how much comes back cannot be turned to 1 or more, where the sound would grow without an end.
 - In a loop that "Around again" writes, what comes back goes through a limiter and is multiplied by at most 0.95, whatever stands
   in the loop. It begins so that each round is quieter than the one before, also behind a distortion.

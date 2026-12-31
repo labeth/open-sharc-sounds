@@ -10,8 +10,8 @@ CRC, carried over two transports. Nothing here follows a vendor protocol.
 
 This file describes the frames and how they travel. The messages are described where the device
 implements them: `docs/editor-protocol-impl.md` in open-helixlt-firmware (code:
-`host/crates/ohfw-app/src/editor/`). The studio's side is `studio/src/lib/client.ts`; its trial
-unit (`studio/src/lib/mockunit.ts`) answers the same messages in the page.
+`host/crates/ohfw-app/src/editor/`). The studio's side lives in `open-sound-studio`
+(`src/lib/client.ts`); its trial unit (`src/lib/mockunit.ts`) answers the same messages in the page.
 
 ## 1. Frame
 
@@ -64,7 +64,7 @@ reads with a buffer of `max frame` bytes. Vendor control requests are not used.
 
 ### 2.2 WebSocket (simulator bridge, tests)
 
-`ws://host:port/ohep`, binary messages, one frame per message. The bridge (`studio/bridge/`) is a USB/IP
+`ws://host:port/ohep`, binary messages, one frame per message. The bridge (`bridge/` in `open-sound-studio`) is a USB/IP
 client of the simulator (`helixlt-sim run --usbip ADDR`) that claims the vendor interface of §2.1 and forwards each transfer as one WebSocket message, so the
 simulated firmware sees exactly the USB traffic a browser would cause.
 

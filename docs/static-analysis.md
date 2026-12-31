@@ -94,12 +94,10 @@ Never suppress a whole crate or file to get CI green: add the lint to the ratche
 
 ## In this repository
 
-- Workspaces: `.` (the sound crates), `studio/bridge` (the studio's USB bridge), `studio/screen`
-  (the unit's renderer for the studio's preview), `studio/convert` and `studio/builder` (`soundconv` and `soundc` for the page), `studio/unit` (the unit's application for the tests) and `studio/src-tauri` (the native app). `soundpack` is also checked for
-  `thumbv7em-none-eabihf` without default features (it runs in the host firmware).
-- `ts` (this repository only): `npm run check` of `studio/`: formatting and lint with Biome
-  (`studio/biome.json`), `tsc` with `studio/tsconfig.json` (strict, no allowed errors) and the
-  tests. The versions are those of `studio/package-lock.json`.
+- Workspaces: `.` (the sound crates). `soundpack` is also checked for
+  `thumbv7em-none-eabihf` without default features (it runs in the host firmware). Sound Studio's
+  crates (`bridge/`, `screen/`, `convert/`, `builder/`, `unit/`, `src-tauri/`) and its TypeScript
+  checks (`npm run check` with Biome and `tsc`) live in the sibling repository `open-sound-studio`.
 - Ratchet: `missing_debug_implementations` (all crates); `indexing_slicing` and
   `arithmetic_side_effects` in the readers of outside files (`soundpack`, `soundconv`).
 - C (`scripts/c-check.sh`): the kernels in `crates/sound-dsp/c` that are portable C (`biquad.c`,

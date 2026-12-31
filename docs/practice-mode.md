@@ -4,8 +4,8 @@ A player learns songs with the studio: it shows what to play, listens, marks it,
 work on next. State on 2026-12-25: a guitar on any audio interface is heard and marked, with strumming patterns; the
 keys of a MIDI keyboard are marked; what to do today follows from what was played; songs come from a file of the
 studio's own form. Without an instrument an example is shown, and the page says that nobody plays. Everything was
-tested with recordings and made-up keys, nothing yet with an instrument in somebody's hands (section 4c). Code: `studio/src/pages/practice`, `studio/src/lib/practice`; measurements:
-`studio/listen-proof`.
+tested with recordings and made-up keys, nothing yet with an instrument in somebody's hands (section 4c). Code in `open-sound-studio`: `src/pages/practice`, `src/lib/practice`; measurements:
+`listen-proof`.
 
 ## 1. What the player does
 
@@ -35,7 +35,7 @@ One number has to be known: how far the backing, as it is heard, is from the inp
 
 ## 2. Song format
 
-One JSON file for each song (`studio/src/lib/practice/song.ts`): title, origin, arrangement, licence, key, tempo, beats,
+One JSON file for each song (`src/lib/practice/song.ts` in `open-sound-studio`): title, origin, arrangement, licence, key, tempo, beats,
 sections, chord names, fingers for each shape, parts. A guitar event is `[beat, length, "x32010"]`, a keyboard event
 `[beat, length, "R3", "E4"]` (hand and finger, notes). To be added with the backing: a tempo map, drum, bass and key parts
 that name sounds of the library, and the preset for the guitar.
@@ -294,7 +294,7 @@ worse than 03 with the way of the hand: how well it works depends on the player.
 **Since then only what keeps coming back is told unasked**, for strokes and also for single strings of a chord: three of four
 rounds, or three of four strikes when a chord is struck again and again without a pattern (four times or more). Whether that is told was
 then read from the whole page and not from one sentence: the kept answers of the listener were put into the real page, and every place that can say "wrong"
-was read, while playing and afterwards (`studio/test/practice-fair.test.ts`). Clean performances with nothing wrong said anywhere:
+was read, while playing and afterwards (`test/practice-fair.test.ts` in `open-sound-studio`). Clean performances with nothing wrong said anywhere:
 
 | Players | When | Nothing wrong said anywhere |
 |---|---|---|

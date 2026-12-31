@@ -16,7 +16,6 @@ scripts/miri.sh | in open-helixlt-sdk
 specs/09-presets-and-storage.md | in open-helixlt
 docs/libm.md | in open-sharc-toolchain
 docs/perf.md | in open-sharc-toolchain
-tools/faust-sir/build-wasm.sh | in open-sharc-toolchain
 TRACE-MATRIX.json | made: by model/generate.sh, not committed
 la_data.c | made: by sound-bench lightamp c, not committed
 model/test-results/quint-formal.json | made: by the checks of the behaviour machines
@@ -28,8 +27,6 @@ name.dsp | example: a sound of the reader
 name.presets.json | example: the presets beside a sound
 name.ui.json | example: the controls beside a sound
 scripts/install-quint-toolchain.sh | others: of the engine that checks the models
-COPYING.txt | others: the licence text in Faust's own source
-SOURCE.txt | made: beside the Faust of the page, by the script that builds it
 RTNeural/model_loader.h | others: RTNeural, whose file format we read
 model_loader.h | others: RTNeural, whose file format we read
 VintageLadders.h | others: sst-filters, named as the origin of a formula
@@ -42,37 +39,23 @@ trunk/tools/tube_transfer.py | others: Guitarix, named as the origin of a table
 tube_transfer.py | others: Guitarix, named as the origin of a table
 dsp/blocks/drums.c | past: the firmware's drum voices before sounds became modules, kept here for comparison
 # Moved to sibling repository open-sound-studio
-amazing-grace.json | in open-sound-studio
-change-g-c-d.json | in open-sound-studio
-check.ts | in open-sound-studio
 clicks.test.ts | in open-sound-studio
 costs.ts | in open-sound-studio
 e2e/library.spec.ts | in open-sound-studio
+e2e/trace.ts | in open-sound-studio
 figures.test.ts | in open-sound-studio
 groups.test.ts | in open-sound-studio
 instwords.ts | in open-sound-studio
 libwords.ts | in open-sound-studio
-ode-to-joy.json | in open-sound-studio
-package-lock.json | in open-sound-studio
 package.json | in open-sound-studio
-scale-c-major.json | in open-sound-studio
 shelf.test.ts | in open-sound-studio
+src/lib/client.ts | in open-sound-studio
+src/lib/mockunit.ts | in open-sound-studio
+src/lib/practice/song.ts | in open-sound-studio
 standard.test.ts | in open-sound-studio
 strokes.json | in open-sound-studio
-strokes.py | in open-sound-studio
-strokes.ts | in open-sound-studio
-strums.py | in open-sound-studio
-studio/biome.json | in open-sound-studio
 studio/e2e/create.spec.ts | in open-sound-studio
 studio/e2e/csound.spec.ts | in open-sound-studio
-studio/e2e/trace.ts | in open-sound-studio
-studio/package-lock.json | in open-sound-studio
-studio/src/lib/client.ts | in open-sound-studio
-studio/src/lib/mockunit.ts | in open-sound-studio
-studio/src/lib/practice/evidence.ts | in open-sound-studio
-studio/src/lib/practice/song.ts | in open-sound-studio
-studio/src/lib/practice/strokes.json | in open-sound-studio
-studio/src/licences.json | in open-sound-studio
 studio/test/amp.test.ts | in open-sound-studio
 studio/test/compare.test.ts | in open-sound-studio
 studio/test/csound.test.ts | in open-sound-studio
@@ -81,18 +64,16 @@ studio/test/figures.test.ts | in open-sound-studio
 studio/test/hear.test.ts | in open-sound-studio
 studio/test/moduletext.test.ts | in open-sound-studio
 studio/test/ohx.test.ts | in open-sound-studio
-studio/test/practice-fair.test.ts | in open-sound-studio
-studio/test/trialunit.test.ts | in open-sound-studio
 studio/test/unitsound.test.ts | in open-sound-studio
 studio/test/unitstate.test.ts | in open-sound-studio
 studio/test/voices.test.ts | in open-sound-studio
-studio/test/workshop/ways.test.ts | in open-sound-studio
-studio/tools/copy-faust.mjs | in open-sound-studio
-studio/tsconfig.json | in open-sound-studio
 test/build.test.ts | in open-sound-studio
 test/dsp.test.ts | in open-sound-studio
 test/polyphony.test.ts | in open-sound-studio
+test/practice-fair.test.ts | in open-sound-studio
+test/trialunit.test.ts | in open-sound-studio
 test/values.test.ts | in open-sound-studio
+test/workshop/ways.test.ts | in open-sound-studio
 tools/shelf.mjs | in open-sound-studio
 version.test.ts | in open-sound-studio
 words.ts | in open-sound-studio

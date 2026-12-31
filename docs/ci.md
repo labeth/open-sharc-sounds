@@ -64,7 +64,7 @@ The policy test `workflow_files_parse` fails if a workflow file is not valid YAM
 
 ## Signing
 
-For Linux, Windows and macOS there is the source of Sound Studio and how to build it (README.md). Ready-made programs come when
+For Linux, Windows and macOS there is the source of Sound Studio and how to build it in `open-sound-studio` (`README.md`). Ready-made programs come when
 somebody has tried them on their system. Whether they will be signed is not decided.
 
 | System | What a player sees without it | What it takes |

@@ -80,4 +80,4 @@ the time and the state at `new`, at each `statechange` and at each `error`, and 
 | number of contexts | More than one: the studio has replaced a device |
 | level every 0.7 s, before and after "Try again" | Whether a new device plays the same sound |
 
-`studio/e2e/trace.ts` keeps such a record in every browser test and prints it with a test that fails.
+`e2e/trace.ts` in `open-sound-studio` keeps such a record in every browser test and prints it with a test that fails.
