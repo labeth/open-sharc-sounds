@@ -154,6 +154,24 @@ class Controls(unittest.TestCase):
             checked, at_once = (self.play(line.x, Joined=v) for v in (0, 1))
             self.assertEqual((ons(checked), ons(at_once)), (1, 2) if stopped else (2, 2))
 
+    # TRLC-LINKS: REQ-SND-889
+    def test_a_ringing_note_is_no_gap_before_a_stopped_hammer_on(self):
+        """The quiet part of the ringing note's waveform is not taken for the silence before a pick: the short pitch
+        of a string stopped 12 ms after a hammer-on gives no note. Of 36 pairs of string and fret two still do."""
+        rolls = [(D, 7, seed) for seed in range(20)]
+        frets = [(string, 2 + up, 2) for string in GUITAR for up in range(1, 7)]
+        self.assertEqual([c for c in rolls if self.stopped(*c) != 1], [])
+        self.assertLessEqual(len([c for c in frets if self.stopped(*c) != 1]), 2)
+
+    # TRLC-LINKS: REQ-SND-889
+    def stopped(self, string, fret, seed):
+        """How many notes a pluck at the second fret, a hammer-on and a stop 12 ms later give."""
+        line = Line(np.random.default_rng(seed), 2.0)
+        line.pluck(0.25, string + 2, Touch(string, 0.3))
+        line.legato(0.5, string + fret, Touch(string, 0.15))
+        line.damp(0.512, ms=8)
+        return ons(self.play(line.x, Joined=0))
+
     # TRLC-LINKS: REQ-SND-878
     def test_legato_ties_hammer_ons_and_not_picked_notes(self):
         """Guards what there is. The goals of REQ-SND-878, nine of ten slurs and one pick of 50, are not met."""

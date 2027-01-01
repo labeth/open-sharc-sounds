@@ -76,11 +76,23 @@ static float loudest(const g2m *g, uint32_t back, uint32_t n)
     return top;
 }
 
-/* The level has risen by 5 dB over the quietest moment of the last 60 ms. TRLC-LINKS: REQ-SND-889 */
+/* How many pairs of blocks a look at the level has to last for a tone of `pitch`. TRLC-LINKS: REQ-SND-889 */
+static uint32_t span_of(const g2m *g, float pitch)
+{
+    return (uint32_t)clampf(SPAN * period_of(g, pitch) * (float)g->dec * (1.0f / DSP_BLOCK), 3.0f, 32.0f);
+}
+
+/* The level has risen by 5 dB over the quietest moment of the last 60 ms. Each look lasts as long as the
+ * lower of the two notes needs: in less than a period of the note before, the quiet part of its waveform
+ * would pass for a gap. Rounded to the nearest pair it never
+ * would, but then repeated notes come up to 6 ms later. TRLC-LINKS: REQ-SND-889 */
 static int out_of_a_gap(const g2m *g, uint32_t span)
 {
-    float now = loudest(g, 0u, span);
+    uint32_t before = g->v.on != 0u ? span_of(g, g->v.pitch) : 0u;
+    float now;
     uint32_t back;
+    if (before > span) span = before;
+    now = loudest(g, 0u, span);
     for (back = span; back < GAP; back += 2u)
         if (loudest(g, back, span) < RISEN * now) return 1;
     return 0;
@@ -138,8 +150,7 @@ static int goes_on(const g2m *g, float pitch)
 DSP_NOINLINE static void propose(g2m *g, float pitch, float peak)
 {
     doubt *q = &g->q;
-    float period = period_of(g, pitch) * (float)g->dec * (1.0f / DSP_BLOCK);
-    q->span = (uint32_t)clampf(SPAN * period, 3.0f, 32.0f);
+    q->span = span_of(g, pitch);
     q->left = 0u;
     if (g->p[P_JOINED] > 0.5f || goes_on(g, pitch) || (picked(g, peak) && out_of_a_gap(g, q->span))) {
         note_on(g, pitch, peak);
