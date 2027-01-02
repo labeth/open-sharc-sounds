@@ -24,7 +24,7 @@ s = fx.dips(size); w = fx.smo(warp * 9.0) * fx.rndlfo(6, 1.4);
 comb(n) = fx.echo((s, _ : \(z, g, x).(g * fx.dls(5000, n * z + w, x))), fx.lp1(4500), fx.smo(fx.g60(n * size, decay)));
 lv = fx.smoms(100, 0.68 * fx.tailnorm(decay / size));
 // companded, so that the end of the tail is not cut off
-dac(d) = *(lv) : fx.hold(tick) : fx.compand(bits) : fx.apd(512, d, 0.6) : fx.apd(256, 131, 0.6);
+dac(d) = *(lv) : fx.hold(tick) : fx.compandr(bits) : fx.apd(512, d, 0.6) : fx.apd(256, 131, 0.6);
 // "Room on the left": three delays that go round, and coarse steps at the end.
 left = _ <: comb(1553), comb(1777), comb(2143) :> dac(347);
 // "Room on the right": three others, so that both sides differ.

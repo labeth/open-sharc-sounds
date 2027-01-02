@@ -35,7 +35,9 @@ with {
     t = d * in.semi(0 - 2 * in.key);
     fe = in.sq(in.fall(t * 0.625, r, in.gate));
     fc = min(16000, cut * in.semi(7 * in.key + fe * snap + in.vtone(30) + 24 * in.mod));
-    // Not faster: on a voice that another note leaves, the filter is full and a soft note would begin with a snap
-    amp = in.adsr(0.0015, t, 0, r, in.gate) * in.vdb(16);
+    // Not faster: on a voice that another note leaves, the filter is full and a soft note would begin with a snap. For the
+    // same reason the level turns no corner at a stroke, if the voice still sounds
+    amp = in.adsr(0.0015, t, 0, r, in.gate) * in.vdb(16) <: in.slew(0.0003), _ : \(soft, x).(select2(full(x), x, soft));
+    full(x) = in.hold(in.strike, x' > 0.0001);
 };
 process = (tone, more) : voice;

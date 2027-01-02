@@ -19,9 +19,15 @@ sat(x) = c * (27.0 + c * c) / (27.0 + 9.0 * c * c) with { c = clamp(-3.0, 3.0, x
 bound2(x) = 2.0 * soft(0.5 * x);
 // Rounding to `bits` bits.
 quant(bits, x) = floor(x * q + 0.5) / q with { q = pow(2.0, bits - 1.0); };
-// The same in steps that are finer at low level, as in early digital memories (square-root law).
-compand(bits, x) = quant(bits, c) : \(v).(v * abs(v))
-  with { c = clamp(-1.0, 1.0, x) : \(v).(v / sqrt(abs(v) + 0.000001)); };
+// The same in steps that are finer at low level, as in early digital memories (square-root law). The root of the size and
+// not x / sqrt(abs(x)): the unit takes roots exactly but divides a little beside, and here the last digit decides a step.
+compand(bits, x) = compandq(quant(bits), x);
+compandq(steps, x) = steps(sqrt(min(1.0, abs(x)))) : \(v).(select2(x < 0.0, v * v, 0.0 - v * v));
+// For a sound whose samples come from a moving line: their last digits are chance, and a few of them always lie at the edge
+// of a step. Here an edge is a ramp, 1/256 of a step wide, and a last digit stays small. Not in a loop, where the whole
+// steps of `compand` wipe the rounding away each time round and this would multiply it.
+compandr(bits) = compandq(\(x).((n - 1.0 + min(1.0, 256.0 * (t - n))) / q with { t = x * q + 0.501953125; n = floor(t); }))
+with { q = pow(2.0, bits - 1.0); };
 // Asymmetric version: even harmonics, 0 stays 0 (follow it with a high-pass).
 satb(b, x) = sat(x + b) - sat(b);
 // Peak envelope: attack and release in ms.
@@ -82,9 +88,11 @@ vowels(v, k, x) = 2.6 * band(310, 730, 280, 1.1 * k) + 2.1 * band(870, 1150, 225
 with { at(a, b, c) = select2(v > 0.5, mix(a, b, 2.0 * v), mix(b, c, 2.0 * v - 1.0));
        band(a, b, c, q) = svfg(gtanf(at(a, b, c)), q, x) : !, *(q), !; };
 
-// First-order allpass y = c x + x' - c y' with c = (g - 1)/(g + 1): a phaser stage.
-ap1(c, x) = loop ~ _ : !, _ with { loop(s) = x - c * y, y with { y = c * x + s; }; };
-apc(g) = (g - 1.0) / (g + 1.0);
+// First-order allpass for a corner g = tan(pi f/FS): a phaser stage. It is twice the trapezoidal low-pass less the input
+// (Zavalishin, chapter 3), with c = 2 g/(1 + g): a low corner keeps all its digits, which (g - 1)/(g + 1), next to -1, loses.
+ap1(c, x) = loop ~ _ : !, _ with { loop(s) = s + v, s + v - d with { d = x - s; v = c * d; }; };
+// Never below 0, which `max` says for another reason: without it Faust takes the division into every stage.
+apc(g) = max(0.0, 2.0 * g / (1.0 + g));
 
 // Four-pole ladder low-pass without the delay-free loop's error: the feedback is solved for the
 // linear part, the bend sits at the input (V. Zavalishin, "The Art of VA Filter Design", 2018,
