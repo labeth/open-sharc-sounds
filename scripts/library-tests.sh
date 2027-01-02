@@ -69,8 +69,9 @@ echo "library tests: Faust is $FAUST"
 
 packages=$root/target/library-python
 export PYTHONPATH=$packages
-if ! python3 -c 'import mido, numpy, scipy' 2>/dev/null; then
-    python3 -m pip install --quiet --target "$packages" --requirement library/test/requirements.txt
+# A name from each: a cache can leave empty folders behind, and Python imports an empty folder without an error.
+if ! python3 -c 'from mido import Message; from numpy import zeros; from scipy.signal import lfilter' 2>/dev/null; then
+    python3 -m pip install --quiet --upgrade --target "$packages" --requirement library/test/requirements.txt
 fi
 
 if [ -z "${SOUNDC:-}" ]; then
