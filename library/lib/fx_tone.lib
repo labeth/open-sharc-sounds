@@ -82,9 +82,11 @@ vowels(v, k, x) = 2.6 * band(310, 730, 280, 1.1 * k) + 2.1 * band(870, 1150, 225
 with { at(a, b, c) = select2(v > 0.5, mix(a, b, 2.0 * v), mix(b, c, 2.0 * v - 1.0));
        band(a, b, c, q) = svfg(gtanf(at(a, b, c)), q, x) : !, *(q), !; };
 
-// First-order allpass y = c x + x' - c y' with c = (g - 1)/(g + 1): a phaser stage.
-ap1(c, x) = loop ~ _ : !, _ with { loop(s) = x - c * y, y with { y = c * x + s; }; };
-apc(g) = (g - 1.0) / (g + 1.0);
+// First-order allpass for a corner g = tan(pi f/FS): a phaser stage. It is twice the trapezoidal low-pass less the input
+// (Zavalishin, chapter 3), with c = 2 g/(1 + g): a low corner keeps all its digits, which (g - 1)/(g + 1), next to -1, loses.
+ap1(c, x) = loop ~ _ : !, _ with { loop(s) = s + v, s + v - d with { d = x - s; v = c * d; }; };
+// Never below 0, which `max` says for another reason: without it Faust takes the division into every stage.
+apc(g) = max(0.0, 2.0 * g / (1.0 + g));
 
 // Four-pole ladder low-pass without the delay-free loop's error: the feedback is solved for the
 // linear part, the bend sits at the input (V. Zavalishin, "The Art of VA Filter Design", 2018,
