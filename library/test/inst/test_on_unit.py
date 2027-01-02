@@ -172,8 +172,8 @@ class OnUnit(Compared):
         file = Path(self.tmp) / 'script.txt'
         file.write_text(script)
         lead = np.zeros(round(START * FS))
-        played = np.concatenate([lead, recorded(x)]) * on_unit.HEARD
-        return np.array(on_unit.render(Path(self.tmp), played, file))[len(lead):] / on_unit.HEARD
+        played = np.concatenate([lead, recorded(x)])
+        return np.array(on_unit.render(Path(self.tmp), played, file))[len(lead):]
 
     # TRLC-LINKS: REQ-SND-885
     def alike(self, unit, pcs, step):

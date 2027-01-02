@@ -31,7 +31,7 @@ runs:
       with:
         repository: labeth/open-helixlt-sdk
         path: open-helixlt-sdk
-        ref: c54f778f459e19058fb53efc2a1290941e47ed7e
+        ref: ab1524621180c6522f79ec1f3f8957dce3b6faaf
         persist-credentials: false
     # cargo reads the manifests of the whole workspace of the toolchain, whose sharc-bench names this one
     - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5

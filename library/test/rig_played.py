@@ -174,8 +174,8 @@ def sent(rig, modules, work):
 
 # TRLC-LINKS: REQ-SND-143
 def play(name, rig, modules):
-    """A rig, played by the unit. The guitar comes in at the level that it has here (on_unit.BITS_LATE): a sound that
-    distorts would show it, and not only at its output."""
+    """A rig, played by the unit. The guitar comes in at the level that it has here: a sound that distorts would show
+    another one, and not only at its output."""
     with tempfile.TemporaryDirectory(prefix="rig-") as place:
         work = Path(place)
         rig_unit.export({name: rig}, modules, work)
@@ -184,7 +184,7 @@ def play(name, rig, modules):
         end = steps(shots)[-1]
         x = np.resize(library.phrases[rig["plays"]], end * FS // 1000)
         (work / "scene.txt").write_text(script)
-        on_unit.write(work / "in.wav", x * on_unit.HEARD)
+        on_unit.write(work / "in.wav", x)
         done = sounds.run([on_unit.RENDER, "--ldr", on_unit.IMAGE, "--script", work / "scene.txt",
                            "--in", f"dsp1:13:7={work / 'in.wav'}", "--out", f"dsp2:18={work / 'out.wav'}:6,7",
                            "--time", f"{end}ms", "--log", work / "log.txt"])
@@ -193,7 +193,7 @@ def play(name, rig, modules):
             raise sounds.BuildError(f"dsp-render: {said[-400:]}")
         log = (work / "log.txt").read_text()
         refused = [f"refused messages: {n}" for n in re.findall(r"refused messages (\d+)$", said, re.M) if n != "0"]
-        there, own = heard(both_sides(work / "out.wav") / (volume(script) * on_unit.HEARD), shots), list(here(rig, library, x))
+        there, own = heard(both_sides(work / "out.wav") / volume(script), shots), list(here(rig, library, x))
         return Played(*([measure(y) for y in ys] for measure in (lufs, tone) for ys in (there, own)), loads(log),
                       list(reckoned), [*refused, *lost(log)])
 

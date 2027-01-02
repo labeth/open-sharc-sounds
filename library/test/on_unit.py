@@ -18,12 +18,7 @@ from rig import FS
 RENDER, IMAGE = os.environ.get("DSP_RENDER"), os.environ.get("ENGINE_LDR")
 FULL = 1 << 23  # a 24-bit sample
 MS = FS // 1000
-# The engine sends and takes each word one bit clock after the frame sync (AUDIO_MFD_TX and AUDIO_MFD_RX of the
-# firmware, REQ-FW-425), and the converters of dsp-render expect it with the sync: what the unit plays is heard at half
-# its level, and what the guitar sends comes in at twice. With an effect the two cancel.
-BITS_LATE = 1
-HEARD = 0.5 ** BITS_LATE
-CEILING = 0.95 * HEARD  # no output of the unit goes over it, as `read` gives it (limits.toml [guard] of the firmware)
+CEILING = 0.95  # no output of the unit goes over it (limits.toml [guard] of the firmware)
 RES_IR = 1  # block.h; 2 is a neural model
 # The item is in memory and chosen before the graph with the module goes live.
 GRAPH = """\
