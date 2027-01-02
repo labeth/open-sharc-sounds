@@ -32,6 +32,8 @@ if [ "${1:-}" = --fits ]; then
     echo "kani: the record fits the sources of ${#CRATES[@]} crate(s)"
     exit 0
 fi
+# The number of checks depends on it (397 or 376 for one harness), and the record holds that number.
+export CARGO_INCREMENTAL=0
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 results=$committed
 [ "${1:-}" != --check ] || results=$work/results.json

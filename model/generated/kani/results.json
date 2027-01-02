@@ -10,7 +10,7 @@
       "file": "../crates/soundpack/src/bytes.rs",
       "line": 219,
       "verdict": "successful",
-      "checks": 397,
+      "checks": 376,
       "failedChecks": 0,
       "unreachableChecks": 12,
       "covers": {
