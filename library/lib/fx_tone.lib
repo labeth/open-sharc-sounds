@@ -19,9 +19,9 @@ sat(x) = c * (27.0 + c * c) / (27.0 + 9.0 * c * c) with { c = clamp(-3.0, 3.0, x
 bound2(x) = 2.0 * soft(0.5 * x);
 // Rounding to `bits` bits.
 quant(bits, x) = floor(x * q + 0.5) / q with { q = pow(2.0, bits - 1.0); };
-// The same in steps that are finer at low level, as in early digital memories (square-root law).
-compand(bits, x) = quant(bits, c) : \(v).(v * abs(v))
-  with { c = clamp(-1.0, 1.0, x) : \(v).(v / sqrt(abs(v) + 0.000001)); };
+// The same in steps that are finer at low level, as in early digital memories (square-root law). The root of the size and
+// not x / sqrt(abs(x)): the unit takes roots exactly but divides a little beside, and here the last digit decides a step.
+compand(bits, x) = quant(bits, sqrt(min(1.0, abs(x)))) : \(v).(select2(x < 0.0, v * v, 0.0 - v * v));
 // Asymmetric version: even harmonics, 0 stays 0 (follow it with a high-pass).
 satb(b, x) = sat(x + b) - sat(b);
 // Peak envelope: attack and release in ms.
