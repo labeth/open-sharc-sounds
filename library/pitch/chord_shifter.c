@@ -39,6 +39,7 @@
 #define SPAN    (DSP_BLOCK * HOP / 2u) /* samples of a hop at 24 kHz */
 #define MARGIN  16u                 /* room below bin 0 of a voice */
 #define PEAKS   (HALF / 2u)
+#define BIN_TURN (1u << 22)         /* a turn / SIZE, in parts of 2^32 */
 #define BINS    SIZE                /* bins that all ranges look at, with room to spare */
 #define ROOM    0.42f               /* highest output frequency / sampling rate of a range */
 /* The power of a partial that has died, about -88 dBFS: it gives its phase back. In its last remains rounding finds the
@@ -51,11 +52,13 @@ enum { P_SHIFT1, P_SHIFT2, P_LEVEL1, P_LEVEL2, P_DIRECT, P_LEVEL, P_FINE1, P_FIN
 
 typedef struct { float re, im; } cplx;
 
-/* Bins from..end-1 around a peak, which move together. */
-typedef struct { uint32_t from, end, peak; float bin; } partial;
+/* Bins from..end-1 around a peak, which move together: its frequency in bins, and by how much more than the middle of
+ * its bin it turns in a hop. */
+typedef struct { uint32_t from, end, peak; float bin; int32_t beside; } partial;
 
-/* One frequency range; frequencies in bins, phases in turns, signals oldest first. Complex
- * values are pairs of floats. */
+/* One frequency range; frequencies in bins, phases in parts of 2^32 of a turn, signals oldest first. Complex
+ * values are pairs of floats. A voice adds up its phases for as long as something sounds: whole numbers do it without
+ * rounding, which would lead them astray, and lose whole turns by themselves. */
 typedef struct {
     uint32_t block, hop;            /* samples in a block and in a hop, at its rate */
     uint32_t centre;                /* age of the sample in the middle of a frame, odd */
@@ -64,7 +67,7 @@ typedef struct {
     float in[SIZE + SPAN];
     float window[SIZE], fade[2u * SPAN];
     float *was;                     /* the last spectrum, bins 0..high-1 */
-    float *turn[VOICES];            /* what every bin has been turned by */
+    uint32_t *turn[VOICES];         /* what every bin has been turned by */
     float out[VOICES][2u * SPAN];   /* a finished hop, and one that waits for its second half */
 } range;
 
@@ -73,7 +76,8 @@ typedef struct {
     float gain[VOICES], dry, side, treble[VOICES];
     uint32_t tick;
     range r[RANGES];
-    float was[2u * BINS], turn[VOICES][BINS]; /* where the ranges have theirs, one after the other */
+    float was[2u * BINS];           /* where the ranges have theirs, one after the other */
+    uint32_t turn[VOICES][BINS];
     float down[RANGES][2u * HALFBAND_TAPS + DSP_BLOCK];         /* input of each halving */
     float up[VOICES][RANGES][HALFBAND_TAPS + DSP_BLOCK / 2u];   /* input of each doubling */
     float root[SIZE];               /* the SIZE-th roots of one: cosine, sine */
@@ -127,11 +131,11 @@ static const float *transform(shifter *s, uint32_t n)
     return job.x;
 }
 
-/* An angle, in turns, brought to -1/2..1/2. */
+/* The phase of a complex value. */
 /* TRLC-LINKS: REQ-SND-836 */
-static float wrap(float x)
+static uint32_t phase_of(const float *z)
 {
-    return x - floorf(x + 0.5f);
+    return 2u * (uint32_t)(int32_t)(atan2f(z[1], z[0]) * (2147483648.0f / TAU));
 }
 
 /* TRLC-LINKS: REQ-SND-836 */
@@ -172,7 +176,7 @@ static void divide(shifter *s, const range *r)
         float now = power[k];
         if (now > was) {
             if (!rising && n < PEAKS - 1u) {
-                s->p[n++] = (partial){from, k, peak, 0.0f};
+                s->p[n++] = (partial){from, k, peak, 0.0f, 0};
                 from = k;
             }
             rising = 1u;
@@ -182,23 +186,25 @@ static void divide(shifter *s, const range *r)
         }
         was = now;
     }
-    s->p[n++] = (partial){from, r->high, peak, 0.0f};
+    s->p[n++] = (partial){from, r->high, peak, 0.0f, 0};
     s->peaks = n;
 }
 
-/* The frequency of every peak, from the turn of its bin since the last spectrum. */
+/* The frequency of every peak, from the turn of its bin since the last spectrum: the difference of two phases and not
+ * the phase of a quotient, so that what one of them is beside is taken back by the next. */
 /* TRLC-LINKS: REQ-SND-836 */
 static void measure(shifter *s, range *r)
 {
-    const float per_bin = (float)r->hop / (float)SIZE;
+    const uint32_t hops = SIZE / r->hop; /* in a spectrum, a whole number */
+    const float bins = (float)hops * (1.0f / 4294967296.0f);
     for (uint32_t i = 0; i < s->peaks; i++) {
-        uint32_t k = s->p[i].peak;
-        s->p[i].bin = (float)k;
+        partial *p = &s->p[i];
+        uint32_t k = p->peak;
+        p->bin = (float)k;
         if ((float)k < r->bottom - 1.0f || (float)k > r->top + 1.0f)
             continue; /* another range has it */
-        const float *z = s->bin + 2u * k, *w = r->was + 2u * k;
-        float bin = (float)k, turn = atan2f(z[1] * w[0] - z[0] * w[1], z[0] * w[0] + z[1] * w[1]) * (1.0f / TAU);
-        s->p[i].bin = bin + wrap(turn - per_bin * bin) / per_bin;
+        p->beside = (int32_t)(phase_of(s->bin + 2u * k) - phase_of(r->was + 2u * k) - k * r->hop * BIN_TURN);
+        p->bin += (float)p->beside * bins;
     }
     shift(r->was + 2u * r->low, s->bin + 2u * r->low, 2u * (r->high - r->low));
 }
@@ -215,34 +221,41 @@ static void place(const float *restrict x, float *restrict re, float *restrict i
     }
 }
 
-/* exp(j angle) for an angle of -1/2..1/2 turn: the root of one below it, and the rest by its first terms. */
+/* exp(j angle): the root of one below it, and the rest by its first terms. */
 /* TRLC-LINKS: REQ-SND-836 */
-static cplx turned(const float *root, float angle)
+static cplx turned(const float *root, uint32_t angle)
 {
-    float x = (angle < 0.0f ? angle + 0.5f : angle) * (float)SIZE;
-    uint32_t k = (uint32_t)x;
-    float rest = (x - (float)k) * (TAU / (float)SIZE), c = 1.0f - 0.5f * rest * rest;
+    float rest = (float)(int32_t)(angle % BIN_TURN) * (TAU / 4294967296.0f), c = 1.0f - 0.5f * rest * rest;
+    uint32_t k = angle / BIN_TURN;
     const float *w = root + 2u * (k & (HALF - 1u));
     cplx z = {w[0] * c - w[1] * rest, w[1] * c + w[0] * rest};
-    if ((angle < 0.0f) != (k == HALF)) {
+    if (k >= HALF) {
         z.re = -z.re;
         z.im = -z.im;
     }
     return z;
 }
 
+/* By how much a partial turns in a hop that goes up by `up` parts of 2^30 of its frequency. The middle of its bin makes
+ * `steps` parts of SIZE of a turn: the number of the bin times the samples of the hop. */
+/* TRLC-LINKS: REQ-SND-836 */
+static uint32_t way_of(int32_t up, int32_t steps, int32_t beside)
+{
+    return (uint32_t)(((int64_t)up * steps) >> 8) + (uint32_t)(((int64_t)up * beside) >> 30);
+}
+
 /* Moves the partials of the range for voice v: each by a whole number of bins, the rest is a turn. */
 /* TRLC-LINKS: REQ-SND-836, REQ-SND-849 */
 static void move(shifter *s, range *r, uint32_t v, float ratio)
 {
-    const float per_bin = (float)r->hop / (float)SIZE;
-    const int32_t last = (int32_t)(ROOM * (float)SIZE);
+    const int32_t up = (int32_t)((ratio - 1.0f) * 1073741824.0f), last = (int32_t)(ROOM * (float)SIZE);
     for (uint32_t i = 0; i < s->peaks; i++) {
         const partial *p = &s->p[i];
         if (p->bin < r->bottom || p->bin >= r->top)
             continue;
         float way = (ratio - 1.0f) * p->bin;
-        float phase = s->power[p->peak] > SPENT ? wrap(r->turn[v][p->peak] + per_bin * way) : 0.0f;
+        uint32_t turn = way_of(up, (int32_t)(p->peak * r->hop), p->beside);
+        uint32_t phase = s->power[p->peak] > SPENT ? r->turn[v][p->peak] + turn : 0u;
         int32_t bins = (int32_t)floorf(way + 0.5f), from = (int32_t)p->from + bins, end = (int32_t)p->end + bins;
         cplx w = turned(s->root, phase);
         for (uint32_t k = p->from; k < p->end; k++)
@@ -273,10 +286,26 @@ static void shape(range *r, uint32_t rise, uint32_t centre)
     }
 }
 
+static const float semitone[12] = {
+    1.00000000f, 1.05946309f, 1.12246205f, 1.18920712f, 1.25992105f, 1.33483985f,
+    1.41421356f, 1.49830708f, 1.58740105f, 1.68179283f, 1.78179744f, 1.88774863f,
+};
+
+/* 2^x, an octave either way and a little more: the nearest semitone from the table, and the rest by its first terms.
+ * Without exp2f, whose last digit is another one in the unit than on a PC: the phases add that up. */
+/* TRLC-LINKS: REQ-SND-836 */
+static float two_to(float x)
+{
+    float near = floorf(12.0f * x + 0.5f), y = (x - near * (1.0f / 12.0f)) * 0.69314718f;
+    uint32_t note = (uint32_t)((int32_t)near + 24);
+    float octave = 0.25f * (float)(1u << (note / 12u & 7u));
+    return octave * semitone[note % 12u] * (1.0f + y * (1.0f + y * (0.5f + y * (0.16666667f + y * 0.041666667f))));
+}
+
 /* TRLC-LINKS: REQ-SND-836 */
 static float ratio(const shifter *s, uint32_t v)
 {
-    return exp2f((s->v[P_SHIFT1 + v] + 0.01f * s->v[P_FINE1 + v]) * (1.0f / 12.0f));
+    return two_to((s->v[P_SHIFT1 + v] + 0.01f * s->v[P_FINE1 + v]) * (1.0f / 12.0f));
 }
 
 /* Every fourth bin of voice v into s->x, with its mirror image, so that voice 0 becomes the real and voice 1
@@ -333,7 +362,7 @@ static void lay_out(shifter *s)
     uint32_t used = 0;
     s->plan = fourier_lay_out(s->turns, SIZE);
     for (uint32_t k = 0; k < HALF; k++) {
-        float angle = TAU * (float)k / (float)SIZE;
+        float angle = (TAU / (float)SIZE) * (float)k;
         s->root[2u * k] = cosf(angle);
         s->root[2u * k + 1u] = sinf(angle);
     }
