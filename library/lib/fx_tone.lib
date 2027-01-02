@@ -21,7 +21,13 @@ bound2(x) = 2.0 * soft(0.5 * x);
 quant(bits, x) = floor(x * q + 0.5) / q with { q = pow(2.0, bits - 1.0); };
 // The same in steps that are finer at low level, as in early digital memories (square-root law). The root of the size and
 // not x / sqrt(abs(x)): the unit takes roots exactly but divides a little beside, and here the last digit decides a step.
-compand(bits, x) = quant(bits, sqrt(min(1.0, abs(x)))) : \(v).(select2(x < 0.0, v * v, 0.0 - v * v));
+compand(bits, x) = compandq(quant(bits), x);
+compandq(steps, x) = steps(sqrt(min(1.0, abs(x)))) : \(v).(select2(x < 0.0, v * v, 0.0 - v * v));
+// For a sound whose samples come from a moving line: their last digits are chance, and a few of them always lie at the edge
+// of a step. Here an edge is a ramp, 1/256 of a step wide, and a last digit stays small. Not in a loop, where the whole
+// steps of `compand` wipe the rounding away each time round and this would multiply it.
+compandr(bits) = compandq(\(x).((n - 1.0 + min(1.0, 256.0 * (t - n))) / q with { t = x * q + 0.501953125; n = floor(t); }))
+with { q = pow(2.0, bits - 1.0); };
 // Asymmetric version: even harmonics, 0 stays 0 (follow it with a high-pass).
 satb(b, x) = sat(x + b) - sat(b);
 // Peak envelope: attack and release in ms.
