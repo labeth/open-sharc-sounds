@@ -51,12 +51,11 @@ lpq(f, q) = svf(f, q, 0, 0, 1);
 hpq(f, q) = svf(f, q, 1, 0 - 1 / q, -1);
 bpq(f, q) = svf(f, q, 0, 1 / q, 0); // unit gain at f
 // Bell at f with gain a (a factor), or belldb with x in dB; boost and cut are mirror images. The step is
-// svfs with k = 1 / (q r) and m1 = k (a - 1), r = sqrt(a), over a common denominator: one division.
-bells(g, qr, a, s1, s2, x) = 2 * v1 - s1, 2 * v2 - s2, x + (a - 1) * d * t with {
-    d = 1 / (qr * (1 + g * g) + g);
-    t = s1 + g * (x - s2);
-    v1 = qr * d * t;
-    v2 = s2 + g * v1;
+// svfs with k = 1 / (q r) and m1 = k (a - 1), r = sqrt(a), with its first state divided by q r: one division. Here too a
+// state moves by a small step, for a low bell would ring as long as the last bit of 2 v - s says.
+bells(g, qr, a, s1, s2, x) = t + d1, s2 + 2 * g * qr * t, x + (a - 1) * t with {
+    d1 = g / (qr * (1 + g * g) + g) * (x - s2 - (qr * g + 1) * s1);
+    t = s1 + d1;
 };
 bell(f, q, a) = run1(2, bells(cut(FS, f), q * sqrt(a), a));
 belldb(f, q, x) = run1(2, bells(cut(FS, f), q * r, r * r)) with { r = db(0.5 * x); };
