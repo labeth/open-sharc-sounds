@@ -22,7 +22,7 @@ env:
   NIGHTLY: nightly-2026-11-26     # Miri and cargo-fuzz only (docs/static-analysis.md)
   EMG_COMMIT: 00d3f0ed0e1ac890475ecf0a38b512ed662c35fb   # engineering-model-go v0.22.0
   # The compiler of every job: this one place
-  TOOLCHAIN_REF: 48253a35d69553e84f17f995d68ede110135b949
+  TOOLCHAIN_REF: 1a7dc4e13d18e0e0f3e38d0706cac9571539031b
 # with this shell a step fails when any command of a pipe fails
 defaults:
   run:
