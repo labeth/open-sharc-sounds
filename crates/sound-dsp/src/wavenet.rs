@@ -108,7 +108,8 @@ fn pair_stream(
     v
 }
 
-const PE: u32 = 0x200000 | 0x800000 | 0x1000000; // PEYEN | BDCST1 | CBUFEN
+const PEYEN: u32 = 0x20_0000;
+const PE: u32 = PEYEN | 0x800000 | 0x1000000; // PEYEN | BDCST1 | CBUFEN
 
 /// A dense layer (1x1 conv) of [`dense`]: `nin` inputs, `npairs` output pairs, with or without
 /// the residual input.
@@ -1064,6 +1065,11 @@ fn residual_pass(a: &mut Asm, p: usize, gated: bool) {
     };
     dense(a, res);
     a.label(&skip);
+    a.comment("in SISD: a SIMD store of I9 would write it to word 3 as well (PGR 2-13, 6-4)");
+    a.i(format!("BIT CLR MODE1 {PEYEN:#x}"));
+    a.i("NOP");
     a.i("DM(2, I4) = I9");
+    a.i(format!("BIT SET MODE1 {PEYEN:#x}"));
+    a.comment("(takes effect after the next instruction)");
     a.i("RTS");
 }
